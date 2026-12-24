@@ -415,6 +415,27 @@ virtual function is a breaking change.
   BREAKING: three names of `NPC`'s members were wrong and are withdrawn: `m_pBrandedAlignment` (+0x2EE8) and `m_pAlignment` (+0x2EF0) are `m_pUnk2EE8` and `m_pUnk2EF0` again, `m_pDespawnOffscreenAlignment`
   (+0x2EC8) `m_pUnk2EC8`: they are places in an array one function fills by number.
   300 new mutants: 3,281 in all.
+- Item 3.20, step 1: what the engine's functions make. 25 more kinds of object in `include/sow/engine/`, each made anew at each call of a function of an interface,
+  with its exact size and tables: 47 objects with 1,369 functions in all, 1,096 of the 1,315 that are no destructor with their parameters proven, 284 of them with the return
+  type too. `CMaterialOverrideHandle`, which `EnginePart_018`'s slot 0x68 makes, changes how one object is drawn: 16 of its 30 functions have the names the exe's own texts give them
+  (`SetParamFloat`, `SetParamVector4`, `SetParamTexture`, `SetParamInt`, `CopyParam`, `RemoveAllOverrides`). BUILT, NOT RUN in the game.
+- Item 3.20, step 2: 27 members of the classes lead to an object of the engine's and have its type: `CCharacter::m_pUnk29A8` is an `engine::CMaterialOverrideHandle*`, where it was a `void*`.
+- Item 3.20, step 3: the functions the exe's own texts name. 161 beside the engine's; 66 are shown by something else too to be a method of the class the text names, and have an address ID
+  (`CUIPauseMenuBaseLayer::OnActivate`; 61 are of the libraries built into the exe, `avBool::print`, `hknpBroadPhase::setFromCopy`), four of them to call as members: `saved::FactionMgr::EquipFortUpgrade`, `RemoveFortUpgrade`, `UnequipFortUpgrade`, `RemoveNonPlayerPurchasedFortUpgrade`. The other 95 are LEADs
+  in `derived.md`. `data/<build>/arguments.json` has them all (`said`).
+- What building these put right in the readers: an object left in a smart pointer is followed, so 118 kinds of object behind the classes' pointers have their exact size, where 40 had, and
+  11,689 fields are read behind the pointers, where 11,248 were. How wide a parameter is, is read through every call below: of the 327 unnamed functions 117 are proven whole now
+  (`AINodeUsableAbstract`'s slot 0x52 is `float ()`) and 116 with their parameters. A typed parameter's width in `engine.json` is its type's (a `bool`'s was given as 8 bytes).
+  CHANGED: parameters that said `uint64` say what the code reads: slot 0x24 of `CClientCinematicNonAnimPropEdit` and of `CinematicMaterialController`, the third of `AISpawnerAmbientSet`'s slot 0x23
+  and of `GameBase`'s 0x22 take a `uint32`, the third of `EffectPreviewer`'s 0x23 a `bool`; `WorldMapNavMarker`'s 0x23, still open, says `bool` again.
+  CHANGED: members whose objects one constructor builds share a view, and more of these constructors are known, so 24 views are gone. `AINodeBattle::Unk0570View` is `AINodeBattleUnk0570View`
+  (what `CombatProjectile` +0x2F0, `CombatProp` +0x4E0 and `MapMarker` +0x120 lead to as well), `CCharacter::Unk22B0View` is `CCharacterUnk22B0View` (`CharacterSeverModel` +0x130, `CombatCompanionModelInstance` +0x120; what was
+  `CWorldUIGarrisonUnk01D0View` is this one too), `CCharacter::Unk2340View` is `CCharacterUnk2340View` (`CharacterSeverModel` +0x138, `CombatProp` +0x3F0, `CWorldUICharacter` +0x730, `FactionMemberProp` +0x3A8,
+  `Prop` +0x138), `CPlayerObj::Unk3908View` is `CPlayerObjUnk3908View` (`CPlayerObj` +0x3EC8, `WeatherCameraFXController` +0x120), `CWorldUICharacter::Unk01D8View` is `CWorldUICharacterUnk01D8View` (`SpiderObject` +0x130) and
+  `CWorldUICollectible::Unk0208View` is `CWorldUICollectibleUnk0208View` (`CWorldUIGarrison` +0x1E0, `CWorldUIStash` +0x1E0), in `sow/views/`; `WorldUIMenuManager` +0x3A0 leads to a `CinemaPlayerUnk0170View`.
+  BREAKING: a field of such an object that one class fills from one setting and another class from another has no name: `m_pFXSequence` of what `WeatherCameraFXController` +0x120 leads to and
+  `m_pHiddenFxSequence` of what `CPlayerObj` +0x3EC8's view had are `m_pUnk00D0`, a `db::Client_ClientFXSequence*` as before; so is `m_pStates` of what `CWorldUICharacter` +0x740 leads to (+0x518).
+  143 new mutants: 3,424 in all.
 
 ## 0.2.0 (2026-12-18)
 

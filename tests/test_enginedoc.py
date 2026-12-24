@@ -19,24 +19,24 @@ from sdkgen.emit_ids import ids_hpp
 from sdkgen.flowgraph import FlowGraph
 from sdkgen.pe import PEImage, Section
 from test_births import IN, OUT, ask
-from test_engine import CALL, CODE, G0, G1, G2, SLOTS, T0, T8, TA, TB, TB8, load, table
+from test_engine import CALL, CODE, G0, G1, G2, MADE, MADE_SLOTS, SLOTS, T0, T8, TA, TB, TB8, TC, load, table
 from test_setnames import made
 from test_startup import BASE, CONST, DATA, RET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILDS = ["steam-1.21", "gog-1.21"]
-TEXTS = CONST + 0x40 * len(SLOTS)
+TEXTS = CONST + 0x40 * len(MADE_SLOTS)
 
 
-def read(functions=CODE, slots=SLOTS, texts=(), leaves=()):
+def read(functions=CODE, slots=SLOTS, texts=(), leaves=(), members=(), through=()):
     """(engine.json's content for the functions, their tables and texts in the image, {name: rva}). texts: {name: text}; leaves: the functions
-    .pdata has no row for."""
+    .pdata has no row for; members, through: what the game's classes hold, and the calls through it, each call's first two by {name: rva}."""
     words, at = {}, TEXTS + 1
     raw = b"\0"
     for name, text in dict(texts).items():
         words[name], raw, at = at, raw + text.encode() + b"\0", at + len(text) + 1
     functions = {n: [(x[0], words.get(x[1], x[1]), *x[2:]) if isinstance(x, tuple) else x for x in items] for n, items in functions.items()}
-    const = bytearray(0x40 * len(SLOTS)) + raw
+    const = bytearray(TEXTS - CONST) + raw
     sym = made(functions, const=bytes(const))[1]
     for t, fs in slots.items():
         for i, f in enumerate(fs):
@@ -47,7 +47,8 @@ def read(functions=CODE, slots=SLOTS, texts=(), leaves=()):
     reader.pe.function_of = lambda at: fn if (fn := rows(at)) is not None and fn[0] not in no_row else None
     fg, news = FlowGraph(reader), frozenset({sym["new"]})
     plain = births.makers(news, lambda t: {fg.primary(s) for s in reader.sites.get(t, ())} - {None}, lambda m: engine.ObjWalks(reader, fg, news=news, makers=m))
-    return enginedoc.read(reader, fg, engine.ObjWalks(reader, fg, news=news, makers=plain)), sym
+    calls = {k: {(sym[f], slot, sym[f] + at, *more) for f, slot, at, *more in those} for k, those in dict(through).items()}
+    return enginedoc.read(reader, fg, enginedoc.know(reader, fg, engine.ObjWalks(reader, fg, news=news, makers=plain)), dict(members), calls), sym
 
 
 @pytest.fixture(scope="module")
@@ -77,7 +78,7 @@ def test_the_root_is_the_first_whose_constructor_makes_two_objects(small):
     doc, _sym = small
     assert doc["root"] == f"{G0:#x}"
     one = {**CODE, "engine": [*IN, *table(T0, 0, "rbx"), "488D4B18", ("E8", "make_a"), "488BC3", *OUT]}
-    assert read(one)[0] == {"root": None, "objects": [], "globals": {}, "functions": {}, "unsure": {}, "control": {}}
+    assert read(one)[0] == {"root": None, "objects": [], "globals": {}, "functions": {}, "members": {}, "unsure": {}, "control": {}}
     bare = {**CODE, "b": ["488BC1", RET]}
     assert read(bare)[0]["root"] is None, "the second object has no table"
     within = {**one, "a": [*IN, *table(TA, 0, "rbx"), *ask(0x18), "488BC8", ("E8", "b"), "48894308", "488BC3", *OUT]}
@@ -107,7 +108,7 @@ def test_what_each_function_takes_and_returns(small):
     doc, sym = small
     got = slots(doc, "Engine")
     assert [got[i]["function"] for i in range(7)] == [f"{sym[f]:#x}" for f in SLOTS[T0]]
-    assert (got[3]["status"], got[3]["params"], got[3]["ret"]) == ("result", [["rdx", "bool", 8]], None) and got[0]["params"] == []
+    assert (got[3]["status"], got[3]["params"], got[3]["ret"]) == ("result", [["rdx", "bool", 1]], None) and got[0]["params"] == []
     assert (got[1]["ret"], got[1]["calls"]) == ("void*", 1) and [got[i]["calls"] for i in (3, 6)] == [0, 1]
     assert (slots(doc, "Engine+0x18")[1]["status"], slots(doc, "Engine+0x18")[1]["ret"], slots(doc, "Engine+0x18")[1]["calls"]) == ("proven", "void", 2)
     wide = read({**CODE, "far": ["448902", "488B4128", RET]})[0]                        # [rdx] = r8d
@@ -166,6 +167,38 @@ def test_an_object_within_a_part():
     new = emit_engine.headers(cats(doc), "steam-1.21", "")
     assert "EnginePart_018_008* m_pEnginePart_018_008;" in new["EnginePart_018.hpp"] and "class EnginePart_018_008;" in new["EnginePart_018.hpp"]
     assert "EnginePart_018_008" not in new["Engine.hpp"] and "What the engine's +0x18+0x8 leads to" in new["EnginePart_018_008.hpp"]
+
+
+@pytest.fixture(scope="module")
+def making():
+    return read(MADE, MADE_SLOTS)
+
+
+def test_the_objects_the_functions_make(making):
+    """By the slot that makes one, `Engine+0x18.0x1`, with what it holds; a slot says what it makes, and where it leaves it."""
+    doc, sym = making
+    assert [(o["at"], o["size"], o["constructor"], {t["offset"]: t["table"] for t in o["tables"]}) for o in doc["objects"][3:]] == [
+        ("Engine+0x18.0x1", "0x20", f"{sym['c']:#x}", {"0x0": f"{TC:#x}"}), ("Engine+0x18.0x1+0x10", "0x18", f"{sym['d']:#x}", {"0x0": f"{TC + 0x40:#x}"})]
+    a = slots(doc, "Engine+0x18")
+    assert {i: (s.get("makes"), s.get("into")) for i, s in a.items()} == {
+        0: (None, None), 1: ("Engine+0x18.0x1", None), 2: ("Engine+0x18.0x1", "rdx"), 3: (None, None), 4: ("Engine+0x18", None)}
+    assert all("gives" not in s for s in a.values())
+    assert [s["calls"] for s in slots(doc, "Engine+0x18.0x1").values()] == [0, 1, 2] and [s["calls"] for s in slots(doc, "Engine+0x18.0x1+0x10").values()] == [0, 1], \
+        "whoever has a maker's object at hand"
+
+
+def test_what_the_games_classes_do_with_one():
+    """A call through the table of what a member holds is a call of that object's function, at the table's own place; a member says which it holds."""
+    more = {**CODE, "prop": ["488B4910", "488B01", "BA01000000", "FF6008"]}                     # rcx = [rcx + 0x10]; rax = [rcx]; edx = 1; jmp [rax + 8]
+    call = ("prop", 1, 12, 3, True)
+    doc, _sym = read(more, members={("Prop", 0x10): 1, ("Prop", 0x20): 2}, through={("Prop", (0x10, 0)): {call}})
+    assert doc["members"] == {"Prop+0x10": "Engine+0x18", "Prop+0x20": "Engine+0x20"}
+    assert [s["calls"] for s in slots(doc, "Engine+0x18").values()] == [0, 3] and slots(read()[0], "Engine+0x18")[1]["calls"] == 2
+    for at in ((0x10, 8), (0x18, 0), (0x10,), (0x10, 0, 0)):
+        other = read(more, members={("Prop", 0x10): 1}, through={("Prop", at): {call}})[0]
+        assert [s["calls"] for t in ("Engine+0x18", "Engine", "Engine/0x8") for s in slots(other, t).values()][:2] == [0, 2], at
+    further = read(more, members={("Prop", 0x10): 2}, through={("Prop", (0x10, 8)): {call}})[0]
+    assert [s["calls"] for s in slots(further, "Engine+0x20/0x8").values()][1] == 1 + slots(read()[0], "Engine+0x20/0x8")[1]["calls"]
 
 
 def test_the_control_of_the_stack():
@@ -249,7 +282,8 @@ def test_the_builds_compared(small):
     assert differ(lambda o: o["objects"][1].update(size="0x48")) == differ(lambda o: o["objects"][0]["tables"][0].update(interface="IThing")) == ["objects"]
     assert differ(lambda o: o["globals"].popitem()) == ["globals"] and differ(lambda o: o["functions"].popitem()) == ["functions"]
     assert differ(lambda o: o["unsure"].update(X=["Engine slot 0x1", "Engine slot 0x2"])) == ["unsure"]
-    assert differ(lambda o: slot(o, 3).update(name="Get")) == differ(lambda o: slot(o, 3).update(gives="Engine")) == ["Engine slot 0x3"]
+    for one in ({"name": "Get"}, {"gives": "Engine"}, {"makes": "Engine+0x18.0x1"}, {"into": "rdx"}):
+        assert differ(lambda o: slot(o, 3).update(one)) == ["Engine slot 0x3"]
     assert differ(lambda o: slot(o, 3).update(params=[["rdx", "int32", 8]])) == ["Engine slot 0x3: position 2 is bool or int32"]
     assert differ(lambda o: slot(o, 3).update(ret="void", status="proven", function="0x9", calls=7)) == []
     assert "14 functions (14 with their parameters)" in enginedoc.compare_line(enginedoc.compare(doc, doc)) and "0 differ" in enginedoc.compare_line(enginedoc.compare(doc, doc))
@@ -278,6 +312,35 @@ def test_what_a_class_is_called():
     of = emit_engine.class_name
     assert (of("Engine", None), of("Engine/0x8", None), of("Engine+0x18", None), of("Engine+0x48/0xf0", None)) == ("Engine", "Engine_008", "EnginePart_018", "EnginePart_048_0F0")
     assert of("Engine+0x18", "IThing") == "IThing" and of("Engine+0x18+0x1020/0x8", None) == "EnginePart_018_1020_008"
+    assert (of("Engine.0x12", None), of("Engine/0x8.0x3e", None), of("Engine+0x18.0x68+0x8", None)) == ("EngineMade_012", "EngineMade_008_03E", "EngineMade_018_068_008")
+    assert of("Engine+0x18.0x68", "CThing") == "CThing"
+
+
+def test_what_holds_an_object():
+    of = emit_engine.held_by
+    assert (of("Engine"), of("Engine+0x18"), of("Engine+0x18.0x68")) == ((None, 0), ("Engine", 0x18), (None, 0))
+    assert of("Engine+0x18.0x68+0x8") == ("Engine+0x18.0x68", 8) and of("Engine+0x18+0x1020") == ("Engine+0x18", 0x1020)
+    says = emit_engine.what_it_is
+    assert (says("Engine+0x18"), says("Engine.0x12")) == ("What the engine's +0x18 leads to", "What the function at slot 0x12 of the engine makes at each call")
+    assert says("Engine/0x8.0x3e") == "What the function at slot 0x3e of Engine/0x8 makes at each call"
+    assert says("Engine+0x18.0x68+0x8") == "What Engine+0x18.0x68's +0x8 leads to"
+
+
+def test_the_headers_of_what_the_engine_makes(making):
+    """A class of its own; the function that makes one returns it, or takes a pointer to where it leaves it."""
+    new = emit_engine.headers(cats(making[0]), "steam-1.21", "")
+    assert sorted(new) == ["Engine.hpp", "EngineMade_018_001.hpp", "EngineMade_018_001_010.hpp", "EnginePart_018.hpp", "EnginePart_020.hpp", "all.hpp"]
+    lines = [x.strip() for x in text_of(new, "EnginePart_018") if " virtual " in x]
+    assert [x.split("virtual ")[1].split("  // ")[0] for x in lines] == [
+        "void Unk_000();", "EngineMade_018_001* Unk_001();", "void Unk_002(EngineMade_018_001** pArg1);", "void Unk_003();", "EnginePart_018* Unk_004();"]
+    assert lines[1].endswith("; makes a new EngineMade_018_001") and lines[2].endswith("; makes a new EngineMade_018_001, and leaves its address where rdx points")
+    made_h = new["EngineMade_018_001.hpp"]
+    assert "// What the function at slot 0x1 of Engine+0x18 makes at each call" in made_h and "EngineMade_018_001_010* m_pEngineMade_018_001_010;" in made_h
+    assert re.findall(r"^class (\w+);$", new["EnginePart_018.hpp"], re.M) == ["EngineMade_018_001", "EnginePart_018"]
+    named = json.loads(json.dumps(making[0]))
+    named["objects"][3]["tables"][0]["interface"] = "CThing"
+    new = emit_engine.headers(cats(named), "steam-1.21", "")
+    assert "void Unk_002(CThing** pArg1);" in new["EnginePart_018.hpp"] and "class CThing {" in new["CThing.hpp"]
 
 
 def test_the_engines_headers(small):
@@ -319,6 +382,19 @@ def test_how_a_function_is_declared(small):
     assert line(params=[["rdx", None, 4], ["r8", "float", 8]])[0].endswith("void Unk_005(uint32 nArg1, float fArg2);")
 
 
+def test_what_the_texts_say_of_a_slot_without_a_name(small):
+    """A name several functions say is no one's: each one's line says it, and whose else it is."""
+    doc = copy.deepcopy(small[0])
+    doc["unsure"] = {"SetIt": ["Engine slot 0x3", "Engine slot 0x4", "Engine/0x8 slot 0x0"], "GetIt": ["Engine slot 0x3"]}
+    assert emit_engine.unsure_of(doc) == {
+        ("Engine", 3): ["its texts say SetIt, as do those of slot 0x4, Engine/0x8 slot 0x0", "its texts say GetIt"],
+        ("Engine", 4): ["its texts say SetIt, as do those of slot 0x3, Engine/0x8 slot 0x0"],
+        ("Engine/0x8", 0): ["its texts say SetIt, as do those of Engine slot 0x3, Engine slot 0x4"]}
+    lines = [x for x in text_of(emit_engine.headers(cats(doc), "steam-1.21", ""), "Engine") if " virtual " in x]
+    assert lines[3].endswith("; its texts say SetIt, as do those of slot 0x4, Engine/0x8 slot 0x0; its texts say GetIt") and "Unk_003(" in lines[3]
+    assert "its texts" not in lines[2]
+
+
 def test_a_destructor_keeps_its_place(small):
     """Declared where the table has it, so that every function after it stays in its slot, and out of reach."""
     doc = copy.deepcopy(small[0])
@@ -332,7 +408,7 @@ def test_no_headers_where_the_builds_do_not_agree(small):
     doc = small[0]
     assert emit_engine.headers(cats(doc, lambda o: o["objects"][1].update(size="0x48")), "steam-1.21", "") == {}
     assert emit_engine.headers({**cats(doc), "x": {}}, "steam-1.21", "") == emit_engine.headers({}, "steam-1.21", "") == {}
-    empty = {"root": None, "objects": [], "globals": {}, "functions": {}, "unsure": {}, "control": {}}
+    empty = {"root": None, "objects": [], "globals": {}, "functions": {}, "members": {}, "unsure": {}, "control": {}}
     assert emit_engine.headers({"steam-1.21": {"engine": empty}, "gog-1.21": {"engine": empty}}, "steam-1.21", "") == {}
     assert emit_engine.headers(cats(doc, lambda o: o["objects"][0]["tables"][0]["slots"][3].update(params=[["rdx", "bool", 8], ["r8", "bool", 8]])), "steam-1.21", "")["Engine.hpp"].count(
         "Unk_003(bool bArg1, bool bArg2)") == 1, "both builds are read together"
@@ -410,9 +486,14 @@ def _committed(build):
         return json.load(f)
 
 
+OVERRIDE = {1: "AddRef", 2: "Release", 3: "SetParamFloat", 7: "SetParamVector", 9: "SetParamVector4", 0xB: "SetParamVector2", 0xD: "SetParamMatrix3x4", 0xF: "SetParamMatrix4x4",
+            0x11: "SetParamTexture", 0x12: "SetParamDynamicTexture", 0x13: "SetParamTextureAnim", 0x14: "SetParamRenderTarget", 0x15: "SetParamRenderTargetVis",
+            0x16: "SetParamInt", 0x1A: "CopyParam", 0x1D: "RemoveAllOverrides"}
+
+
 def test_the_engine_of_both_builds():
-    """Measured 2026-12-23: one object the game calls 94 functions of, and 99 more of its second base's, and the 21 it leads to; alike on both builds, but for
-    how many calls each makes. The exe's own texts name three interfaces and seven functions."""
+    """Measured 2026-12-23: one object the game calls 94 functions of, and 99 more of its second base's, the 21 it leads to, and 25 that their functions
+    make or that those hold; alike on both builds, but for how many calls each makes. The exe's own texts name four interfaces and 24 functions."""
     steam, gog = (_committed(b) for b in BUILDS)
     assert (steam["root"], gog["root"]) == ("0x26fefd0", "0x26fe6e8")
     assert [(o["at"], o["size"], {t["offset"]: len(t["slots"]) for t in o["tables"]}) for o in steam["objects"]] == [
@@ -423,16 +504,24 @@ def test_the_engine_of_both_builds():
         ("Engine+0x68", "0x10", {"0x0": 7}), ("Engine+0x70", "0x8", {"0x0": 8}),
         ("Engine+0x78", "0xc840", {"0x0": 38, "0x8": 7, "0xc0": 11, "0x198": 11, "0x250": 11, "0x2e0": 6}), ("Engine+0x80", "0x68", {"0x0": 27}),
         ("Engine+0x88", "0x20", {"0x0": 5, "0x8": 3}), ("Engine+0x90", "0x28", {"0x0": 19}), ("Engine+0x98", "0x110", {"0x0": 47}),
-        ("Engine+0xa0", "0x8", {"0x0": 15}), ("Engine+0xa8", "0x8", {"0x0": 7}), ("Engine+0xb0", "0x10", {"0x0": 11}), ("Engine+0xc8", "0x28", {"0x0": 7})]
+        ("Engine+0xa0", "0x8", {"0x0": 15}), ("Engine+0xa8", "0x8", {"0x0": 7}), ("Engine+0xb0", "0x10", {"0x0": 11}), ("Engine+0xc8", "0x28", {"0x0": 7}),
+        ("Engine+0x78+0xc838", "0x500", {}), ("Engine.0x12", "0x118", {"0x0": 27, "0x8": 9}), ("Engine.0x28", "0x20", {"0x0": 20}),
+        *((f"Engine/0x8.{i:#x}", size, {"0x0": n}) for i, size, n in ((0x2F, "0x18", 20), (0x30, "0x18", 20), (0x31, "0x80", 4), (0x32, "0x40", 2), (0x3E, "0x28", 3))),
+        ("Engine+0x18.0xb", "0x80", {"0x0": 5}), ("Engine+0x18.0x67", "0x28", {"0x0": 8}), ("Engine+0x18.0x68", "0x20", {"0x0": 30}), ("Engine+0x18.0x68+0x8", "0x28", {}),
+        ("Engine+0x18.0x72", "0x18", {"0x0": 10}), ("Engine+0x18.0x72+0x10", "0x68", {}), ("Engine+0x20.0xe", "0x28", {"0x0": 16}), ("Engine+0x38.0xe", "0x28", {"0x0": 3}),
+        ("Engine+0x38.0x15", "0xb0", {"0x0": 3}), ("Engine+0x38.0x28", "0x30", {"0x0": 2}), ("Engine+0x78.0x18", "0x178", {"0x0": 8}), ("Engine+0x78.0x1b", "0x20", {"0x0": 2}),
+        ("Engine+0x90.0x2", "0x18", {"0x0": 11}), ("Engine+0x90.0x11", "0x38", {"0x0": 23}), ("Engine+0x90.0x12", "0x38", {"0x0": 23}), ("Engine.0x28.0x4", "0x40", {"0x0": 34}),
+        ("Engine+0x90.0x11.0xa", "0x38", {"0x0": 23})]
     for doc in (steam, gog):
         named = {enginedoc.table_name(o["at"], int(t["offset"], 16)): t["interface"] for o in doc["objects"] for t in o["tables"] if t["interface"]}
-        assert named == {"Engine/0x8": "IEnginePhysics", "Engine+0x38": "IEngineAnimation", "Engine+0x48": "IEngineInput"}
+        assert named == {"Engine/0x8": "IEnginePhysics", "Engine+0x38": "IEngineAnimation", "Engine+0x48": "IEngineInput", "Engine+0x18.0x68": "CMaterialOverrideHandle"}
         slots = enginedoc.slots_of(doc)
         assert {k: s["name"] for k, s in slots.items() if s.get("name")} == {
             ("Engine/0x8", 5): "RegisterThread", ("Engine/0x8", 6): "UnregisterThread", ("Engine+0x18", 0x32): "BeginRenderTarget", ("Engine+0x18", 0x37): "BeginPerspectiveViewport",
-            ("Engine+0x38", 0xE): "CreateTracker", ("Engine+0x48", 0xB): "SetControllerPort", ("Engine+0x48", 0xF): "SetControllerThumbstickDeadzones"}
-        assert set(doc["unsure"]) == {"SetCommandData", "SetControllerEffectValue"} and len(doc["globals"]) == 18
+            ("Engine+0x38", 0xE): "CreateTracker", ("Engine+0x48", 0xB): "SetControllerPort", ("Engine+0x48", 0xF): "SetControllerThumbstickDeadzones", ("Engine.0x12", 6): "HostMesh",
+            **{("Engine+0x18.0x68", i): n for i, n in OVERRIDE.items()}}
+        assert set(doc["unsure"]) == {"SetCommandData", "SetControllerEffectValue", "AddRef", "JoinMesh", "Release", "RemoveOverride", "SendJoinRequest", "SetParamBool"} and len(doc["globals"]) == 18
         assert doc["control"] == {"past_a_tables_end": [], "stack_read_and_unset": []}
-        assert (len(slots), sum(s.get("destructor", False) for s in slots.values()), sum("gives" in s for s in slots.values())) == (1063, 32, 24)
+        assert (len(slots), sum(s.get("destructor", False) for s in slots.values()), sum("gives" in s for s in slots.values())) == (1369, 54, 24)
     got = enginedoc.compare(steam, gog)
-    assert (got["objects"], got["tables"], got["slots"], got["whole"], got["differ"]) == (22, 35, 1063, 838, [])
+    assert (got["objects"], got["tables"], got["slots"], got["whole"], got["differ"]) == (47, 58, 1369, 1096, [])

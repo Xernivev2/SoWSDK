@@ -160,6 +160,7 @@ CODE = {
     KEEPS_ON: _framed(KEEPS_ON, LEAF, ("e8", ON_OTHER)),                    # call LEAF; call ON_OTHER
     CALLS_JUMP: _framed(CALLS_JUMP, JUMPS_OTHER),                           # call JUMPS_OTHER
 }
+PART = 0x2B00                                           # code a test puts there
 ON_AT, JUMP_AT = ON_OTHER + 0xB, JUMPS_OTHER + 7        # the calls through the other object's table
 CASES = (SWITCH + 0x19, SWITCH + 0x1C)
 
@@ -309,6 +310,37 @@ def test_a_home_slot_written_through_a_copy_of_rsp():
     assert _reads(sp, LOGGED) == ({}, ["r8", "r9"])
     assert _reads(sp, RELOAD) == ({"rdx": _at(RELOAD + 0xE)}, ["rdx"])
     assert _reads(sp, FRAME_LEA) == ({"rdx": _at(FRAME_LEA + 8)}, ["rdx"])
+
+
+def test_a_part_of_a_register_saved_is_a_parameter(monkeypatch):
+    """A variadic function saves its registers whole: `mov dword ptr [rsp + 0x10], edx`, `mov byte ptr [rsp + 0x18], r8b` and `movss [rsp + 0x20], xmm3`
+    save parameters the function declares, and an address of such a slot handed on reaches that one alone. All 8 bytes saved beside them prove none."""
+    at = PART
+
+    def reads(code):
+        monkeypatch.setitem(CODE, at, asm(at, code, ("e8", SINK), "4883c428" "c3"))
+        return _reads(_params(), at)
+    whole, part = "4889542410" "4c89442418", "89542410" "4488442418"                            # rdx, r8; edx, r8b
+    handed = "4883ec28" "4533c0" "488d4c2440"                                                   # sub rsp, 0x28; xor r8d, r8d; lea rcx, [rsp + 0x40]
+    assert reads(whole + handed) == ({}, ["r8", "s*"])
+    assert reads(part + handed) == ({"rdx": _at(at), "r8": _at(at + 4)}, ["rdx", "r8"])
+    assert reads("f30f115c2420" "4883ec28" "4533c0" "488d4c2448") == ({"xmm3": _at(at)}, ["xmm3"])
+    # the slot of edx given another value before anything reads it: the callers need not set edx
+    five, half, back = "c744241005000000", "66c74424100500", "8b442410"                        # mov dword or word ptr [rsp + 0x10], 5; mov eax, [rsp + 0x10]
+    assert reads("89542410" + five + handed) == ({}, [])
+    assert reads("89542410" + half + handed) == reads("89542410" + back + five + handed) == ({"rdx": _at(at)}, ["rdx"]), "half of it stays; read before"
+    assert reads("89542410" "33d2" + handed) == ({"rdx": _at(at)}, ["rdx"]), "what was saved is read, whatever edx holds since"
+    monkeypatch.setitem(CODE, at, asm(at, "89542410" "4883ec28" "4533c0", ("e8", LEAF_W), "c744243805000000" "4883c428" "c3"))
+    assert _reads(_params(), at) == ({"rdx": _at(at)}, ["rdx"]), "a function called before may read it"
+
+
+def test_what_a_function_surely_does_not_read():
+    """Every register but those it possibly reads, or hands to a function it reaches through a pointer or its object's table; none is sure of
+    code that is not read whole."""
+    sp = _params()
+    every = {"rdx", "r8", "r9", "xmm1", "xmm2", "xmm3"}
+    assert sp.unread(SINK) == every - {"r8"} and sp.unread(LOCAL) == every and sp.unread(BRANCH_W) == every - {"rdx"}
+    assert _rec(sp, THUNK)["possible"] == [] and not sp.unread(THUNK) and not sp.unread(DATA), "mov rax, [rcx]; jmp [rax + 8k]; no code"
 
 
 def test_an_address_in_the_parameter_area():
@@ -896,8 +928,8 @@ def _verdicts(build):
 
 def test_the_committed_slot_params():
     """arguments.json's slot_params on both builds (2026-12-22): the builds read the same surely in
-    every class's every slot, and prove the same list for each of the 327 unnamed slots: 252 complete
-    (184 of them `()`), 44 with a lower bound, 31 with nothing, 173 positions in all. Before the calls on
+    every class's every slot, and prove the same list for each of the 327 unnamed slots: 257 complete
+    (187 of them `()`), 42 with a lower bound, 28 with nothing, 173 positions in all. Before the calls on
     known objects were held to what the slots called take (slotproof.settled) and what a call leaves unset
     ended a list, 191 of 346 were complete."""
     from sdkgen.slotparams import POSITION
@@ -906,5 +938,5 @@ def test_the_committed_slot_params():
     assert compare(steam_params, steam_classes, gog_params, gog_classes) == []
     assert steam == gog and len(steam) == 327
     whole = [names for names, w in steam.values() if w]
-    assert (len(whole), sum(1 for n in whole if not n)) == (253, 184)
+    assert (len(whole), sum(1 for n in whole if not n)) == (257, 187)
     assert sum(len({POSITION.get(n) or int(n[1:]) for n in names}) for names, _w in steam.values()) == 173

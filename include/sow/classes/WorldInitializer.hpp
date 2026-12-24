@@ -24,12 +24,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     struct Unk00E8View : ObjectView {
+        // 0x38 bytes, as built by Steam 0x7a0db4, GOG 0x1bfd20
         uint32 m_nUnk0000;                       // +0x0  used as an integer, Steam 0x2545f1, GOG 0x110531
         uint8 _pad_0004[0x4];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x2ba1a4, GOG 0x1bfc80
         uint32 m_nUnk0010;                       // +0x10  used as an integer, Steam 0x2ba1ab, GOG 0x1bfc87
-        uint8 _pad_0014[0x4];
+        uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x7a0dce, GOG 0x1bfd3a
         uint8 m_Unk0018;                         // +0x18  kind not proven: compared with zero, Steam 0x7bb09e, GOG 0x7b7134
+        uint8 _pad_0019[0xB];
+        uint32 m_Unk0024;                        // +0x24  only moved: written, Steam 0x7fd982, GOG 0x7f96c2
+        uint32 m_Unk0028;                        // +0x28  only moved: written, Steam 0x7fe6fc, GOG 0x7f9778
+        uint8 _pad_002C[0xC];
     };
     Unk00E8View* m_pUnk00E8;                     // +0xE8  memory is reached through it, Steam 0x2545e4, GOG 0x110524
     struct Unk00F0View : ObjectView {
@@ -43,10 +48,14 @@ static_assert(sizeof(WorldInitializer) == 0x100, "WorldInitializer size");
 static_assert(offsetof(WorldInitializer, m_pUnk00E8) == 0xE8, "WorldInitializer::m_pUnk00E8");
 static_assert(offsetof(WorldInitializer, m_pUnk00F0) == 0xF0, "WorldInitializer::m_pUnk00F0");
 static_assert(offsetof(WorldInitializer, m_Unk00F8) == 0xF8, "WorldInitializer::m_Unk00F8");
+static_assert(sizeof(WorldInitializer::Unk00E8View) == 0x38, "WorldInitializer::Unk00E8View size");
 static_assert(offsetof(WorldInitializer::Unk00E8View, m_nUnk0000) == 0x0, "WorldInitializer::Unk00E8View::m_nUnk0000");
 static_assert(offsetof(WorldInitializer::Unk00E8View, m_pUnk0008) == 0x8, "WorldInitializer::Unk00E8View::m_pUnk0008");
 static_assert(offsetof(WorldInitializer::Unk00E8View, m_nUnk0010) == 0x10, "WorldInitializer::Unk00E8View::m_nUnk0010");
+static_assert(offsetof(WorldInitializer::Unk00E8View, m_Unk0014) == 0x14, "WorldInitializer::Unk00E8View::m_Unk0014");
 static_assert(offsetof(WorldInitializer::Unk00E8View, m_Unk0018) == 0x18, "WorldInitializer::Unk00E8View::m_Unk0018");
+static_assert(offsetof(WorldInitializer::Unk00E8View, m_Unk0024) == 0x24, "WorldInitializer::Unk00E8View::m_Unk0024");
+static_assert(offsetof(WorldInitializer::Unk00E8View, m_Unk0028) == 0x28, "WorldInitializer::Unk00E8View::m_Unk0028");
 static_assert(offsetof(WorldInitializer::Unk00F0View, m_pUnk96090) == 0x96090, "WorldInitializer::Unk00F0View::m_pUnk96090");
 
 }  // namespace sow

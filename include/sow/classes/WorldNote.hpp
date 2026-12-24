@@ -67,7 +67,7 @@ public:
 
     ReferenceLink m_refUnk0120;                  // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; its pointer is m_pTargetObject, which the game clears when the object goes
     BaseClass* m_pTargetObject;                  // +0x140  derived
-    //     Lua WorldNote:SetTargetObject: its method 0x1c304dc stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x1c30339, GOG 0x1c4b369. It points to a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18.
+    //     Lua WorldNote:SetTargetObject: its method 0x1c304dc stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x1c30339, GOG 0x1c4b369. It points to a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18.
     float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x1c30341, GOG 0x1c4b371
     // +0x148 w:f32/w:i32/w:i64: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
     float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1c30349, GOG 0x1c4b379

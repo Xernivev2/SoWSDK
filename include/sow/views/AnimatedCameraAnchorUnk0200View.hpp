@@ -14,25 +14,32 @@ class BaseClass;
 //   CWorldUICollectible::m_pUnk0300, CombatProp::m_pUnk0230, FactionMemberProp::m_pUnk0208, InventoryItemUI::m_pUnk0218,
 //   InventoryModelProjectile::m_pUnk0200, Prop::m_pUnk0250, SpiderObject::m_pUnk0618, WorldPerspectivePuzzle::m_pUnk0238
 struct AnimatedCameraAnchorUnk0200View : ObjectView {
+    // 0x50 bytes, as built by Steam 0x4c1cc8, GOG 0x21e684
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4c1bed, GOG 0x21e6ed
-    uint8 _pad_0008[0x8];
+    void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4ddc2e, GOG 0x2eda3e
     struct Unk0010Entry {
         Reference<BaseClass> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
         uint8 _pad_0028[0x48];
     };
     DynArray<Unk0010Entry> m_aUnk0010;       // +0x10  a list that grows: what adds to one or frees it is handed this, Steam 0x4c17d8, GOG 0x21ee5c
+    // +0x28: 8 bytes moved at once, one field or several: written, Steam 0x4c1c4f, GOG 0x21e60b
     uint8 _pad_0028[0x8];
     uint64 m_Unk0030;                        // +0x30  kind not proven: compared, Steam 0x4c168f, GOG 0x21f03f
     void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x10df78a, GOG 0x10e0a1a
     void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x403a49, GOG 0x220249
     uint8 m_Unk0048;                         // +0x48  kind not proven: compared, Steam 0x403d0a, GOG 0x22050a
+    uint8 m_Unk0049;                         // +0x49  kind not proven: compared, Steam 0x1c554d2, GOG 0x1c704b6
+    uint8 _pad_004A[0x6];
 };
+static_assert(sizeof(AnimatedCameraAnchorUnk0200View) == 0x50, "AnimatedCameraAnchorUnk0200View size");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_pUnk0000) == 0x0, "AnimatedCameraAnchorUnk0200View::m_pUnk0000");
+static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_pUnk0008) == 0x8, "AnimatedCameraAnchorUnk0200View::m_pUnk0008");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_aUnk0010) == 0x10, "AnimatedCameraAnchorUnk0200View::m_aUnk0010");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_Unk0030) == 0x30, "AnimatedCameraAnchorUnk0200View::m_Unk0030");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_pUnk0038) == 0x38, "AnimatedCameraAnchorUnk0200View::m_pUnk0038");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_pUnk0040) == 0x40, "AnimatedCameraAnchorUnk0200View::m_pUnk0040");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_Unk0048) == 0x48, "AnimatedCameraAnchorUnk0200View::m_Unk0048");
+static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_Unk0049) == 0x49, "AnimatedCameraAnchorUnk0200View::m_Unk0049");
 static_assert(sizeof(AnimatedCameraAnchorUnk0200View::Unk0010Entry) == 0x70, "AnimatedCameraAnchorUnk0200View::Unk0010Entry size");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View::Unk0010Entry, m_refUnk0000) == 0x0, "AnimatedCameraAnchorUnk0200View::Unk0010Entry::m_refUnk0000");
 

@@ -168,6 +168,65 @@ def test_a_function_that_leaves_one_where_a_parameter_points():
     assert w.itself(sym["hand"]) and w.itself(sym["hand_on"]) and w.itself(sym["table"], 0) and not w.itself(sym["hand"], 1)
 
 
+MOVES = {**LEFT,
+         "move": ["488B02", "488901", "48832200", "488BC1", RET],                               # *rcx = *rdx, *rdx = 0; it returns rcx
+         "move_on": [*IN, ("E8", "move"), "488BC3", *OUT], "move_on_2": ["4883EC28", ("E8", "move_on"), "4883C428", RET],
+         "move_on_3": ["4883EC28", ("E8", "move_on_2"), "4883C428", RET],                       # a call too far
+         "reset": ["48C70100000000", "488911", RET],                                            # *rcx = 0, then rdx
+         "swap": ["488B02", "4C8B01", "488901", "4C8902", RET],
+         "low": ["488B02", "8901", RET], "at_8_of": ["488B4208", "488901", RET], "deeper": ["488B02", "488B00", "488901", RET],
+         "inside_of": ["4883C208", "488911", RET], "itself_to": ["488909", RET], "frame_to": ["488BC4", "488901", RET], "wide": ["0F1002", "0F1101", RET],
+         "either_of": ["4585C9", "7404", "488911", RET, "4C8901", RET],                         # rdx, or r8
+         "or_none": ["4585C9", "7404", "488911", RET, "488901", RET],                           # rdx, or what no one knows
+         "either_on": ["4883EC28", "488911", "498BD0", ("E8", "given"), "4883C428", RET],       # rdx, then r8 by the one it calls
+         "unknown_to": ["4883EC28", "488B12", "488B12", ("E8", "given"), "4883C428", RET],      # **rdx
+         "none_on": ["4883EC28", "488911", "488BD0", ("E8", "given"), "4883C428", RET],         # rdx, then what no one knows
+         "to_18": ["4883C118", ("E9", "move")], "and_8": ["488911", "48894108", RET],           # [rcx + 0x18] = *rdx; *rcx = rdx, [rcx + 8] = rax
+         "loops": ["4883EC28", ("E8", "loops"), "4883C428", RET], "move_void": ["488B02", "488901", RET],       # rax is the object's address still
+         # `hand(&q)`, then p = q by the function, and [this + 0x20] = p; p = [rsp + 0x30], q = [rsp + 0x38]
+         **{f"by_{n}": ["53", "4883EC40", "488BD9", "488D4C2438", ("E8", "hand"), "488D542438", "488D4C2430", ("E8", n), *b, KEEP, "4883C440", "5B", RET]
+            for n, b in (("move", ["488B442430"]), ("move_on", ["488B00"]), ("low", ["488B442430"]), ("move_void", ["488B00"]))},
+         # p = the object itself
+         "by_given": ["53", "4883EC40", "488BD9", *BUILT, "488BD0", "488D4C2430", ("E8", "given"), "488B442430", KEEP, "4883C440", "5B", RET],
+         # p = this->m10, by `given`; p->m8 = 1
+         "of_member": ["53", "4883EC40", "488B5110", "488D4C2430", ("E8", "given"), "488B442430", "C6400801", "4883C440", "5B", RET],
+         # into this->m18, and where a parameter points; by the low half of its address, which is none
+         "to_low": ["53", "4883EC40", "488BDA", "488D4C2438", ("E8", "hand"), "488D542438", "8BCB", ("E8", "move"), "33C0", "FFC0", "4883C440", "5B", RET],
+         "to_member": ["53", "4883EC40", "488BD9", "488D4C2438", ("E8", "hand"), "488D542438", "488D4B18", ("E8", "move"), "4883C440", "5B", RET],
+         "to_caller": ["53", "4883EC40", "488BDA", "488D4C2438", ("E8", "hand"), "488D542438", "488BCB", ("E8", "move"), "33C0", "FFC0", "4883C440", "5B", RET],
+         "from_caller": ["53", "4883EC40", "488BD9", "488D542430", ("E8", "to_caller"), "488B442430", KEEP, "4883C440", "5B", RET]}
+
+
+def test_a_smart_pointers_functions():
+    """`p(&q)` and `p = q` put where one parameter points what another is, or what lies where it points, and nothing else ever but 0, by calls too."""
+    w, sym = walked(MOVES)
+    got = {n: w.moves(sym[n]) for n in ("move", "move_on", "move_on_2", "move_on_3", "given", "reset", "swap", "low", "at_8_of", "deeper", "inside_of",
+                                         "itself_to", "frame_to", "wide", "either_of", "or_none", "either_on", "unknown_to", "none_on", "to_18", "and_8", "loops", "hand", "ctor")}
+    assert {n: v for n, v in got.items() if v} == {"move": {0: (1, True)}, "move_on": {0: (1, True)}, "move_on_2": {0: (1, True)}, "given": {0: (1, False)},
+                                                  "reset": {0: (1, False)}, "and_8": {0: (1, False)}, "swap": {0: (1, True), 1: (0, True)}}
+
+
+def test_no_walk_waits_for_all_that_is_called_below_it():
+    """What a function moves is asked of walks that ask nothing: an object is handed on 200 calls deep, and no callee's own walk is begun. A function
+    longer than SHORT is no smart pointer's."""
+    w, sym = walked({**{f"d{i}": ["4883EC28", ("E8", f"d{i + 1}"), "4883C428", RET] for i in range(200)}, "d200": [RET], "new": [RET], "real": [RET]})
+    assert len(w.walk(sym["d0"]).calls) == 1 and set(w.walks) == {sym["d0"]}
+    w, sym = walked({**MOVES, **{f"of_{n}": ["488B02", "488901", *["90"] * (n - 3), RET] for n in (objwalk.SHORT, objwalk.SHORT + 1)}})
+    assert w.moves(sym[f"of_{objwalk.SHORT}"]) == {0: (1, True)} and w.moves(sym[f"of_{objwalk.SHORT + 1}"]) == {}
+
+
+def test_an_object_in_a_smart_pointer():
+    """It is followed from one to another in the frame, by the address the function returns too; into a member; and where a parameter points, which makes
+    the function one that leaves it there."""
+    w, sym = walked(MOVES)
+    one = {(0x40, "ctor")}
+    assert kinds((w, sym), "by_move") == kinds((w, sym), "by_move_on") == kinds((w, sym), "by_given") == {(0x20,): one}
+    assert kinds((w, sym), "by_low") == kinds((w, sym), "by_move_void") == {}
+    assert kinds((w, sym), "to_member") == {(0x18,): one}
+    assert ("C", (0x10, 8)) in born((w, sym), "of_member").places, "what a member leads to, in a smart pointer of the frame"
+    assert sym["to_low"] not in w.makers and w.makers[sym["to_caller"]][2:] == (1, False) and kinds((w, sym), "from_caller") == {(0x20,): one}
+
+
 def test_a_setter_stores_what_it_is_handed(code):
     """The object's address, whole, not a place in it, nor its low half; and only where it is new."""
     assert kinds(code, "sets") == {(0x20,): {(0x18, None)}} and kinds(code, "wrong") == kinds(code, "within") == kinds(code, "setter") == {}
@@ -297,8 +356,15 @@ def test_a_classs_members(monkeypatch):
     reader.sites = {sym["new"]: [sym[n] + 12 for n in ("main", "factory", *two)], sym["factory"]: [sym["through"] + 8]}
     fg = FlowGraph(reader)
 
+    met = []
+
+    def meets(w):
+        met.append(ObjWalks(reader, fg, news=w.news, makers=w.makers))          # those that meet more are read with, and know who makes one
+        return met[-1]
+
     def read(news):
-        got = fields.places_of(reader, fg, lambda _t: False, classes, [], lambda t: {CONST: [sym["slot"]], CONST + 0x20: [sym["main"]]}.get(t, []), news=news)
+        got = fields.places_of(reader, fg, lambda _t: False, classes, [], lambda t: {CONST: [sym["slot"]], CONST + 0x20: [sym["main"]]}.get(t, []), news=news, meets=meets)
+        assert got["inner"].reach.walks is met[-1] and (sym["factory"] in met[-1].makers) == bool(news)
         doc, _also = pointed.read(got, fields.functions_of(classes, []))
         assert {k: v["size"] for k, v in doc["objects"].items() if "size" in v} == ({"Prop+0x20": "0x40", "Prop+0x28": "0x18", "Prop+0x60": "0x40"} if news else {}), \
             "what the object in place at +0x40 makes too"
@@ -318,8 +384,8 @@ def committed(build, name):
 @pytest.mark.parametrize("build", BUILDS)
 def test_control_no_field_lies_past_an_objects_end(build):
     """What any code does through these members, the functions that build the objects or others, lies within the length they are built with, which
-    no other rule reads."""
+    no other rule reads. 118 of the kinds of object have one (40 before a smart pointer was followed)."""
     doc = committed(build, "pointers")
     sizes = {n: int(o["size"], 16) for n, o in doc["objects"].items() if "size" in o}
     ends = {n: max(int(r["offset"], 16) + r.get("width", 1) for r in doc["classes"][n]) for n in sizes}
-    assert len(sizes) == 40 and all(ends[n] <= sizes[n] for n in sizes)
+    assert len(sizes) == 118 and all(ends[n] <= sizes[n] for n in sizes)

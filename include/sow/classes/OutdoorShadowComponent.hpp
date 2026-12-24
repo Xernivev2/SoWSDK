@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace engine {
+class EngineMade_090_012;
+}  // namespace engine
+
 // OutdoorShadowComponent
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x2000
 //   parent: AtmosphereComponent; 37 virtual slots
@@ -25,7 +29,7 @@ public:
     SOW_UNNAMED_SLOT virtual void* Unk_023();  // slot 0x23, 1 implementation; returns void*: an implementation returns the address of a place in its object
     SOW_UNNAMED_SLOT virtual void* Unk_024();  // slot 0x24, 1 implementation; returns void*: an implementation returns the address of a place in its object
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x25455d, GOG 0x11049d
+    engine::EngineMade_090_012* m_pUnk0120;      // +0x120  memory is reached through it, Steam 0x25455d, GOG 0x11049d. It leads to an EngineMade_090_012, which the engine makes at each call (sow/engine/): the class's code stores one there.
 };
 static_assert(sizeof(OutdoorShadowComponent) == 0x128, "OutdoorShadowComponent size");
 static_assert(offsetof(OutdoorShadowComponent, m_pUnk0120) == 0x120, "OutdoorShadowComponent::m_pUnk0120");

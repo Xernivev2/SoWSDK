@@ -25,24 +25,24 @@ struct Record;
 
 struct AvianObjectUnk04D0Unk0400Entry;
 struct CCharacterUnk21B0View;
-// What 65 members point to (roadmap 3.14):
+// What 66 members point to (roadmap 3.14):
 //   AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600,
 //   CCharacter::m_refUnk2958, CCharacterCombatView::m_aUnk0400[i].m_refUnk0000, CCharacterCombatView::m_refUnk0088, CCharacterCombatView::m_refUnk00B0,
-//   CCharacterCombatView::m_refUnk0448, CCharacterVisualization::m_refUnk03E8, CPlayerObj::Unk2FA0View::m_aUnk04B0[i], CPlayerObj::Unk2FA0View::m_refUnk01C8,
-//   CPlayerObj::Unk2FA0View::m_refUnk01F0, CPlayerObj::Unk2FA0View::m_refUnk0698, CPlayerObj::Unk2FA0View::m_refUnk06C0, CPlayerObj::Unk2FA0View::m_refUnk0B80,
-//   CPlayerObj::Unk2FA0View::m_refUnk0E48, CPlayerObj::Unk2FA0View::m_refUnk0E70, CPlayerObj::Unk2FA0View::m_refUnk0E98, CPlayerObj::Unk2FA0View::m_refUnk0EC0,
-//   CPlayerObj::m_refUnk2CE0, CWorldUICharacter::Unk0770View::m_refUnk0000, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8,
-//   CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::Unk01B0View::m_refUnk0088, CombatProjectile::Unk01B0View::m_refUnk00B0,
-//   CombatProjectile::Unk01B0View::m_refUnk0448, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128,
-//   CombatProp::m_refUnk03C8, CombatPropUnk04B0View::m_refUnk02F0, CombatPropUnk04B0View::m_refUnk0470, CombatPropUnk04B0View::m_refUnk0498,
-//   DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::Unk2CD8View::m_refUnk02D8,
-//   NPC::Unk2CD8View::m_refUnk0468, NPC::Unk2CE8View::m_refUnk0008, NPC::Unk2CE8View::m_refUnk0030, NPC::Unk2CE8View::m_refUnk0070,
-//   NPC::Unk2CE8View::m_refUnk06E0, NPC::Unk2CE8View::m_refUnk07B0, NPC::Unk2CE8View::m_refUnk0BA8, NPC::Unk2CE8View::m_refUnk0CF0,
-//   NPC::Unk2CE8View::m_refUnk0D60, NPC::Unk2CE8View::m_refUnk0E10, NPC::Unk2CE8View::m_refUnk0E58, NPC::Unk2CE8View::m_refUnk0EB0,
-//   NPC::Unk2D08View::m_refUnk0060, NPC::Unk2D18View::Unk0010Entry::m_refUnk0010, NPC::Unk2D18View::Unk05B0Entry::m_refUnk0000, NPC::Unk2D18View::m_refUnk06F8,
-//   NPC::Unk2D28View::m_aUnk0020[i].m_refUnk0000, NPC::Unk2D28View::m_refUnk00D0, NPC::m_refUnk2E98, ResurrectionTower::Unk0178View::m_refUnk0010,
-//   SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170,
-//   WorldPuzzleDoor::m_refUnk0160
+//   CCharacterCombatView::m_refUnk0448, CCharacterVisualization::m_refUnk03E8, CPlayerObj::Unk2F88View::m_refUnk02D8, CPlayerObj::Unk2FA0View::m_aUnk04B0[i],
+//   CPlayerObj::Unk2FA0View::m_refUnk01C8, CPlayerObj::Unk2FA0View::m_refUnk01F0, CPlayerObj::Unk2FA0View::m_refUnk0698, CPlayerObj::Unk2FA0View::m_refUnk06C0,
+//   CPlayerObj::Unk2FA0View::m_refUnk0B80, CPlayerObj::Unk2FA0View::m_refUnk0E48, CPlayerObj::Unk2FA0View::m_refUnk0E70, CPlayerObj::Unk2FA0View::m_refUnk0E98,
+//   CPlayerObj::Unk2FA0View::m_refUnk0EC0, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::Unk0770View::m_refUnk0000, CWorldUICharacter::m_refUnk04A8,
+//   CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::Unk01B0View::m_refUnk0088,
+//   CombatProjectile::Unk01B0View::m_refUnk00B0, CombatProjectile::Unk01B0View::m_refUnk0448, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250,
+//   CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, CombatPropUnk04B0View::m_refUnk02F0, CombatPropUnk04B0View::m_refUnk0470,
+//   CombatPropUnk04B0View::m_refUnk0498, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8,
+//   NPC::Unk2CD8View::m_refUnk02D8, NPC::Unk2CD8View::m_refUnk0468, NPC::Unk2CE8View::m_refUnk0008, NPC::Unk2CE8View::m_refUnk0030,
+//   NPC::Unk2CE8View::m_refUnk0070, NPC::Unk2CE8View::m_refUnk06E0, NPC::Unk2CE8View::m_refUnk07B0, NPC::Unk2CE8View::m_refUnk0BA8,
+//   NPC::Unk2CE8View::m_refUnk0CF0, NPC::Unk2CE8View::m_refUnk0D60, NPC::Unk2CE8View::m_refUnk0E10, NPC::Unk2CE8View::m_refUnk0E58,
+//   NPC::Unk2CE8View::m_refUnk0EB0, NPC::Unk2D08View::m_refUnk0060, NPC::Unk2D18View::Unk0010Entry::m_refUnk0010, NPC::Unk2D18View::Unk05B0Entry::m_refUnk0000,
+//   NPC::Unk2D18View::m_refUnk06F8, NPC::Unk2D28View::m_aUnk0020[i].m_refUnk0000, NPC::Unk2D28View::m_refUnk00D0, NPC::m_refUnk2E98,
+//   ResurrectionTower::Unk0178View::m_refUnk0010, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0,
+//   WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160
 struct CCharacterCombatView : ObjectView {
     void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x15c8ad, GOG 0x1900a6
     void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x15c8f1, GOG 0x31fec7

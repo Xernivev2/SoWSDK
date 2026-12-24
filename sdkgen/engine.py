@@ -13,10 +13,14 @@ classes is in the ClassDef list, but each object is made once, by the constructo
   second base of one (`add rax, 8`): every store into such a global is that object's, or 0.
 - A CALL of a virtual function that returns a part, on every path that returns any, has that part as its result; so has a call of a
   function that returns what a global leads to. So a caller is followed from the global to the function it calls in the end (`Walks`).
+- AN OBJECT A FUNCTION MAKES: a virtual function that returns a new object, or leaves one where a parameter points (a smart pointer), at each call makes
+  one of one class, and is followed at each call of it: into the smart pointers the caller moves it to (objwalk.ObjWalks.moves), and back from a function
+  that hands on what it was so given. Its length, constructor and tables are found as a part's are.
 - NAMES come from the exe's own texts. "... passed to IEngineAnimation.CreateTracker" names the interface and the function that says it;
   "BeginRenderTarget() -- ...", "... passed to SetControllerPort" and "CPhysicsMgr.RegisterThread called twice ..." the function; "Could not
   initialize IEngineInput!", said where a call of one's function answers 0, the interface. A function is one slot's: it is in the table, or is
   called by nothing but the function that is. A name that the functions of two slots say, or one that others call too, is no slot's.
+  "CMaterialOverrideHandle::AddRef() is being called ..." names the class of the table too, but only its own function's: one it calls is another class's.
 PREMISE: nothing stores another object in a place a constructor filled with a new one.
 """
 
@@ -33,7 +37,7 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 from . import births
 from .globalobj import READ_MODIFY_WRITE
 from .inner import unknown
-from .objwalk import NONE, PARAMS, ObjWalks, Reach, Walk, num, of_object
+from .objwalk import NONE, PARAMS, Maker, ObjWalks, Reach, Walk, num, of_object
 from .vtables import mnemonic
 
 DEEP = 4                            # calls a constructor's own work is followed through
@@ -41,20 +45,23 @@ At = Tuple[int, int]                # (an object's number, an offset in it)
 Entry = Tuple[int, int, int]        # (an object's number, the offset of a table in it, a slot)
 Call = Tuple[int, int, int, int, bool]      # (function, slot, address, size, whether a tail jump), as slotcalls.read takes it
 WORDS = rb"(?:[A-Z][a-z0-9]+){2,}"                  # a function's name as the exe's texts write them
-SAYS = re.compile(rb"(?<=\0)(?:[\x20-\x7e]*?\bI[A-Z]\w+\.[A-Z]\w+\b[\x20-\x7e]*|C[A-Z]\w+\.[A-Z]\w+\b[\x20-\x7e]*|" + WORDS + rb"(?:\(\)|: )[\x20-\x7e]+|[\x20-\x7e]* passed to " + WORDS + rb")(?=\0)")
+SAYS = re.compile(rb"(?<=\0)(?:[\x20-\x7e]*?\bI[A-Z]\w+\.[A-Z]\w+\b[\x20-\x7e]*|C[A-Z]\w+(?:\.|::)[A-Z]\w+\b[\x20-\x7e]*|" + WORDS + rb"(?:\(\)|: )[\x20-\x7e]+|[\x20-\x7e]* passed to " + WORDS + rb")(?=\0)")
 WHOSE = (re.compile(r"\b(I[A-Z]\w+)\.([A-Z]\w+)\b"), re.compile(r"^()C[A-Z]\w+\.([A-Z]\w+)\b"), re.compile(r"()\bpassed to (\w+)$"), re.compile(r"^()(\w+)\(\)"))
 SPEAKS = re.compile(r"^([A-Z][a-z0-9]+)\w*(?=: )")     # a function, or a class: ResourceHandle
+OWN = re.compile(r"^(C[A-Z]\w+)::([A-Z]\w+)\b")       # a function's own class and name
 FAILED = re.compile(rb"(?<=\0)[\x20-\x7e]*\bCould not initialize I[A-Z]\w+!(?=\0)")
 
 
 class Part(NamedTuple):
     """One object: `holder`: the object that holds it and where, None for a root; `size`; `by`: its constructor; `made`: (the function
-    that makes it, the address where it asks for the memory); `tables`: {offset: the table its constructor leaves there}."""
+    that makes it, the address where it asks for the memory); `tables`: {offset: the table its constructor leaves there}; `given`: the slot whose
+    function makes one at each call, None for one that is made once."""
     holder: Optional[At]
     size: int
     by: int
     made: Tuple[int, int]
     tables: Dict[int, int]
+    given: Optional[Entry] = None
 
 
 def last_tables(walk: Callable[[int], Walk], fn: int, slots, root: int = 0) -> Dict[int, int]:
@@ -100,24 +107,28 @@ def tree(walks: ObjWalks, slots, made: Tuple[int, int]) -> List[Part]:
 
 
 class KnownWalk(Walk):
-    """A walk that meets known objects: known: {its root here: the object's number}; puts: {a global: {a store into it: what it stores}}."""
-    __slots__ = ("known", "puts")
+    """A walk that meets known objects: known: {its root here: the object's number}; anew: the roots of those a call made; puts: {a global: {a store
+    into it: what it stores}}."""
+    __slots__ = ("known", "anew", "puts")
 
     def __init__(self):
         super().__init__()
         self.known: Dict[int, int] = {}
+        self.anew: Set[int] = set()
         self.puts: Dict[int, Dict[int, Optional[Tuple]]] = {}
 
 
 class Walks(ObjWalks):
     """The walks of functions that reach known objects: a load of a global that holds one, of a member of one that holds another, a call of a
     function that returns one, virtual or not, lead to it, and it is followed from there as an object the function made. globals_:
-    {address: the object, and where in it}; members: {(number, offset): number}; answers: {a slot: what it returns}; direct: {a function: what it returns}."""
+    {address: the object, and where in it}; members: {(number, offset): number}; answers: {a slot: what it returns}; direct: {a function: what it returns};
+    made: {a slot whose function makes an object: that function}; kinds: {such a function: the object's number}, each one of `makers` too."""
 
     def __init__(self, *args, globals_: Mapping[int, At] = MappingProxyType({}), members: Mapping[At, int] = MappingProxyType({}),
-                 answers: Mapping[Entry, At] = MappingProxyType({}), direct: Mapping[int, At] = MappingProxyType({}), **more):
+                 answers: Mapping[Entry, At] = MappingProxyType({}), direct: Mapping[int, At] = MappingProxyType({}),
+                 made: Mapping[Entry, int] = MappingProxyType({}), kinds: Mapping[int, int] = MappingProxyType({}), **more):
         super().__init__(*args, **more)
-        self.globals_, self.members, self.answers, self.direct = globals_, members, answers, direct
+        self.globals_, self.members, self.answers, self.direct, self.made, self.kinds = globals_, members, answers, direct, made, kinds
         self._rec: Optional[KnownWalk] = None
 
     def record(self) -> KnownWalk:
@@ -142,9 +153,32 @@ class Walks(ObjWalks):
         return root, (), to[1], 8, NONE
 
     def makes(self, fn: int):
-        """A function that hands out a known object makes none."""
+        """A function that hands out a known object makes none, but where it had it made."""
         got, w = super().makes(fn), self.walk(fn)
-        return None if got is not None and got.at in {w.news[r - len(PARAMS)][1] for r in w.known} else got
+        return None if got is not None and got.at in {w.news[r - len(PARAMS)][1] for r in w.known.keys() - w.anew} else got
+
+    def kind(self, fn: int) -> Optional[int]:
+        """The number of the object fn hands its caller, where it has another function make it."""
+        got, w = self.makes(fn), self.walk(fn)
+        return next((w.known[r] for r in w.anew if w.news[r - len(PARAMS)][1] == got.at), None) if got is not None else None
+
+    def number(self, fn: int, at: int) -> Optional[int]:
+        """The number of the known object that fn has made, or met first, at `at`."""
+        w = self.walk(fn)
+        return next((k for r, k in w.known.items() if w.news[r - len(PARAMS)][1] == at), None)
+
+    def _slot(self, insn, ops, vals, rec) -> Optional[Entry]:
+        """The slot of a known object's table a call goes through."""
+        slot = called(self, insn, ops[0], vals)
+        return (rec.known[slot[0]],) + slot[1:] if slot is not None and slot[0] in rec.known else None
+
+    def _left(self, insn, ops, t, vals, guards, rec):
+        left = super()._left(insn, ops, t if t is not None else self.made.get(self._slot(insn, ops, vals, rec)), vals, guards, rec)
+        for r, (_size, _at, by) in enumerate(rec.news, len(PARAMS)):
+            if by is not None and by[0] in self.kinds and r not in rec.known:
+                rec.known[r] = self.kinds[by[0]]
+                rec.anew.add(r)
+        return left
 
     def _value(self, insn, m, ops, vals):
         src = ops[1] if len(ops) == 2 else None
@@ -166,8 +200,7 @@ class Walks(ObjWalks):
         if t is not None:
             to = self.direct.get(t)
         else:
-            slot = called(self, insn, ops[0], vals)
-            to = self.answers.get((rec.known[slot[0]],) + slot[1:]) if slot is not None and slot[0] in rec.known else None
+            to = self.answers.get(self._slot(insn, ops, vals, rec))
         return self._object(to, at) if to is not None else super()._answer(insn, ops, t, vals, rec)
 
     def _uses(self, insn, m, ops, at, after, vals, guards, rec):
@@ -193,8 +226,9 @@ def called(walks: ObjWalks, insn, op, vals: Dict) -> Optional[Entry]:
 
 
 def reached(w: KnownWalk, v: Optional[Tuple], members: Mapping[At, int], this: Optional[At]) -> Optional[At]:
-    """The known object a value of a function's walk is the address of, and where in it; `this`: what the function runs on, where that is known."""
-    on = None if not of_object(v) or v[3] != 8 else this if not v[0] else (w.known[v[0]], 0) if v[0] in w.known else None
+    """The known object a value of a function's walk is the address of, and where in it, one made by a call aside; `this`: what the function runs on, where
+    that is known."""
+    on = None if not of_object(v) or v[3] != 8 or v[0] in w.anew else this if not v[0] else (w.known[v[0]], 0) if v[0] in w.known else None
     if on is None or not v[1]:
         return None if on is None else (on[0], on[1] + v[2])
     to = members.get((on[0], on[1] + v[1][0])) if len(v[1]) == 1 else None
@@ -217,6 +251,7 @@ class Known(NamedTuple):
     answers: Dict[Entry, At]
     direct: Dict[int, At]
     walks: Walks
+    makers: Mapping[int, Maker] = MappingProxyType({})      # the functions that have such an object made, a slot's own among them
 
 
 def stores(go, walks: Walks, g: int) -> Optional[List[Tuple[int, Optional[Tuple]]]]:
@@ -262,6 +297,11 @@ def globals_of(go, walks: Walks, parts: List[Part], members: Mapping[At, int], k
     return out
 
 
+def _entries(parts: List[Part], slots) -> Dict[Entry, int]:
+    """{a slot of an object's table: its function}."""
+    return {(k, off, i): f for k, p in enumerate(parts) for off, t in p.tables.items() for i, f in enumerate(slots(t))}
+
+
 def known_of(go, fresh: Callable[..., Walks], slots, roots: Iterable[int], users: Callable[[Iterable[int]], Iterable[int]],
              callers: Callable[[int], Iterable[int]]) -> Known:
     """The objects of the `roots` (globals), and all that leads to them, round by round until nothing more does. fresh(globals_=, ...): the
@@ -279,18 +319,39 @@ def known_of(go, fresh: Callable[..., Walks], slots, roots: Iterable[int], users
             parts.append(p)
         if len(parts) > n:
             leads[g] = (n, 0)
-    entries = {(k, off, i): f for k, p in enumerate(parts) for off, t in p.tables.items() for i, f in enumerate(slots(t))}
+    entries = _entries(parts, slots)
     answers: Dict[Entry, At] = {}
     direct: Dict[int, At] = {}
+    kinds: Dict[int, int] = {}                          # a function that makes an object: the object's number
+    makers: Dict[int, Maker] = {}
     while True:
-        walks = fresh(globals_=leads, members=members, answers=answers, direct=direct)
-        at_hand = set(users(leads)) | {c for f in direct for c in callers(f)}
+        made = {e: f for e, f in entries.items() if f in kinds}
+        walks = fresh(globals_=leads, members=members, answers=answers, direct=direct, made=made, kinds=kinds, makers=makers)
+        at_hand = set(users(leads)) | {c for f in (*direct, *kinds) for c in callers(f)}
         more = globals_of(go, walks, parts, members, leads, at_hand)
         told = {e: to for e, f in entries.items() if e not in answers and (to := returned(walks.walk(f), members, e[:2])) is not None}
         plain = {f: to for f in sorted(at_hand - set(entries.values()) - set(direct)) if (to := returned(walks.walk(f), members)) is not None}
-        if not (more or told or plain):
-            return Known(parts, leads, members, answers, direct, walks)
         leads, answers, direct = {**leads, **more}, {**answers, **told}, {**direct, **plain}
+        if more or told or plain:
+            continue
+        new = {f: k for f in sorted((at_hand | set(entries.values())) - set(kinds)) if (k := walks.kind(f)) is not None}
+        for e, f in sorted(entries.items()) if not new else ():
+            one = walks.makes(f) if f not in kinds and f not in new else None
+            size, by = births.what(walks.walk, f, one.at) if one is not None else (None, None)
+            if size is None or by is None or not last_tables(walks.walk, by, slots):
+                continue                                # no object with functions of its own
+            new[f] = next((k for k, p in enumerate(parts) if p.by == by), len(parts))
+            for p in tree(walks, slots, (f, one.at)) if new[f] == len(parts) else ():
+                n = new[f]
+                p = p._replace(holder=(p.holder[0] + n, p.holder[1])) if p.holder is not None else p._replace(given=e)
+                if p.holder is not None:
+                    members[p.holder] = len(parts)
+                parts.append(p)
+        if not new:
+            return Known(parts, leads, members, answers, direct, walks, makers)
+        makers.update({f: walks.makes(f) for f in new})
+        kinds.update(new)
+        entries = _entries(parts, slots)
 
 
 def calls_of(walks: Walks, functions: Iterable[int], members: Mapping[At, int] = MappingProxyType({}),
@@ -322,23 +383,29 @@ def name_in(text: str, verbs: Collection[str] = ()) -> Optional[Tuple[Optional[s
 
 
 def names_of(d, known: Known, entries: Mapping[Entry, int], callers: Callable[[int], Iterable[int]]) -> Tuple[Dict[At, str], Dict[Entry, str], Dict[str, List[Entry]]]:
-    """({a table's place: its interface's name}, {a slot: its function's name}, {a name no one slot has: the slots whose functions say it}).
+    """({a table's place: its interface's name}, {a slot: its function's name}, {a name: the slots without one whose functions say it}).
+    A name is a slot's where no other slot's function says it, of the same class or interface or of none: two classes may each have a `Release`.
     d: a diagnostics.Diagnostics."""
     of: Dict[int, List[Entry]] = {}
     for e, f in entries.items():
         of.setdefault(f, []).append(e)
-    said: Dict[str, Set[Entry]] = {}
+    said: Dict[str, Dict[str, Set[Entry]]] = {}         # a name: {whose the text says it is, or "": the slots}
     shared: Set[str] = set()                            # what a function says that not one slot's function alone calls
     texts: Dict[Entry, Set[str]] = {}
     on: Dict[str, Set[At]] = {}
     texts_ = d.holders(SAYS)
     verbs = {re.match(r"[A-Z][a-z0-9]*", n[1])[0] for n in map(name_in, texts_) if n is not None}
     for text, sites in texts_.items():
-        named = name_in(text, verbs)
+        mine = OWN.match(text)
+        for e in [e for _at, f in sites if mine is not None for e in of.get(f, ())]:
+            said.setdefault(mine[2], {}).setdefault(mine[1], set()).add(e)
+            texts.setdefault(e, set()).add(mine[2])
+            on.setdefault(mine[1], set()).add(e[:2])
+        named = name_in(text, verbs) if mine is None else None
         for _at, f in sites if named is not None else ():
             above = {f} if f is None or f in of else set(callers(f))
             for e in [e for a in above for e in of.get(a, ())]:
-                said.setdefault(named[1], set()).add(e)
+                said.setdefault(named[1], {}).setdefault(named[0] or "", set()).add(e)
                 texts.setdefault(e, set()).add(named[1])
                 if len(above) > 1:
                     shared.add(named[1])
@@ -350,9 +417,16 @@ def names_of(d, known: Known, entries: Mapping[Entry, int], callers: Callable[[i
             asked = _asked_before(d, known, f, at) if f is not None else None
             if asked is not None:
                 on.setdefault(name, set()).add(asked)
-    slots = {next(iter(es)): n for n, es in said.items() if len(es) == 1 and n not in shared and len(texts[next(iter(es))]) == 1}
-    named = {next(iter(ats)): n for n, ats in on.items() if len(ats) == 1}
-    return named, slots, {n: sorted(es) for n, es in sorted(said.items()) if n not in slots.values()}
+    slots: Dict[Entry, str] = {}
+    for n, by in said.items():
+        for whose, es in by.items():
+            e, *others = es | (by.get("", set()) if whose else set().union(*by.values()))
+            if not others and n not in shared and len(texts[e]) == 1:
+                slots[e] = n
+    alone = collections.Counter(at for ats in on.values() for at in ats)
+    named = {next(iter(ats)): n for n, ats in on.items() if len(ats) == 1 and alone[next(iter(ats))] == 1}
+    left = {n: sorted(e for e in set().union(*by.values()) if slots.get(e) != n) for n, by in sorted(said.items())}
+    return named, slots, {n: es for n, es in left.items() if es}
 
 
 def _asked_before(d, known: Known, f: int, site: int) -> Optional[At]:

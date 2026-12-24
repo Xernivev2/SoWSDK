@@ -46,24 +46,24 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_006();  // slot 0x6; Steam 0x11a96dc, GOG 0x11efbd8; 1 call; takes at least rdx (type not proven), r8 (void*)
     SOW_UNNAMED_RESULT virtual void Unk_007();  // slot 0x7; Steam 0x11a8ca4, GOG 0x11ef1a0; 2 calls
     SOW_UNNAMED_SLOT virtual bool Unk_008();  // slot 0x8; Steam 0x11a9224, GOG 0x11ef720; every implementation (1) returns 0 or 1, in al
-    SOW_UNNAMED_RESULT virtual void Unk_009(uint64 nArg1);  // slot 0x9; Steam 0x11a8b5c, GOG 0x11ef058; 3 calls
+    SOW_UNNAMED_RESULT virtual void Unk_009(uint32 nArg1);  // slot 0x9; Steam 0x11a8b5c, GOG 0x11ef058; 3 calls
     SOW_UNNAMED_RESULT virtual void Unk_00A(void* pArg1);  // slot 0xa; Steam 0x11a8bfc, GOG 0x11ef0f8; 3 calls
     virtual bool SetControllerPort(void* pArg1, uint8 nArg2);  // slot 0xb; Steam 0x438be8, GOG 0x7dc298; 4 calls; 2 callers' uses
     SOW_UNNAMED_SLOT virtual uint8 Unk_00C();  // slot 0xc; Steam 0x7e1d50, GOG 0x7de640; 4 calls; 2 callers' uses
     SOW_UNNAMED_SLOT virtual bool Unk_00D(uint8 nArg1);  // slot 0xd; Steam 0x11a91f0, GOG 0x11ef6ec; 6 calls; 6 callers' uses
-    SOW_UNNAMED_RESULT virtual void Unk_00E(void* pArg1, int32 nArg2, float fArg3);  // slot 0xe; Steam 0x1a8198, GOG 0x2896c8; 5 calls
+    SOW_UNNAMED_RESULT virtual void Unk_00E(void* pArg1, int32 nArg2, float fArg3);  // slot 0xe; Steam 0x1a8198, GOG 0x2896c8; 5 calls; its texts say SetControllerEffectValue, as do those of slot 0x13, slot 0x14
     SOW_UNPROVEN_RESULT virtual void SetControllerThumbstickDeadzones(void* pArg1, float fArg2, float fArg3);  // slot 0xf; Steam 0x4389f4, GOG 0x7cb5e4; 1 call
     SOW_UNKNOWN_SLOT virtual void Unk_010();  // slot 0x10; Steam 0x11a9084, GOG 0x11ef580; takes at least r8 (void*), r9 (void*); returns bool: every implementation (1) returns 0 or 1, in al
     SOW_UNNAMED_SLOT virtual void Unk_011(uint8 nArg1);  // slot 0x11; Steam 0x5bbab0, GOG 0x5af4c0; 1 call; 1 of 1 implementations returns nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_012();  // slot 0x12; Steam 0x7e1d40, GOG 0x7de630
-    SOW_UNNAMED_RESULT virtual void Unk_013(void* pArg1, uint32 nArg2);  // slot 0x13; Steam 0x438f54, GOG 0x2bbfb0; 3 calls
-    SOW_UNNAMED_RESULT virtual void Unk_014(void* pArg1);  // slot 0x14; Steam 0x438b60, GOG 0x7cb2bc; 4 calls
+    SOW_UNNAMED_RESULT virtual void Unk_013(void* pArg1, uint32 nArg2);  // slot 0x13; Steam 0x438f54, GOG 0x2bbfb0; 3 calls; its texts say SetControllerEffectValue, as do those of slot 0xe, slot 0x14
+    SOW_UNNAMED_RESULT virtual void Unk_014(void* pArg1);  // slot 0x14; Steam 0x438b60, GOG 0x7cb2bc; 4 calls; its texts say SetControllerEffectValue, as do those of slot 0xe, slot 0x13
     SOW_UNNAMED_RESULT virtual void Unk_015(void* pArg1, uint32 nArg2, int32 nArg3);  // slot 0x15; Steam 0x438e6c, GOG 0x2bbe10; 6 calls
-    SOW_UNNAMED_RESULT virtual void Unk_016(void* pArg1, void* pArg2, int32 nArg3);  // slot 0x16; Steam 0x480fa80, GOG 0x2bbd14; 2 calls
-    SOW_UNNAMED_RESULT virtual void Unk_017(void* pArg1, uint64 nArg2, uint64 nArg3);  // slot 0x17; Steam 0x438f1c, GOG 0x2bbf78; 1 call
-    SOW_UNNAMED_RESULT virtual void Unk_018(void* pArg1, void* pArg2);  // slot 0x18; Steam 0x7b9a14, GOG 0x7b577c; 3 calls
-    SOW_UNNAMED_SLOT virtual float Unk_019(void* pArg1);  // slot 0x19; Steam 0x5236c4, GOG 0x33b850; 3 calls; 2 callers' uses
-    SOW_UNKNOWN_SLOT virtual void Unk_01A();  // slot 0x1a; Steam 0x30c534, GOG 0x339820; 3 calls; takes at least rdx (void*); returns float: a caller's use
+    SOW_UNNAMED_RESULT virtual void Unk_016(void* pArg1, void* pArg2, int32 nArg3);  // slot 0x16; Steam 0x480fa80, GOG 0x2bbd14; 2 calls; its texts say SetCommandData, as do those of slot 0x17, slot 0x18, slot 0x19, slot 0x1a
+    SOW_UNNAMED_RESULT virtual void Unk_017(void* pArg1, uint64 nArg2, uint64 nArg3);  // slot 0x17; Steam 0x438f1c, GOG 0x2bbf78; 1 call; its texts say SetCommandData, as do those of slot 0x16, slot 0x18, slot 0x19, slot 0x1a
+    SOW_UNNAMED_RESULT virtual void Unk_018(void* pArg1, void* pArg2);  // slot 0x18; Steam 0x7b9a14, GOG 0x7b577c; 3 calls; its texts say SetCommandData, as do those of slot 0x16, slot 0x17, slot 0x19, slot 0x1a
+    SOW_UNNAMED_SLOT virtual float Unk_019(void* pArg1);  // slot 0x19; Steam 0x5236c4, GOG 0x33b850; 3 calls; 2 callers' uses; its texts say SetCommandData, as do those of slot 0x16, slot 0x17, slot 0x18, slot 0x1a
+    SOW_UNKNOWN_SLOT virtual void Unk_01A();  // slot 0x1a; Steam 0x30c534, GOG 0x339820; 3 calls; takes at least rdx (void*); returns float: a caller's use; its texts say SetCommandData, as do those of slot 0x16, slot 0x17, slot 0x18, slot 0x19
     SOW_UNNAMED_SLOT virtual bool Unk_01B(void* pArg1);  // slot 0x1b; Steam 0x30ca38, GOG 0x339d30; 7 calls; 5 callers' uses
     SOW_UNNAMED_SLOT virtual bool Unk_01C(bool bArg1);  // slot 0x1c; Steam 0x77f014, GOG 0x778344; 2 calls; 2 callers' uses
     SOW_UNNAMED_SLOT virtual void Unk_01D(uint64 nArg1, uint64 nArg2);  // slot 0x1d; Steam 0x7e1d30, GOG 0x7de620; 1 call; 1 of 1 implementations returns nothing, none a value

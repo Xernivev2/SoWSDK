@@ -48,6 +48,7 @@ from .registers import VOLATILE, clobbers
 from .vtables import _norm, mnemonic
 
 BUDGET = 60000                    # instructions one walk reads
+SHORT = 200                       # ... and the longest function that is asked what smart pointer it moves (GOG: 3,080 of the 3,099 that move one)
 DEEP = 2                          # steps of the longest place kept
 FAR = DEEP + 2                    # and of the longest value followed: an object's ClassDef lies two steps on
 CALLS = 100                       # calls deep, from a class's own function: a walk ends by itself long before
@@ -98,6 +99,16 @@ def of_object(v: Optional[Tuple]) -> bool:
     return v is not None and isinstance(v[0], int)
 
 
+def own(v: Optional[Tuple]) -> bool:
+    """A parameter as it came."""
+    return v is not None and v[0] in range(len(PARAMS)) and v[1:4] == ((), 0, 8)
+
+
+def made_here(v: Optional[Tuple]) -> bool:
+    """The address of an object the function makes, or meets as one."""
+    return of_object(v) and v[0] >= len(PARAMS) and v[1:4] == ((), 0, 8)
+
+
 class Maker(NamedTuple):
     """A function that makes an object for its caller: how long, the address where it asks for the memory, the number of the parameter that
     points to where it leaves the object's address (`make(&p)`), None where it leaves it nowhere, and whether it returns it (or has it in rax still)."""
@@ -118,8 +129,8 @@ class Walk:
     or (the function called here that makes and returns it, the address there))] of each object made here, whose root is 4 and its place on; built: {such a root: {(function, address)}}, the calls handed it as `this`, but
     another module's; born: {(root, path, guards):
     the roots of the objects, new or a parameter's, whose address is stored there}; mixed: the parameters that lead to a place where something else is
-    stored that is not 0; `cut`: longer than BUDGET."""
-    __slots__ = ("uses", "calls", "checks", "images", "through", "returns", "copied", "news", "built", "born", "mixed", "cut")
+    stored that is not 0; left {a parameter: the values, or None for one not known, stored where it points, 0 aside}; `cut`: longer than BUDGET."""
+    __slots__ = ("uses", "calls", "checks", "images", "through", "returns", "copied", "news", "built", "born", "mixed", "left", "cut")
 
     def __init__(self):
         self.uses: Dict[Tuple, Dict[Tuple[str, int], int]] = {}
@@ -133,6 +144,7 @@ class Walk:
         self.built: Dict[int, Set[Tuple[int, int]]] = {}
         self.born: Dict[Tuple, Set[int]] = {}
         self.mixed: Set[int] = set()
+        self.left: Dict[int, Set[Optional[Tuple]]] = {}
         self.cut = False
 
     def use(self, v: Tuple, guards: FrozenSet, kind: str, width: int, at: int):
@@ -253,12 +265,14 @@ class ObjWalks:
     Indexers and Builders)."""
 
     record = Walk                                       # what a walk is written into
+    most: Optional[int] = None                          # the instructions one reads at most (None: BUDGET)
 
     def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset(), settings=types.MappingProxyType({}),
                  indexed=lambda _t: None, built=lambda _t: False, news: FrozenSet[int] = frozenset(),
                  makers: Mapping[int, Maker] = types.MappingProxyType({})):
         self.indexed, self.built, self.news, self.makers = indexed, built, news, makers
         self._doing: Set[int] = set()
+        self._reader, self._still = reader, None
         self.pe, self.fg, self.ends, self.records = reader.pe, fg, ends, records
         self.base = reader.pe.image_base
         self._block = block or reader._block
@@ -309,6 +323,43 @@ class ObjWalks:
         if len(rows) != 1 or rows[0][1] < len(PARAMS) or rows[0][0] in w.mixed:
             return None
         return Maker(*w.news[rows[0][1] - len(PARAMS)][:2], rows[0][0], False)
+
+    @property
+    def still(self) -> "Still":
+        if self._still is None:
+            self._still = Still(self._reader, self.fg, self.ends, self._block)
+        return self._still
+
+    def moves(self, fn: int, depth: int = 3) -> Dict[int, Tuple[int, bool]]:
+        """What a smart pointer's functions do (`p(&q)`, `p = q`): {the number of a parameter that points to a place: (the number of the one whose value is all
+        that fn, or what it hands that address on to, ever stores there, 0 aside; whether it is what lies where that one points, and not itself)}."""
+        if depth < 1:
+            return {}
+        w = self.still.walk(fn)
+        left = {i: set(those) for i, those in w.left.items()}
+        for t, given, _guards, _told in w.calls:
+            for i, (j, there) in (self.moves(t, depth - 1) if any(own(v) for v in given) else {}).items():
+                if own(given[i]):
+                    left.setdefault(given[i][0], set()).add(None if given[j] is None else step(given[j], 0, 8)[:4] if there else given[j][:4])
+        return {i: (v[0], bool(v[1])) for i, those in left.items() if len(those) == 1 and (v := min(those, key=str)) is not None
+                and v[0] in range(len(PARAMS)) and v[0] != i and v[1:4] in (((), 0, 8), ((0,), 0, 8))}
+
+    def _moved_on(self, t: Optional[int], vals: Dict, guards: FrozenSet, rec: Walk) -> Dict:
+        """What a call of a smart pointer's function leaves: {a place in the frame: the address of an object it holds now}, and the address it returns;
+        an object made here that it leaves in a place of another, or where a parameter points, is stored there."""
+        given = [vals.get(r) for r in PARAMS]
+        frame = [v is not None and v[0] == FRAME for v in given]
+        there = [vals.get((FRAME, v[2])) if f else None for f, v in zip(frame, given)]
+        if t is None or not any(of_object(v) for v in given + there):
+            return {}
+        out = {}
+        for i, (j, deref) in self.moves(t).items():
+            to, it = given[i], there[j] if deref else given[j]
+            if frame[i] and of_object(it):
+                out[FRAME, to[2]] = it
+            elif made_here(it) and of_object(to):
+                rec.born.setdefault((to[0], step(to, 0, 0)[1], about(guards | to[4], to[0], to[1])), set()).add(it[0])
+        return {**out, "rax": given[0]} if frame[0] and self.still.itself(t) else out
 
     def helper(self, fn: int) -> Optional[Tuple]:
         """What a class check's helper returns: a value of its own parameters' that is nonzero under guards only
@@ -362,7 +413,7 @@ class ObjWalks:
         n = len(nodes[fn][0])
         stack = [(fn, iter(nodes[fn][1]))]
         while stack:
-            if n > BUDGET:
+            if n > (self.most or BUDGET):
                 return {}, []
             pos, rest = stack[-1]
             nxt = next(rest, None)
@@ -552,7 +603,7 @@ class ObjWalks:
         if t in self.settings:
             name, where, width = self.settings[t]
             return {where: ((SETTING, name), (), 0, width, NONE)}
-        return {}
+        return self._moved_on(t, vals, guards, rec)
 
     def _arrayed(self, insn, t: int, vals: Dict, guards: FrozenSet, rec: Walk) -> Optional[Tuple]:
         """Note the array in place a call is handed: one it indexes, whose first element is returned, or one it builds or destroys,
@@ -712,6 +763,8 @@ class ObjWalks:
                             (vals.get(self._reg(insn, src.reg)) or ())[:4] == (1, place[1], 0, op.size)
                         rec.copied[k] = rec.copied.get(k, True) and (what is None or same)
                 what = vals.get(self._reg(insn, ops[1].reg)) if op.size == 8 and m == "mov" and len(ops) == 2 and ops[1].type == X86_OP_REG and i == 0 else None
+                if place[1] == (0,) and v[0] in range(len(PARAMS)) and op.access & CS_AC_WRITE and not self._zeroes(insn, m, ops, what):
+                    rec.left.setdefault(v[0], set()).add(what[:4] if what is not None else None)
                 if of_object(what) and what[1:4] == ((), 0, 8):
                     rec.born.setdefault((v[0], place[1], about(guards | v[4], v[0], v[1])), set()).add(what[0])
                 elif place[1] == (0,) and op.access & CS_AC_WRITE and not self._zeroes(insn, m, ops, what):
@@ -1040,6 +1093,16 @@ class ObjWalks:
 
 
 # -- a function and all it calls ------------------------------------------------------------------------
+class Still(ObjWalks):
+    """Walks of short functions in which no call moves anything: what `moves` reads. A walk that asked it of walks like itself would wait for those of all
+    that is called below it, some hundred calls down, and what it said of functions that call each other would depend on which was read first."""
+
+    most = SHORT
+
+    def _moved_on(self, _t, _vals, _guards, _rec) -> Dict:
+        return {}
+
+
 def carried(guards: Iterable[Tuple], given: Tuple) -> FrozenSet:
     """A callee's guards as its caller's, by what each parameter was given; one on an object the caller does not
     follow is dropped."""

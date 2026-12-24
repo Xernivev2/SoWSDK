@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, arrays, births, database, enginedoc, fields, getters, pointed, references, saved, savedwork, schemas, startup
+from . import __version__, arrays, births, database, enginedoc, fields, getters, pointed, references, said, saved, savedwork, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -157,9 +157,15 @@ def scan_build(build: str, exe: str) -> Dict:
     # roadmap 3.13: every field the classes' own functions touch through `this`
     methods = arguments["functions"]["functions"]
     loads, takes, uses_of = getters.returns(record_types), getters.record_types(record_types), fields.functions_of(classes, methods)
+    engines: List[Optional[enginedoc.Model]] = []
+
+    def meets(walks):
+        """Walks that meet the objects of the engine's interfaces (roadmap 3.19), where they are found."""
+        engines.append(enginedoc.know(reader, FlowGraph(reader), walks))
+        return walks if engines[0] is None else engines[0].known.walks
     got = fields.places_of(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, methods,
                            tables_of(Census(pe, classdef_tables(classes))), loads, takes,
-                           births.allocators(arguments["members"]["filled"], pe, reader._block))
+                           births.allocators(arguments["members"]["filled"], pe, reader._block), meets)
     # roadmap 3.16: the objects the game saves, and what the code that works on them says of their other places
     keeps = saved.read(reader, held["categories"], declared["enums"])
     works = savedwork.document(savedwork.worked(reader, keeps, held["categories"], declared["enums"], loads, savedwork.free_of(classes)), got, uses_of, takes,
@@ -168,8 +174,9 @@ def scan_build(build: str, exe: str) -> Dict:
     pointers, also = pointed.read(got, uses_of, references.tables_in(works["references"]))
     found = fields.read(got, classes, also)
     arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
-    # roadmap 3.19: the objects of the engine's interfaces, and what is proven of their tables' functions
-    interfaces = enginedoc.read(reader, FlowGraph(reader), got["inner"].reach.walks)
+    # roadmap 3.19: the objects of the engine's interfaces, and what is proven of their tables' functions; roadmap 3.20: the members that hold one
+    holds = enginedoc.members_of(got, engines[0].known) if engines[0] is not None else {}
+    interfaces = enginedoc.read(reader, FlowGraph(reader), engines[0], holds, got["through"])
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -560,6 +567,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "engine" in a and "engine" in b:
         out["engine"] = enginedoc.compare(a["engine"], b["engine"])
         out["agree"] = out["agree"] and not out["engine"]["differ"]
+    if all("said" in (c.get("arguments") or {}) for c in (a, b)):
+        out["said"] = said.compare(a, b)
+        out["agree"] = out["agree"] and not out["said"]["differ"]
     return out
 
 
@@ -646,6 +656,8 @@ def compare_md(r: Dict) -> str:
         lines.append(savedwork.compare_line(r["savedwork"]))
     if r.get("engine"):
         lines.append(enginedoc.compare_line(r["engine"]))
+    if r.get("said"):
+        lines.append(said.compare_line(r["said"]))
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

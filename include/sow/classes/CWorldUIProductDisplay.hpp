@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/WorldUIInteractable.hpp"
-#include "sow/views/CWorldUIGarrisonUnk01D0View.hpp"
+#include "sow/views/CCharacterUnk22B0View.hpp"
 
 namespace sow {
 
@@ -35,7 +35,7 @@ public:
     DynArray<void*> m_aUnk01F0;                  // +0x1F0  a list that grows: what adds to one or frees it is handed this, Steam 0x1884f54, GOG 0x18abc8c
     uint8 _pad_0208[0x8];
     DynArray<void*> m_aUnk0210;                  // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x1884f54, GOG 0x18abc8c
-    CWorldUIGarrisonUnk01D0View* m_pUnk0228;     // +0x228  derived
+    CCharacterUnk22B0View* m_pUnk0228;           // +0x228  derived
     //     CWorldUIProductDisplay's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
     void* m_pUnk0230;                            // +0x230  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint32 m_nUnk0238;                           // +0x238  used as an integer, Steam 0x18860e7, GOG 0x18acdef

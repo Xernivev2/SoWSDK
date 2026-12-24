@@ -48,6 +48,7 @@ public:
     WorldUIFactionHierarchyUnk01B8View* m_pUnk01B8; // +0x1B8  derived
     //     WorldUIFactionHierarchy's constructor stores in it a new 0x9f60-byte object with a table (built by Steam 0x62b574, Gog 0x5b5244); what is stored there after that is not read.
     struct Unk01C0View : ObjectView {
+        // 0x98 bytes, as built by Steam 0x1d79c70, GOG 0x1d93064
         DynArray<uint64> m_aUnk0000;             // +0x0  a list that grows: code frees it where it lies, Steam 0x1d79d48, GOG 0x1d9313c
         DynArray<uint64> m_aUnk0018;             // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x62acd8, GOG 0x5b49a8
         DynArray<uint64> m_aUnk0030;             // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x62acd8, GOG 0x5b49a8
@@ -55,8 +56,10 @@ public:
         DynArray<uint64> m_aUnk0060;             // +0x60  a list that grows: what adds to one or frees it is handed this, Steam 0x62acd8, GOG 0x5b49a8
         void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x176316, GOG 0x1e286a
         void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
+        // +0x88: 8 bytes moved at once, one field or several: written, Steam 0x1d79cd4, GOG 0x1d930c8
         uint8 _pad_0088[0x8];
         uint8 m_Unk0090;                         // +0x90  kind not proven: set to 1, Steam 0x62ad86, GOG 0x5b4a56
+        uint8 _pad_0091[0x7];
     };
     Unk01C0View* m_pUnk01C0;                     // +0x1C0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     Reference<WorldUIFactionHierarchyUnk01E8View> m_refUnk01C8; // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7f3d30, GOG 0x7efaf0; what it leads to, at its +0x20: memory is reached through it, Steam 0x629bab, GOG 0x5b387b
@@ -105,6 +108,7 @@ static_assert(offsetof(WorldUIFactionHierarchy, m_aUnk02B0) == 0x2B0, "WorldUIFa
 static_assert(offsetof(WorldUIFactionHierarchy, m_Unk0320) == 0x320, "WorldUIFactionHierarchy::m_Unk0320");
 static_assert(offsetof(WorldUIFactionHierarchy::Unk0198View, m_refUnk0000) == 0x0, "WorldUIFactionHierarchy::Unk0198View::m_refUnk0000");
 static_assert(offsetof(WorldUIFactionHierarchy::Unk01A8View, m_refUnk0000) == 0x0, "WorldUIFactionHierarchy::Unk01A8View::m_refUnk0000");
+static_assert(sizeof(WorldUIFactionHierarchy::Unk01C0View) == 0x98, "WorldUIFactionHierarchy::Unk01C0View size");
 static_assert(offsetof(WorldUIFactionHierarchy::Unk01C0View, m_aUnk0000) == 0x0, "WorldUIFactionHierarchy::Unk01C0View::m_aUnk0000");
 static_assert(offsetof(WorldUIFactionHierarchy::Unk01C0View, m_aUnk0018) == 0x18, "WorldUIFactionHierarchy::Unk01C0View::m_aUnk0018");
 static_assert(offsetof(WorldUIFactionHierarchy::Unk01C0View, m_aUnk0030) == 0x30, "WorldUIFactionHierarchy::Unk01C0View::m_aUnk0030");

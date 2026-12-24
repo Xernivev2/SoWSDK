@@ -8,12 +8,12 @@
 namespace sow {
 
 struct WorldUIRegionPointUnk02E0Entry;
-// What 3 members point to (roadmap 3.14):
-//   CinemaPlayer::m_pUnk0170, WorldUIFortPiece::m_pUnk01E8, WorldUIZoneMap::m_pUnk02D0
+// What 4 members point to (roadmap 3.14):
+//   CinemaPlayer::m_pUnk0170, WorldUIFortPiece::m_pUnk01E8, WorldUIMenuManager::m_pUnk03A0, WorldUIZoneMap::m_pUnk02D0
 struct CinemaPlayerUnk0170View : ObjectView {
     // 0x258 bytes, as built by Steam 0x1d297ec, GOG 0x1d43338
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4b5bff, GOG 0x1b16a3
-    void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x179ffe, GOG 0x1b1660
+    void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x179ec7, GOG 0x1b1660
     void* m_pUnk0010;                        // +0x10  an address is stored in it, Steam 0x1d29800, GOG 0x1d4334c
     DynArray<WorldUIRegionPointUnk02E0Entry> m_aUnk0018; // +0x18  a list that grows: code frees it where it lies, Steam 0x4b5b94, GOG 0x1b1638
     uint8 _pad_0030[0x210];

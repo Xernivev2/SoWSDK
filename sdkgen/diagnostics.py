@@ -509,9 +509,8 @@ def introduced_by(fn: int, by: Dict[str, Dict]) -> Optional[str]:
     return tops[0] if len(tops) == 1 else None
 
 
-def read(reader, fg, go, classes: List[Dict]) -> Dict:
+def read(d: Diagnostics, classes: List[Dict]) -> Dict:
     """`diagnostics` in arguments.json: what the texts name, and why each other text names nothing."""
-    d = Diagnostics(reader, fg, go)
     by_name = {c["name"]: c for c in classes}
     named, no_class = d.classes(set(by_name), d.holders(METHOD))
     members, no_member = d.members(by_name)

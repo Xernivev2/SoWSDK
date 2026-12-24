@@ -41,15 +41,16 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Pointers that lead to another object, or one of another class (roadmap 3.14) | 0  |
 | References on one build alone, or of another type (roadmap 3.18) | 0  |
 | Lists that grow, read otherwise on one build (roadmap 3.18) | 0  |
-| Fields of what they lead to, the builds against each other | 0 of 11284  |
+| Fields of what they lead to, the builds against each other | 0 of 11725  |
 | Arrays in place on one build alone, or of another length or width (roadmap 3.18) | 0  |
 | Record types and enums of the database that the exes declare otherwise (roadmap 3.15) | 0 of 3537 (27701 settings, 3793 values)  |
 | Functions that return one setting (each build's own) | 10603 and 10603 |
 | The database's modules, the types they list and its kept categories (roadmap 3.15) | alike: 6 modules, 3151 types, 1260 categories |
 | Objects the game saves, by the names its save code gives them (roadmap 3.16) | 26 alike, 228 named values, 0 differ |
 | What the code that works on the saved objects shows (roadmap 3.16) | 998 places alike, 35 on one build only, 31 pointers and keys, 72 lists, 74 that grow, 7 arrays in place, 10 sizes, 4 rooms of texts, 31 references and 41 heads of linked lists alike, 17 places and 16 functions the reports name, 0 differ |
-| The engine's objects, their tables and names, and what is proven of their functions (roadmap 3.19) | 0 differ of 22 objects, 35 tables, 1063 functions (838 with their parameters)  |
-| Address IDs both builds derive alike (roadmap 2.1) | 2674: ClassDef 443, Ctor 510, Dtor 433, Global 6, Saved 4, VTable 511, methods 744, free functions 23 |
+| The engine's objects, their tables and names, and what is proven of their functions (roadmap 3.19) | 0 differ of 47 objects, 58 tables, 1369 functions (1096 with their parameters)  |
+| Functions the exe's own texts name (roadmap 3.20) | 161 alike, 66 of them shown to be of the class named, 5 on one build only; 0 signatures differ  |
+| Address IDs both builds derive alike (roadmap 2.1) | 2740: ClassDef 443, Ctor 510, Dtor 433, Global 6, Saved 4, VTable 511, methods 810, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |
 | Method IDs the builds name from other handlers | 0  |

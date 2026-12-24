@@ -151,7 +151,7 @@ Not named, with reasons (0):
 | WorldModel | 0x23 | `bool AttachObject(GameBase* pObject)` | proven | result: its uses | - |
 | WorldModel | 0x24 | `void DetachObject(GameBase* pObject)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
 
-## Signatures the code proves of the unnamed slots (327: 116 with parameters and return type, 114 with parameters alone, 97 with neither whole)
+## Signatures the code proves of the unnamed slots (327: 117 with parameters and return type, 116 with parameters alone, 94 with neither whole)
 
 Read from the game's code (roadmap 3.11, slotproof.py): what every implementation reads and returns, what callers pass and do with the result. A parameter no implementation reads and no known call passes is not seen.
 
@@ -172,7 +172,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AINodeAbstract | 0x36 | `void Unk_036()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AINodeAbstract | 0x37 | `void* Unk_037()` | proven | 4 callers' uses | whole: no implementation may read another |
 | AINodeAbstract | 0x38 | `uint32 Unk_038()` | proven | 7 callers' uses | whole: no implementation may read another |
-| AINodeAbstract | 0x39 | `void Unk_039(void* pArg1, uint64 nArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| AINodeAbstract | 0x39 | `void Unk_039(void* pArg1, uint32 nArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AINodeAbstract | 0x3A | `bool Unk_03A()` | proven | every implementation (3) returns 0 or 1, in al; 4 callers' uses | whole: no implementation may read another |
 | AINodeAbstract | 0x3B | `void Unk_03B(void* pArg1, uint64 nArg2, void* pArg3)` | proven | 1 of 3 implementations returns nothing, none a value | whole: no implementation may read another |
 | AINodeAbstract | 0x3C | `void Unk_03C()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -198,8 +198,8 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AINodeUsableAbstract | 0x4E | `void Unk_04E(uint64 nArg1, ...)` | partial | 4 of 6 implementations return nothing, none a value | open: an implementation may read more |
 | AINodeUsableAbstract | 0x4F | `void Unk_04F(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AINodeUsableAbstract | 0x50 | `void Unk_050(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| AINodeUsableAbstract | 0x51 | `void Unk_051(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| AINodeUsableAbstract | 0x52 | `float Unk_052(...)` | partial | an implementation returns a float in xmm0 | open: an implementation may read more |
+| AINodeUsableAbstract | 0x51 | `void Unk_051()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| AINodeUsableAbstract | 0x52 | `float Unk_052()` | proven | an implementation returns a float in xmm0 | whole: no implementation may read another |
 | AINodeUsableAbstract | 0x53 | `bool Unk_053()` | proven | every implementation (17) returns 0 or 1, in al | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x23 | `void Unk_023()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x24 | `void Unk_024(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
@@ -216,7 +216,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AISpawnerAmbientBase | 0x30 | `void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, void* pArg5, void* pArg6)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AISpawnerAmbientNemesis | 0x31 | `void Unk_031(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AISpawnerAmbientQuestJob | 0x31 | `void Unk_031()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| AISpawnerAmbientSet | 0x23 | `void Unk_023(bool bArg1, bool bArg2, uint64 nArg3)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| AISpawnerAmbientSet | 0x23 | `void Unk_023(bool bArg1, bool bArg2, uint32 nArg3)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AISpawnerAmbientSet | 0x24 | `void Unk_024()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | AtmosphereController | 0x23 | `void Unk_023(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AtmosphereController | 0x24 | `void Unk_024(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
@@ -232,7 +232,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AtmosphereSpatialBlend | 0x2B | `float Unk_02B()` | proven | an implementation returns a float in xmm0 | whole: no implementation may read another |
 | AtmosphereSpatialBlend | 0x2C | `void Unk_02C()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AtmosphereVolume | 0x2A | `void Unk_02A()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| AtmosphereVolume | 0x2B | `void Unk_02B(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| AtmosphereVolume | 0x2B | `void Unk_02B()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AtmosphereVolume | 0x2C | `void Unk_02C()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | BaseClass | 0x1 | `bool Unk_001()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | BaseClass | 0x2 | `void* Unk_002()` | proven | an implementation returns the address of a place in its object | whole: no implementation may read another |
@@ -338,7 +338,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacter | 0x35 | `void Unk_035()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x36 | `void Unk_036(void* pArg1, uint32 nArg2, uint32 nArg3, uint8 nArg4, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x37 | `void Unk_037(void* pArg1, void* pArg2, void* pArg3, uint8 nArg4, uint8 nArg5, uint32 nArg6)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
-| CCharacter | 0x38 | `void Unk_038(uint64 nArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
+| CCharacter | 0x38 | `void Unk_038(uint8 nArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x39 | `void Unk_039(void* pArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x3C | `void Unk_03C(void* pArg1, bool bArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x3D | `void Unk_03D(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
@@ -405,21 +405,21 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CClientCinematicLightBase | 0x27 | `void Unk_027()` | proven | 1 of 4 implementations returns nothing, none a value | whole: a call leaves position 2 unset |
 | CClientCinematicLightBase | 0x28 | `void* Unk_028(void* pArg1)` | proven | 14 callers' uses | whole: a call leaves position 3 unset |
 | CClientCinematicNonAnimPropEdit | 0x23 | `void Unk_023()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
-| CClientCinematicNonAnimPropEdit | 0x24 | `void Unk_024(uint64 nArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| CClientCinematicNonAnimPropEdit | 0x24 | `void Unk_024(uint32 nArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CClientCinematicNonAnimPropEdit | 0x25 | `void Unk_025()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CClientCinematicNonAnimPropEdit | 0x26 | `void Unk_026()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| CClientModelBase | 0x20 | `void Unk_020(void* pArg1, uint64 nArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more; a position between is read by none |
+| CClientModelBase | 0x20 | `void Unk_020(void* pArg1, uint32 nArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: a position between is read by none |
 | CPlayerObj | 0x89 | `void Unk_089()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CinematicMaterialController | 0x23 | `void Unk_023()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
-| CinematicMaterialController | 0x24 | `void Unk_024(uint64 nArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| CinematicMaterialController | 0x24 | `void Unk_024(uint32 nArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CinematicMaterialController | 0x25 | `void Unk_025()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CinematicMaterialController | 0x26 | `void Unk_026()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | ConstraintBase | 0x23 | `bool Unk_023(void* pArg1, void* pArg2)` | proven | a caller's use | whole: no implementation may read another |
 | ConstraintBase | 0x24 | `void Unk_024(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
 | ConstraintBase | 0x25 | `void Unk_025(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
-| EffectPreviewer | 0x23 | `void Unk_023(uint64 nArg1, void* pArg2, uint64 nArg3, void* pArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| EffectPreviewer | 0x23 | `void Unk_023(uint64 nArg1, void* pArg2, bool bArg3, void* pArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | EffectPreviewer | 0x24 | `void Unk_024(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| GameBase | 0x22 | `void Unk_022(void* pArg1, uint64 nArg2, uint64 nArg3)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 5 unset |
+| GameBase | 0x22 | `void Unk_022(void* pArg1, uint64 nArg2, uint32 nArg3)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | InventoryItem | 0x23 | `void Unk_023(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | InventoryItem | 0x24 | `bool Unk_024()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | LightBase | 0x23 | `void Unk_023(void* pArg1, void* pArg2)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -444,7 +444,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | TriggerSpatialBase | 0x2C | `void Unk_02C()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | TriggerSpatialBase | 0x2D | `void Unk_02D()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | TriggerSpatialBase | 0x2E | `void Unk_02E()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| WorldMapNavMarker | 0x23 | `void Unk_023(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| WorldMapNavMarker | 0x23 | `void Unk_023(bool bArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | WorldMapNavMarker | 0x24 | `void Unk_024(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | WorldUIInteractable | 0x25 | `void Unk_025(void* pArg1)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | WorldUIInteractable | 0x26 | `void Unk_026(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
@@ -2072,7 +2072,7 @@ Named members whose type their uses give (48):
 - WorldPuzzleDoor.m_nConfig +0x190: void* m_pConfig
 - WorldUIRegionPoint.m_nRegion +0x188: void* m_pRegion
 
-## What the pointers point to (10841 fields of 1172 kinds of object)
+## What the pointers point to (11334 fields of 1130 kinds of object)
 
 What the classes' functions, and all they call, do with what a pointer of a class leads to (roadmap 3.14, sdkgen/pointed.py), alike on every build. `pointers.json` lists it all, with every use.
 
@@ -2224,50 +2224,55 @@ Fields of a class named by accessors that reach them through such a pointer (5):
 - Quest.m_nPlayerDeathFailureReason +0x298: m_pPlayerDeathFailureReason, by lua:QuestRelay.SetPlayerDeathFailureReason
 - Quest.m_nClearSimEventOnCleanup +0x491: m_bClearSimEventOnCleanup, by lua:QuestRelay.SetClearSimEventOnCleanup
 
-Views several members share (58, in `include/sow/views/`):
+Views several members share (63, in `include/sow/views/`):
 
 | View | Fields | Members |
 | --- | --- | --- |
 | AINodeBattleUnk0268View | 2 | AINodeAnimatedAttack::m_refUnk02C8, AINodeAnimatedAttack::m_refUnk02F8, AINodeAnimatedAttack::m_refUnk0328, AINodeAttackFixedTarget::m_refUnk02C8, AINodeAttract::m_refUnk02C0, AINodeBattle::m_refUnk0248, AINodeBattle::m_refUnk0278, AINodeConfinement::m_refUnk0180, AINodeDetour::m_refUnk02C0, AINodeDetour::m_refUnk02F0, AINodeElevateTransientAlarm::m_refUnk02C0, AINodeElevateTransientAlarm::m_refUnk02F0, AINodeFixedArcher::m_refUnk02C0, AINodeFixedArcher::m_refUnk02F0, AINodeFixedArcher::m_refUnk0320, AINodeFlee::m_refUnk02C0, AINodeGather::m_refUnk0250, AINodeGather::m_refUnk0280, AINodeGoto::m_refUnk0248, AINodeMenacePlace::m_refUnk02C0, AINodeRangedAttack::m_refUnk02C8, AINodeRangedAttack::m_refUnk02F8, AINodeRangedAttack::m_refUnk0328 |
+| AINodeBattleUnk0570View | 64 | AINodeBattle::m_pUnk0570, CombatProjectile::m_pUnk02F0, CombatProp::m_pUnk04E0, MapMarker::m_pUnk0120 |
 | AINodeSmartObjectUnk0278View | 6 | AINodeRoute::m_aUnk0188[i], AINodeSmartObject::m_refUnk0258, NPC::Unk2CE8View::m_refUnk03E8 |
 | AINodeUsableAbstractUnk0228View | 7 | AINodeRoute::m_aUnk01A0[i], AINodeUsableAbstract::m_refUnk0208, NPC::Unk2CE8View::m_refUnk0C90 |
 | CCharacterUnk21B0View | 1 | AIStimulusEmitterPersistent::m_refUnk0120, CCharacter::m_refUnk2190, CCharacter::m_refUnk21B8, CCharacter::m_refUnk21E0, CCharacter::m_refUnk2208, CCharacter::m_refUnk2230, CCharacterCombatView::m_refUnk0218, CPlayerObj::m_refUnk2F28, CPlayerObj::m_refUnk2F50, CombatProjectile::Unk01B0View::m_refUnk0218, NPC::Unk2C70View::m_aUnk0010[i] |
 | AnimatedCameraAnchorUnk0130View | 2 | AnimatedCameraAnchor::m_pUnk0130, AvianObject::m_pUnk0140, CAnimatedExtra::m_pUnk0180, CBehaviorVisualization::m_pUnkF540, CCharacterVisualization::m_pUnk0178, CClientModelBase::m_pUnk00F8, CGlyphItemModel::m_pUnk0348, CWorldUICharacter::m_pUnk07C0, CWorldUICollectible::m_pUnk0230, CombatProp::m_pUnk0160, FactionMemberProp::m_pUnk0138, InventoryItemUI::m_pUnk0148, InventoryModelProjectile::m_pUnk0130, Prop::m_pUnk0180, SpiderObject::m_pUnk0548, WorldPerspectivePuzzle::m_pUnk0168 |
 | AnimatedCameraAnchorUnk0148View | 2 | AnimatedCameraAnchor::m_pUnk0148, AvianObject::m_pUnk0158, CAnimatedExtra::m_pUnk0198, CBehaviorVisualization::m_pUnkF558, CCharacterVisualization::m_pUnk0190, CClientModelBase::m_pUnk0110, CGlyphItemModel::m_pUnk0360, CWorldUICharacter::m_pUnk07D8, CWorldUICollectible::m_pUnk0248, CombatProp::m_pUnk0178, FactionMemberProp::m_pUnk0150, InventoryItemUI::m_pUnk0160, InventoryModelProjectile::m_pUnk0148, Prop::m_pUnk0198, SpiderObject::m_pUnk0560, WorldPerspectivePuzzle::m_pUnk0180 |
 | AnimatedCameraAnchorUnk0150View | 4 | AnimatedCameraAnchor::m_pUnk0150, AvianObject::m_pUnk0160, CAnimatedExtra::m_pUnk01A0, CBehaviorVisualization::m_pUnkF560, CCharacterVisualization::m_pUnk0198, CClientModelBase::m_pUnk0118, CGlyphItemModel::m_pUnk0368, CWorldUICharacter::m_pUnk07E0, CWorldUICollectible::m_pUnk0250, CombatProp::m_pUnk0180, FactionMemberProp::m_pUnk0158, InventoryItemUI::m_pUnk0168, InventoryModelProjectile::m_pUnk0150, Prop::m_pUnk01A0, SpiderObject::m_pUnk0568, WorldPerspectivePuzzle::m_pUnk0188 |
-| AnimatedCameraAnchorUnk01E8View | 12 | AnimatedCameraAnchor::m_pUnk01E8, AvianObject::m_pUnk01F8, CAnimatedExtra::m_pUnk0238, CBehaviorVisualization::m_pUnkF5F8, CCharacterVisualization::m_pUnk0230, CClientModelBase::m_pUnk01B0, CGlyphItemModel::m_pUnk0400, CWorldUICharacter::m_pUnk0878, CWorldUICollectible::m_pUnk02E8, CombatProp::m_pUnk0218, FactionMemberProp::m_pUnk01F0, InventoryItemUI::m_pUnk0200, InventoryModelProjectile::m_pUnk01E8, Prop::m_pUnk0238, SpiderObject::m_pUnk0600, WorldPerspectivePuzzle::m_pUnk0220 |
-| AnimatedCameraAnchorUnk01F0View | 12 | AnimatedCameraAnchor::m_pUnk01F0, AvianObject::m_pUnk0200, CAnimatedExtra::m_pUnk0240, CBehaviorVisualization::m_pUnkF600, CCharacterVisualization::m_pUnk0238, CClientModelBase::m_pUnk01B8, CGlyphItemModel::m_pUnk0408, CWorldUICharacter::m_pUnk0880, CWorldUICollectible::m_pUnk02F0, CombatProp::m_pUnk0220, FactionMemberProp::m_pUnk01F8, InventoryItemUI::m_pUnk0208, InventoryModelProjectile::m_pUnk01F0, Prop::m_pUnk0240, SpiderObject::m_pUnk0608, WorldPerspectivePuzzle::m_pUnk0228 |
-| AnimatedCameraAnchorUnk01F8View | 9 | AnimatedCameraAnchor::m_pUnk01F8, AvianObject::m_pUnk0208, CAnimatedExtra::m_pUnk0248, CBehaviorVisualization::m_pUnkF608, CCharacterVisualization::m_pUnk0240, CClientModelBase::m_pUnk01C0, CGlyphItemModel::m_pUnk0410, CWorldUICharacter::m_pUnk0888, CWorldUICollectible::m_pUnk02F8, CombatProp::m_pUnk0228, FactionMemberProp::m_pUnk0200, InventoryItemUI::m_pUnk0210, InventoryModelProjectile::m_pUnk01F8, Prop::m_pUnk0248, SpiderObject::m_pUnk0610, WorldPerspectivePuzzle::m_pUnk0230 |
-| AnimatedCameraAnchorUnk0200View | 6 | AnimatedCameraAnchor::m_pUnk0200, AvianObject::m_pUnk0210, CAnimatedExtra::m_pUnk0250, CBehaviorVisualization::m_pUnkF610, CCharacterVisualization::m_pUnk0248, CClientModelBase::m_pUnk01C8, CGlyphItemModel::m_pUnk0418, CWorldUICharacter::m_pUnk0890, CWorldUICollectible::m_pUnk0300, CombatProp::m_pUnk0230, FactionMemberProp::m_pUnk0208, InventoryItemUI::m_pUnk0218, InventoryModelProjectile::m_pUnk0200, Prop::m_pUnk0250, SpiderObject::m_pUnk0618, WorldPerspectivePuzzle::m_pUnk0238 |
+| AnimatedCameraAnchorUnk01E8View | 26 | AnimatedCameraAnchor::m_pUnk01E8, AvianObject::m_pUnk01F8, CAnimatedExtra::m_pUnk0238, CBehaviorVisualization::m_pUnkF5F8, CCharacterVisualization::m_pUnk0230, CClientModelBase::m_pUnk01B0, CGlyphItemModel::m_pUnk0400, CWorldUICharacter::m_pUnk0878, CWorldUICollectible::m_pUnk02E8, CombatProp::m_pUnk0218, FactionMemberProp::m_pUnk01F0, InventoryItemUI::m_pUnk0200, InventoryModelProjectile::m_pUnk01E8, Prop::m_pUnk0238, SpiderObject::m_pUnk0600, WorldPerspectivePuzzle::m_pUnk0220 |
+| AnimatedCameraAnchorUnk01F0View | 21 | AnimatedCameraAnchor::m_pUnk01F0, AvianObject::m_pUnk0200, CAnimatedExtra::m_pUnk0240, CBehaviorVisualization::m_pUnkF600, CCharacterVisualization::m_pUnk0238, CClientModelBase::m_pUnk01B8, CGlyphItemModel::m_pUnk0408, CWorldUICharacter::m_pUnk0880, CWorldUICollectible::m_pUnk02F0, CombatProp::m_pUnk0220, FactionMemberProp::m_pUnk01F8, InventoryItemUI::m_pUnk0208, InventoryModelProjectile::m_pUnk01F0, Prop::m_pUnk0240, SpiderObject::m_pUnk0608, WorldPerspectivePuzzle::m_pUnk0228 |
+| AnimatedCameraAnchorUnk01F8View | 10 | AnimatedCameraAnchor::m_pUnk01F8, AvianObject::m_pUnk0208, CAnimatedExtra::m_pUnk0248, CBehaviorVisualization::m_pUnkF608, CCharacterVisualization::m_pUnk0240, CClientModelBase::m_pUnk01C0, CGlyphItemModel::m_pUnk0410, CWorldUICharacter::m_pUnk0888, CWorldUICollectible::m_pUnk02F8, CombatProp::m_pUnk0228, FactionMemberProp::m_pUnk0200, InventoryItemUI::m_pUnk0210, InventoryModelProjectile::m_pUnk01F8, Prop::m_pUnk0248, SpiderObject::m_pUnk0610, WorldPerspectivePuzzle::m_pUnk0230 |
+| AnimatedCameraAnchorUnk0200View | 8 | AnimatedCameraAnchor::m_pUnk0200, AvianObject::m_pUnk0210, CAnimatedExtra::m_pUnk0250, CBehaviorVisualization::m_pUnkF610, CCharacterVisualization::m_pUnk0248, CClientModelBase::m_pUnk01C8, CGlyphItemModel::m_pUnk0418, CWorldUICharacter::m_pUnk0890, CWorldUICollectible::m_pUnk0300, CombatProp::m_pUnk0230, FactionMemberProp::m_pUnk0208, InventoryItemUI::m_pUnk0218, InventoryModelProjectile::m_pUnk0200, Prop::m_pUnk0250, SpiderObject::m_pUnk0618, WorldPerspectivePuzzle::m_pUnk0238 |
 | AnimatedCameraAnchorUnk0208View | 1 | AnimatedCameraAnchor::m_pUnk0208, AvianObject::m_pUnk0218, CAnimatedExtra::m_pUnk0258, CBehaviorVisualization::m_pUnkF618, CCharacterVisualization::m_pUnk0250, CClientModelBase::m_pUnk01D0, CGlyphItemModel::m_pUnk0420, CWorldUICharacter::m_pUnk0898, CWorldUICollectible::m_pUnk0308, CombatProp::m_pUnk0238, FactionMemberProp::m_pUnk0210, InventoryItemUI::m_pUnk0220, InventoryModelProjectile::m_pUnk0208, Prop::m_pUnk0258, SpiderObject::m_pUnk0620, WorldPerspectivePuzzle::m_pUnk0240 |
-| AnimatedCameraAnchorUnk0220View | 15 | AnimatedCameraAnchor::m_pUnk0220, AvianObject::m_pUnk0230, CAnimatedExtra::m_pUnk0270, CBehaviorVisualization::m_pUnkF630, CCharacterVisualization::m_pUnk0268, CClientModelBase::m_pUnk01E8, CGlyphItemModel::m_pUnk0438, CWorldUICharacter::m_pUnk08B0, CWorldUICollectible::m_pUnk0320, CombatProp::m_pUnk0250, FactionMemberProp::m_pUnk0228, InventoryItemUI::m_pUnk0238, InventoryModelProjectile::m_pUnk0220, Prop::m_pUnk0270, SpiderObject::m_pUnk0638, WorldPerspectivePuzzle::m_pUnk0258 |
+| AnimatedCameraAnchorUnk0220View | 33 | AnimatedCameraAnchor::m_pUnk0220, AvianObject::m_pUnk0230, CAnimatedExtra::m_pUnk0270, CBehaviorVisualization::m_pUnkF630, CCharacterVisualization::m_pUnk0268, CClientModelBase::m_pUnk01E8, CGlyphItemModel::m_pUnk0438, CWorldUICharacter::m_pUnk08B0, CWorldUICollectible::m_pUnk0320, CombatProp::m_pUnk0250, FactionMemberProp::m_pUnk0228, InventoryItemUI::m_pUnk0238, InventoryModelProjectile::m_pUnk0220, Prop::m_pUnk0270, SpiderObject::m_pUnk0638, WorldPerspectivePuzzle::m_pUnk0258 |
 | AnimatedCameraAnchorUnk0228View | 12 | AnimatedCameraAnchor::m_aUnk0228, AvianObject::m_aUnk0238, CAnimatedExtra::m_aUnk0278, CBehaviorVisualization::m_aUnkF638, CCharacterVisualization::m_aUnk0270, CClientModelBase::m_aUnk01F0, CGlyphItemModel::m_aUnk0440, CWorldUICharacter::m_aUnk08B8, CWorldUICollectible::m_aUnk0328, CombatProp::m_aUnk0258, FactionMemberProp::m_aUnk0230, InventoryItemUI::m_aUnk0240, InventoryModelProjectile::m_aUnk0228, Prop::m_aUnk0278, SpiderObject::m_aUnk0640, WorldPerspectivePuzzle::m_aUnk0260 |
-| AnimatedCameraAnchorUnk02E0View | 10 | AnimatedCameraAnchor::m_pUnk02E0, AvianObject::m_pUnk02F0, CAnimatedExtra::m_pUnk0330, CBehaviorVisualization::m_pUnkF6F0, CCharacterVisualization::m_pUnk0328, CClientModelBase::m_pUnk02A8, CGlyphItemModel::m_pUnk04F8, CWorldUICharacter::m_pUnk0970, CWorldUICollectible::m_pUnk03E0, CombatProp::m_pUnk0310, FactionMemberProp::m_pUnk02E8, InventoryItemUI::m_pUnk02F8, InventoryModelProjectile::m_pUnk02E0, Prop::m_pUnk0330, SpiderObject::m_pUnk06F8, WorldPerspectivePuzzle::m_pUnk0318 |
+| AnimatedCameraAnchorUnk02E0View | 21 | AnimatedCameraAnchor::m_pUnk02E0, AvianObject::m_pUnk02F0, CAnimatedExtra::m_pUnk0330, CBehaviorVisualization::m_pUnkF6F0, CCharacterVisualization::m_pUnk0328, CClientModelBase::m_pUnk02A8, CGlyphItemModel::m_pUnk04F8, CWorldUICharacter::m_pUnk0970, CWorldUICollectible::m_pUnk03E0, CombatProp::m_pUnk0310, FactionMemberProp::m_pUnk02E8, InventoryItemUI::m_pUnk02F8, InventoryModelProjectile::m_pUnk02E0, Prop::m_pUnk0330, SpiderObject::m_pUnk06F8, WorldPerspectivePuzzle::m_pUnk0318 |
 | AnimatedCameraAnchorUnk02E8View | 32 | AnimatedCameraAnchor::m_pUnk02E8, AvianObject::m_pUnk02F8, CAnimatedExtra::m_pUnk0338, CBehaviorVisualization::m_pUnkF6F8, CCharacterVisualization::m_pUnk0330, CClientModelBase::m_pUnk02B0, CGlyphItemModel::m_pUnk0500, CWorldUICharacter::m_pUnk0978, CWorldUICollectible::m_pUnk03E8, CombatProp::m_pUnk0318, FactionMemberProp::m_pUnk02F0, InventoryItemUI::m_pUnk0300, InventoryModelProjectile::m_pUnk02E8, Prop::m_pUnk0338, SpiderObject::m_pUnk0700, WorldPerspectivePuzzle::m_pUnk0320 |
 | AnimatedCameraAnchorUnk0360View | 5 | AnimatedCameraAnchor::m_pUnk0360, AvianObject::m_pUnk0370, CAnimatedExtra::m_pUnk03B0, CBehaviorVisualization::m_pUnkF770, CCharacterVisualization::m_pUnk03A8, CClientModelBase::m_pUnk0328, CGlyphItemModel::m_pUnk0578, CWorldUICharacter::m_pUnk09F0, CWorldUICollectible::m_pUnk0460, CombatProp::m_pUnk0390, FactionMemberProp::m_pUnk0368, InventoryItemUI::m_pUnk0378, InventoryModelProjectile::m_pUnk0360, Prop::m_pUnk03B0, SpiderObject::m_pUnk0778, WorldPerspectivePuzzle::m_pUnk0398 |
 | AnimatedCameraAnchorUnk0368View | 1 | AnimatedCameraAnchor::m_pUnk0368, AvianObject::m_pUnk0378, CAnimatedExtra::m_pUnk03B8, CBehaviorVisualization::m_pUnkF778, CCharacterVisualization::m_pUnk03B0, CClientModelBase::m_pUnk0330, CGlyphItemModel::m_pUnk0580, CWorldUICharacter::m_pUnk09F8, CWorldUICollectible::m_pUnk0468, CombatProp::m_pUnk0398, FactionMemberProp::m_pUnk0370, InventoryItemUI::m_pUnk0380, InventoryModelProjectile::m_pUnk0368, Prop::m_pUnk03B8, SpiderObject::m_pUnk0780, WorldPerspectivePuzzle::m_pUnk03A0 |
 | AtmosphereLinearUnk0160View | 7 | AtmosphereLinear::m_refUnk0140, AtmosphereLinear::m_refUnk0168, AtmosphereSpatialBlend::m_refUnk0150, AtmosphereSpatialBlend::m_refUnk0178, UISceneCamera::Unk0178View::m_refUnk0008, UISceneCamera::Unk0180View::m_refUnk0008, UISceneCamera::Unk0188View::m_refUnk0008, UISceneCamera::Unk0190View::m_refUnk0008, UISceneCamera::Unk0198View::m_refUnk0008, UISceneCamera::Unk01A0View::m_refUnk0008, UISceneCamera::Unk01A8View::m_refUnk0008, UISceneCamera::Unk01B0View::m_refUnk0008 |
 | AvianObjectUnk03C8View | 8 | AvianObject::m_pUnk03C8, CClientCinematicSound::m_pUnk0158, Sound::m_pUnk0150, SpiderObject::m_pUnk07C8 |
-| CCharacterCombatView | 244 | AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600, CCharacter::m_refUnk2958, CCharacterCombatView::m_aUnk0400[i].m_refUnk0000, CCharacterCombatView::m_refUnk0088, CCharacterCombatView::m_refUnk00B0, CCharacterCombatView::m_refUnk0448, CCharacterVisualization::m_refUnk03E8, CPlayerObj::Unk2FA0View::m_aUnk04B0[i], CPlayerObj::Unk2FA0View::m_refUnk01C8, CPlayerObj::Unk2FA0View::m_refUnk01F0, CPlayerObj::Unk2FA0View::m_refUnk0698, CPlayerObj::Unk2FA0View::m_refUnk06C0, CPlayerObj::Unk2FA0View::m_refUnk0B80, CPlayerObj::Unk2FA0View::m_refUnk0E48, CPlayerObj::Unk2FA0View::m_refUnk0E70, CPlayerObj::Unk2FA0View::m_refUnk0E98, CPlayerObj::Unk2FA0View::m_refUnk0EC0, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::Unk0770View::m_refUnk0000, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::Unk01B0View::m_refUnk0088, CombatProjectile::Unk01B0View::m_refUnk00B0, CombatProjectile::Unk01B0View::m_refUnk0448, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, CombatPropUnk04B0View::m_refUnk02F0, CombatPropUnk04B0View::m_refUnk0470, CombatPropUnk04B0View::m_refUnk0498, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::Unk2CD8View::m_refUnk02D8, NPC::Unk2CD8View::m_refUnk0468, NPC::Unk2CE8View::m_refUnk0008, NPC::Unk2CE8View::m_refUnk0030, NPC::Unk2CE8View::m_refUnk0070, NPC::Unk2CE8View::m_refUnk06E0, NPC::Unk2CE8View::m_refUnk07B0, NPC::Unk2CE8View::m_refUnk0BA8, NPC::Unk2CE8View::m_refUnk0CF0, NPC::Unk2CE8View::m_refUnk0D60, NPC::Unk2CE8View::m_refUnk0E10, NPC::Unk2CE8View::m_refUnk0E58, NPC::Unk2CE8View::m_refUnk0EB0, NPC::Unk2D08View::m_refUnk0060, NPC::Unk2D18View::Unk0010Entry::m_refUnk0010, NPC::Unk2D18View::Unk05B0Entry::m_refUnk0000, NPC::Unk2D18View::m_refUnk06F8, NPC::Unk2D28View::m_aUnk0020[i].m_refUnk0000, NPC::Unk2D28View::m_refUnk00D0, NPC::m_refUnk2E98, ResurrectionTower::Unk0178View::m_refUnk0010, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160 |
+| CCharacterCombatView | 244 | AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600, CCharacter::m_refUnk2958, CCharacterCombatView::m_aUnk0400[i].m_refUnk0000, CCharacterCombatView::m_refUnk0088, CCharacterCombatView::m_refUnk00B0, CCharacterCombatView::m_refUnk0448, CCharacterVisualization::m_refUnk03E8, CPlayerObj::Unk2F88View::m_refUnk02D8, CPlayerObj::Unk2FA0View::m_aUnk04B0[i], CPlayerObj::Unk2FA0View::m_refUnk01C8, CPlayerObj::Unk2FA0View::m_refUnk01F0, CPlayerObj::Unk2FA0View::m_refUnk0698, CPlayerObj::Unk2FA0View::m_refUnk06C0, CPlayerObj::Unk2FA0View::m_refUnk0B80, CPlayerObj::Unk2FA0View::m_refUnk0E48, CPlayerObj::Unk2FA0View::m_refUnk0E70, CPlayerObj::Unk2FA0View::m_refUnk0E98, CPlayerObj::Unk2FA0View::m_refUnk0EC0, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::Unk0770View::m_refUnk0000, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::Unk01B0View::m_refUnk0088, CombatProjectile::Unk01B0View::m_refUnk00B0, CombatProjectile::Unk01B0View::m_refUnk0448, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, CombatPropUnk04B0View::m_refUnk02F0, CombatPropUnk04B0View::m_refUnk0470, CombatPropUnk04B0View::m_refUnk0498, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::Unk2CD8View::m_refUnk02D8, NPC::Unk2CD8View::m_refUnk0468, NPC::Unk2CE8View::m_refUnk0008, NPC::Unk2CE8View::m_refUnk0030, NPC::Unk2CE8View::m_refUnk0070, NPC::Unk2CE8View::m_refUnk06E0, NPC::Unk2CE8View::m_refUnk07B0, NPC::Unk2CE8View::m_refUnk0BA8, NPC::Unk2CE8View::m_refUnk0CF0, NPC::Unk2CE8View::m_refUnk0D60, NPC::Unk2CE8View::m_refUnk0E10, NPC::Unk2CE8View::m_refUnk0E58, NPC::Unk2CE8View::m_refUnk0EB0, NPC::Unk2D08View::m_refUnk0060, NPC::Unk2D18View::Unk0010Entry::m_refUnk0010, NPC::Unk2D18View::Unk05B0Entry::m_refUnk0000, NPC::Unk2D18View::m_refUnk06F8, NPC::Unk2D28View::m_aUnk0020[i].m_refUnk0000, NPC::Unk2D28View::m_refUnk00D0, NPC::m_refUnk2E98, ResurrectionTower::Unk0178View::m_refUnk0010, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160 |
 | CAnimatedExtraUnk0168View | 2 | CAnimatedExtra::m_refUnk0148, CCharacter::m_refUnk2358 |
 | CBehaviorVisualizationUnk0678View | 112 | CBehaviorVisualization::m_refUnk0658, CBehaviorVisualization::m_refUnk07D0 |
 | CCharacterUnk1EA0View | 8 | CBehaviorVisualization::Unk6FC0Entry::m_pUnk0110, CCharacter::m_pUnk1EA0, CCharacter::m_pUnk1F40, CPlayerObj::m_pUnk3368, CPlayerObj::m_pUnk3870, CPlayerObj::m_pUnk3938, CPlayerObj::m_pUnk3968, CinemaPlayer::m_pUnk0180, CinemaPlayer::m_pUnk0190, ScriptRelay::m_pUnk0140, WorldUIMenuManager::m_pUnk0240, WorldUIMenuManager::m_pUnk0270, WorldUIMenuManager::m_pUnk02A0 |
 | CCharacterUnk1970View | 29 | CBehaviorVisualization::m_refUnk0628, CCharacter::m_refUnk1950, CCharacter::m_refUnk22E8, CCharacter::m_refUnk2310, CPlayerObj::Unk2FA0View::m_refUnk0250, NPC::Unk2C78View::m_refUnk00F0 |
+| CCharacterUnk22B0View | 40 | CCharacter::m_pUnk22B0, CWorldUIGarrison::m_pUnk01D0, CWorldUIProductDisplay::m_pUnk0228, CWorldUIStash::m_pUnk01D0, CharacterSeverModel::m_pUnk0130, CombatCompanionModelInstance::m_pUnk0120, WorldUIFort::m_pUnk01E0, WorldUIStore::m_pUnk01D8 |
 | CCharacterUnk22E0View | 41 | CCharacter::m_refUnk22C0, CCharacterVisualization::m_refUnk03C0, CClientCinematicModel::m_refUnk02F8, CWorldUICharacter::m_refUnk0780, CharacterSeverModel::m_refUnk0170, CombatCompanionModelInstance::m_refUnk0130, CombatProp::m_refUnk0400, FactionMemberProp::m_refUnk03E8, Prop::m_refUnk0148 |
-| CCharacterUnk05C8View | 4 | AnimatedCameraAnchor::m_refUnk0308, AvianObject::m_refUnk0318, CAnimatedExtra::m_refUnk0358, CBehaviorVisualization::m_refUnkF718, CCharacter::Unk22B0View::m_refUnk01E8, CCharacter::m_refUnk05A8, CCharacterUnk22E0View::m_refUnk0040, CCharacterVisualization::m_refUnk0350, CClientCinematicModel::Unk02E0View::m_refUnk01E8, CClientModelBase::m_refUnk02D0, CGlyphItemModel::m_refUnk0520, CWorldUICharacter::m_refUnk0998, CWorldUICollectible::m_refUnk0408, CWorldUIGarrisonUnk01D0View::m_aUnk0210[i], CWorldUIGarrisonUnk01D0View::m_refUnk01E8, CharacterSeverModel::Unk0130View::m_refUnk01E8, CombatCompanionModelInstance::Unk0120View::m_refUnk01E8, CombatProp::m_refUnk0338, FactionMemberProp::m_refUnk0310, GameBase::m_refUnk00F0, InventoryItemUI::m_refUnk0320, InventoryModelProjectile::m_refUnk0308, Prop::m_refUnk0358, SpiderObject::m_refUnk0720, WorldPerspectivePuzzle::m_refUnk0340 |
+| CCharacterUnk2340View | 18 | CCharacter::m_pUnk2340, CWorldUICharacter::m_pUnk0730, CharacterSeverModel::m_pUnk0138, CombatProp::m_pUnk03F0, FactionMemberProp::m_pUnk03A8, Prop::m_pUnk0138 |
+| CCharacterUnk05C8View | 4 | AnimatedCameraAnchor::m_refUnk0308, AvianObject::m_refUnk0318, CAnimatedExtra::m_refUnk0358, CBehaviorVisualization::m_refUnkF718, CCharacter::m_refUnk05A8, CCharacterUnk22B0View::m_aUnk0210[i], CCharacterUnk22B0View::m_refUnk01E8, CCharacterUnk22E0View::m_refUnk0040, CCharacterVisualization::m_refUnk0350, CClientCinematicModel::Unk02E0View::m_refUnk01E8, CClientModelBase::m_refUnk02D0, CGlyphItemModel::m_refUnk0520, CWorldUICharacter::m_refUnk0998, CWorldUICollectible::m_refUnk0408, CombatProp::m_refUnk0338, FactionMemberProp::m_refUnk0310, GameBase::m_refUnk00F0, InventoryItemUI::m_refUnk0320, InventoryModelProjectile::m_refUnk0308, Prop::m_refUnk0358, SpiderObject::m_refUnk0720, WorldPerspectivePuzzle::m_refUnk0340 |
 | CClientCinematicEffectSeqUnk0158View | 2 | CClientCinematicEffectSeq::m_pUnk0158, CGlyphItemModel::m_pUnk0138, CGlyphItemModel::m_pUnk0240, Camera::m_pUnk0188, InventoryItemUI::m_pUnk03A8, ResurrectionTower::m_pUnk0198, ResurrectionTower::m_pUnk02A0, ResurrectionTower::m_pUnk03A8, SpecialFXSeq::m_pUnk0150, WorldMap::m_pUnk0238, WorldMap::m_pUnk0340, WorldUIRegionPoint::m_pUnk01B0 |
 | CClientCinematicEffectSeqUnk0160View | 20 | CClientCinematicEffectSeq::m_pUnk0160, CGlyphItemModel::m_pUnk0140, CGlyphItemModel::m_pUnk0248, Camera::m_pUnk0190, InventoryItemUI::m_pUnk03B0, ResurrectionTower::m_pUnk01A0, ResurrectionTower::m_pUnk02A8, ResurrectionTower::m_pUnk03B0, SpecialFXSeq::m_pUnk0158, WorldMap::m_pUnk0240, WorldMap::m_pUnk0348, WorldUIRegionPoint::m_pUnk01B8 |
 | CClientCinematicEffectSeqUnk0168View | 20 | CClientCinematicEffectSeq::m_pUnk0168, CGlyphItemModel::m_pUnk0148, CGlyphItemModel::m_pUnk0250, Camera::m_pUnk0198, InventoryItemUI::m_pUnk03B8, ResurrectionTower::m_pUnk01A8, ResurrectionTower::m_pUnk02B0, ResurrectionTower::m_pUnk03B8, SpecialFXSeq::m_pUnk0160, WorldMap::m_pUnk0248, WorldMap::m_pUnk0350, WorldUIRegionPoint::m_pUnk01C0 |
 | CClientCinematicEffectSeqUnk0170View | 20 | CClientCinematicEffectSeq::m_pUnk0170, CGlyphItemModel::m_pUnk0150, CGlyphItemModel::m_pUnk0258, Camera::m_pUnk01A0, InventoryItemUI::m_pUnk03C0, ResurrectionTower::m_pUnk01B0, ResurrectionTower::m_pUnk02B8, ResurrectionTower::m_pUnk03C0, SpecialFXSeq::m_pUnk0168, WorldMap::m_pUnk0250, WorldMap::m_pUnk0358, WorldUIRegionPoint::m_pUnk01C8 |
+| CPlayerObjUnk3908View | 24 | CPlayerObj::m_pUnk3908, CPlayerObj::m_pUnk3EC8, WeatherCameraFXController::m_pUnk0120 |
 | CPlayerObjUnk3AA8View | 1 | CPlayerObj::m_pUnk3AA8, InventoryItemUI::m_pUnk04B0, NavMarker::m_pUnk0130, TravelPoint::m_pUnk0178 |
 | CPlayerObjUnk3AB0View | 1 | CPlayerObj::m_pUnk3AB0, InventoryItemUI::m_pUnk04B8, NavMarker::m_pUnk0138, TravelPoint::m_pUnk0180 |
-| NavMarkerUnk0180View | 19 | CPlayerObj::Unk2FC8View::m_refUnk04F8, CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, InventoryItemUISpawner::Unk0188View::m_refUnk00A0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8 |
+| NavMarkerUnk0180View | 19 | AINodeBattleUnk0570View::m_refUnk0040, CPlayerObj::Unk2FC8View::m_refUnk04F8, CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, InventoryItemUISpawner::Unk0188View::m_refUnk00A0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8 |
 | CPlayerObjUnk3B60View | 1 | CPlayerObj::m_pUnk3B60, InventoryItemUI::m_pUnk0568, NavMarker::m_pUnk01E8, TravelPoint::m_pUnk0230 |
 | CPlayerObjUnk3B70View | 10 | CPlayerObj::m_pUnk3B70, InventoryItemUI::m_pUnk0578, NavMarker::m_pUnk01F8, TravelPoint::m_pUnk0240 |
-| CPlayerObjUnk3BB8View | 1 | CPlayerObj::m_pUnk3BB8, InventoryItemUI::m_pUnk05C0, NavMarker::m_pUnk0240, TravelPoint::m_pUnk0288 |
+| CPlayerObjUnk3BB8View | 7 | CPlayerObj::m_pUnk3BB8, InventoryItemUI::m_pUnk05C0, NavMarker::m_pUnk0240, TravelPoint::m_pUnk0288 |
+| CWorldUICharacterUnk01D8View | 14 | CWorldUICharacter::m_pUnk01D8, SpiderObject::m_pUnk0130 |
 | CWorldUICollectibleUnk01D8View | 4 | CWorldUICollectible::m_pUnk01D8, CWorldUICollectible::m_pUnk01E0 |
-| CWorldUIGarrisonUnk01D0View | 39 | CWorldUIGarrison::m_pUnk01D0, CWorldUIProductDisplay::m_pUnk0228, CWorldUIStash::m_pUnk01D0, WorldUIFort::m_pUnk01E0, WorldUIStore::m_pUnk01D8 |
-| CinemaPlayerUnk0170View | 7 | CinemaPlayer::m_pUnk0170, WorldUIFortPiece::m_pUnk01E8, WorldUIZoneMap::m_pUnk02D0 |
+| CWorldUICollectibleUnk0208View | 12 | CWorldUICollectible::m_pUnk0208, CWorldUIGarrison::m_pUnk01E0, CWorldUIStash::m_pUnk01E0 |
+| CinemaPlayerUnk0170View | 7 | CinemaPlayer::m_pUnk0170, WorldUIFortPiece::m_pUnk01E8, WorldUIMenuManager::m_pUnk03A0, WorldUIZoneMap::m_pUnk02D0 |
 | CombatExplosionUnk0168View | 2 | CombatExplosion::m_refUnk0148, CombatTrapWorld::m_aUnk0170[i].m_refUnk0068, CombatTrapWorld::m_refUnk0130, DynamicObjectGroupState::m_aUnk02D8[i] |
 | CombatPropUnk04B0View | 78 | CPlayerObj::m_refUnk38B8, CPlayerObj::m_refUnk38E0, CombatProp::m_refUnk0490, CombatTrapPlacement::m_refUnk0130 |
 | DynamicObjectGroupUnk0188View | 47 | DynamicObjectGroup::m_aUnk0190[i], DynamicObjectGroup::m_refUnk0168, DynamicObjectGroupBrush::m_refUnk0128 |
@@ -2278,60 +2283,58 @@ Views several members share (58, in `include/sow/views/`):
 | WorldUIFactionHierarchyUnk01E8View | 9 | WorldMap::m_aUnk01F8[i], WorldUIFactionHierarchy::m_refUnk01C8, WorldUIFort::Unk01D0View::m_refUnk0000 |
 | WorldUIMenuManagerUnk0338View | 2 | WorldUIMenuManager::m_refUnk0318, WorldUIStore::Unk01D0View::m_refUnk0000 |
 | WorldUIStoreUnk0200View | 1 | CWorldUIGarrison::m_refUnk0208, CWorldUIStash::m_refUnk01E8, WorldUIStore::m_refUnk01E0 |
+| CPlayerObjUnk3E38Entry | 3 | AINodeBattleUnk0570View::m_aUnk03A0, CPlayerObj::Unk2FC8View::m_aUnk0858, CPlayerObj::m_aUnk3E38, InventoryItemUI::m_aUnk0840, InventoryItemUISpawner::Unk0188View::m_aUnk0400, NavMarker::m_aUnk04C0, TravelPoint::m_aUnk0508 |
 | AvianObjectUnk04D0Unk0400Entry | 1 | CCharacterCombatView::m_aUnk0400, CombatProjectile::Unk01B0View::m_aUnk0400 |
-| WorldUIRegionPointUnk02E0Entry | 1 | CinemaPlayerUnk0170View::m_aUnk0018, WorldUIMenuManager::Unk03A0View::m_aUnk0018, WorldUIRegionPoint::m_aUnk02E0 |
-| CPlayerObjUnk2FC0Unk0498Entry | 2 | CPlayerObj::Unk2FC0View::m_aUnk0498, CPlayerObj::Unk2FC0View::m_aUnk04B0, CPlayerObj::Unk2FC0View::m_aUnk04E0 |
-| CPlayerObjUnk3E38Entry | 3 | CPlayerObj::Unk2FC8View::m_aUnk0858, CPlayerObj::m_aUnk3E38, InventoryItemUI::m_aUnk0840, InventoryItemUISpawner::Unk0188View::m_aUnk0400, NavMarker::m_aUnk04C0, TravelPoint::m_aUnk0508 |
+| WorldUIRegionPointUnk02E0Entry | 1 | CinemaPlayerUnk0170View::m_aUnk0018, WorldUIRegionPoint::m_aUnk02E0 |
+| CPlayerObjUnk2FC0Unk0498Entry | 2 | CPlayerObj::Unk2FC0View::m_aUnk0498, CPlayerObj::Unk2FC0View::m_aUnk04B0, CPlayerObj::Unk2FC0View::m_aUnk04C8, CPlayerObj::Unk2FC0View::m_aUnk04E0 |
 | QuestUnk01D8Entry | 1 | Quest::m_aUnk01D8, WorldUIMenuManager::Unk0340View::m_aUnk0E60, WorldUIMenuManager::Unk0340View::m_aUnk0E78, WorldUIMenuManager::Unk0340View::m_aUnk0E90, WorldUIMenuManager::Unk0340View::m_aUnk0EA8, WorldUIMenuManager::Unk0340View::m_aUnk0EC0 |
 | CCharacterUnk19D0Entry | 2 | CCharacter::m_aUnk19D0, WorldUIMenuManager::m_aUnk0120 |
 | CCharacterUnk1AD8Entry | 10 | CCharacter::m_aUnk1AD8, WorldModel::m_aUnk0138 |
 | CClientKeyframerUnk0238Entry | 10 | CClientKeyframer::m_aUnk0238, KeyFramer::m_aUnk0260 |
 
-Views of one member's object (576), nested in its class:
+Views of one member's object (556), nested in its class:
 
 | Class | Views | Fields |
 | --- | --- | --- |
-| CBehaviorVisualization | 138 | 727 |
-| CPlayerObj | 42 | 1739 |
-| CCharacter | 38 | 414 |
+| CBehaviorVisualization | 138 | 729 |
+| CPlayerObj | 40 | 2077 |
+| CCharacter | 36 | 358 |
 | KeyFramer | 21 | 49 |
 | CClientKeyframer | 19 | 46 |
-| CWorldUICharacter | 17 | 160 |
 | NPC | 17 | 904 |
+| CWorldUICharacter | 15 | 183 |
 | CCharacterVisualization | 9 | 52 |
-| Quest | 9 | 44 |
+| Quest | 9 | 45 |
 | BaseClass | 8 | 22 |
-| CWorldUICollectible | 8 | 71 |
 | UISceneCamera | 8 | 193 |
-| AINodeBattle | 7 | 69 |
-| CombatProjectile | 7 | 188 |
-| CombatProp | 7 | 107 |
-| WorldUIMenuManager | 7 | 152 |
+| CWorldUICollectible | 7 | 132 |
+| AINodeBattle | 6 | 6 |
 | AISpawnerAmbientSet | 6 | 9 |
 | CClientCinematicModel | 6 | 81 |
+| CombatProjectile | 6 | 127 |
+| CombatProp | 6 | 34 |
 | InventoryModel | 6 | 29 |
-| PortraitLocation | 6 | 11 |
-| SpiderObject | 6 | 36 |
+| PortraitLocation | 6 | 12 |
+| WorldUIMenuManager | 6 | 148 |
 | AtmosphereSpatialBlend | 5 | 23 |
 | FireVolume | 5 | 24 |
-| InventoryItemUI | 5 | 71 |
+| InventoryItemUI | 5 | 75 |
+| SpiderObject | 5 | 23 |
 | AISpawnerAmbientBase | 4 | 8 |
 | BaseLayerClass | 4 | 7 |
 | BrushBase | 4 | 7 |
-| CharacterSeverModel | 4 | 38 |
 | FireProp | 4 | 24 |
 | GameModeChangeTrigger | 4 | 67 |
 | QuestTrigger | 4 | 10 |
 | ResurrectionTower | 4 | 26 |
 | TravelPoint | 4 | 33 |
 | WorldUIFactionHierarchy | 4 | 13 |
-| CWorldUIGarrison | 3 | 39 |
 | CombatTrapWorld | 3 | 19 |
 | DynamicObjectGroup | 3 | 5 |
 | InventoryItemUISpawner | 3 | 67 |
-| Prop | 3 | 25 |
+| PerspectivePuzzleMgr | 3 | 22 |
 | ScenarioOverrideVolume | 3 | 10 |
-| VolumeController | 3 | 13 |
+| VolumeController | 3 | 14 |
 | WorldCameraController | 3 | 24 |
 | WorldMap | 3 | 23 |
 | WorldUIFort | 3 | 6 |
@@ -2342,21 +2345,20 @@ Views of one member's object (576), nested in its class:
 | AtmosphereVolume | 2 | 2 |
 | CAnimatedExtra | 2 | 19 |
 | CComplexAnimVisualization | 2 | 22 |
-| CWorldUIStash | 2 | 33 |
+| CWorldUIGarrison | 2 | 61 |
 | Camera | 2 | 3 |
+| CharacterSeverModel | 2 | 4 |
 | CinemaPlayer | 2 | 3 |
 | CombatAura | 2 | 3 |
 | DOGTagOverrideVolume | 2 | 4 |
 | DisableAIDetectionVolume | 2 | 2 |
 | DynamicObjectGroupBrush | 2 | 4 |
 | DynamicObjectGroupPlacement | 2 | 3 |
-| FactionMemberProp | 2 | 25 |
-| PerspectivePuzzleMgr | 2 | 10 |
+| Prop | 2 | 8 |
 | RemoteScript | 2 | 2 |
 | ShadowVolume | 2 | 2 |
-| StreamingStamp | 2 | 12 |
-| WeatherCameraFXController | 2 | 20 |
-| WorldInitializer | 2 | 5 |
+| StreamingStamp | 2 | 13 |
+| WorldInitializer | 2 | 8 |
 | WorldPuzzleDoor | 2 | 2 |
 | WorldUIFortPiece | 2 | 6 |
 | WorldUIMapPointOfInterest | 2 | 14 |
@@ -2372,20 +2374,20 @@ Views of one member's object (576), nested in its class:
 | CParameterVisualization | 1 | 3 |
 | CShaderTreeEditGeometry | 1 | 1 |
 | CShaderTreeEditGlobalOptions | 1 | 1 |
+| CWorldUIStash | 1 | 55 |
 | CharacterProp | 1 | 7 |
 | CinematicDemoUI | 1 | 3 |
-| CombatCompanionModelInstance | 1 | 33 |
 | CombatTeleportPoint | 1 | 2 |
 | CombatTrapPlacement | 1 | 2 |
 | EffectPreviewer | 1 | 10 |
 | EventCounter | 1 | 3 |
+| FactionMemberProp | 1 | 6 |
 | FactionSimEventGauntlet | 1 | 1 |
-| FireStreamEffectPreviewer | 1 | 34 |
+| FireStreamEffectPreviewer | 1 | 32 |
 | HostEffectPreviewer | 1 | 23 |
 | InventoryModelProjectile | 1 | 2 |
 | LightBase | 1 | 1 |
 | LightController | 1 | 4 |
-| MapMarker | 1 | 63 |
 | MobController | 1 | 12 |
 | NavMarker | 1 | 23 |
 | PerspectivePuzzle | 1 | 1 |
@@ -2397,6 +2399,7 @@ Views of one member's object (576), nested in its class:
 | StartupCommand | 1 | 1 |
 | UIEffectPreviewer | 1 | 10 |
 | WeatherAreaFXController | 1 | 1 |
+| WeatherCameraFXController | 1 | 6 |
 | WindDamper | 1 | 5 |
 | WorldCamera | 1 | 1 |
 | WorldFocusPuzzle | 1 | 1 |
@@ -2408,7 +2411,7 @@ Views of one member's object (576), nested in its class:
 | WorldUIMapZoneInfoNode | 1 | 1 |
 | WorldUIStore | 1 | 4 |
 
-## Fields a setting of the database fills (456)
+## Fields a setting of the database fills (467)
 
 Every place that the classes' functions, and all they call, store one setting in on every build, and nothing else but constants (roadmap 3.15, sdkgen/setnames.py). It names the field where no other rule does, it fills no other field of the object and no other member has the name.
 
@@ -2557,12 +2560,14 @@ Every place that the classes' functions, and all they call, store one setting in
 | AvianObject+0x4d0 | 0x686 | CombatAttackAnimationData.EnableGravity | bool | m_bEnableGravity |
 | AvianObject+0x4d0 | 0x68A | Combat.Tree.CanGainThreatAgainst | bool | m_bCanGainThreatAgainst |
 | CAnimatedExtra+0x3e0 | 0xD0 | AnimatedExtra.Object.PersistentFX | Client.ClientFXSequence | m_pPersistentFX |
-| CCharacter+0x2340 | 0xA8 | Character.Models.SimpleModel | Model.SimpleModel | m_pSimpleModel |
+| CCharacter+0x22b0 | 0x68 | WorldUI.Garrison.BaseModel, WorldUI.ProductDisplay.BaseModel, WorldUI.Stash.BaseModel, WorldUI.Store.BaseModel | Model | m_pBaseModel |
+| CCharacter+0x2340 | 0xA8 | Character.Models.SimpleModel, Combat.CompanionModel.SimpleModel | Model.SimpleModel | m_pSimpleModel |
 | CCharacter+0x2380 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
 | CCharacter+0x23c0 | 0x38 | Character.PossibleActionSettings.NavMarkerMarker | Interface.NavMarkerType | m_pNavMarkerMarker |
 | CCharacter+0x23c0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
 | CCharacter+0x23d0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
 | CCharacter+0x5a0 | 0x263B | Combat.MountData.MountVisible | bool | m_bMountVisible |
+| CClientCinematicModel+0x2e8 | 0xC8 | Combat.Tree.SeverSetup | Combat.SeverSetup | m_pSeverSetup |
 | CPlayerObj+0x2f88 | 0x550 | Client.PlayerMovement.BaseSpeedMultiplier | float | m_fBaseSpeedMultiplier |
 | CPlayerObj+0x2f88 | 0x558 | Client.PlayerMovement.FallMinHeight | float | m_fFallMinHeight |
 | CPlayerObj+0x2f90 | 0x258 | CharacterDissolveSettings.Target | float |  |
@@ -2815,26 +2820,37 @@ Every place that the classes' functions, and all they call, store one setting in
 | CPlayerObj+0x2fe8 | 0x40 | Camera.BehaviorPicker.SpectatorBehavior | Camera.Behavior | m_pSpectatorBehavior |
 | CPlayerObj+0x2fe8 | 0x48 | Camera.BaseSettings.DefaultCharacterDissolve | Camera.CharacterDissolve | m_pDefaultCharacterDissolve |
 | CPlayerObj+0x3af8 | 0x318 | Interface.NavMarkerType.IconTexture | Texture | m_szIconTexture |
-| CPlayerObj+0x3ec8 | 0xD0 | Character.Models.HiddenFxSequence | Client.ClientFXSequence | m_pHiddenFxSequence |
 | CWorldUICharacter+0x740 | 0x468 | Combat.Tree.RenderIDSetup | Character.RenderIDSetup | m_pRenderIDSetup |
 | CWorldUICharacter+0x740 | 0x494 | Character.RenderID.Value | int |  |
-| CWorldUICharacter+0x740 | 0x518 | WorldUI.Character.States | Faction.HierarchyPreviewTypeStateList | m_pStates |
 | CWorldUICharacter+0x740 | 0x528 | Faction.HierarchyPreviewTypeStateData.SoundEvent | AudioHook.Key | m_pSoundEvent |
 | CWorldUICharacter+0x740 | 0x540 | Faction.HierarchyPreviewTypeStateData.MaterialState | Combat.MaterialState | m_pMaterialState |
 | CWorldUICharacter+0x740 | 0x548 | Faction.HierarchyPreviewTypeStateData.FXSetup | WorldUI.InteractableFXSetup | m_pFXSetup |
-| CWorldUIGarrison+0x1d0 | 0x68 | WorldUI.Garrison.BaseModel, WorldUI.ProductDisplay.BaseModel, WorldUI.Stash.BaseModel, WorldUI.Store.BaseModel | Model | m_pBaseModel |
+| CWorldUICharacter+0x760 | 0x238 | Faction.HierarchyPreviewTypeModelSwapData.RevealFX | Client.ClientFXSequence | m_pRevealFX |
+| CWorldUICollectible+0x200 | 0x468 | Combat.Tree.RenderIDSetup | Character.RenderIDSetup | m_pRenderIDSetup |
+| CWorldUICollectible+0x200 | 0x494 | Character.RenderID.Value | int |  |
+| CWorldUICollectible+0x200 | 0x528 | Faction.HierarchyPreviewTypeStateData.SoundEvent | AudioHook.Key | m_pSoundEvent |
+| CWorldUICollectible+0x200 | 0x540 | Faction.HierarchyPreviewTypeStateData.MaterialState | Combat.MaterialState | m_pMaterialState |
+| CWorldUICollectible+0x200 | 0x548 | Faction.HierarchyPreviewTypeStateData.FXSetup | WorldUI.InteractableFXSetup | m_pFXSetup |
+| CWorldUICollectible+0x218 | 0x170 | Faction.HierarchyPreviewTypeModelSwapData.RevealFX | Client.ClientFXSequence | m_pRevealFX |
+| CWorldUIGarrison+0x1d8 | 0x468 | Combat.Tree.RenderIDSetup | Character.RenderIDSetup | m_pRenderIDSetup |
+| CWorldUIGarrison+0x1d8 | 0x494 | Character.RenderID.Value | int |  |
+| CWorldUIGarrison+0x1d8 | 0x528 | Faction.HierarchyPreviewTypeStateData.SoundEvent | AudioHook.Key | m_pSoundEvent |
+| CWorldUIGarrison+0x1d8 | 0x540 | Faction.HierarchyPreviewTypeStateData.MaterialState | Combat.MaterialState | m_pMaterialState |
+| CWorldUIGarrison+0x1d8 | 0x548 | Faction.HierarchyPreviewTypeStateData.FXSetup | WorldUI.InteractableFXSetup | m_pFXSetup |
+| CWorldUIStash+0x1d8 | 0x468 | Combat.Tree.RenderIDSetup | Character.RenderIDSetup | m_pRenderIDSetup |
+| CWorldUIStash+0x1d8 | 0x494 | Character.RenderID.Value | int |  |
+| CWorldUIStash+0x1d8 | 0x528 | Faction.HierarchyPreviewTypeStateData.SoundEvent | AudioHook.Key | m_pSoundEvent |
+| CWorldUIStash+0x1d8 | 0x540 | Faction.HierarchyPreviewTypeStateData.MaterialState | Combat.MaterialState | m_pMaterialState |
+| CWorldUIStash+0x1d8 | 0x548 | Faction.HierarchyPreviewTypeStateData.FXSetup | WorldUI.InteractableFXSetup | m_pFXSetup |
 | CharacterProp+0x400 | 0x48 | Character.Models.Skeletons.TrackerNodes.AimerIsObjectRelative | bool | m_bAimerIsObjectRelative |
-| CombatProjectile+0x2f0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
-| CombatProp+0x3f0 | 0xA8 | Character.Models.SimpleModel, Combat.CompanionModel.SimpleModel | Model.SimpleModel | m_pSimpleModel |
 | CombatProp+0x4b0 | 0x4C8 | Combat.Trap.LimitGroup | Combat.TrapLimitGroup | m_pLimitGroup |
 | CombatProp+0x4b0 | 0x5E0 | Combat.Trap.TrapFXSequence | Client.ClientFXSequence | m_pTrapFXSequence |
 | CombatProp+0x4b0 | 0x6F8 | Combat.Trap.PropFXSequence | Client.ClientFXSequence | m_pPropFXSequence |
-| CombatProp+0x4e0 | 0x38 | Combat.Prop.NavMarker | Interface.NavMarkerType | m_pNavMarker |
-| CombatProp+0x4e0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
-| FactionMemberProp+0x3a8 | 0xA8 | Character.Models.SimpleModel | Model.SimpleModel | m_pSimpleModel |
+| FireStreamEffectPreviewer+0x128 | 0x120 | Fire.FireStreamFX.ImpactFlameDelay | int | m_nImpactFlameDelay |
+| FireStreamEffectPreviewer+0x128 | 0x124 | Fire.FireStreamFX.Distance | float | m_fDistance |
+| FireStreamEffectPreviewer+0x128 | 0x12B | Fire.FireStreamFX.ImpactFXUseSurfaceNormal | bool | m_bImpactFXUseSurfaceNormal |
 | GameModeChangeTrigger+0x148 | 0x38 | GameModes.NavMarker | Interface.NavMarkerType | m_pNavMarker |
 | GameModeChangeTrigger+0x148 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
-| MapMarker+0x120 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
 | NPC+0x2c70 | 0x7C | AI.TargetSelects.UseSuperJumpAgainstPlayer | bool | m_bUseSuperJumpAgainstPlayer |
 | NPC+0x2ce8 | 0x440 | AI.CharacterTypes.TargetSelectSet | AI.TargetSelectSets | m_pTargetSelectSet |
 | NPC+0x2ce8 | 0x7A8 | AI.CharacterTypes.DispatchConfig | AI.DispatchConfig | m_pDispatchConfig |
@@ -2855,7 +2871,6 @@ Every place that the classes' functions, and all they call, store one setting in
 | NPC+0x2d08 | 0x8 | AI.CharacterTypes.MoraleProfile | AI.Morale.Profile | m_pMoraleProfile |
 | NPC+0x2d20 | 0xA8 | AI.Talk.BeckonAudioPrompt | AudioHook.Key | m_pBeckonAudioPrompt |
 | NPC+0x2d30 | 0xED | AI.LeadPlayer.AllowRepathing | bool | m_bAllowRepathing |
-| Prop+0x138 | 0xA8 | Character.Models.SimpleModel | Model.SimpleModel | m_pSimpleModel |
 | Quest+0x190 | 0x0 | Quest.ObjectivePickerEntry.Objective | Quest.Objective | m_pObjective |
 | Quest+0x190 | 0x1C | Quest.Objective.InitialProgress | int | m_nInitialProgress |
 | Quest+0x190 | 0x1E | Quest.Objective.CompleteProgress | int | m_nCompleteProgress |
@@ -2864,7 +2879,6 @@ Every place that the classes' functions, and all they call, store one setting in
 | Quest+0x440 | 0x28 | Quest.Quest.XPReward | Combat.XPEventQuest | m_pXPReward |
 | ResurrectionTower+0x178 | 0x60 | Region.ResurrectionTowerSetup.TowerMaterialControllerSetup | Combat.MaterialOverrideSetup | m_pTowerMaterialControllerSetup |
 | SpiderObject+0x798 | 0x1E8 | Character.RenderID.Value | int |  |
-| WeatherCameraFXController+0x120 | 0xD0 | Weather.CameraFXData.FXSequence | Client.ClientFXSequence | m_pFXSequence |
 | WorldFocusPuzzle+0x140 | 0x394 | WorldPuzzle.Focus.SolutionHoldTime | float | m_fSolutionHoldTime |
 | WorldMapNavMarker+0x120 | 0x38 | Region.PointOfInterest.NavMarker, Region.ZoneInfoNode.NavMarker, WorldUI.Store.NavMarker | Interface.NavMarkerType | m_pNavMarker |
 | WorldMapNavMarker+0x120 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
@@ -2876,9 +2890,9 @@ CONTROL: members another rule names that a setting fills too (2, 2 of them by th
 - AISpawnVolume.m_nLayout: AI.SpawnVolume.Layout
 - CombatProp.m_pDefaultState: Combat.Prop.DefaultState
 
-## Pointers to records of the database (401: 380 to 169 types, 21 to a type not known)
+## Pointers to records of the database (398: 377 to 168 types, 21 to a type not known)
 
-Each is handed to getters of a record type on every build, or a setting that declares the type of record it leads to is stored there, or the game's own search for a setting is handed it (roadmap 3.15, sdkgen/recordtypes.py): it is declared as a pointer to that type's struct (`include/sow/db/`), or to a `db::Record`. CONTROL: at 80 a getter and a setting both show a type.
+Each is handed to getters of a record type on every build, or a setting that declares the type of record it leads to is stored there, or the game's own search for a setting is handed it (roadmap 3.15, sdkgen/recordtypes.py): it is declared as a pointer to that type's struct (`include/sow/db/`), or to a `db::Record`. CONTROL: at 84 a getter and a setting both show a type.
 
 | Class, or the pointer to the object | Offset | Type | Shown by |
 | --- | --- | --- | --- |
@@ -2961,6 +2975,7 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CCharacter | 0x2B30 | Character.Models/Models | a getter of its settings is handed it |
 | CCharacter | 0x2B38 | Character.StateTagVolume/StateTagVolume | the setting Character.Models.StateTagVolume is stored in it |
 | CCharacter | 0x2B98 | Faction.GruntTrait/GruntTrait | a getter of its settings is handed it |
+| CCharacter+0x22b0 | 0x68 | Model/Model | the setting WorldUI.Garrison.BaseModel is stored in it |
 | CCharacter+0x2340 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
 | CCharacter+0x2340 | 0xA8 | Model.SimpleModel/SimpleModel | the setting Character.Models.SimpleModel is stored in it |
 | CCharacter+0x2380 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
@@ -3076,26 +3091,35 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CPlayerObj+0x2fe8 | 0x40 | Camera.Behavior/Behavior | the setting Camera.BehaviorPicker.SpectatorBehavior is stored in it |
 | CPlayerObj+0x2fe8 | 0x48 | Camera.CharacterDissolve/CharacterDissolve | the setting Camera.BaseSettings.DefaultCharacterDissolve is stored in it |
 | CPlayerObj+0x2fe8 | 0x50 | Profile.GlobalOptions/GlobalOptions | a getter of its settings is handed it |
+| CPlayerObj+0x3908 | 0xD0 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | CPlayerObj+0x3a50 | 0x548 | Client.PlayerMovement/PlayerMovement | a getter of its settings is handed it |
-| CPlayerObj+0x3ec8 | 0xD0 | Client.ClientFXSequence/ClientFXSequence | the setting Character.Models.HiddenFxSequence is stored in it |
 | CWorldUICharacter | 0x818 | Model/Model | a getter of its settings is handed it |
 | CWorldUICharacter | 0xB18 | WorldUI.Character/Character | a getter of its settings is handed it |
 | CWorldUICharacter | 0xB20 | WorldUI.MountingSetup/WorldUIMountingSetup | a getter of its settings is handed it |
 | CWorldUICharacter+0x740 | 0x468 | Character.RenderIDSetup/RenderIDSetup | a getter of its settings is handed it |
-| CWorldUICharacter+0x740 | 0x518 | Faction.HierarchyPreviewTypeStateList/HierarchyPreviewTypeStateList | the setting WorldUI.Character.States is stored in it |
 | CWorldUICharacter+0x740 | 0x528 | AudioHook.Key/Key | the setting Faction.HierarchyPreviewTypeStateData.SoundEvent is stored in it |
 | CWorldUICharacter+0x740 | 0x540 | Combat.MaterialState/MaterialState | a getter of its settings is handed it |
 | CWorldUICharacter+0x740 | 0x548 | WorldUI.InteractableFXSetup/InteractableFXSetup | the setting Faction.HierarchyPreviewTypeStateData.FXSetup is stored in it |
+| CWorldUICharacter+0x760 | 0x238 | Client.ClientFXSequence/ClientFXSequence | the setting Faction.HierarchyPreviewTypeModelSwapData.RevealFX is stored in it |
 | CWorldUICollectible | 0x288 | Model/Model | a getter of its settings is handed it |
 | CWorldUICollectible | 0x480 | WorldUI.Collectible/Collectible | a getter of its settings is handed it |
+| CWorldUICollectible+0x200 | 0x468 | Character.RenderIDSetup/RenderIDSetup | a getter of its settings is handed it |
+| CWorldUICollectible+0x200 | 0x528 | AudioHook.Key/Key | the setting Faction.HierarchyPreviewTypeStateData.SoundEvent is stored in it |
 | CWorldUICollectible+0x200 | 0x540 | Combat.MaterialState/MaterialState | a getter of its settings is handed it |
+| CWorldUICollectible+0x200 | 0x548 | WorldUI.InteractableFXSetup/InteractableFXSetup | the setting Faction.HierarchyPreviewTypeStateData.FXSetup is stored in it |
 | CWorldUICollectible+0x210 | 0xD0 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
+| CWorldUICollectible+0x218 | 0x170 | Client.ClientFXSequence/ClientFXSequence | the setting Faction.HierarchyPreviewTypeModelSwapData.RevealFX is stored in it |
 | CWorldUIGarrison | 0x230 | WorldUI.Garrison/WorldUIGarrison | a getter of its settings is handed it |
-| CWorldUIGarrison+0x1d0 | 0x68 | Model/Model | the setting WorldUI.Garrison.BaseModel is stored in it |
+| CWorldUIGarrison+0x1d8 | 0x468 | Character.RenderIDSetup/RenderIDSetup | a getter of its settings is handed it |
+| CWorldUIGarrison+0x1d8 | 0x528 | AudioHook.Key/Key | the setting Faction.HierarchyPreviewTypeStateData.SoundEvent is stored in it |
 | CWorldUIGarrison+0x1d8 | 0x540 | Combat.MaterialState/MaterialState | a getter of its settings is handed it |
+| CWorldUIGarrison+0x1d8 | 0x548 | WorldUI.InteractableFXSetup/InteractableFXSetup | the setting Faction.HierarchyPreviewTypeStateData.FXSetup is stored in it |
 | CWorldUIProductDisplay | 0x248 | WorldUI.ProductDisplay/WorldUIProductDisplay | a getter of its settings is handed it |
 | CWorldUIStash | 0x210 | WorldUI.Stash/WorldUIStash | a getter of its settings is handed it |
+| CWorldUIStash+0x1d8 | 0x468 | Character.RenderIDSetup/RenderIDSetup | a getter of its settings is handed it |
+| CWorldUIStash+0x1d8 | 0x528 | AudioHook.Key/Key | the setting Faction.HierarchyPreviewTypeStateData.SoundEvent is stored in it |
 | CWorldUIStash+0x1d8 | 0x540 | Combat.MaterialState/MaterialState | a getter of its settings is handed it |
+| CWorldUIStash+0x1d8 | 0x548 | WorldUI.InteractableFXSetup/InteractableFXSetup | the setting Faction.HierarchyPreviewTypeStateData.FXSetup is stored in it |
 | Camera | 0x160 | Interface.HUD.State/HUDState | a getter of its settings is handed it |
 | Camera | 0x168 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | Camera | 0x240 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
@@ -3109,22 +3133,16 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CombatProjectile | 0x318 | Inventory.RangedWeaponData/RangedWeaponData | a getter of its settings is handed it |
 | CombatProjectile+0x1b0 | 0x58 | Combat.Tree/Tree | a getter of its settings is handed it |
 | CombatProjectile+0x1b0 | 0xE0 | Combat.Attack/Attack | a getter of its settings is handed it |
-| CombatProjectile+0x2f0 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
-| CombatProjectile+0x2f0 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | CombatProp | 0x1B8 | Model/Model | a getter of its settings is handed it |
 | CombatProp | 0x378 | Model.MaterialSet/MaterialSet | the setting Combat.CompanionModel.MaterialSet is stored in it |
 | CombatProp | 0x380 | Model.MaterialSet/MaterialSet | the setting Combat.CompanionModel.MaterialSet is stored in it |
 | CombatProp | 0x4F8 | Combat.AppliedState/AppliedState | a getter of its settings is handed it |
 | CombatProp | 0x508 | Combat.Prop/Prop | a getter of its settings is handed it |
 | CombatProp | 0x510 | Model/Model | a getter of its settings is handed it |
-| CombatProp+0x3f0 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
-| CombatProp+0x3f0 | 0xA8 | Model.SimpleModel/SimpleModel | the setting Character.Models.SimpleModel is stored in it |
 | CombatProp+0x4b0 | 0x4C0 | Combat.Trap/Trap | a getter of its settings is handed it |
 | CombatProp+0x4b0 | 0x4C8 | Combat.TrapLimitGroup/TrapLimitGroup | the setting Combat.Trap.LimitGroup is stored in it |
 | CombatProp+0x4b0 | 0x5E0 | Client.ClientFXSequence/ClientFXSequence | the setting Combat.Trap.TrapFXSequence is stored in it |
 | CombatProp+0x4b0 | 0x6F8 | Client.ClientFXSequence/ClientFXSequence | the setting Combat.Trap.PropFXSequence is stored in it |
-| CombatProp+0x4e0 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
-| CombatProp+0x4e0 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | CombatTrapPlacement | 0x120 | Combat.Trap/Trap | a getter of its settings is handed it |
 | DEBUG_SimpleSpawner | 0x1C0 | AI.SpawnAmbientAIType/SpawnAmbientAIType | a getter of its settings is handed it |
 | DynamicObjectGroup | 0x130 | DOG.Setup/Setup | a getter of its settings is handed it |
@@ -3135,8 +3153,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | DynamicOffMeshLink | 0x170 | PathSystem.DynamicOffMeshLinkType/DynamicOffMeshLinkType | a getter of its settings is handed it |
 | DynamicOffMeshLink | 0x178 | PathSystem.DynamicOffMeshLinkType/DynamicOffMeshLinkType | a getter of its settings is handed it |
 | FactionMemberProp | 0x190 | Model/Model | a getter of its settings is handed it |
-| FactionMemberProp+0x3a8 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
-| FactionMemberProp+0x3a8 | 0xA8 | Model.SimpleModel/SimpleModel | the setting Character.Models.SimpleModel is stored in it |
 | FireProp | 0x130 | Fire.FireProp/FireProp | a getter of its settings is handed it |
 | FireStreamEffectPreviewer+0x128 | 0x110 | Fire.FireStreamFX/FireStreamFX | a getter of its settings is handed it |
 | FireVolume | 0x130 | PathSystem.ObstacleCosts/ObstacleCosts | a getter of its settings is handed it |
@@ -3167,8 +3183,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | InventoryModelProjectile | 0x380 | Model/Model | a getter of its settings is handed it |
 | MapCanvas | 0x330 | Interface.MapCanvasSettings/MapCanvasSettings | a getter of its settings is handed it |
 | MapMarker | 0x150 | not known | the game's search for a setting is handed it |
-| MapMarker+0x120 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
-| MapMarker+0x120 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | Movie | 0x120 | Interface.Movies/Movies | a getter of its settings is handed it |
 | NPC | 0x2E68 | AI.Template/Template | a getter of its settings is handed it |
 | NPC+0x2cd8 | 0x498 | Combat.TranslationScaling/TranslationScaling | a getter of its settings is handed it |
@@ -3196,8 +3210,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | PhysicsTestRay | 0x1A0 | not known | the game's search for a setting is handed it |
 | Prop | 0x128 | Props/Props | a getter of its settings is handed it |
 | Prop | 0x1D8 | Model/Model | a getter of its settings is handed it |
-| Prop+0x138 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
-| Prop+0x138 | 0xA8 | Model.SimpleModel/SimpleModel | the setting Character.Models.SimpleModel is stored in it |
 | Quest | 0x188 | not known | the game's search for a setting is handed it |
 | Quest | 0x258 | Quest.Quest/Quest | a getter of its settings is handed it |
 | Quest | 0x260 | Quest.Quest/Quest | a getter of its settings is handed it |
@@ -3239,7 +3251,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | WeatherAtmosphereController | 0x148 | Weather.AtmosphereControllerPredicate/AtmosphereControllerPredicate | a getter of its settings is handed it |
 | WeatherCameraFXController | 0x130 | not known | the game's search for a setting is handed it |
 | WeatherCameraFXController | 0x138 | WeatherCamXOptions/WeatherCamXOptions | a getter of its settings is handed it |
-| WeatherCameraFXController+0x120 | 0xD0 | Client.ClientFXSequence/ClientFXSequence | the setting Weather.CameraFXData.FXSequence is stored in it |
 | WorldFocusPuzzle | 0x158 | WorldPuzzle.Rumble/Rumble | the setting WorldPuzzle.Focus.Rumble is stored in it |
 | WorldFocusPuzzle | 0x168 | WorldPuzzle.Focus/Focus | a getter of its settings is handed it |
 | WorldMap | 0x140 | Region.Region/Region | a getter of its settings is handed it |
@@ -3284,9 +3295,10 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | WorldUIRegionPoint | 0x268 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | WorldUIStore | 0x258 | WorldUI.Store/Store | a getter of its settings is handed it |
 
-Not typed (7):
+Not typed (8):
 
 - AnimatedCameraAnchor+0x1f0+0x8: a setting leads to a record, but not all that is stored there is known
+- CWorldUICharacter+0x740+0x518: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2EC0: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2EC8: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2EE8: a setting leads to a record, but not all that is stored there is known
@@ -3314,9 +3326,217 @@ Each pointer leads to an object of `include/sow/saved.hpp`: a function that work
 - CCharacter +0x2708: a captain's key
 - InventoryItemUI +0x8C0: a captain's key
 
-## References to objects that may go (639, of 110 types)
+## The engine's objects the classes hold (27 members)
 
-Each is one object in place, by its tables, and leads to what every reference of its type is shown to lead to (roadmap 3.18, sdkgen/references.py). 475 say what that is.
+Each member leads to an object of `include/sow/engine/`: every new object the class's own code stores there is one the engine makes, on every build (roadmap 3.20, sdkgen/engineptrs.py).
+
+- CAnimatedExtra.m_pUnk03E8 +0x3E8: engine::CMaterialOverrideHandle*
+- CCharacter.m_pUnk29A8 +0x29A8: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk0198 +0x198: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk01A0 +0x1A0: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk01A8 +0x1A8: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk01B0 +0x1B0: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk01B8 +0x1B8: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk01C0 +0x1C0: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk01C8 +0x1C8: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk01D0 +0x1D0: engine::CMaterialOverrideHandle*
+- CharacterSeverModel.m_pUnk01D8 +0x1D8: engine::CMaterialOverrideHandle*
+- CinematicMaterialController.m_pUnk0140 +0x140: engine::CMaterialOverrideHandle*
+- FireProp.m_pUnk01C0 +0x1C0: engine::CMaterialOverrideHandle*
+- FrontEndWorldManager.m_pUnk0128 +0x128: engine::EngineMade_078_018*
+- OutdoorShadowComponent.m_pUnk0120 +0x120: engine::EngineMade_090_012*
+- ParticleSurface.m_pUnk0128 +0x128: engine::EngineMade_090_012*
+- QuestTrigger.m_pUnk01A0 +0x1A0: engine::EngineMade_078_018*
+- SeeingStone.m_pUnk01E0 +0x1E0: engine::CMaterialOverrideHandle*
+- SnowVolume.m_pUnk0170 +0x170: engine::CMaterialOverrideHandle*
+- StreamingStamp.m_pUnk0170 +0x170: engine::EngineMade_078_018*
+- WorldFocusPuzzle.m_pUnk01C0 +0x1C0: engine::CMaterialOverrideHandle*
+- WorldMap.m_pUnk0170 +0x170: engine::EngineMade_090_002*
+- WorldUIFort.m_pUnk0250 +0x250: engine::CMaterialOverrideHandle*
+- WorldUIMapPointOfInterest.m_pUnk0190 +0x190: engine::CMaterialOverrideHandle*
+- WorldUIMenuManager.m_pUnk02E8 +0x2E8: engine::EngineMade_078_018*
+- WorldUIZoneMap.m_pUnk0140 +0x140: engine::EngineMade_018_067*
+- WorldUIZoneMap.m_pUnk0148 +0x148: engine::CMaterialOverrideHandle*
+
+## Functions the exe's own texts name (66 confirmed, 95 leads)
+
+Each says its own name in a text it loads (roadmap 3.20, sdkgen/said.py). A confirmed one is shown to be a method of that class by something else too, and has an ID; a LEAD may be the function's caller, with the function written out in place, or the name a thread's or a timer's. The parameters are those after the object.
+
+| Function | steam-1.21 | gog-1.21 | Status | Result and parameters |
+| --- | --- | --- | --- | --- |
+| AK::BankManager | 0x1312008 | 0x133d39c | LEAD | not proven () |
+| AK::EventManager | 0x1310c10 | 0x133bfa4 | LEAD | not proven () |
+| AK::IOThread | 0x132e474 | 0x1359808 | LEAD | not proven (void*) |
+| AvmSprite::SpriteGotoAndPlay | 0x12a6a70 | 0x12d2054 | LEAD | not proven (...) |
+| AvmSprite::SpriteGotoAndStop | 0x12a6b5c | 0x12d2140 | LEAD | not proven (...) |
+| BitmapData::LoadBitmap | 0x12dba84 | 0x1306e18 | LEAD | not proven (void*) |
+| CCinematicMgr::SendInstruction | 0x179aab8 | 0x17c5740 | LEAD | not proven (uint64, uint64) |
+| CGameAudioManagerThread::AddKey | 0x18e560 | 0x1fabf4 | LEAD | not proven (void*, uint64, uint64) |
+| CGameAudioManagerThread::AddRequest | 0x760eb0 | 0x75ca48 | LEAD | not proven (void*) |
+| CInterfaceMgr::Init | 0x17804c4 | 0x17ab734 | LEAD | bool () |
+| CLifetimeSet::SetElement | 0x1caa490 | 0x1cc5170 | LEAD | void* (void*) |
+| CRenderComputeBufferHandle::Release | 0x25458c | 0x1104cc | LEAD | not proven () |
+| CRenderComputeTextureHandle::Release | 0x6b4a88 | 0x6b2cec | LEAD | not proven () |
+| CRenderDynamicComputeBufferHandle::Release | 0x661108 | 0x655f4c | LEAD | not proven () |
+| CRenderGPUInfo::AddRef | 0x1cb4534 | 0x1ccf000 | LEAD | not proven () |
+| CRenderResourceComputeBufferHandle::AddRef | 0x66b4fc | 0x65d060 | LEAD | not proven () |
+| CRenderResourceComputeBufferHandle::Release | 0x3e23d8 | 0x1b8cf8 | LEAD | not proven () |
+| CUIBannerWidget::CB_PopulateBannerWidget | 0x18f0684 | 0x19164b8 | LEAD | not proven (void*, ...) |
+| CUIElementSequence::StartCurrentStep | 0x32b000 | 0x66ffcc | LEAD | not proven () |
+| CUIHUDCharacterPresentation::IInitMember | 0xe7da4 | 0x665d74 | LEAD | not proven (void*, uint64, uint64, bool, uint8, uint8, uint8) |
+| CUIHUDCharacterPresentation::IInitTwoMembers | 0x1917748 | 0x193c9e8 | LEAD | not proven (void*, void*, uint64, uint64, ...) |
+| CUIHUDCharacterPresentation::ShowEnemyFeared | 0x1918298 | 0x193d538 | LEAD | not proven (void*, void*, ...) |
+| CUIHUDCharacterPresentation::ShowEnemyTrait | 0x19185cc | 0x193d86c | LEAD | not proven (void*, void*) |
+| CUIHUDCharacterPresentation::ShowFortDefenseWave | 0x19186dc | 0x193d97c | LEAD | not proven (void*, uint64) |
+| CUIHUDCharacterPresentation::ShowFortIntroBanner | 0x19189c4 | 0x193dc64 | LEAD | not proven (...) |
+| CUIHUDQuestSelected::Populate | 0x4a7960 | 0x641c70 | LEAD | not proven () |
+| CUIHUDQuestSelected::Refresh | 0x4aea60 | 0x66bd84 | LEAD | not proven (uint8, void*) |
+| CUIHUDTimer::BeginTimerUpdates | 0x190ebf8 | 0x1933e98 | LEAD | not proven () |
+| CUIMgr::Render | 0x1ab28c | 0x28c4bc | LEAD | not proven (uint64, uint64, uint64, uint64, uint64, ...) |
+| CUIPauseMenuBaseLayer::AgoraTimeout | 0x195fcbc | 0x1984c5c | LEAD | not proven (void*) |
+| CUIPauseMenuBaseLayer::OnActivate | 0x1961068 | 0x1985f64 | MEASURED | not proven (bool, ...) |
+| Directory::md5Hash | 0xa070b0 | 0x9d8c50 | MEASURED | not proven (void*, void*, ...) |
+| DisplayObjContainer::ReplaceDisplayObject | 0x6e5634 | 0x479cb0 | LEAD | not proven (void*, void*, void*) |
+| DrawText::ProcessImageTags | 0x121c2f0 | 0x1248870 | LEAD | not proven (void*, void*) |
+| FAMgr::OnRemoveSlotAI | 0x4a360c | 0x54c44c | LEAD | not proven (void*) |
+| FactionMgr::EquipFortUpgrade | 0x746138 | 0x73f588 | MEASURED | not proven (void*, void*) |
+| FactionMgr::RemoveFortUpgrade | 0x1b5e39c | 0x1b7c898 | MEASURED | not proven (void*, void*) |
+| FactionMgr::RemoveNonPlayerPurchasedFortUpgrade | 0x1b5e540 | 0x1b7ca44 | MEASURED | not proven (void*, void*) |
+| FactionMgr::UnequipFortUpgrade | 0x1b5f440 | 0x1b7d968 | MEASURED | not proven (void*, void*) |
+| Field::createFromStaticType | 0x145c2d8 | 0x1487624 | LEAD | not proven (uint64, void*) |
+| FileStorageSyncWorker::cleanupOlderFileVersions | 0x9d2420 | 0x9a8bf0 | LEAD | not proven (void*, void*) |
+| FileStorageSyncWorker::getLatestFileVersion | 0x9d2f00 | 0x9a96d0 | LEAD | not proven (void*, void*, uint64, uint64, void*) |
+| FileStorageSyncWorker::initialize | 0x9d3b20 | 0x9aa2f0 | LEAD | not proven (void*, void*, uint64, uint8, void*) |
+| Foo::wasDeleted | 0x13fb0d0 | 0x142641c | LEAD | not proven () |
+| ForwardingPointerImpl::setValue | 0x6455320 | 0x147eddc | MEASURED | not proven (void*) |
+| HAL::BeginFrame | 0x546ad0 | 0x3ac8e4 | LEAD | not proven (...) |
+| HAL::ClearSolidRectangle | 0x1caeb78 | 0x1cc9858 | LEAD | not proven (void*, void*, bool) |
+| HAL::DrawProcessedComplexMeshes | 0x63fadc | 0x62f6fc | LEAD | not proven (void*, void*, ...) |
+| HAL::DrawProcessedPrimitive | 0x21aa38 | 0x2540b8 | LEAD | not proven (void*, void*, uint64) |
+| HAL::DrawableCompare | 0x1caedf8 | 0x1cc9ad8 | LEAD | not proven (void*, uint64, ...) |
+| HAL::DrawableCopyPixels | 0x1caeec8 | 0x1cc9ba8 | LEAD | not proven (uint64, uint64, uint64, uint8, uint8) |
+| HAL::DrawableCopyback | 0x1caefb4 | 0x1cc9c94 | LEAD | not proven (void*, uint64, uint64, uint32, ...) |
+| HAL::DrawableCxform | 0x1caf0f4 | 0x1cc9dd4 | LEAD | not proven (void*, uint64, uint64) |
+| HAL::DrawableMerge | 0x1caf364 | 0x1cca044 | LEAD | not proven (void*, uint64, uint64) |
+| HAL::DrawablePaletteMap | 0x1caf43c | 0x1cca11c | LEAD | not proven (uint64, uint32, void*, ...) |
+| HAL::PopMask | 0x20d440 | 0x2468f0 | LEAD | not proven (...) |
+| HAL::PushBlendMode | 0x5fda54 | 0x5ddcac | LEAD | not proven (void*, ...) |
+| HAL::PushFilters | 0x2146d4 | 0x24db50 | LEAD | not proven (void*, ...) |
+| HAL::PushMask_BeginSubmit | 0x20de7c | 0x24732c | LEAD | not proven (void*, ...) |
+| HAL::PushRenderTarget | 0x20efec | 0x24849c | LEAD | not proven (void*, uint64, void*, void*) |
+| HAL::applyDepthStencilMode | 0x219274 | 0x2528f4 | LEAD | not proven (int32, uint64, ...) |
+| HAL::beginDisplay | 0x21063c | 0x249aec | LEAD | not proven (void*, ...) |
+| HAL::drawMaskClearRectangles | 0x20e2fc | 0x2477ac | LEAD | not proven (uint64, uint32, ...) |
+| IConvexShape::getMaxIndex | 0x5705070 | 0xa66a00 | MEASURED | not proven () |
+| ImageCreator::LoadProtocolImage | 0x128f834 | 0x12baf8c | LEAD | not proven (void*, void*, ...) |
+| LibwebsocketsTransport::onWriteable | 0x9f5e30 | 0x9c8840 | LEAD | not proven (...) |
+| LibwebsocketsTransport::send | 0x53b5a80 | 0x9c8c40 | MEASURED | not proven (uint64, uint64, ...) |
+| Load::toOwnedResource | 0x13e88f0 | 0x1413c3c | LEAD | not proven (void*, void*) |
+| Load::toVarInplace | 0x4bc9a0 | 0x1c9380 | LEAD | not proven (void*, uint64, uint64, uint64) |
+| PlayerCombat::InternalExitCombat | 0x5b6484 | 0x4b031c | LEAD | not proven (bool) |
+| Realtime::connectToServer | 0x9b0860 | 0x9872b0 | LEAD | not proven (void*, void*, int32) |
+| RealtimeWebsocketConnection::send | 0x53aa520 | 0x9c6990 | MEASURED | not proven (uint64, uint64, ...) |
+| SimplexBoundingSphere::Expand | 0xbf0580 | 0xbbfe00 | LEAD | not proven (uint64) |
+| Sprite::AddDisplayObject | 0x2a5df0 | 0x486cec | LEAD | not proven (void*, uint64, uint64, uint64, uint32, uint32, void*, uint64) |
+| TthkMath2d::convexHullIndices | 0x3d15f8 | 0x400c88 | LEAD | not proven (void*) |
+| TthkSerialize::Save | 0x13e79f0 | 0x1412d3c | LEAD | not proven (void*, void*, void*) |
+| XMLNode::appendChild | 0x12bc4f8 | 0x12e7a8c | LEAD | not proven (...) |
+| XMLNodeCtorFunction::GlobalCtor | 0x12bdbb4 | 0x12e9148 | LEAD | not proven (...) |
+| XMLNodeObject::SetMember | 0x12be938 | 0x12e9ecc | LEAD | not proven (void*, void*, void*, uint64) |
+| avArray::print | 0xa1cc00 | 0x9ee700 | MEASURED | not proven () |
+| avBinaryType::packIntoRecord | 0x54feec0 | 0x9f2920 | MEASURED | not proven (void*, void*) |
+| avBinaryType::print | 0x54ff940 | 0x9f29c0 | MEASURED | not proven () |
+| avBinaryType::unpackFromBuffer | 0x5500960 | 0x9f2a70 | MEASURED | not proven (void*, ...) |
+| avBitstructType::print | 0x554aa60 | 0x9fb430 | MEASURED | not proven () |
+| avBool::packIntoRecord | 0x5505e80 | 0x9f2d20 | MEASURED | not proven (void*, void*) |
+| avBool::print | 0x55069a0 | 0x9f2dc0 | MEASURED | not proven () |
+| avBool::unpackFromBuffer | 0x55074f0 | 0x9f2e20 | MEASURED | not proven (void*) |
+| avByteBuffer::readInt32 | 0xa25580 | 0x9f65b0 | LEAD | not proven (void*, bool) |
+| avByteBuffer::readTypeFromBuffer | 0xa25780 | 0x9f67b0 | LEAD | bool (uint32) |
+| avByteBuffer::readUChar8 | 0xa25810 | 0x9f6840 | LEAD | bool (void*) |
+| avDatetimeType::packIntoRecord | 0x55285e0 | 0x9f3e80 | MEASURED | not proven (void*, void*) |
+| avDatetimeType::print | 0x5529440 | 0x9f3f20 | MEASURED | not proven () |
+| avFloat32::packIntoRecord | 0x5520130 | 0x9f3ac0 | MEASURED | not proven (void*, void*) |
+| avFloat32::print | 0x5522780 | 0x9f3c00 | MEASURED | not proven () |
+| avFloat64::packIntoRecord | 0x5520d70 | 0x9f3b60 | MEASURED | not proven (void*, void*) |
+| avFloat64::print | 0x55234b0 | 0x9f3c40 | MEASURED | not proven () |
+| avHashMap::print | 0x552ecc0 | 0x9f5430 | MEASURED | not proven () |
+| avHashMap::unpackFromBuffer | 0xa24660 | 0x9f5700 | MEASURED | not proven (void*) |
+| avInt32::packIntoRecord | 0x55125a0 | 0x9f3480 | MEASURED | not proven (void*, void*) |
+| avInt32::print | 0x5513220 | 0x9f3520 | MEASURED | not proven () |
+| avInt64::packIntoRecord | 0x550cba0 | 0x9f3040 | MEASURED | not proven (void*, void*) |
+| avInt64::print | 0x550dbd0 | 0x9f30e0 | MEASURED | not proven () |
+| avMutex::lock | 0x554f800 | 0x9fca10 | MEASURED | not proven () |
+| avMutex::unlock | 0x5550330 | 0x9fca60 | MEASURED | not proven (...) |
+| avNoneType::packIntoRecord | 0x5533500 | 0x9f5a60 | MEASURED | not proven (void*, void*, ...) |
+| avNoneType::print | 0x55344a0 | 0x9f5ae0 | MEASURED | not proven () |
+| avTransportRequest::setupRequestBuffer | 0xa2aca0 | 0x9fbcd0 | MEASURED | bool () |
+| avTransportRequest::setupRequestUrl | 0xa2b100 | 0x9fc130 | MEASURED | not proven (...) |
+| avTransportRequest::unpackJsonResponseBuffer | 0xa2b440 | 0x9fc470 | LEAD | not proven (uint64, ...) |
+| avTransportRequest::unpackResponseBuffer | 0xa2b790 | 0x9fc7c0 | LEAD | not proven (void*, ...) |
+| avUByte::print | 0x5517720 | 0x9f3730 | MEASURED | not proven () |
+| avUInt64::print | 0x55419b0 | 0x9f7050 | MEASURED | not proven () |
+| avUnion::packIntoRecord | 0xa24c90 | 0x9f5d30 | MEASURED | not proven (void*, void*, ...) |
+| avUnion::print | 0x553ae80 | 0x9f6060 | MEASURED | not proven () |
+| avUtf8String::packIntoRecord | 0x54f82d0 | 0x9f23e0 | MEASURED | not proven (void*, void*) |
+| avUtf8String::print | 0x54f9140 | 0x9f2490 | MEASURED | not proven () |
+| avUtf8String::setFromWChar | 0xa21250 | 0x9f24e0 | MEASURED | not proven (uint64, ...) |
+| avUtf8String::unpackFromBuffer | 0x54f9e20 | 0x9f2640 | MEASURED | not proven (void*) |
+| avWinHttpRequest::addHeadersFrom | 0xa27040 | 0x9f8070 | MEASURED | not proven (void*) |
+| avWinHttpRequest::dispatchWinHttpStatusChangeEvent | 0xa27610 | 0x9f8640 | LEAD | not proven (void*) |
+| avWinHttpRequest::init | 0xa27c00 | 0x9f8c30 | MEASURED | bool (...) |
+| avWinHttpRequest::onHeadersAvailable | 0xa28350 | 0x9f9380 | LEAD | not proven () |
+| avWinHttpRequest::onSendRequestComplete | 0xa28bb0 | 0x9f9be0 | LEAD | not proven () |
+| avWinHttpRequest::onWriteComplete | 0xa28f80 | 0x9f9fb0 | LEAD | not proven () |
+| avWinHttpRequest::shutdown | 0xa290a0 | 0x9fa0d0 | MEASURED | not proven () |
+| avWinHttpRequest::startReadData | 0xa29390 | 0x9fa3c0 | LEAD | not proven () |
+| avWinHttpRequest::startRequest | 0xa29690 | 0x9fa6c0 | MEASURED | not proven () |
+| avWinHttpTransport::createConnectionForClient | 0xa1e160 | 0x9efc10 | LEAD | not proven (uint64, ...) |
+| avWinHttpTransport::doRequest | 0x54ef9a0 | 0x9efdc0 | MEASURED | not proven (uint64, uint64, ...) |
+| avWinHttpTransport::init | 0xa1e940 | 0x9f03f0 | MEASURED | bool () |
+| avWinHttpTransport::shutdown | 0xa1ea70 | 0x9f0520 | MEASURED | not proven () |
+| buffer_hkHashMapDetail::Index | 0x13eb238 | 0x1416584 | LEAD | not proven (void*, ...) |
+| hclStorageSetupMesh::getBoneFromSkinTransform | 0x147dd44 | 0x14a9090 | MEASURED | not proven (int32, void*, ...) |
+| hclStorageSetupMesh::getBoneName | 0x147dde8 | 0x14a9134 | MEASURED | not proven (int32, ...) |
+| hclStorageSetupMesh::getEdgeChannelName | 0x649fbc0 | 0x14a928c | MEASURED | not proven (int32, ...) |
+| hclStorageSetupMesh::getEdgeChannelType | 0x147dfc4 | 0x14a9310 | MEASURED | not proven (int32, ...) |
+| hclStorageSetupMesh::getSetupMeshSection | 0x147e044 | 0x14a9390 | MEASURED | not proven (int32, ...) |
+| hclStorageSetupMesh::getTriangleChannelName | 0x147e190 | 0x14a94dc | MEASURED | not proven (int32, ...) |
+| hclStorageSetupMesh::getTriangleChannelType | 0x147e214 | 0x14a9560 | MEASURED | not proven (int32, ...) |
+| hclStorageSetupMesh::getVertexChannelName | 0x147e35c | 0x14a96a8 | MEASURED | not proven (int32, ...) |
+| hclStorageSetupMesh::getVertexChannelType | 0x147e3dc | 0x14a9728 | MEASURED | not proven (int32, ...) |
+| hclStorageSetupMeshSection::getBoneInfluence | 0x649b6f0 | 0x14a82ec | LEAD | not proven (int32, int32, void*, void*) |
+| hclStorageSetupMeshSection::getEdgeSelectionArray | 0x147d0a0 | 0x14a83ec | LEAD | not proven (void*, int32, void*, void*) |
+| hclStorageSetupMeshSection::getNumberOfBoneInfluences | 0x147d1ec | 0x14a8538 | LEAD | not proven (int32, ...) |
+| hclStorageSetupMeshSection::getTriangle | 0x649dea0 | 0x14a860c | LEAD | not proven (void*, int32, void*) |
+| hclStorageSetupMeshSection::getTriangleSelectionArray | 0x147d35c | 0x14a86a8 | LEAD | not proven (void*, int32, void*, void*) |
+| hclStorageSetupMeshSection::getVertexBiTangent | 0x147d4ac | 0x14a87f8 | LEAD | not proven (void*, int32, void*) |
+| hclStorageSetupMeshSection::getVertexFloatValue | 0x147d53c | 0x14a8888 | LEAD | not proven (void*, int32, int32, void*) |
+| hclStorageSetupMeshSection::getVertexNormal | 0x147d67c | 0x14a89c8 | LEAD | not proven (void*, int32, void*) |
+| hclStorageSetupMeshSection::getVertexPosition | 0x147d7ac | 0x14a8af8 | LEAD | not proven (void*, int32, void*) |
+| hclStorageSetupMeshSection::getVertexSelectionArray | 0x147d83c | 0x14a8b88 | LEAD | not proven (void*, int32, void*, void*) |
+| hclStorageSetupMeshSection::getVertexTangent | 0x649eec0 | 0x14a8ccc | LEAD | not proven (void*, int32, void*) |
+| hkString::strNcmp | 0x13f8e00 | 0x142414c | LEAD | not proven () |
+| hkaiSingleCharacterBehavior::getSavedCharacterState | 0x159c3f8 | 0x15c7744 | MEASURED | not proven () |
+| hkgpConvexHull::ensureContainment | 0xa69a70 | 0xa3aaa0 | LEAD | not proven (void*, void*) |
+| hkgpMesh::fixTJunctions | 0xa8cb10 | 0xa5db40 | LEAD | not proven (float, uint8, ...) |
+| hknpBroadPhase::setFromCopy | 0x156dac8 | 0x1598e14 | MEASURED | not proven () |
+| hknpCollisionDetector::collide | 0x661b740 | 0x15744bc | MEASURED | not proven () |
+| hknpVehicleLinearCastWheelCollide::setCollisionFilterInfo | 0x155e08c | 0x15893d8 | MEASURED | not proven () |
+| hkp6DofConstraintData::setBodyToNotify | 0x6567780 | 0x15637fc | MEASURED | not proven (uint8) |
+| hkp6DofConstraintData::setBreachImpulse | 0x1538524 | 0x1563870 | MEASURED | not proven (float) |
+
+Named by one build's texts only (5), LEADS all:
+
+- CInventory::IUpdatePersistentInventory: gog-1.21 0x1beb358
+- CheatMgr::InitCheats: gog-1.21 0x18376c4
+- FactionMgr::DEBUG_SetFortToUpgradeGroup: gog-1.21 0x1b79f18
+- FactionMgr::ResetFaction: gog-1.21 0x1b7cc88
+- FactionMgr::UpdateBundleVolumes: gog-1.21 0x1819d4
+
+## References to objects that may go (661, of 111 types)
+
+Each is one object in place, by its tables, and leads to what every reference of its type is shown to lead to (roadmap 3.18, sdkgen/references.py). 492 say what that is.
 
 - AINodeAnimatedAttack.m_refUnk02C8 +0x2C8: Reference<AINodeBattleUnk0268View>
 - AINodeAnimatedAttack.m_refUnk02F8 +0x2F8: Reference<AINodeBattleUnk0268View>
@@ -3327,6 +3547,9 @@ Each is one object in place, by its tables, and leads to what every reference of
 - AINodeBattle.m_refUnk0278 +0x278: Reference<AINodeBattleUnk0268View>
 - AINodeBattle.m_refUnk03D8 +0x3D8: Reference<void>
 - AINodeBattle.m_refUnk0480 +0x480: Reference<void>
+- AINodeBattleUnk0570View.m_refUnk0040 +0x40: Reference<NavMarkerUnk0180View>
+- AINodeBattleUnk0570View.m_refUnk0068 +0x68: Reference<BaseClass>
+- AINodeBattleUnk0570View.m_refUnk0090 +0x90: Reference<BaseClass>
 - AINodeConfinement.m_refUnk0180 +0x180: Reference<AINodeBattleUnk0268View>
 - AINodeDetour.m_refUnk02C0 +0x2C0: Reference<AINodeBattleUnk0268View>
 - AINodeDetour.m_refUnk02F0 +0x2F0: Reference<AINodeBattleUnk0268View>
@@ -3357,7 +3580,9 @@ Each is one object in place, by its tables, and leads to what every reference of
 - AISpawnerAmbientSimEvent.m_refUnk01C0 +0x1C0: Reference<Quest>
 - AIStimulusEmitterPersistent.m_refUnk0120 +0x120: Reference<CCharacterUnk21B0View>
 - AnimatedCameraAnchor.m_refUnk0308 +0x308: Reference<CCharacterUnk05C8View>
+- AnimatedCameraAnchorUnk01E8View.m_refUnk01F0 +0x1F0: Reference<BaseClass>
 - AnimatedCameraAnchorUnk0208View.m_refUnk0050 +0x50: Reference<GameBase>
+- AnimatedCameraAnchorUnk02E0View.m_refUnk00F8 +0xF8: Reference<BaseClass>
 - AnimatedCameraRig.m_refUnk0350 +0x350: Reference<BaseClass>
 - AtmosphereLinear.m_refUnk0140 +0x140: Reference<AtmosphereLinearUnk0160View>
 - AtmosphereLinear.m_refUnk0168 +0x168: Reference<AtmosphereLinearUnk0160View>
@@ -3414,7 +3639,6 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CCharacter.m_refUnk2958 +0x2958: Reference<CCharacterCombatView>
 - CCharacter.m_refUnk29B0 +0x29B0: Reference<BaseClass>
 - CCharacter.m_pObjectAttachedTo +0x2B08: BaseClass*, in a reference
-- CCharacter::Unk22B0View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 - CCharacter::Unk2808View.m_refUnk0018 +0x18: Reference<CCharacter>
 - CCharacter::Unk2808View.m_refUnk0040 +0x40: Reference<CWorldUICharacter>
 - CCharacter::Unk29D8View.m_refUnk0000 +0x0: Reference<BaseClass>
@@ -3425,8 +3649,12 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CCharacterCombatView.m_refUnk0240 +0x240: Reference<void>
 - CCharacterCombatView.m_refUnk0268 +0x268: Reference<void>
 - CCharacterCombatView.m_refUnk0448 +0x448: Reference<CCharacterCombatView>
+- CCharacterUnk22B0View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 - CCharacterUnk22E0View.m_refUnk0040 +0x40: Reference<CCharacterUnk05C8View>
 - CCharacterUnk22E0View.m_refUnk0088 +0x88: Reference<BaseClass>
+- CCharacterUnk2340View.m_refUnk0018 +0x18: Reference<BaseClass>
+- CCharacterUnk2340View.m_refUnk0040 +0x40: Reference<void>
+- CCharacterUnk2340View.m_refUnk0068 +0x68: Reference<saved::Inventory>
 - CCharacterVisualization.m_refUnk0350 +0x350: Reference<CCharacterUnk05C8View>
 - CCharacterVisualization.m_refUnk03C0 +0x3C0: Reference<CCharacterUnk22E0View>
 - CCharacterVisualization.m_refUnk03E8 +0x3E8: Reference<CCharacterCombatView>
@@ -3463,7 +3691,11 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CPlayerObj.m_refUnk3AD8 +0x3AD8: Reference<NavMarkerUnk0180View>
 - CPlayerObj.m_refUnk3B00 +0x3B00: Reference<BaseClass>
 - CPlayerObj.m_refUnk3B28 +0x3B28: Reference<BaseClass>
+- CPlayerObj::Unk2F88View.m_refUnk01B8 +0x1B8: Reference<CCharacter>
+- CPlayerObj::Unk2F88View.m_refUnk0298 +0x298: Reference<BaseClass>
+- CPlayerObj::Unk2F88View.m_refUnk02D8 +0x2D8: Reference<CCharacterCombatView>
 - CPlayerObj::Unk2F90View.m_refUnk0088 +0x88: Reference<BaseClass>
+- CPlayerObj::Unk2F98View.m_refUnk00A8 +0xA8: Reference<void>
 - CPlayerObj::Unk2FA0View.m_refUnk01C8 +0x1C8: Reference<CCharacterCombatView>
 - CPlayerObj::Unk2FA0View.m_refUnk01F0 +0x1F0: Reference<CCharacterCombatView>
 - CPlayerObj::Unk2FA0View.m_refUnk0250 +0x250: Reference<CCharacterUnk1970View>
@@ -3478,6 +3710,7 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CPlayerObj::Unk2FA0View.m_refUnk0E70 +0xE70: Reference<CCharacterCombatView>
 - CPlayerObj::Unk2FA0View.m_refUnk0E98 +0xE98: Reference<CCharacterCombatView>
 - CPlayerObj::Unk2FA0View.m_refUnk0EC0 +0xEC0: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FC0View.m_refUnk0290 +0x290: Reference<CCharacter>
 - CPlayerObj::Unk2FC8View.m_refUnk0440 +0x440: Reference<CCharacter>
 - CPlayerObj::Unk2FC8View.m_refUnk0468 +0x468: Reference<CCharacter>
 - CPlayerObj::Unk2FC8View.m_refUnk0490 +0x490: Reference<CWorldUICharacter>
@@ -3554,6 +3787,9 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CPlayerObj::Unk2FE8View.m_refUnk00A0 +0xA0: Reference<BaseClass>
 - CPlayerObj::Unk2FE8View.m_refUnk00C8 +0xC8: Reference<BaseClass>
 - CPlayerObj::Unk2FE8View.m_refUnk0110 +0x110: Reference<void>
+- CPlayerObjUnk3908View.m_refUnk0038 +0x38: Reference<BaseClass>
+- CPlayerObjUnk3908View.m_refUnk0060 +0x60: Reference<BaseClass>
+- CPlayerObjUnk3908View.m_refUnk00A8 +0xA8: Reference<void>
 - CWorldUICharacter.m_refUnk0388 +0x388: Reference<CCharacter>
 - CWorldUICharacter.m_refUnk0468 +0x468: Reference<BaseClass>
 - CWorldUICharacter.m_refUnk04A8 +0x4A8: Reference<CCharacterCombatView>
@@ -3571,9 +3807,6 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CWorldUICharacter::Unk0710View.m_refUnk0000 +0x0: Reference<GameBase>
 - CWorldUICharacter::Unk0710View.m_refUnk0030 +0x30: Reference<BaseClass>
 - CWorldUICharacter::Unk0710View.m_refUnk0058 +0x58: Reference<BaseClass>
-- CWorldUICharacter::Unk0730View.m_refUnk0018 +0x18: Reference<BaseClass>
-- CWorldUICharacter::Unk0730View.m_refUnk0040 +0x40: Reference<void>
-- CWorldUICharacter::Unk0730View.m_refUnk0068 +0x68: Reference<saved::Inventory>
 - CWorldUICharacter::Unk0738View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
 - CWorldUICharacter::Unk0740View.m_refUnk0000 +0x0: Reference<WorldUIInteractable>
 - CWorldUICharacter::Unk0740View.m_refUnk0028 +0x28: Reference<CWorldUICharacter>
@@ -3588,9 +3821,18 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CWorldUICharacter::Unk0748View.m_refUnk0118 +0x118: Reference<WorldUIInteractable>
 - CWorldUICharacter::Unk0750View.m_refUnk0098 +0x98: Reference<WorldUIInteractable>
 - CWorldUICharacter::Unk0758View.m_refUnk0008 +0x8: Reference<WorldUIInteractable>
+- CWorldUICharacter::Unk0760View.m_refUnk0008 +0x8: Reference<WorldUIInteractable>
+- CWorldUICharacter::Unk0760View.m_refUnk0128 +0x128: Reference<CWorldUICharacter>
+- CWorldUICharacter::Unk0760View.m_refUnk01A0 +0x1A0: Reference<BaseClass>
+- CWorldUICharacter::Unk0760View.m_refUnk01C8 +0x1C8: Reference<BaseClass>
+- CWorldUICharacter::Unk0760View.m_refUnk0210 +0x210: Reference<void>
+- CWorldUICharacter::Unk0760View.m_refUnk02A8 +0x2A8: Reference<BaseClass>
+- CWorldUICharacter::Unk0760View.m_refUnk02D0 +0x2D0: Reference<BaseClass>
+- CWorldUICharacter::Unk0760View.m_refUnk0318 +0x318: Reference<void>
 - CWorldUICharacter::Unk0770View.m_refUnk0000 +0x0: Reference<CCharacterCombatView>
 - CWorldUICharacter::Unk0770View.m_refUnk0058 +0x58: Reference<BaseClass>
 - CWorldUICharacter::Unk0770View.m_refUnk00B0 +0xB0: Reference<CWorldUICharacter>
+- CWorldUICharacter::Unk0778View.m_refUnk0038 +0x38: Reference<BaseClass>
 - CWorldUICharacter::Unk0AF0View.m_refUnk0000 +0x0: Reference<CWorldUICharacter>
 - CWorldUICollectible.m_refUnk0408 +0x408: Reference<CCharacterUnk05C8View>
 - CWorldUICollectible::Unk01D0View.m_refUnk0000 +0x0: Reference<CWorldUICollectible>
@@ -3607,7 +3849,12 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CWorldUICollectible::Unk0200View.m_refUnk00A0 +0xA0: Reference<void>
 - CWorldUICollectible::Unk0200View.m_refUnk00C8 +0xC8: Reference<void>
 - CWorldUICollectible::Unk0200View.m_refUnk04D8 +0x4D8: Reference<void>
-- CWorldUICollectible::Unk0208View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
+- CWorldUICollectible::Unk0218View.m_refUnk0008 +0x8: Reference<WorldUIInteractable>
+- CWorldUICollectible::Unk0218View.m_refUnk0078 +0x78: Reference<CWorldUICollectible>
+- CWorldUICollectible::Unk0218View.m_refUnk00D8 +0xD8: Reference<BaseClass>
+- CWorldUICollectible::Unk0218View.m_refUnk0100 +0x100: Reference<BaseClass>
+- CWorldUICollectible::Unk0218View.m_refUnk0148 +0x148: Reference<void>
+- CWorldUICollectibleUnk0208View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
 - CWorldUIGarrison.m_refUnk0208 +0x208: Reference<WorldUIStoreUnk0200View>
 - CWorldUIGarrison::Unk01D8View.m_refUnk0000 +0x0: Reference<WorldUIInteractable>
 - CWorldUIGarrison::Unk01D8View.m_refUnk0028 +0x28: Reference<CWorldUICharacter>
@@ -3616,8 +3863,6 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CWorldUIGarrison::Unk01D8View.m_refUnk00A0 +0xA0: Reference<void>
 - CWorldUIGarrison::Unk01D8View.m_refUnk00C8 +0xC8: Reference<void>
 - CWorldUIGarrison::Unk01D8View.m_refUnk04D8 +0x4D8: Reference<void>
-- CWorldUIGarrison::Unk01E0View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
-- CWorldUIGarrisonUnk01D0View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 - CWorldUIStash.m_refUnk01E8 +0x1E8: Reference<WorldUIStoreUnk0200View>
 - CWorldUIStash::Unk01D8View.m_refUnk0000 +0x0: Reference<WorldUIInteractable>
 - CWorldUIStash::Unk01D8View.m_refUnk0028 +0x28: Reference<CWorldUICharacter>
@@ -3626,7 +3871,6 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CWorldUIStash::Unk01D8View.m_refUnk00A0 +0xA0: Reference<void>
 - CWorldUIStash::Unk01D8View.m_refUnk00C8 +0xC8: Reference<void>
 - CWorldUIStash::Unk01D8View.m_refUnk04D8 +0x4D8: Reference<void>
-- CWorldUIStash::Unk01E0View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
 - Camera.m_refUnk01A8 +0x1A8: Reference<BaseClass>
 - Camera.m_refUnk01D0 +0x1D0: Reference<BaseClass>
 - Camera.m_refUnk0218 +0x218: Reference<void>
@@ -3636,12 +3880,10 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CharacterRangedHitBox.m_refUnk0120 +0x120: Reference<CCharacter>
 - CharacterSeverModel.m_refUnk0148 +0x148: Reference<CCharacter>
 - CharacterSeverModel.m_refUnk0170 +0x170: Reference<CCharacterUnk22E0View>
-- CharacterSeverModel::Unk0130View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 - CharacterSeverModel::Unk0140View.m_refUnk0000 +0x0: Reference<CCharacter>
 - CharacterSeverModel::Unk0140View.m_refUnk0028 +0x28: Reference<void>
 - CharacterSeverModel::Unk0140View.m_refUnk0050 +0x50: Reference<saved::FactionMember>
 - CombatCompanionModelInstance.m_refUnk0130 +0x130: Reference<CCharacterUnk22E0View>
-- CombatCompanionModelInstance::Unk0120View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 - CombatExplosion.m_refUnk0120 +0x120: Reference<CCharacterCombatView>
 - CombatExplosion.m_refUnk0148 +0x148: Reference<CombatExplosionUnk0168View>
 - CombatProjectile.m_refUnk0128 +0x128: Reference<CCharacterCombatView>
@@ -3958,9 +4200,9 @@ Each is one object in place, by its tables, and leads to what every reference of
 - WorldUIStore.m_refUnk0230 +0x230: Reference<void>
 - WorldUIStore::Unk01D0View.m_refUnk0000 +0x0: Reference<WorldUIMenuManagerUnk0338View>
 
-## Lists that grow (466)
+## Lists that grow (471)
 
-Each is handed to functions that, run on a made-up list, add an element to it or free it, or is freed by code where it lies, on every build (roadmap 3.18, sdkgen/growing.py). Of 194 what they hold is known.
+Each is handed to functions that, run on a made-up list, add an element to it or free it, or is freed by code where it lies, on every build (roadmap 3.18, sdkgen/growing.py). Of 192 what they hold is known.
 
 - AINodeAttackFixedTarget.m_aUnk02F0 +0x2F0: DynArray<Reference<BaseClass>>
 - AINodeAttract.m_aUnk02F8 +0x2F8: DynArray<Reference<BaseClass>>
@@ -3968,6 +4210,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - AINodeBattle.m_aUnk02A8 +0x2A8: DynArray<Reference<AINodeBattle>>
 - AINodeBattle.m_aUnk02C0 +0x2C0: DynArray<uint32>
 - AINodeBattle.m_aUnk02D8 +0x2D8: DynArray<Reference<AINodeBattle>>
+- AINodeBattleUnk0570View.m_aUnk03A0 +0x3A0: DynArray<CPlayerObjUnk3E38Entry>
 - AINodeRoute.m_aUnk0188 +0x188: DynArray<Reference<AINodeSmartObjectUnk0278View>>
 - AINodeRoute.m_aUnk01A0 +0x1A0: DynArray<Reference<AINodeUsableAbstractUnk0228View>>
 - AINodeRoute.m_aUnk01B8 +0x1B8: DynArray<Reference<AINodeUsableAbstractUnk0228View>>
@@ -3993,9 +4236,17 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - AnimatedCameraAnchor.m_aUnk02F0 +0x2F0: DynArray<uint64>
 - AnimatedCameraAnchor.m_aUnk0330 +0x330: DynArray<Reference<CCharacterUnk05C8View>>
 - AnimatedCameraAnchorUnk01E8View.m_aUnk0120 +0x120: DynArray<uint64>
+- AnimatedCameraAnchorUnk01E8View.m_aUnk0138 +0x138: DynArray<uint64>
+- AnimatedCameraAnchorUnk01E8View.m_aUnk0150 +0x150: DynArray<Bytes<0x20>>
+- AnimatedCameraAnchorUnk01E8View.m_aUnk01B8 +0x1B8: DynArray<uint16>
 - AnimatedCameraAnchorUnk01F0View.m_aUnk0050 +0x50: DynArray<Bytes<0x10>>
 - AnimatedCameraAnchorUnk0200View.m_aUnk0010 +0x10: DynArray<Unk0010Entry>
 - AnimatedCameraAnchorUnk02E0View.m_aUnk0008 +0x8: DynArray<Bytes<0xA0>>
+- AnimatedCameraAnchorUnk02E0View.m_aUnk0020 +0x20: DynArray<Bytes<0xA0>>
+- AnimatedCameraAnchorUnk02E0View.m_aUnk0078 +0x78: DynArray<Bytes<0x14>>
+- AnimatedCameraAnchorUnk02E0View.m_aUnk0098 +0x98: DynArray<Bytes<0x18>>
+- AnimatedCameraAnchorUnk02E0View.m_aUnk00B0 +0xB0: DynArray<Bytes<0x18>>
+- AnimatedCameraAnchorUnk02E0View.m_aUnk00D8 +0xD8: DynArray<Bytes<0x14>>
 - AnimatedCameraAnchorUnk0368View.m_aUnk0000 +0x0: DynArray<Bytes<0x30>>
 - AtmosphereVolume.m_aUnk0140 +0x140: DynArray<Reference<void>>
 - AvianObject.m_aUnk01A8 +0x1A8: DynArray<uint32>
@@ -4031,10 +4282,6 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CCharacter.m_aUnk2930 +0x2930: DynArray<Bytes<0x50>>
 - CCharacter.m_aUnk2C48 +0x2C48: DynArray<Bytes<0x50>>
 - CCharacter::Unk0578View.m_aUnk6708 +0x6708: DynArray<uint64>
-- CCharacter::Unk22B0View.m_aUnk0078 +0x78: DynArray<uint32>
-- CCharacter::Unk22B0View.m_aUnk00A0 +0xA0: DynArray<uint32>
-- CCharacter::Unk22B0View.m_aUnk01D0 +0x1D0: DynArray<uint64>
-- CCharacter::Unk22B0View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
 - CCharacter::Unk23D0View.m_aUnk03A0 +0x3A0: DynArray<Bytes<0x20>>
 - CCharacter::Unk27F8View.m_aUnk0000 +0x0: DynArray<uint64>
 - CCharacter::Unk27F8View.m_aUnk0018 +0x18: DynArray<uint64>
@@ -4054,7 +4301,12 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CCharacterCombatView.m_aUnk05D8 +0x5D8: DynArray<void*>
 - CCharacterCombatView.m_aUnk0618 +0x618: DynArray<uint64>
 - CCharacterCombatView.m_aUnk0638 +0x638: DynArray<uint64>
+- CCharacterUnk22B0View.m_aUnk0078 +0x78: DynArray<uint32>
+- CCharacterUnk22B0View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- CCharacterUnk22B0View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- CCharacterUnk22B0View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
 - CCharacterUnk22E0View.m_aUnk20F8 +0x20F8: DynArray<Bytes<0xC>>
+- CCharacterUnk2340View.m_aUnk00D0 +0xD0: DynArray<uint64>
 - CCharacterVisualization.m_aUnk01E0 +0x1E0: DynArray<uint32>
 - CCharacterVisualization.m_aUnk0208 +0x208: DynArray<uint32>
 - CCharacterVisualization.m_aUnk0338 +0x338: DynArray<uint64>
@@ -4092,7 +4344,9 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CPlayerObj.m_aUnk3F00 +0x3F00: DynArray<Reference<StreamingStamp>>
 - CPlayerObj.m_aUnk3F18 +0x3F18: DynArray<Reference<StreamingStamp>>
 - CPlayerObj.m_aUnk3F30 +0x3F30: DynArray<Reference<StreamingStamp>>
+- CPlayerObj::Unk2F88View.m_aUnk0078 +0x78: DynArray<Bytes<0x14>>
 - CPlayerObj::Unk2F90View.m_aUnk0110 +0x110: DynArray<uint64>
+- CPlayerObj::Unk2F98View.m_aUnk00E8 +0xE8: DynArray<uint64>
 - CPlayerObj::Unk2FA0View.m_aUnk0080 +0x80: DynArray<Bytes<0xC>>
 - CPlayerObj::Unk2FA0View.m_aUnk00D0 +0xD0: DynArray<uint32>
 - CPlayerObj::Unk2FA0View.m_aUnk00E8 +0xE8: DynArray<uint32>
@@ -4132,10 +4386,16 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CPlayerObj::Unk2FA0View.m_aUnk0F18 +0xF18: DynArray<db::Record*>
 - CPlayerObj::Unk2FA8View.m_aUnk0010 +0x10: DynArray<Bytes<0x28>>
 - CPlayerObj::Unk2FC0View.m_aUnk0198 +0x198: DynArray<db::Record*>
+- CPlayerObj::Unk2FC0View.m_aUnk01F0 +0x1F0: DynArray<uint32>
+- CPlayerObj::Unk2FC0View.m_aUnk0218 +0x218: DynArray<uint32>
+- CPlayerObj::Unk2FC0View.m_aUnk0260 +0x260: DynArray<Reference<NPC>>
+- CPlayerObj::Unk2FC0View.m_aUnk0350 +0x350: DynArray<Bytes<0x40>>
 - CPlayerObj::Unk2FC0View.m_aUnk03C0 +0x3C0: DynArray<uint64>
+- CPlayerObj::Unk2FC0View.m_aUnk03D8 +0x3D8: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FC0View.m_aUnk0400 +0x400: DynArray<Bytes<0x10>>
 - CPlayerObj::Unk2FC0View.m_aUnk0498 +0x498: DynArray<CPlayerObjUnk2FC0Unk0498Entry>
 - CPlayerObj::Unk2FC0View.m_aUnk04B0 +0x4B0: DynArray<CPlayerObjUnk2FC0Unk0498Entry>
-- CPlayerObj::Unk2FC0View.m_aUnk04C8 +0x4C8: DynArray<Unk04C8Entry>
+- CPlayerObj::Unk2FC0View.m_aUnk04C8 +0x4C8: DynArray<CPlayerObjUnk2FC0Unk0498Entry>
 - CPlayerObj::Unk2FC0View.m_aUnk04E0 +0x4E0: DynArray<CPlayerObjUnk2FC0Unk0498Entry>
 - CPlayerObj::Unk2FC0View.m_aUnk04F8 +0x4F8: DynArray<db::Record*>
 - CPlayerObj::Unk2FC0View.m_aUnk0528 +0x528: DynArray<Bytes<0x18>>
@@ -4171,7 +4431,6 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CWorldUICharacter.m_aUnk0980 +0x980: DynArray<uint64>
 - CWorldUICharacter.m_aUnk09C0 +0x9C0: DynArray<Reference<CCharacterUnk05C8View>>
 - CWorldUICharacter.m_aUnk0A18 +0xA18: DynArray<void*>
-- CWorldUICharacter::Unk0730View.m_aUnk00D0 +0xD0: DynArray<uint64>
 - CWorldUICharacter::Unk0740View.m_aUnk04B8 +0x4B8: DynArray<uint64>
 - CWorldUICharacter::Unk0750View.m_aUnk0068 +0x68: DynArray<db::Record*>
 - CWorldUICharacter::Unk0750View.m_aUnk0080 +0x80: DynArray<Bytes<0x38>>
@@ -4186,18 +4445,10 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CWorldUICollectible::Unk0200View.m_aUnk04B8 +0x4B8: DynArray<uint64>
 - CWorldUIGarrison.m_aUnk01E8 +0x1E8: DynArray<Reference<saved::FactionMember>>
 - CWorldUIGarrison::Unk01D8View.m_aUnk04B8 +0x4B8: DynArray<uint64>
-- CWorldUIGarrisonUnk01D0View.m_aUnk0078 +0x78: DynArray<uint32>
-- CWorldUIGarrisonUnk01D0View.m_aUnk00A0 +0xA0: DynArray<uint32>
-- CWorldUIGarrisonUnk01D0View.m_aUnk01D0 +0x1D0: DynArray<uint64>
-- CWorldUIGarrisonUnk01D0View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
 - CWorldUIProductDisplay.m_aUnk01D0 +0x1D0: DynArray<void*>
 - CWorldUIProductDisplay.m_aUnk01F0 +0x1F0: DynArray<void*>
 - CWorldUIProductDisplay.m_aUnk0210 +0x210: DynArray<void*>
 - CWorldUIStash::Unk01D8View.m_aUnk04B8 +0x4B8: DynArray<uint64>
-- CharacterSeverModel::Unk0130View.m_aUnk0078 +0x78: DynArray<uint32>
-- CharacterSeverModel::Unk0130View.m_aUnk00A0 +0xA0: DynArray<uint32>
-- CharacterSeverModel::Unk0130View.m_aUnk01D0 +0x1D0: DynArray<uint64>
-- CharacterSeverModel::Unk0130View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
 - CinemaPlayer.m_aUnk0140 +0x140: DynArray<void*>
 - CinemaPlayer.m_aUnk0158 +0x158: DynArray<void*>
 - CinemaPlayerUnk0170View.m_aUnk0018 +0x18: DynArray<WorldUIRegionPointUnk02E0Entry>
@@ -4208,10 +4459,6 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CombatAura.m_aUnk0160 +0x160: DynArray<db::Record*>
 - CombatAura.m_aUnk0178 +0x178: DynArray<db::Record*>
 - CombatAura.m_aUnk0190 +0x190: DynArray<db::Record*>
-- CombatCompanionModelInstance::Unk0120View.m_aUnk0078 +0x78: DynArray<uint32>
-- CombatCompanionModelInstance::Unk0120View.m_aUnk00A0 +0xA0: DynArray<uint32>
-- CombatCompanionModelInstance::Unk0120View.m_aUnk01D0 +0x1D0: DynArray<uint64>
-- CombatCompanionModelInstance::Unk0120View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
 - CombatListener.m_aUnk0120 +0x120: DynArray<db::Record*>
 - CombatProjectile.m_aUnk01C0 +0x1C0: DynArray<Reference<BaseClass>>
 - CombatProjectile.m_aUnk01D8 +0x1D8: DynArray<Reference<BaseClass>>
@@ -4274,6 +4521,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - FireProp.m_aUnk01D0 +0x1D0: DynArray<Unk01D0Entry>
 - FireStreamEffectPreviewer::Unk0128View.m_aUnk0060 +0x60: DynArray<Bytes<0x18>>
 - FireStreamEffectPreviewer::Unk0128View.m_aUnk0078 +0x78: DynArray<Bytes<0xC>>
+- FireStreamEffectPreviewer::Unk0128View.m_aUnk0090 +0x90: DynArray<uint64>
 - FireVolume::Unk01A0View.m_aUnk0010 +0x10: DynArray<Bytes<0x1C>>
 - Group.m_aUnk0120 +0x120: DynArray<Reference<BaseClass>>
 - InventoryItem.m_aUnk0148 +0x148: DynArray<void*>
@@ -4424,30 +4672,29 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - WorldUIMenuManager::Unk0340View.m_aUnk0E90 +0xE90: DynArray<QuestUnk01D8Entry>
 - WorldUIMenuManager::Unk0340View.m_aUnk0EA8 +0xEA8: DynArray<QuestUnk01D8Entry>
 - WorldUIMenuManager::Unk0340View.m_aUnk0EC0 +0xEC0: DynArray<QuestUnk01D8Entry>
-- WorldUIMenuManager::Unk03A0View.m_aUnk0018 +0x18: DynArray<WorldUIRegionPointUnk02E0Entry>
 - WorldUIMenuManager::Unk03F0View.m_aUnk00C8 +0xC8: DynArray<Reference<WorldUIInteractable>>
 - WorldUIMenuManager::Unk03F0View.m_aUnk00E0 +0xE0: DynArray<uint64>
 - WorldUIRegionPoint.m_aUnk02E0 +0x2E0: DynArray<WorldUIRegionPointUnk02E0Entry>
 
-## Arrays in place (76)
+## Arrays in place (77)
 
 What the classes, and what their pointers lead to, hold a fixed number of (roadmap 3.18, sdkgen/arrays.py), alike on every build: the game indexes it through a function that stops past the last, or MSVC builds each through its constructor.
 
-- CWorldUIGarrisonUnk01D0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
+- CCharacterUnk22B0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
 - CombatPropUnk04B0View.m_aUnk0338 +0x338: Unk0338Entry[3], 0x1C bytes each
 - CombatPropUnk04B0View.m_aUnk002C +0x2C: Unk002CEntry[6], 0x10 bytes each
-- CCharacter::Unk22B0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
 - CCharacter::Unk26D8View.m_aUnk0000 +0x0: void*[4], 0x8 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk0700 +0x700: DynArray<uint64>[10], 0x18 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk07F0 +0x7F0: DynArray<uint64>[15], 0x18 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk0248 +0x248: Unk0248Entry[10], 0x28 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk03D8 +0x3D8: Unk03D8Entry[15], 0x28 bytes each
 - CClientCinematicModel::Unk02E0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
+- CPlayerObj::Unk2F88View.m_aUnk0320 +0x320: Unk0320Entry[3], 0x1C bytes each
+- CPlayerObj::Unk2F88View.m_aUnk0014 +0x14: Unk0014Entry[6], 0x10 bytes each
 - CPlayerObj::Unk2FC8View.m_aUnk48A8 +0x48A8: Unk48A8Entry[12], 0x38 bytes each
 - CPlayerObj::Unk2FE8View.m_aUnk0068 +0x68: Unk0068Entry[4], 0x108 bytes each
 - CWorldUICharacter::Unk0750View.m_aUnk0000 +0x0: Unk0000Entry[4], 0x18 bytes each
-- CharacterSeverModel::Unk0130View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
-- CombatCompanionModelInstance::Unk0120View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
+- CWorldUICollectible::Unk01F0View.m_aUnk0000 +0x0: Unk0000Entry[4], 0x18 bytes each
 - NPC::Unk2CD8View.m_aUnk0320 +0x320: Unk0320Entry[3], 0x1C bytes each
 - NPC::Unk2CD8View.m_aUnk0014 +0x14: Unk0014Entry[6], 0x10 bytes each
 - NPC::Unk2CE0View.m_aUnk0008 +0x8: Unk0008Entry[1], 0x10 bytes each
@@ -4460,6 +4707,7 @@ What the classes, and what their pointers lead to, hold a fixed number of (roadm
 - NPC::Unk2CF8View.m_aUnk02E4 +0x2E4: Unk02E4Entry[3], 0xC bytes each
 - NPC::Unk2D18View.m_aUnk05B0 +0x5B0: Unk05B0Entry[5], 0x38 bytes each
 - NPC::Unk2D18View.m_aUnk0010 +0x10: Unk0010Entry[20], 0x48 bytes each
+- PortraitLocation::Unk01B0View.m_aUnk0178 +0x178: uint32[17], 0x4 bytes each
 - WorldCameraController::Unk0120View.m_aUnk0068 +0x68: Unk0068Entry[10], 0x58 bytes each
 - WorldUIMenuManager::Unk0340View.m_aUnk0660 +0x660: Unk0660Entry[10], 0xC0 bytes each
 - AINodeSet.m_aUnk0158 +0x158: uint64[4], 0x8 bytes each

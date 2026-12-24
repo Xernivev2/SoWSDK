@@ -1,7 +1,7 @@
 {
  "generator": "sdkgen 0.2.0",
  "build": {"name": "gog-1.21", "label": "GOG Definitive Edition, version 1.21", "sha256": "F16DC9492E0F31565071936A652252C80CA32EB6E9C07C331AE89BDD9C3DE5D8", "file_size": 44474880, "image_base": "0x140000000", "pe_timestamp": "0x631bb422"},
- "functions": 21624,
+ "functions": 24913,
  "cut": [],
  "past": {"0x4fcbc0": {"offsets": ["-0x10", "-0x8"], "classes": 433}, "0x7efd10": {"offsets": ["0x12b"], "classes": 1}, "0x815dec": {"offsets": ["-0x10", "-0x8"], "classes": 433}, "0x816294": {"offsets": ["-0x10", "-0x8"], "classes": 433}, "0x189e9c0": {"offsets": ["0x12a", "0x138"], "classes": 1}, "0x189ecec": {"offsets": ["0x128", "0x129"], "classes": 1}},
  "in_place": 1065,
@@ -1285,7 +1285,7 @@
    {"offset": "0x3d8", "width": 4, "kind": null, "signed": null, "uses": [["constant@0123", 4, "0xd232a0", "0xd22b8c"], ["equal", 4, "0x2f28f4", "0x2f293d"], ["load", 4, "0xd27a10", "0xd27b54"], ["store", 4, "0xd27a10", "0xd27ab9"], ["zero", 4, "0x2f28f4", "0x2f2932"]]},
    {"offset": "0x3dc", "width": 4, "kind": null, "signed": null, "uses": [["clear", 4, "0x16601c", "0x16607f"], ["load", 4, "0xd23110", "0xd2322c"], ["store", 4, "0x16601c", "0x166067"], ["zero", 4, "0xd23110", "0xd23227"]]},
    {"offset": "0x3e0", "width": 8, "kind": "pointer", "signed": null, "uses": [["clear", 8, "0xd22cf0", "0xd22d76"], ["equal", 8, "0xd26130", "0xd26374"], ["integer", 8, "0x5f56ac", "0x5f56b5"], ["load", 8, "0xd22cf0", "0xd22d6f"], ["pointer", 8, "0x325f50", "0x325f59"], ["store", 8, "0xd26130", "0xd26412"], ["zero", 8, "0xd22cf0", "0xd22d7d"]]},
-   {"offset": "0x3e8", "width": 8, "kind": "pointer", "signed": null, "uses": [["clear", 8, "0xd22cf0", "0xd22d93"], ["equal", 8, "0xd26130", "0xd26a34"], ["load", 8, "0x33e394", "0x33e39d"], ["pointer", 8, "0x33e394", "0x33e3a8"], ["store", 8, "0xd26130", "0xd26a07"], ["zero", 8, "0x33e394", "0x33e3a3"]]},
+   {"offset": "0x3e8", "width": 8, "kind": "pointer", "signed": null, "uses": [["address", 8, "0xd26130", "0xd26a07"], ["clear", 8, "0xd22cf0", "0xd22d93"], ["equal", 8, "0xd26130", "0xd26a34"], ["load", 8, "0x33e394", "0x33e39d"], ["pointer", 8, "0x33e394", "0x33e3a8"], ["zero", 8, "0x33e394", "0x33e3a3"]]},
    {"offset": "0x3f0", "width": 4, "kind": "float", "signed": null, "uses": [["block", 8, "0xd28690", "0xd287a2"], ["clear", 8, "0xd232a0", "0xd22b9c"], ["float", 4, "0x10cc18", "0x10cc47"], ["load", 4, "0x16131c", "0x161336"], ["store", 4, "0xd28690", "0xd2888a"]]},
    {"offset": "0x3f4", "width": 4, "kind": "float", "signed": null, "uses": [["float", 4, "0x10cc18", "0x10cc42"], ["load", 4, "0x16131c", "0x161340"], ["store", 4, "0xd28690", "0xd28892"]]},
    {"offset": "0x3f8", "width": 4, "kind": "float", "signed": null, "uses": [["clear", 8, "0xd232a0", "0xd22ba3"], ["float", 4, "0x10cc18", "0x10cc27"], ["load", 4, "0x16131c", "0x16134b"], ["store", 4, "0xd28690", "0xd2889b"]]},

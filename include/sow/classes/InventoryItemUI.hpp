@@ -220,8 +220,8 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk03B0; // +0x3B0  memory is reached through it, Steam 0x10947fa, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk03B8; // +0x3B8  memory is reached through it, Steam 0x10c7ae, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk03C0; // +0x3C0  memory is reached through it, Steam 0x109481b, GOG 0x10b0ec
-    Reference<BaseClass> m_refUnk03C8;           // +0x3C8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    Reference<BaseClass> m_refUnk03F0;           // +0x3F0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x109a967, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk03C8;           // +0x3C8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk03F0;           // +0x3F0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x109a967, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fUnk0418;                            // +0x418  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk041C;                            // +0x41C  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk0420;                            // +0x420  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
@@ -275,7 +275,7 @@ public:
     db::Interface_NavMarkerType* m_pUnk04D8;     // +0x4D8  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     Reference<NavMarkerUnk0180View> m_refUnk04E0; // +0x4E0  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at its +0x20: memory is reached through it, Steam 0x108154, GOG 0x19e746
     Reference<BaseClass> m_refUnk0508;           // +0x508  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
-    Reference<BaseClass> m_refUnk0530;           // +0x530  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0530;           // +0x530  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     uint32 m_Unk0558;                            // +0x558  only moved: read, Steam 0x1cd2d7, GOG 0x203186
     uint32 m_Unk055C;                            // +0x55C  only moved: read, Steam 0x3020a0, GOG 0x2031f0
     uint32 m_Unk0560;                            // +0x560  only moved: read, Steam 0x3020a8, GOG 0x2031f8
@@ -373,8 +373,11 @@ public:
     uint8 m_Unk08D1;                             // +0x8D1  only moved: read, Steam 0x56f5c9, GOG 0x61510d
     uint8 _pad_08D2[0x6];
     struct Unk08D8View : ObjectView {
+        // 0x100 bytes, as built by Steam 0x1c7ccc, GOG 0x31fce0
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4f239d, GOG 0x51ddb5
-        uint8 _pad_0008[0x18];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1c7e53, GOG 0x31fe67
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1c7e5e, GOG 0x31fe72
+        void* m_pUnk0018;                        // +0x18  an address is stored in it, Steam 0x1c7ce0, GOG 0x31fcf4
         uint32 m_Unk0020;                        // +0x20  only moved: read, Steam 0x4017be, GOG 0x221f7a
         uint32 m_nUnk0024;                       // +0x24  used as an integer, Steam 0xfba1bf, GOG 0xfdebcf
         uint8 m_Unk0028;                         // +0x28  only moved: read, Steam 0x4017d0, GOG 0x221f8c
@@ -393,8 +396,8 @@ public:
         uint8 m_Unk00A8;                         // +0xA8  only moved: read, Steam 0x4017fa, GOG 0x221fb6
         uint8 _pad_00A9[0x7];
         void* m_pUnk00B0;                        // +0xB0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x2dc0fe, GOG 0x10e0af2
-        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x400128, GOG 0x2209d0
+        void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x1c7ef1, GOG 0x10e0af2
+        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x1c7f05, GOG 0x2209d0
         uint32 m_Unk00C8;                        // +0xC8  only moved: written, Steam 0x649a3d, GOG 0x63a9a5
         uint16 m_Unk00CC;                        // +0xCC  only moved: written, Steam 0x649a43, GOG 0x63a9ab
         uint16 m_Unk00CE;                        // +0xCE  only moved: written, Steam 0x649a4b, GOG 0x63a9b3
@@ -406,9 +409,11 @@ public:
         uint8 m_Unk00D5;                         // +0xD5  only moved: written, Steam 0x649a70, GOG 0x63a9d8
         uint8 m_Unk00D6;                         // +0xD6  only moved: written, Steam 0x649a76, GOG 0x63a9de
         uint8 m_Unk00D7;                         // +0xD7  only moved: written, Steam 0x649a7c, GOG 0x63a9e4
-        uint8 _pad_00D8[0x20];
+        uint8 m_Unk00D8;                         // +0xD8  only moved: set to 0, Steam 0x1c7d75, GOG 0x31fd89
+        uint8 _pad_00D9[0x1F];
         uint8 m_Unk00F8;                         // +0xF8  only moved: read, Steam 0x401a6b, GOG 0x222227
         uint8 m_Unk00F9;                         // +0xF9  kind not proven: set to 1, Steam 0x1bf2d54, GOG 0x1c10608
+        uint8 _pad_00FA[0x6];
     };
     Unk08D8View* m_pUnk08D8;                     // +0x8D8  memory is reached through it, Steam 0x40001b, GOG 0x2208c3
     db::Inventory_Item* m_pUnk08E0;              // +0x8E0  it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0xebca8, GOG 0x1714f8; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
@@ -700,7 +705,11 @@ static_assert(offsetof(InventoryItemUI::Unk05B0View, m_pUnk18310) == 0x18310, "I
 static_assert(offsetof(InventoryItemUI::Unk05B0View, m_pUnk18318) == 0x18318, "InventoryItemUI::Unk05B0View::m_pUnk18318");
 static_assert(offsetof(InventoryItemUI::Unk05B0View, m_pUnk18320) == 0x18320, "InventoryItemUI::Unk05B0View::m_pUnk18320");
 static_assert(offsetof(InventoryItemUI::Unk05B0View, m_nUnk18328) == 0x18328, "InventoryItemUI::Unk05B0View::m_nUnk18328");
+static_assert(sizeof(InventoryItemUI::Unk08D8View) == 0x100, "InventoryItemUI::Unk08D8View size");
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_pUnk0000) == 0x0, "InventoryItemUI::Unk08D8View::m_pUnk0000");
+static_assert(offsetof(InventoryItemUI::Unk08D8View, m_pUnk0008) == 0x8, "InventoryItemUI::Unk08D8View::m_pUnk0008");
+static_assert(offsetof(InventoryItemUI::Unk08D8View, m_pUnk0010) == 0x10, "InventoryItemUI::Unk08D8View::m_pUnk0010");
+static_assert(offsetof(InventoryItemUI::Unk08D8View, m_pUnk0018) == 0x18, "InventoryItemUI::Unk08D8View::m_pUnk0018");
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk0020) == 0x20, "InventoryItemUI::Unk08D8View::m_Unk0020");
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_nUnk0024) == 0x24, "InventoryItemUI::Unk08D8View::m_nUnk0024");
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk0028) == 0x28, "InventoryItemUI::Unk08D8View::m_Unk0028");
@@ -728,6 +737,7 @@ static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk00D4) == 0xD4, "Invent
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk00D5) == 0xD5, "InventoryItemUI::Unk08D8View::m_Unk00D5");
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk00D6) == 0xD6, "InventoryItemUI::Unk08D8View::m_Unk00D6");
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk00D7) == 0xD7, "InventoryItemUI::Unk08D8View::m_Unk00D7");
+static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk00D8) == 0xD8, "InventoryItemUI::Unk08D8View::m_Unk00D8");
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk00F8) == 0xF8, "InventoryItemUI::Unk08D8View::m_Unk00F8");
 static_assert(offsetof(InventoryItemUI::Unk08D8View, m_Unk00F9) == 0xF9, "InventoryItemUI::Unk08D8View::m_Unk00F9");
 static_assert(offsetof(InventoryItemUI::Unk0940View, m_pUnk0138) == 0x138, "InventoryItemUI::Unk0940View::m_pUnk0138");

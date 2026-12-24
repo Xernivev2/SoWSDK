@@ -29,8 +29,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT void Unk_04B(void* pArg1) override;  // slot 0x4B, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04D() override;  // slot 0x4D, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_051() override;  // slot 0x51, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
+    SOW_UNNAMED_RESULT void Unk_051() override;  // slot 0x51, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT float Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x35b19f, GOG 0x4ccdaf

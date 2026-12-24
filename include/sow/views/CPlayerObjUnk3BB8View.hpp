@@ -10,9 +10,29 @@ namespace sow {
 // What 4 members point to (roadmap 3.14):
 //   CPlayerObj::m_pUnk3BB8, InventoryItemUI::m_pUnk05C0, NavMarker::m_pUnk0240, TravelPoint::m_pUnk0288
 struct CPlayerObjUnk3BB8View : ObjectView {
-    uint8 _pad_0000[0x18];
-    void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4f2395, GOG 0x51ddad
+    // 0x38 bytes, as built by Steam 0x56f5a0, GOG 0x6150e4
+    // +0x0: 8 bytes moved at once, one field or several: written, Steam 0x56f5b6, GOG 0x6150fa
+    uint8 _pad_0000[0x8];
+    uint32 m_Unk0008;                        // +0x8  only moved: written, Steam 0x56f5c2, GOG 0x615106
+    uint8 _pad_000C[0x4];
+    uint8 m_Unk0010;                         // +0x10  only moved: written, Steam 0x56f5d2, GOG 0x615116
+    uint8 m_Unk0011;                         // +0x11  only moved: written, Steam 0x56f5cc, GOG 0x615110
+    uint8 _pad_0012[0x6];
+    void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4017c4, GOG 0x221f80
+    // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x56f5dd, GOG 0x615121
+    uint8 _pad_0020[0x8];
+    uint32 m_Unk0028;                        // +0x28  only moved: written, Steam 0x56f5e4, GOG 0x615128
+    uint32 m_Unk002C;                        // +0x2C  only moved: written, Steam 0x56f5ea, GOG 0x61512e
+    uint32 m_Unk0030;                        // +0x30  only moved: written, Steam 0x56f5f0, GOG 0x615134
+    uint8 _pad_0034[0x4];
 };
+static_assert(sizeof(CPlayerObjUnk3BB8View) == 0x38, "CPlayerObjUnk3BB8View size");
+static_assert(offsetof(CPlayerObjUnk3BB8View, m_Unk0008) == 0x8, "CPlayerObjUnk3BB8View::m_Unk0008");
+static_assert(offsetof(CPlayerObjUnk3BB8View, m_Unk0010) == 0x10, "CPlayerObjUnk3BB8View::m_Unk0010");
+static_assert(offsetof(CPlayerObjUnk3BB8View, m_Unk0011) == 0x11, "CPlayerObjUnk3BB8View::m_Unk0011");
 static_assert(offsetof(CPlayerObjUnk3BB8View, m_pUnk0018) == 0x18, "CPlayerObjUnk3BB8View::m_pUnk0018");
+static_assert(offsetof(CPlayerObjUnk3BB8View, m_Unk0028) == 0x28, "CPlayerObjUnk3BB8View::m_Unk0028");
+static_assert(offsetof(CPlayerObjUnk3BB8View, m_Unk002C) == 0x2C, "CPlayerObjUnk3BB8View::m_Unk002C");
+static_assert(offsetof(CPlayerObjUnk3BB8View, m_Unk0030) == 0x30, "CPlayerObjUnk3BB8View::m_Unk0030");
 
 }  // namespace sow

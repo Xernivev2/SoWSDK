@@ -359,12 +359,37 @@ def test_a_constant_taken_away_tells_a_value_apart():
 
 
 def test_how_much_of_a_parameter_is_read():
-    """By the function and by those it hands it on to, each as wide as it is handed it; through a pointer, or further down, as wide as that."""
-    cs, at = _code(main="448bc2 ff5008 c3", byte="8811 c3", hands="byte c3", low="0fb6d2 word c3", word="668911 c3", none="c3", d1="hands c3", d2="d1 c3", d3="d2 c3")
-    assert [cs.param_width(at[n], "rdx") for n in ("byte", "hands", "word", "low", "none", "d2", "d3")] == [1, 1, 2, 1, 0, 1, 8]
+    """By the function and by those it hands it on to, however far down, each as wide as it is handed it; through a pointer, or into code that is
+    not read, as wide as that. A function that only saves the register it is handed reads none of it (`unread`)."""
+    cs, at = _code(main="448bc2 ff5008 c3", byte="8811 c3", hands="byte c3", low="0fb6d2 word c3", word="668911 c3", none="c3", d1="hands c3", d2="d1 c3", d3="d2 c3",
+                   d4="d3 word c3", again="8811 again c3", part="0fb7d2 deep c3", deep="488911 c3", out="0fb7d2 e800000070 c3")
+    assert [cs.param_width(at[n], "rdx") for n in ("byte", "hands", "word", "low", "none", "d2", "d3", "d4")] == [1, 1, 2, 1, 0, 1, 1, 2]
+    assert [cs.param_width(at[n], "rdx") for n in ("again", "part", "deep")] == [1, 2, 8], "one that calls itself; mov [rcx], rdx behind a movzx edx, dx"
+    assert cs.param_width(at["out"], "rdx") == 2 and cs.param_width(at["none"], "xmm1") == 0, "a call of what is no code"
     assert cs.param_width(at["main"], "rdx") == 8, "rdx itself is handed on too"
     cs, at = _code(main="448bc2 33d2 ff5008 c3")
     assert cs.param_width(at["main"], "rdx") == 4, "mov r8d, edx; xor edx, edx; call [rax + 8]"
+
+
+def test_a_register_a_callee_does_not_look_at():
+    """What only saves a register it is handed says nothing of the value: neither what is done with it nor how wide it is."""
+    from sdkgen.arguments import own_param_types
+    cs, at = _code(main="895108 report c3", report="4889542410 c3", only="report c3")           # mov [rcx + 8], edx; mov [rsp + 0x10], rdx
+    of = lambda n: own_param_types(types.SimpleNamespace(calls=cs), at[n])
+    assert cs.param_width(at["main"], "rdx") == 8 and of("only") == ({"rdx": None}, {"rdx": 8})
+    cs.unread, cs._evidence = lambda fn: {"rdx"} if fn == at["report"] else (), {}
+    assert cs.param_width(at["main"], "rdx") == 4 and of("only") == ({}, {})
+    assert cs.param_evidence(at["only"], "rdx") == ([], True)
+
+
+def test_a_register_no_one_reads_far_down():
+    """It is no parameter's: four functions hand on what the last only saves, further down than what is done with one is followed."""
+    from sdkgen.arguments import CallerAndCallee, own_param_types
+    cs, at = _code(saves="4889542410 c3", d1="saves c3", d2="d1 c3", d3="d2 c3", main="d3 c3", reads="d3 8811 c3")
+    side = CallerAndCallee.of(cs.r, cs.fg)
+    assert own_param_types(side, at["main"]) == ({}, {}) and own_param_types(side, at["reads"]) == ({"rdx": None}, {"rdx": 1})
+    assert own_param_types(side, at["saves"]) == ({}, {})
+    assert own_param_types(types.SimpleNamespace(calls=cs), at["main"]) == ({"rdx": None}, {"rdx": 8}), "mov [rsp + 0x10], rdx taken for a use"
 
 
 def test_what_a_load_reads():

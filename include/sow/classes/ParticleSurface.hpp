@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace engine {
+class EngineMade_090_012;
+}  // namespace engine
+
 // ParticleSurface
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x70
 //   parent: WorldModelBase; 35 virtual slots
@@ -22,7 +26,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x25455d, GOG 0x11049d
+    engine::EngineMade_090_012* m_pUnk0128;      // +0x128  memory is reached through it, Steam 0x25455d, GOG 0x11049d. It leads to an EngineMade_090_012, which the engine makes at each call (sow/engine/): the class's code stores one there.
 };
 static_assert(sizeof(ParticleSurface) == 0x130, "ParticleSurface size");
 static_assert(offsetof(ParticleSurface, m_pUnk0128) == 0x128, "ParticleSurface::m_pUnk0128");

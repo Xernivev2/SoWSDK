@@ -12,6 +12,10 @@ namespace db {
 struct Fire_FireProp;
 }  // namespace db
 
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
+
 class BaseClass;
 class VegetationPlacementOverridable;
 
@@ -93,9 +97,9 @@ public:
         void* m_pUnk0128;                        // +0x128  memory is reached through it, Steam 0x254579, GOG 0x1104b9
     };
     Reference<Unk0190View> m_refUnk0170;         // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5ab0, GOG 0x7f1830; what it leads to, at its +0x20: memory is reached through it, Steam 0x2544f5, GOG 0x110435
-    Reference<BaseClass> m_refUnk0198;           // +0x198  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x258790, GOG 0x1146d0; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0198;           // +0x198  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x258790, GOG 0x1146d0; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     // +0x1B8 ptr/r:i64: Lua FireProp:ActivateFakeFire, FireProp:ClearRenderIDSetup, FireProp:DeactivateFakeFire, FireProp:SetRenderIDSetup
-    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    engine::CMaterialOverrideHandle* m_pUnk01C0; // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
     void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x1b4485, GOG 0x2e0a31
     // +0x1C8 ptr/r:i64: Lua FireProp:ActivateFakeFire
     struct Unk01D0Entry {

@@ -60,8 +60,8 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk0140; // +0x140  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk0148; // +0x148  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk0150; // +0x150  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    Reference<BaseClass> m_refUnk0158;           // +0x158  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    Reference<BaseClass> m_refUnk0180;           // +0x180  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0158;           // +0x158  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0180;           // +0x180  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fUnk01A8;                            // +0x1A8  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk01AC;                            // +0x1AC  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk01B0;                            // +0x1B0  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
@@ -90,8 +90,8 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk0248; // +0x248  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk0250; // +0x250  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk0258; // +0x258  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    Reference<BaseClass> m_refUnk0260;           // +0x260  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    Reference<BaseClass> m_refUnk0288;           // +0x288  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0260;           // +0x260  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0288;           // +0x288  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fUnk02B0;                            // +0x2B0  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk02B4;                            // +0x2B4  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788

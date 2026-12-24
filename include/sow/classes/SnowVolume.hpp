@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
+
 // SnowVolume
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -87,7 +91,7 @@ public:
     Unk0160View* m_pUnk0160;                     // +0x160  an address is stored in it, Steam 0x1a547d9, GOG 0x1a761bd
     uint32 m_Unk0168;                            // +0x168  only moved: read, Steam 0x1a5490a, GOG 0x1a762ee
     uint8 _pad_016C[0x4];
-    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    engine::CMaterialOverrideHandle* m_pUnk0170; // +0x170  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
 };
 static_assert(sizeof(SnowVolume) == 0x178, "SnowVolume size");
 static_assert(offsetof(SnowVolume, m_bEnabled) == 0x120, "SnowVolume::m_bEnabled");

@@ -46,7 +46,7 @@ public:
         return reinterpret_cast<void (*)(ScaleAlpha*, float, float)>(at)(this, fArg1, fArg2);
     }
 
-    Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x747c6f, GOG 0x744abb; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x747c6f, GOG 0x744abb; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     uint32 m_Unk0148;                            // +0x148  kind not proven: compared with zero, Steam 0x1a55bc9, GOG 0x1a775ad
     // +0x148 r:i32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1a55c0a, GOG 0x1a775ee

@@ -21,7 +21,7 @@ protected:
 public:
     SOW_UNNAMED_RESULT virtual void Unk_001();  // slot 0x1; Steam 0x7042bc, GOG 0x70bf74
     SOW_UNNAMED_RESULT virtual void Unk_002();  // slot 0x2; Steam 0x70428c, GOG 0x70bf44
-    SOW_UNKNOWN_SLOT virtual void Unk_003();  // slot 0x3; Steam 0x1ca044c, GOG 0x1cbb0c8; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_003(uint8 nArg1);  // slot 0x3; Steam 0x1ca044c, GOG 0x1cbb0c8
     SOW_UNNAMED_RESULT virtual void Unk_004();  // slot 0x4; Steam 0x7fa3e0, GOG 0x7f6160
     SOW_UNNAMED_RESULT virtual void Unk_005(void* pArg1);  // slot 0x5; Steam 0x179214, GOG 0x1e5754; 10 calls
     SOW_UNKNOWN_SLOT virtual void Unk_006();  // slot 0x6; Steam 0x1ca037c, GOG 0x1cbaff8; takes at least rdx (void*)
@@ -40,8 +40,8 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_013(uint64 nArg1, uint32 nArg2);  // slot 0x13; Steam 0x179010, GOG 0x1e5550; 3 calls
     SOW_UNNAMED_RESULT virtual void Unk_014();  // slot 0x14; Steam 0x1ca00d4, GOG 0x1cbad50
     SOW_UNNAMED_RESULT virtual void Unk_015();  // slot 0x15; Steam 0x1ca0340, GOG 0x1cbafbc
-    SOW_UNNAMED_RESULT virtual void Unk_016(uint64 nArg1, uint64 nArg2, void* pArg3, void* pArg4);  // slot 0x16; Steam 0x1ca01c8, GOG 0x1cbae44; 1 call
-    SOW_UNNAMED_RESULT virtual void Unk_017(uint64 nArg1, uint64 nArg2, void* pArg3, void* pArg4);  // slot 0x17; Steam 0x334bb0, GOG 0x5d5ef8; 7 calls
+    SOW_UNNAMED_RESULT virtual void Unk_016(uint64 nArg1, uint32 nArg2, void* pArg3, void* pArg4);  // slot 0x16; Steam 0x1ca01c8, GOG 0x1cbae44; 1 call
+    SOW_UNNAMED_RESULT virtual void Unk_017(uint64 nArg1, uint32 nArg2, void* pArg3, void* pArg4);  // slot 0x17; Steam 0x334bb0, GOG 0x5d5ef8; 7 calls
     SOW_UNKNOWN_SLOT virtual void Unk_018();  // slot 0x18; Steam 0x1ca02a4, GOG 0x1cbaf20; takes at least rdx (void*), r8 (void*)
     SOW_UNNAMED_RESULT virtual void Unk_019(uint8 nArg1);  // slot 0x19; Steam 0x1ca03c4, GOG 0x1cbb040; 2 calls
     SOW_UNNAMED_RESULT virtual void Unk_01A(uint64 nArg1, uint64 nArg2);  // slot 0x1a; Steam 0x1ca0298, GOG 0x1cbaf14; 2 calls

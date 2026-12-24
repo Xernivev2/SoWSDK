@@ -295,7 +295,7 @@ def test_a_setters_method_adds_its_proof_to_a_member():
 
 
 def test_the_headers_declare_the_views():
-    """CCharacter's m_pCombat points to its view, whose health lands at +0x42C, and which 61 other members share
+    """CCharacter's m_pCombat points to its view, whose health lands at +0x42C, and which 65 other members share
     (roadmap 3.14, 3.18); NPC declares the pointer at +0x2CE8 no one has named, and its view, saying the view's accessors
     reach it (NPC's constructor also fills it: fills.py would declare it, without that); QuestRelay's +0x140, which
     only this rule finds, leads to a Quest."""
@@ -306,7 +306,7 @@ def test_the_headers_declare_the_views():
     assert "    using CombatView = CCharacterCombatView;\n" in character and '#include "sow/views/CCharacterCombatView.hpp"\n' in character
     assert "    CCharacterCombatView* m_pCombat;             // +0x26A8  MEASURED" in character
     assert 'static_assert(offsetof(CCharacterCombatView, m_fHealth) == 0x42C, "CCharacterCombatView::m_fHealth");' in combat
-    assert "// What 65 members point to (roadmap 3.14):\n" in combat and "SpiderObject::m_refUnk08C0" in combat and "CCharacter::m_pCombat" in combat
+    assert "// What 66 members point to (roadmap 3.14):\n" in combat and "SpiderObject::m_refUnk08C0" in combat and "CCharacter::m_pCombat" in combat
     assert "    Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived" in npc
     assert ": a pointer they read and reach the fields of its view through." in \
         npc[npc.index("Unk2CE8View* m_pUnk2CE8;"):].split("\n", 2)[1]

@@ -17,14 +17,14 @@ from __future__ import annotations
 
 import collections
 import re
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, List, NamedTuple, Optional, Set, Tuple
 
 from . import luahelpers as lh
 from .argflow import ArgFlow
 from .census import Census
 from .fills import base_of_classes, constructors, fill_of, fills_json, read_fills
 from .fills import neutral as fills_neutral
-from . import diagnostics, propnames
+from . import diagnostics, propnames, said
 from . import slotaccess, slotcalls, slotparams
 from .functions import functions_json, held_back, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
@@ -39,6 +39,7 @@ from .flowgraph import MAX_BLOCKS, FlowGraph
 from .callsites import HANDED_ON, CallSites
 from .derive import thin_virtuals
 from .hierarchy import view
+from .savedwork import tail_jumps
 from .vtables import own_blocks, rewritten
 from .implreturns import Returns
 
@@ -170,7 +171,10 @@ class CallerAndCallee:
     def of(cls, reader, fg) -> "CallerAndCallee":
         """Over the reader's image, each side with a block decoder of its own (vtables.own_blocks):
         their passes over other functions' code stay out of the walk's blocks."""
-        return cls(CallSites(reader, fg, own_blocks(reader)), Returns(reader, fg, block=own_blocks(reader)))
+        blocks = own_blocks(reader)
+        calls = CallSites(reader, fg, blocks)
+        calls.unread = slotparams.SlotParams(reader, fg, blocks).unread
+        return cls(calls, Returns(reader, fg, block=own_blocks(reader)))
 
     def sites(self, target, reg: str):
         """(every confirmed call site's uses of the result in `reg`, how many sites were read, the
@@ -207,6 +211,8 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
     functions = read_functions(af, raw_bindings, rows, classes, extra, readings)
     counts = collections.Counter(a["status"] for r in rows for a in r["args"].values())
     targets = collections.Counter(f["target"]["kind"] for r in rows for f in r["flows"])
+    own, texts = read_owners(af, classes), diagnostics.Diagnostics(reader, af.fg, af.go)
+    named = diagnostics.read(texts, classes)
     return {"counts": dict(sorted(counts.items())),
             "targets": dict(sorted(targets.items())),
             "bindings_with_premise": sum(1 for r in rows if r["premise"]),
@@ -215,7 +221,7 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "results_control": returns.control(rows),
             "globals": read_globals(af, rows),
             "registry": reg,
-            "members": read_members(af, classes, handed_of(rows)),
+            "members": read_members(af, classes, own, handed_of(rows)),
             # roadmap 3.6: the fields classes' readers fill with a property of the object's record
             "properties": propnames.read(reader, af.fg, classes,
                                          base_of_classes({c["name"]: c for c in classes}), af.param_reads),
@@ -223,7 +229,9 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
             "functions": functions,
             # roadmap 3.12: what the exe's own diagnostic texts name
-            "diagnostics": diagnostics.read(reader, af.fg, af.go, classes),
+            "diagnostics": named,
+            # roadmap 3.20: the functions they name
+            "said": read_said(texts, named["classes"], own),
             # roadmap 3.6: the fields the implementations of a script class's virtual accessors read or store
             "slot_accessors": slotaccess.read(rows, [BindingReader.to_json(b) for b in raw_bindings],
                                               view({c["name"]: c for c in classes}), readings.path, readings.stored,
@@ -390,20 +398,23 @@ def own_param_types(extra: "CallerAndCallee", f: int) -> Tuple[Dict[str, Optiona
     """The C type function f uses each parameter register as (callsites.py, returns.c_type): its own
     uses, or, where they prove none, those of the functions it hands it on to as well (None: these
     prove none either); and, for one no use types, the widest read of it (as wide as it is handed on
-    where it goes where the walk does not follow: CallSites.param_width). A register it only hands on, to code that does not use it, is not listed; nor is any where the
-    function is not as a compiler wrote it (vtables.rewritten)."""
+    where it goes where the walk does not follow: CallSites.param_width). A register it only hands on, to code that does not use it, is not listed, nor one it only
+    saves (CallSites.unread); nor is any where the function is not as a compiler wrote it (vtables.rewritten)."""
     params: Dict[str, Optional[str]] = {}
     widths: Dict[str, int] = {}
     for reg in SLOT_PARAMS if not rewritten(extra.calls._block(f)) else ():
+        if reg in extra.calls.unread(f):
+            continue
         kind = "xmm" if reg.startswith("xmm") else "mem"
         own = [u for u in extra.calls.param_uses(f, reg) if u[0] not in HANDED_ON]
         t = returns.c_type(kind, own)
         ev, whole = (own, True) if t is not None else extra.calls.param_evidence(f, reg)
-        if not ev and whole:
+        width = extra.calls.param_width(f, reg) if t is None else 0
+        if not ev and (whole or not width):
             continue
         params[reg] = t if t is not None else returns.c_type(kind, ev)
         if params[reg] is None:
-            widths[reg] = extra.calls.param_width(f, reg) or 8
+            widths[reg] = width or 8
     return params, widths
 
 
@@ -584,7 +595,7 @@ def report_lines(a: Dict) -> List[str]:
             f"| Globals caching a database record (its name) | {len(records)}"
             + "".join(f"; {x['global']} ({x['name']})" for x in records) + " |",
         ] + member_lines(a.get("members")) + propnames.report_lines(a.get("properties")) \
-        + diagnostics.report_lines(a.get("diagnostics")) \
+        + diagnostics.report_lines(a.get("diagnostics")) + said.report_lines(a.get("said")) \
         + function_lines(a.get("functions")) + [
             f"| CONTROL: calls receiving more Lua arguments than the handler has besides self | "
             f"{len(a['control']['calls_over_bound'])} of {a['control']['calls_checked']} |",
@@ -639,19 +650,41 @@ def handed_of(rows: List[Dict]) -> List[Tuple[str, str, Tuple[str, ...], str, in
             for r in rows for h in r.get("handed", [])]
 
 
-def read_members(af: ArgFlow, classes: List[Dict], handed=()) -> Optional[Dict]:
-    """The members of ClassDef classes the methods of their classes hand on as `this`, and the
-    classes owning the functions they are handed to (roadmap 3.4, step 2: methods.py), as LEADs;
-    the objects along globals' paths the handlers hand on so (`handed`, handed_of), and the
-    objects the classes' methods build in place (roadmap 3.4, step 3). None without the classes'
-    table addresses (a catalog read before them)."""
+class Owned(NamedTuple):
+    """The image's class tables, and the functions that are methods of their classes. named: the ClassDef classes' tables."""
+    named: Dict[int, str]
+    census: Census
+    meth: Methods
+    owners: Dict[int, Set[int]]
+
+
+def read_owners(af: ArgFlow, classes: List[Dict]) -> Optional[Owned]:
+    """None without the classes' table addresses (a catalog read before them)."""
     cd = classdef_tables(classes)
     if not cd:
         return None
     census = Census(af.r.pe, cd)
+    meth = Methods(af.r, af.fg, af.go, census.tables, census.slot_count)
+    return Owned(cd, census, meth, meth.owners())
+
+
+def read_said(texts: diagnostics.Diagnostics, named: List[Dict], own: Optional[Owned]) -> Dict:
+    """The functions the exe's texts name (said.py). named: the classes the texts name (diagnostics.read's)."""
+    if own is None:
+        return {"functions": [], "refused": {}}
+    of = {**{int(r["table"], 16): r["class"] for r in named if r["table"]}, **own.named}
+    return said.read(texts, own.owners, said.class_names(own.census.tables, of), tail_jumps(texts.pe))
+
+
+def read_members(af: ArgFlow, classes: List[Dict], own: Optional[Owned], handed=()) -> Optional[Dict]:
+    """The members of ClassDef classes the methods of their classes hand on as `this`, and the
+    classes owning the functions they are handed to (roadmap 3.4, step 2: methods.py), as LEADs;
+    the objects along globals' paths the handlers hand on so (`handed`, handed_of), and the
+    objects the classes' methods build in place (roadmap 3.4, step 3). None without `own`."""
+    if own is None:
+        return None
+    cd, census, meth, owners = own
     tables = census.tables
-    meth = Methods(af.r, af.fg, af.go, tables, census.slot_count)
-    owners = meth.owners()
     rows = candidates_json(meth.members(cd), tables, cd)
     # roadmap 3.4: the members the classes' constructors fill through their address (fills.py)
     by_name = {c["name"]: c for c in classes}

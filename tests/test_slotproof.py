@@ -381,15 +381,15 @@ def _build(build):
 
 
 def test_the_unnamed_slots_of_both_builds():
-    """The 327 unnamed slots, measured 2026-12-23, on both builds alike: 116 proven whole, 114 with their
-    parameters, 97 with neither. 60 of the 230 lists hold parameters. (With the calls on `this` alone,
+    """The 327 unnamed slots, measured 2026-12-23, on both builds alike: 117 proven whole, 116 with their
+    parameters, 94 with neither. 60 of the 233 lists hold parameters. (With the calls on `this` alone,
     2026-12-21: 88, 99 and 159 of 346; 19 were declared by several children of one abstract class, now by it:
     NPC's and CPlayerObj's, CClientCinematicEffect's and EffectSeq's, AtmosphereController's three's.)"""
     from collections import Counter
     from sdkgen.__main__ import _catalogs, unnamed_differ
     assert unnamed_differ(_catalogs(), "gog-1.21", "steam-1.21") == {"compared": 327, "differ": []}
     got = sp.signatures(*_build("steam-1.21"))
-    assert Counter(g["status"] for g in got.values()) == {"proven": 116, "result": 114, "partial": 97}
+    assert Counter(g["status"] for g in got.values()) == {"proven": 117, "result": 116, "partial": 94}
     assert Counter(g["ret"] for g in got.values()) == {None: 171, "void": 93, "void*": 28, "bool": 27, "float": 6, "uint32": 1, "uint8": 1}
     lists = [g["params"] for g in got.values() if g["status"] != "partial"]
     assert (sum(1 for p in lists if p), sum(len(p) for p in lists)) == (60, 105)
@@ -412,7 +412,7 @@ def test_the_unnamed_slots_of_both_builds():
     assert [got[("CCharacter", s)]["params_proof"] for s in (0x37, 0x4B)] == ["no implementation may read another",
                                                                               "no implementation may read another before position 3, which a call leaves unset"]
     assert got[("CCharacter", 0x83)]["params_proof"] == "a call leaves position 3 unset"
-    assert of("AINodeUsableAbstract", 0x52)[:2] == ("partial", "float")         # its result, not its parameters
+    assert of("AINodeUsableAbstract", 0x52) == ("proven", "float", [])
 
 
 def test_a_changed_reading_shows_in_the_comparison():

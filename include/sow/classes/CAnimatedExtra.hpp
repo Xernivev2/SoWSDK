@@ -29,6 +29,10 @@ struct Client_ClientFXSequence;
 struct Model;
 }  // namespace db
 
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
+
 class BaseClass;
 
 // CAnimatedExtra
@@ -48,9 +52,9 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
-    SOW_UNNAMED_RESULT void Unk_022(void* pArg1, uint64 nArg2, uint64 nArg3) override;  // slot 0x22, declared on GameBase
+    SOW_UNNAMED_RESULT void Unk_022(void* pArg1, uint64 nArg2, uint32 nArg3) override;  // slot 0x22, declared on GameBase
 
-    Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0xd43c15, GOG 0xd23175; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0xd43c15, GOG 0xd23175; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     Reference<CAnimatedExtraUnk0168View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0xd45260, GOG 0xd247c0; what it leads to, at its +0x20: memory is reached through it, Steam 0xd4568b, GOG 0xd24beb
     void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
     void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
@@ -143,7 +147,7 @@ public:
         uint8 m_Unk0104;                         // +0x104  kind not proven: compared with zero, Steam 0x158778, GOG 0x5f56d8
     };
     Unk03E0View* m_pUnk03E0;                     // +0x3E0  memory is reached through it, Steam 0x158759, GOG 0x325f59
-    void* m_pUnk03E8;                            // +0x3E8  memory is reached through it, Steam 0x1bf794, GOG 0x33e3a8
+    engine::CMaterialOverrideHandle* m_pUnk03E8; // +0x3E8  memory is reached through it, Steam 0x1bf794, GOG 0x33e3a8. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
     float m_fUnk03F0;                            // +0x3F0  a float instruction uses it, Steam 0x183acc, GOG 0x10cc47
     float m_fUnk03F4;                            // +0x3F4  a float instruction uses it, Steam 0x183adb, GOG 0x10cc42
     float m_fUnk03F8;                            // +0x3F8  a float instruction uses it, Steam 0x183ae9, GOG 0x10cc27

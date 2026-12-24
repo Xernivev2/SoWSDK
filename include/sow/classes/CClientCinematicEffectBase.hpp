@@ -20,7 +20,7 @@ protected:
 public:
     // overrides: every class below CClientCinematicEffectBase holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
-    SOW_UNNAMED_RESULT void Unk_024(uint64 nArg1) override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
+    SOW_UNNAMED_RESULT void Unk_024(uint32 nArg1) override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
 
     // slots 0x27..0x29: first declared on this class
     SOW_UNNAMED_RESULT virtual void Unk_027();  // slot 0x27, 2 implementations

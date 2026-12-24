@@ -14,6 +14,10 @@ struct WorldPuzzle_Rumble;
 struct WorldPuzzle_SeeingStone;
 }  // namespace db
 
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
+
 // SeeingStone
 //   size 0x218 (536 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -95,7 +99,7 @@ public:
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
     Reference<CCharacterCombatView> m_refUnk01B8; // +0x1B8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    engine::CMaterialOverrideHandle* m_pUnk01E0; // +0x1E0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
     uint32 m_Unk01E8;                            // +0x1E8  kind not proven: compared with zero, Steam 0x1d60dea, GOG 0x1d7a96a
     uint32 m_Unk01EC;                            // +0x1EC  only moved: written, Steam 0x1d6022e, GOG 0x1d79dae
     float m_fUnk01F0;                            // +0x1F0  a float instruction uses it, Steam 0x1d6088e, GOG 0x1d7a40e

@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/CCharacterUnk05C8View.hpp"
+#include "sow/views/CCharacterUnk22B0View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
 
 namespace sow {
@@ -31,50 +31,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_01D() override;  // slot 0x1D, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_01F() override;  // slot 0x1F, declared on BaseClass
 
-    struct Unk0120View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-        void* m_pUnk0018;                        // +0x18  an address is stored in it, Steam 0x4dcb31, GOG 0x2ec719
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1c7eb3, GOG 0x2ecac7
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1c7ebe, GOG 0x21eb48
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x1b457f9, GOG 0x1b64425
-        uint8 m_Unk0038;                         // +0x38  only moved: written, Steam 0x1beea3, GOG 0x1701e3
-        uint8 m_Unk0039;                         // +0x39  kind not proven: compared with zero, Steam 0x4c8d68, GOG 0x1628b0
-        uint8 m_Unk003A;                         // +0x3A  kind not proven: compared with zero, Steam 0x4c8d7c, GOG 0x1628c4
-        uint8 _pad_003B[0x2];
-        uint8 m_Unk003D;                         // +0x3D  kind not proven: set to 1, Steam 0x4c8d58, GOG 0x1628a0
-        uint8 _pad_003E[0x3];
-        uint8 m_Unk0041;                         // +0x41  kind not proven: compared, Steam 0x4c8e6f, GOG 0x1629b7
-        uint8 _pad_0042[0x1];
-        uint8 m_Unk0043;                         // +0x43  kind not proven: set to 1, Steam 0x7e00f4, GOG 0x7dc334
-        uint8 _pad_0044[0x1C];
-        void* m_pUnk0060;                        // +0x60  an address is stored in it, Steam 0x4dca22, GOG 0x2ecbaa
-        uint8 _pad_0068[0x10];
-        DynArray<uint32> m_aUnk0078;             // +0x78  a list that grows: what adds to one or frees it is handed this, Steam 0x4dd674, GOG 0x2ecb38
-        uint8 _pad_0090[0x10];
-        DynArray<uint32> m_aUnk00A0;             // +0xA0  a list that grows: what adds to one or frees it is handed this, Steam 0x4dd674, GOG 0x2ecb38
-        uint8 _pad_00B8[0x10];
-        void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x2516be, GOG 0x10d606
-        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x317ebd, GOG 0x2baf59
-        void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x1bf53a, GOG 0x207f82
-        void* m_pUnk00E8;                        // +0xE8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00F0;                        // +0xF0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0x1beec8, GOG 0x170208
-        void* m_aUnk0108[23];                    // +0x108  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x1bef13, GOG 0x170253
-        void* m_pUnk01C0;                        // +0x1C0  memory is reached through it, Steam 0x1094c20, GOG 0x2ed89b
-        void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x1a9f14, GOG 0x10ea7f
-        DynArray<uint64> m_aUnk01D0;             // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x115edf8, GOG 0x118ad9c
-        Reference<CCharacterUnk05C8View> m_refUnk01E8; // +0x1E8  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
-        DynArray<Reference<CCharacterUnk05C8View>> m_aUnk0210; // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x115eda0, GOG 0x118addc
-        uint8 _pad_0228[0x10];
-        void* m_pUnk0238;                        // +0x238  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
-        void* m_pUnk0240;                        // +0x240  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
-        void* m_pUnk0248;                        // +0x248  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
-    };
-    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x110dd0, GOG 0x10d5f8
+    CCharacterUnk22B0View* m_pUnk0120;           // +0x120  memory is reached through it, Steam 0x110dd0, GOG 0x10d5f8
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x5bcde1, GOG 0x5b1539
     Reference<CCharacterUnk22E0View> m_refUnk0130; // +0x130  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
     uint8 _pad_0158[0x8];
@@ -83,38 +40,5 @@ static_assert(sizeof(CombatCompanionModelInstance) == 0x160, "CombatCompanionMod
 static_assert(offsetof(CombatCompanionModelInstance, m_pUnk0120) == 0x120, "CombatCompanionModelInstance::m_pUnk0120");
 static_assert(offsetof(CombatCompanionModelInstance, m_pUnk0128) == 0x128, "CombatCompanionModelInstance::m_pUnk0128");
 static_assert(offsetof(CombatCompanionModelInstance, m_refUnk0130) == 0x130, "CombatCompanionModelInstance::m_refUnk0130");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0000) == 0x0, "CombatCompanionModelInstance::Unk0120View::m_pUnk0000");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0008) == 0x8, "CombatCompanionModelInstance::Unk0120View::m_pUnk0008");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0010) == 0x10, "CombatCompanionModelInstance::Unk0120View::m_pUnk0010");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0018) == 0x18, "CombatCompanionModelInstance::Unk0120View::m_pUnk0018");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0020) == 0x20, "CombatCompanionModelInstance::Unk0120View::m_pUnk0020");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0028) == 0x28, "CombatCompanionModelInstance::Unk0120View::m_pUnk0028");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0030) == 0x30, "CombatCompanionModelInstance::Unk0120View::m_pUnk0030");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_Unk0038) == 0x38, "CombatCompanionModelInstance::Unk0120View::m_Unk0038");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_Unk0039) == 0x39, "CombatCompanionModelInstance::Unk0120View::m_Unk0039");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_Unk003A) == 0x3A, "CombatCompanionModelInstance::Unk0120View::m_Unk003A");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_Unk003D) == 0x3D, "CombatCompanionModelInstance::Unk0120View::m_Unk003D");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_Unk0041) == 0x41, "CombatCompanionModelInstance::Unk0120View::m_Unk0041");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_Unk0043) == 0x43, "CombatCompanionModelInstance::Unk0120View::m_Unk0043");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0060) == 0x60, "CombatCompanionModelInstance::Unk0120View::m_pUnk0060");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_aUnk0078) == 0x78, "CombatCompanionModelInstance::Unk0120View::m_aUnk0078");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_aUnk00A0) == 0xA0, "CombatCompanionModelInstance::Unk0120View::m_aUnk00A0");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk00C8) == 0xC8, "CombatCompanionModelInstance::Unk0120View::m_pUnk00C8");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk00D0) == 0xD0, "CombatCompanionModelInstance::Unk0120View::m_pUnk00D0");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk00D8) == 0xD8, "CombatCompanionModelInstance::Unk0120View::m_pUnk00D8");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk00E0) == 0xE0, "CombatCompanionModelInstance::Unk0120View::m_pUnk00E0");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk00E8) == 0xE8, "CombatCompanionModelInstance::Unk0120View::m_pUnk00E8");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk00F0) == 0xF0, "CombatCompanionModelInstance::Unk0120View::m_pUnk00F0");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk00F8) == 0xF8, "CombatCompanionModelInstance::Unk0120View::m_pUnk00F8");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0100) == 0x100, "CombatCompanionModelInstance::Unk0120View::m_pUnk0100");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_aUnk0108) == 0x108, "CombatCompanionModelInstance::Unk0120View::m_aUnk0108");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk01C0) == 0x1C0, "CombatCompanionModelInstance::Unk0120View::m_pUnk01C0");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk01C8) == 0x1C8, "CombatCompanionModelInstance::Unk0120View::m_pUnk01C8");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_aUnk01D0) == 0x1D0, "CombatCompanionModelInstance::Unk0120View::m_aUnk01D0");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_refUnk01E8) == 0x1E8, "CombatCompanionModelInstance::Unk0120View::m_refUnk01E8");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_aUnk0210) == 0x210, "CombatCompanionModelInstance::Unk0120View::m_aUnk0210");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0238) == 0x238, "CombatCompanionModelInstance::Unk0120View::m_pUnk0238");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0240) == 0x240, "CombatCompanionModelInstance::Unk0120View::m_pUnk0240");
-static_assert(offsetof(CombatCompanionModelInstance::Unk0120View, m_pUnk0248) == 0x248, "CombatCompanionModelInstance::Unk0120View::m_pUnk0248");
 
 }  // namespace sow

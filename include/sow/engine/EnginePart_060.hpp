@@ -37,7 +37,7 @@ public:
     SOW_UNNAMED_SLOT virtual bool Unk_010(uint64 nArg1);  // slot 0x10; Steam 0x11a776c, GOG 0x11edc80; 3 calls; a caller's use
     SOW_UNNAMED_RESULT virtual void Unk_011(uint8 nArg1, uint64 nArg2);  // slot 0x11; Steam 0x11a6de4, GOG 0x11ed6e8; 3 calls
     SOW_UNKNOWN_SLOT virtual void Unk_012();  // slot 0x12; Steam 0x11a5fa8, GOG 0x11ec8e0; takes at least rdx (type not proven), r8 (type not proven)
-    SOW_UNNAMED_RESULT virtual void Unk_013(uint64 nArg1, uint64 nArg2, uint64 nArg3);  // slot 0x13; Steam 0x11a6ec0, GOG 0x11ed7c4; 1 call
+    SOW_UNNAMED_RESULT virtual void Unk_013(uint64 nArg1, uint64 nArg2, uint8 nArg3);  // slot 0x13; Steam 0x11a6ec0, GOG 0x11ed7c4; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_014();  // slot 0x14; Steam 0x11a7998, GOG 0x11edeac
     SOW_UNNAMED_RESULT virtual void Unk_015();  // slot 0x15; Steam 0x11a4680, GOG 0x11eb040
     SOW_UNKNOWN_SLOT virtual void Unk_016();  // slot 0x16; Steam 0x11a4b24, GOG 0x11eb4c4; takes at least rdx (type not proven), r8 (type not proven)
@@ -86,8 +86,8 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_041(uint64 nArg1);  // slot 0x41; Steam 0x11a64b8, GOG 0x11ecdf0
     SOW_UNNAMED_RESULT virtual void Unk_042(uint64 nArg1);  // slot 0x42; Steam 0x11a67cc, GOG 0x11ed104; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_043(uint64 nArg1);  // slot 0x43; Steam 0x11a4a8c, GOG 0x11eb42c
-    SOW_UNNAMED_RESULT virtual void Unk_044(uint64 nArg1, uint8 nArg2, uint64 nArg3, uint64 nArg4);  // slot 0x44; Steam 0x11a61e4, GOG 0x11ecb1c; 1 call
-    SOW_UNNAMED_RESULT virtual void Unk_045(uint64 nArg1, void* pArg2, uint64 nArg3, uint8 nArg4, uint64 nArg5, uint64 nArg6);  // slot 0x45; Steam 0x11a6228, GOG 0x11ecb60
+    SOW_UNNAMED_RESULT virtual void Unk_044(uint64 nArg1, uint8 nArg2, uint8 nArg3, uint64 nArg4);  // slot 0x44; Steam 0x11a61e4, GOG 0x11ecb1c; 1 call
+    SOW_UNNAMED_RESULT virtual void Unk_045(uint64 nArg1, void* pArg2, uint8 nArg3, uint8 nArg4, uint64 nArg5, uint64 nArg6);  // slot 0x45; Steam 0x11a6228, GOG 0x11ecb60
     SOW_UNKNOWN_SLOT virtual void Unk_046();  // slot 0x46; Steam 0x11a6654, GOG 0x11ecf8c; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
     SOW_UNNAMED_RESULT virtual void Unk_047(uint64 nArg1, void* pArg2, uint64 nArg3);  // slot 0x47; Steam 0x11a6698, GOG 0x11ecfd0
     SOW_UNKNOWN_SLOT virtual void Unk_048();  // slot 0x48; Steam 0x11a6064, GOG 0x11ec99c; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
@@ -107,7 +107,7 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_056(uint64 nArg1);  // slot 0x56; Steam 0x11a77b0, GOG 0x11edcc4; 2 calls
     SOW_UNNAMED_RESULT virtual void Unk_057(uint8 nArg1, uint64 nArg2, uint64 nArg3, uint64 nArg4, uint32 nArg5, uint64 nArg6);  // slot 0x57; Steam 0x11a6e58, GOG 0x11ed75c; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_058(uint64 nArg1);  // slot 0x58; Steam 0x11a778c, GOG 0x11edca0; 1 call
-    SOW_UNNAMED_RESULT virtual void Unk_059(uint8 nArg1, uint64 nArg2, uint64 nArg3);  // slot 0x59; Steam 0x11a6e14, GOG 0x11ed718; 1 call
+    SOW_UNNAMED_RESULT virtual void Unk_059(uint8 nArg1, uint32 nArg2, uint64 nArg3);  // slot 0x59; Steam 0x11a6e14, GOG 0x11ed718; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_05A(uint64 nArg1);  // slot 0x5a; Steam 0x11a7724, GOG 0x11edc38
     SOW_UNKNOWN_SLOT virtual void Unk_05B();  // slot 0x5b; Steam 0x11a6db0, GOG 0x11ed6b4; takes at least rdx (type not proven), r8 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_05C();  // slot 0x5c; Steam 0x11a590c, GOG 0x11ec244; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
@@ -115,7 +115,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_05E();  // slot 0x5e; Steam 0x11a5b10, GOG 0x11ec448; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
     SOW_UNNAMED_SLOT virtual bool Unk_05F(uint8 nArg1, uint64 nArg2);  // slot 0x5f; Steam 0x11a5adc, GOG 0x11ec414; 1 call; a caller's use
     SOW_UNKNOWN_SLOT virtual void Unk_060();  // slot 0x60; Steam 0x11a5a98, GOG 0x11ec3d0; 6 calls; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven); returns bool: 5 callers' uses
-    SOW_UNNAMED_SLOT virtual bool Unk_061(uint8 nArg1, uint64 nArg2, uint64 nArg3, uint64 nArg4);  // slot 0x61; Steam 0x11a5b54, GOG 0x11ec48c; 4 calls; 3 callers' uses
+    SOW_UNNAMED_SLOT virtual bool Unk_061(uint8 nArg1, uint64 nArg2, uint32 nArg3, uint64 nArg4);  // slot 0x61; Steam 0x11a5b54, GOG 0x11ec48c; 4 calls; 3 callers' uses
     SOW_UNKNOWN_SLOT virtual void Unk_062();  // slot 0x62; Steam 0x11a5994, GOG 0x11ec2cc; takes at least rdx (type not proven), r8 (type not proven)
     SOW_UNNAMED_RESULT virtual void Unk_063(uint8 nArg1, uint64 nArg2);  // slot 0x63; Steam 0x11a5cf0, GOG 0x11ec628; 3 calls
     SOW_UNKNOWN_SLOT virtual void Unk_064();  // slot 0x64; Steam 0x11a5cbc, GOG 0x11ec5f4; takes at least rdx (type not proven), r8 (type not proven)
@@ -166,14 +166,14 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_091(uint64 nArg1);  // slot 0x91; Steam 0x11a7748, GOG 0x11edc5c
     SOW_UNKNOWN_SLOT virtual void Unk_092();  // slot 0x92; Steam 0x11a5288, GOG 0x11ebc28; takes at least rdx (type not proven), r8 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_093();  // slot 0x93; Steam 0x11a4e64, GOG 0x11eb804; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
-    SOW_UNNAMED_RESULT virtual void Unk_094(uint64 nArg1, void* pArg2, uint64 nArg3, uint32 nArg4, uint64 nArg5, uint64 nArg6);  // slot 0x94; Steam 0x11a4ea8, GOG 0x11eb848
+    SOW_UNNAMED_RESULT virtual void Unk_094(uint64 nArg1, void* pArg2, uint32 nArg3, uint32 nArg4, uint64 nArg5, uint64 nArg6);  // slot 0x94; Steam 0x11a4ea8, GOG 0x11eb848
     SOW_UNKNOWN_SLOT virtual void Unk_095();  // slot 0x95; Steam 0x11a4f68, GOG 0x11eb908; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_096();  // slot 0x96; Steam 0x11a482c, GOG 0x11eb1ec; takes at least rdx (type not proven), r8 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_097();  // slot 0x97; Steam 0x11a4860, GOG 0x11eb220; takes at least rdx (type not proven), r8 (type not proven)
     SOW_UNNAMED_RESULT virtual void Unk_098(uint8 nArg1, uint64 nArg2, uint64 nArg3);  // slot 0x98; Steam 0x11a47b0, GOG 0x11eb170; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_099();  // slot 0x99; Steam 0x11a4810, GOG 0x11eb1d0; 3 calls
     SOW_UNNAMED_RESULT virtual void Unk_09A();  // slot 0x9a; Steam 0x11a47f4, GOG 0x11eb1b4; 1 call
-    SOW_UNNAMED_SLOT virtual bool Unk_09B(uint64 nArg1, uint64 nArg2, uint64 nArg3);  // slot 0x9b; Steam 0x633988, GOG 0x354c68; 3 calls; a caller's use
+    SOW_UNNAMED_SLOT virtual bool Unk_09B(uint64 nArg1, uint32 nArg2, uint64 nArg3);  // slot 0x9b; Steam 0x633988, GOG 0x354c68; 3 calls; a caller's use
     SOW_UNNAMED_RESULT virtual void Unk_09C(uint64 nArg1, uint64 nArg2, uint64 nArg3);  // slot 0x9c; Steam 0x11a469c, GOG 0x11eb05c; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_09D(uint64 nArg1, uint64 nArg2, uint64 nArg3);  // slot 0x9d; Steam 0x11a46e0, GOG 0x11eb0a0; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_09E();  // slot 0x9e; Steam 0xc36520, GOG 0xc062a0; 1 call
@@ -191,9 +191,9 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_0AA();  // slot 0xaa; Steam 0xc36590, GOG 0xc06310; 37 calls
     SOW_UNNAMED_RESULT virtual void Unk_0AB(uint64 nArg1);  // slot 0xab; Steam 0x11a77f8, GOG 0x11edd0c
     SOW_UNKNOWN_SLOT virtual void Unk_0AC();  // slot 0xac; Steam 0x11a5fdc, GOG 0x11ec914; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
-    SOW_UNNAMED_RESULT virtual void Unk_0AD(void* pArg1, uint64 nArg2, uint64 nArg3);  // slot 0xad; Steam 0x11a60a8, GOG 0x11ec9e0
+    SOW_UNNAMED_RESULT virtual void Unk_0AD(void* pArg1, uint64 nArg2, uint32 nArg3);  // slot 0xad; Steam 0x11a60a8, GOG 0x11ec9e0
     SOW_UNKNOWN_SLOT virtual void Unk_0AE();  // slot 0xae; Steam 0x11a7864, GOG 0x11edd78; takes at least rdx (type not proven), r8 (type not proven)
-    SOW_UNNAMED_RESULT virtual void Unk_0AF(void* pArg1, uint64 nArg2, uint64 nArg3);  // slot 0xaf; Steam 0x11a78cc, GOG 0x11edde0
+    SOW_UNNAMED_RESULT virtual void Unk_0AF(void* pArg1, uint64 nArg2, uint32 nArg3);  // slot 0xaf; Steam 0x11a78cc, GOG 0x11edde0
     SOW_UNKNOWN_SLOT virtual void Unk_0B0();  // slot 0xb0; Steam 0x11a5e10, GOG 0x11ec748; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_0B1();  // slot 0xb1; Steam 0x11a6838, GOG 0x11ed170; takes at least rdx (type not proven), r8 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_0B2();  // slot 0xb2; Steam 0x11a4acc, GOG 0x11eb46c; takes at least rdx (type not proven), r8 (type not proven)
@@ -203,17 +203,17 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_0B6(uint8 nArg1);  // slot 0xb6; Steam 0x11a7384, GOG 0x11ed898
     SOW_UNKNOWN_SLOT virtual void Unk_0B7();  // slot 0xb7; Steam 0x11a50e0, GOG 0x11eba80; takes at least rdx (type not proven), r8 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_0B8();  // slot 0xb8; Steam 0x11a509c, GOG 0x11eba3c; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)
-    SOW_UNNAMED_RESULT virtual void Unk_0B9(void* pArg1, uint64 nArg2, uint64 nArg3);  // slot 0xb9; Steam 0x5d6f6b0, GOG 0x11ec838
-    SOW_UNNAMED_RESULT virtual void Unk_0BA(uint8 nArg1, void* pArg2, uint64 nArg3);  // slot 0xba; Steam 0x5d707b0, GOG 0x11ed3d4
+    SOW_UNNAMED_RESULT virtual void Unk_0B9(void* pArg1, uint64 nArg2, uint32 nArg3);  // slot 0xb9; Steam 0x5d6f6b0, GOG 0x11ec838
+    SOW_UNNAMED_RESULT virtual void Unk_0BA(uint8 nArg1, void* pArg2, uint32 nArg3);  // slot 0xba; Steam 0x5d707b0, GOG 0x11ed3d4
     SOW_UNKNOWN_SLOT virtual void Unk_0BB();  // slot 0xbb; Steam 0x11a686c, GOG 0x11ed1a4; takes at least rdx (type not proven), r8 (type not proven)
     SOW_UNNAMED_RESULT virtual void Unk_0BC(uint64 nArg1);  // slot 0xbc; Steam 0x11a76dc, GOG 0x11edbf0
     SOW_UNNAMED_RESULT virtual void Unk_0BD(uint8 nArg1, void* pArg2, uint64 nArg3);  // slot 0xbd; Steam 0x11a5518, GOG 0x11ebeb8
-    SOW_UNNAMED_RESULT virtual void Unk_0BE(uint8 nArg1, void* pArg2, uint64 nArg3);  // slot 0xbe; Steam 0x11a69f4, GOG 0x11ed32c
+    SOW_UNNAMED_RESULT virtual void Unk_0BE(uint8 nArg1, void* pArg2, uint8 nArg3);  // slot 0xbe; Steam 0x11a69f4, GOG 0x11ed32c
     SOW_UNNAMED_RESULT virtual void Unk_0BF(uint8 nArg1, void* pArg2, uint64 nArg3);  // slot 0xbf; Steam 0x5d6e400, GOG 0x11ebe10
-    SOW_UNNAMED_RESULT virtual void Unk_0C0(uint8 nArg1, void* pArg2, uint64 nArg3);  // slot 0xc0; Steam 0x11a694c, GOG 0x11ed284
+    SOW_UNNAMED_RESULT virtual void Unk_0C0(uint8 nArg1, void* pArg2, uint8 nArg3);  // slot 0xc0; Steam 0x11a694c, GOG 0x11ed284
     SOW_UNNAMED_RESULT virtual void Unk_0C1(uint8 nArg1, void* pArg2, uint64 nArg3);  // slot 0xc1; Steam 0x11a53c8, GOG 0x11ebd68
     SOW_UNNAMED_RESULT virtual void Unk_0C2(uint64 nArg1);  // slot 0xc2; Steam 0x11a7508, GOG 0x11eda1c; 1 call
-    SOW_UNNAMED_RESULT virtual void Unk_0C3(uint64 nArg1, uint64 nArg2, uint64 nArg3);  // slot 0xc3; Steam 0x11a6f40, GOG 0x11ed844; 1 call
+    SOW_UNNAMED_RESULT virtual void Unk_0C3(uint64 nArg1, uint8 nArg2, uint32 nArg3);  // slot 0xc3; Steam 0x11a6f40, GOG 0x11ed844; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_0C4(uint32 nArg1);  // slot 0xc4; Steam 0x11a73a8, GOG 0x11ed8bc
     SOW_UNNAMED_RESULT virtual void Unk_0C5(uint64 nArg1);  // slot 0xc5; Steam 0x11a5078, GOG 0x11eba18
     SOW_UNKNOWN_SLOT virtual void Unk_0C6();  // slot 0xc6; Steam 0x11a6b78, GOG 0x11ed47c; takes at least rdx (type not proven), r8 (type not proven), r9 (type not proven)

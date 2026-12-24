@@ -23,7 +23,7 @@ public:
 
     // slots 0x2A..0x2C: first declared on this class
     SOW_UNNAMED_RESULT virtual void Unk_02A();  // slot 0x2A, 1 implementation
-    SOW_UNKNOWN_SLOT virtual void Unk_02B();  // slot 0x2B, 1 implementation; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_02B();  // slot 0x2B, 1 implementation
     SOW_UNNAMED_RESULT virtual void Unk_02C();  // slot 0x2C, 1 implementation
 
     struct Unk0130View : ObjectView {

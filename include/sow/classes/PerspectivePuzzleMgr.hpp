@@ -40,7 +40,25 @@ public:
     };
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x185f64c, GOG 0x18872a8
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x185fc2f, GOG 0x188788b
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x185f534, GOG 0x1887190
+    struct Unk0148View : ObjectView {
+        // 0x68 bytes, as built by Steam 0x185f308, GOG 0x1886f64
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1776ca9, GOG 0x17a1ed9
+        uint32 m_Unk0008;                        // +0x8  only moved: read, Steam 0x7f1b90, GOG 0x7ed950
+        uint32 m_Unk000C;                        // +0xC  only moved: written, Steam 0x182112, GOG 0x1ee642
+        uint32 m_Unk0010;                        // +0x10  only moved: written, Steam 0x182117, GOG 0x1ee647
+        uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x182122, GOG 0x1ee652
+        uint8 _pad_0018[0x10];
+        float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x4e161c, GOG 0x4ded4c
+        float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x4e15fa, GOG 0x4ded2a
+        uint8 m_Unk0030;                         // +0x30  only moved: set to 0, Steam 0x185f336, GOG 0x1886f92
+        uint8 _pad_0031[0x17];
+        uint32 m_Unk0048;                        // +0x48  only moved: read, Steam 0x185fe60, GOG 0x7efb21
+        uint32 m_Unk004C;                        // +0x4C  only moved: read, Steam 0x185fcd1, GOG 0x18878c9
+        uint32 m_Unk0050;                        // +0x50  only moved: read, Steam 0x185fcde, GOG 0x18878d4
+        uint32 m_Unk0054;                        // +0x54  only moved: read, Steam 0x185fcee, GOG 0x18878db
+        uint8 _pad_0058[0x10];
+    };
+    Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x185f534, GOG 0x1887190
     struct Unk0170View : ObjectView {
         uint8 _pad_0000[0x150];
         void* m_pUnk0150;                        // +0x150  memory is reached through it, Steam 0x186090, GOG 0x1f25c0
@@ -114,6 +132,19 @@ static_assert(offsetof(PerspectivePuzzleMgr::Unk0138View, m_pUnk0158) == 0x158, 
 static_assert(offsetof(PerspectivePuzzleMgr::Unk0138View, m_pUnk0160) == 0x160, "PerspectivePuzzleMgr::Unk0138View::m_pUnk0160");
 static_assert(offsetof(PerspectivePuzzleMgr::Unk0138View, m_pUnk0170) == 0x170, "PerspectivePuzzleMgr::Unk0138View::m_pUnk0170");
 static_assert(offsetof(PerspectivePuzzleMgr::Unk0138View, m_Unk0180) == 0x180, "PerspectivePuzzleMgr::Unk0138View::m_Unk0180");
+static_assert(sizeof(PerspectivePuzzleMgr::Unk0148View) == 0x68, "PerspectivePuzzleMgr::Unk0148View size");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_pUnk0000) == 0x0, "PerspectivePuzzleMgr::Unk0148View::m_pUnk0000");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk0008) == 0x8, "PerspectivePuzzleMgr::Unk0148View::m_Unk0008");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk000C) == 0xC, "PerspectivePuzzleMgr::Unk0148View::m_Unk000C");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk0010) == 0x10, "PerspectivePuzzleMgr::Unk0148View::m_Unk0010");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk0014) == 0x14, "PerspectivePuzzleMgr::Unk0148View::m_Unk0014");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_fUnk0028) == 0x28, "PerspectivePuzzleMgr::Unk0148View::m_fUnk0028");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_fUnk002C) == 0x2C, "PerspectivePuzzleMgr::Unk0148View::m_fUnk002C");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk0030) == 0x30, "PerspectivePuzzleMgr::Unk0148View::m_Unk0030");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk0048) == 0x48, "PerspectivePuzzleMgr::Unk0148View::m_Unk0048");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk004C) == 0x4C, "PerspectivePuzzleMgr::Unk0148View::m_Unk004C");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk0050) == 0x50, "PerspectivePuzzleMgr::Unk0148View::m_Unk0050");
+static_assert(offsetof(PerspectivePuzzleMgr::Unk0148View, m_Unk0054) == 0x54, "PerspectivePuzzleMgr::Unk0148View::m_Unk0054");
 static_assert(offsetof(PerspectivePuzzleMgr::Unk0170View, m_pUnk0150) == 0x150, "PerspectivePuzzleMgr::Unk0170View::m_pUnk0150");
 static_assert(offsetof(PerspectivePuzzleMgr::Unk0170View, m_pUnk0158) == 0x158, "PerspectivePuzzleMgr::Unk0170View::m_pUnk0158");
 static_assert(offsetof(PerspectivePuzzleMgr::Unk0170View, m_bUnk0160) == 0x160, "PerspectivePuzzleMgr::Unk0170View::m_bUnk0160");

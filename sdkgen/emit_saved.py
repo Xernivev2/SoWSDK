@@ -22,10 +22,12 @@ import re
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 from . import telemetry
+from .emit_cpp import method_call
 from .facts import parse_type
 from .fields import declare, member_type
 from .growing import SIZE as GROWN
 from .recordtypes import said as leads_to
+from .said import methods_of
 from .saved import agreed
 from .savedwork import REFERENCE, TARGET
 from .savefile import BOOL, ENUM, FLOAT, INT, RECORD, TEXT, UINT, WORD
@@ -201,9 +203,10 @@ def by_element(work: Dict, named: Sequence[Dict] = ()) -> Dict:
 class Writer:
     """The structs of the objects, one after what it holds in place."""
 
-    def __init__(self, objects: List[Dict], builds: List[str], work: Optional[Dict] = None):
-        """`work`: savedwork.proven's, what the code that works on the objects shows of their other places."""
-        self.objects, self.builds = {o["name"]: copy.deepcopy(o) for o in objects}, builds
+    def __init__(self, objects: List[Dict], builds: List[str], work: Optional[Dict] = None, named: Optional[Dict[str, Dict]] = None):
+        """`work`: savedwork.proven's, what the code that works on the objects shows of their other places; `named`: said.together's, the functions the
+        exe's texts name."""
+        self.objects, self.builds, self.named = {o["name"]: copy.deepcopy(o) for o in objects}, builds, named or {}
         self.work = by_element(work or {"rows": {}, "records": {}, "links": [], "behind": [], "keys": [], "lookup": None},
                                [r for o in objects for r in rows_of(o["name"], o["fields"])])
         self.links = {r["at"]: r for r in self.work["links"]}
@@ -419,7 +422,11 @@ class Writer:
         self.lines += [f"// The game's reports get {_asked(a)} ({a['kind']}) from the function at {self._where(a['function'])}, {_handed(a)}"
                        + ("; the member of that name may hold another value" if a["name"] in told else "")
                        for a in self.work.get("answers", ()) if a["in"] == name]
-        self.lines += self.struct(name, name, o["fields"], size, "")
+        struct, methods = self.struct(name, name, o["fields"], size, ""), methods_of(self.named, name)
+        calls = ["", "    // Functions that name themselves in the exe's own texts (roadmap 3.20); call sow::Init first."] if methods else []
+        for f in methods:
+            calls += [f"    // {self._where(f['at'])}", *(f"    {x}" for x in method_call(name, f))]
+        self.lines += [*struct[:-1], *calls, struct[-1]]
 
     def struct(self, name: str, path: str, fields: List[Dict], size: Optional[int], pad: str) -> List[str]:
         """A struct's lines, the structs of its lists' elements and of what its pointers lead to in it."""
@@ -686,10 +693,11 @@ def faction_type(docs: Dict[str, Dict], work: Dict) -> str:
     return _record_of({o["name"]: o for o in agreed(docs)[0]}, work)
 
 
-def saved_hpp(docs: Dict[str, Dict], banner: str, work: Optional[Dict] = None) -> Tuple[str, int]:
-    """(include/sow/saved.hpp, how many objects it has). `docs`: {build: saved.json}, the primary one first; `work`: savedwork.proven's."""
+def saved_hpp(docs: Dict[str, Dict], banner: str, work: Optional[Dict] = None, named: Optional[Dict[str, Dict]] = None) -> Tuple[str, int]:
+    """(include/sow/saved.hpp, how many objects it has). `docs`: {build: saved.json}, the primary one first; `work`: savedwork.proven's; `named`:
+    said.together's."""
     objects, _differ = agreed(docs)
-    w = Writer(objects, list(docs), work)
+    w = Writer(objects, list(docs), work, named)
     for name in sorted(w.objects):
         w.write(name)
     classes = ["namespace sow {", "", *(f"class {c};" for c in w.classes()), "", "}  // namespace sow", "", ""] if w.classes() else []

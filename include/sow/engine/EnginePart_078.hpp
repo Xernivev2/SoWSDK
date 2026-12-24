@@ -8,7 +8,10 @@
 // One of the engine's interfaces (roadmap 3.19): sow/engine/Engine.hpp says how they are named.
 namespace sow::engine {
 
+class EngineMade_078_018;
+class EngineMade_078_01B;
 class EnginePart_078_008;
+class EnginePart_078_C838;
 
 // The interface at +0x8 of EnginePart_078: 7 functions, table Steam 0x22c0fc0, GOG 0x22d67c8.
 class EnginePart_078_008 {
@@ -135,15 +138,15 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_012(void* pArg1);  // slot 0x12; Steam 0x119f028, GOG 0x11e5b88; 1 call
     SOW_UNKNOWN_SLOT virtual void Unk_013();  // slot 0x13; Steam 0x702dbc, GOG 0x70acf0; 12 calls; takes at least rdx (void*)
     SOW_UNNAMED_RESULT virtual void Unk_014(void* pArg1, void* pArg2);  // slot 0x14; Steam 0x119f3a4, GOG 0x11e5f04; 1 call
-    SOW_UNNAMED_RESULT virtual void Unk_015(void* pArg1, uint64 nArg2);  // slot 0x15; Steam 0x119eb10, GOG 0x11e567c
+    SOW_UNNAMED_RESULT virtual void Unk_015(void* pArg1, uint8 nArg2);  // slot 0x15; Steam 0x119eb10, GOG 0x11e567c
     SOW_UNNAMED_SLOT virtual bool Unk_016(void* pArg1);  // slot 0x16; Steam 0x17aa24, GOG 0x1e6f64; 5 calls; 5 callers' uses
     SOW_UNNAMED_SLOT virtual void* Unk_017(void* pArg1, void* pArg2, uint8 nArg3);  // slot 0x17; Steam 0x1bfa08, GOG 0x17051c; 16 calls; 8 callers' uses
-    SOW_UNNAMED_SLOT virtual void* Unk_018(void* pArg1, void* pArg2);  // slot 0x18; Steam 0x3dc538, GOG 0x1b4158; 87 calls; 14 callers' uses
-    SOW_UNNAMED_RESULT virtual void Unk_019(void* pArg1, void* pArg2);  // slot 0x19; Steam 0x119f1e8, GOG 0x11e5d48
+    SOW_UNNAMED_SLOT virtual void* Unk_018(EngineMade_078_018** pArg1, void* pArg2);  // slot 0x18; Steam 0x3dc538, GOG 0x1b4158; 87 calls; makes a new EngineMade_078_018, and leaves its address where rdx points
+    SOW_UNNAMED_RESULT virtual void Unk_019(EngineMade_078_018** pArg1, void* pArg2);  // slot 0x19; Steam 0x119f1e8, GOG 0x11e5d48; makes a new EngineMade_078_018, and leaves its address where rdx points
     SOW_UNNAMED_RESULT virtual void Unk_01A(uint64 nArg1);  // slot 0x1a; Steam 0x119ee58, GOG 0x11e59b8; 1 call
-    SOW_UNNAMED_RESULT virtual void Unk_01B(void* pArg1, void* pArg2);  // slot 0x1b; Steam 0x119f05c, GOG 0x11e5bbc
+    SOW_UNNAMED_RESULT virtual void Unk_01B(EngineMade_078_01B** pArg1, void* pArg2);  // slot 0x1b; Steam 0x119f05c, GOG 0x11e5bbc; makes a new EngineMade_078_01B, and leaves its address where rdx points
     SOW_UNNAMED_SLOT virtual bool Unk_01C();  // slot 0x1c; Steam 0x38045c, GOG 0x2909e8; 4 calls; every implementation (1) returns 0 or 1, in al; 4 callers' uses
-    SOW_UNNAMED_RESULT virtual void Unk_01D(uint64 nArg1, uint64 nArg2, uint64 nArg3, void* pArg4);  // slot 0x1d; Steam 0x119ebd0, GOG 0x11e573c
+    SOW_UNNAMED_RESULT virtual void Unk_01D(uint64 nArg1, uint32 nArg2, uint64 nArg3, void* pArg4);  // slot 0x1d; Steam 0x119ebd0, GOG 0x11e573c
     SOW_UNKNOWN_SLOT virtual void Unk_01E();  // slot 0x1e; Steam 0x119f6cc, GOG 0x11e622c; takes at least rdx (void*)
     SOW_UNKNOWN_SLOT virtual void Unk_01F();  // slot 0x1f; Steam 0x119f49c, GOG 0x11e5ffc; 1 call; takes at least rdx (void*)
     SOW_UNKNOWN_SLOT virtual void Unk_020();  // slot 0x20; Steam 0x119f69c, GOG 0x11e61fc; 2 calls; takes at least rdx (type not proven)
@@ -177,7 +180,8 @@ public:
     void* const* m_pTable_250;  // +0x250  EnginePart_078_250's table
     uint8 _pad_0258[0x88];
     void* const* m_pTable_2E0;  // +0x2e0  EnginePart_078_2E0's table
-    uint8 _pad_02E8[0xc558];
+    uint8 _pad_02E8[0xc550];
+    EnginePart_078_C838* m_pEnginePart_078_C838;  // +0xc838  the object Engine+0x78+0xc838
 };
 static_assert(sizeof(EnginePart_078) == 0xc840, "EnginePart_078: size");
 static_assert(offsetof(EnginePart_078, m_pTable_008) == 0x8, "EnginePart_078::m_pTable_008");
@@ -185,5 +189,6 @@ static_assert(offsetof(EnginePart_078, m_pTable_0C0) == 0xc0, "EnginePart_078::m
 static_assert(offsetof(EnginePart_078, m_pTable_198) == 0x198, "EnginePart_078::m_pTable_198");
 static_assert(offsetof(EnginePart_078, m_pTable_250) == 0x250, "EnginePart_078::m_pTable_250");
 static_assert(offsetof(EnginePart_078, m_pTable_2E0) == 0x2e0, "EnginePart_078::m_pTable_2E0");
+static_assert(offsetof(EnginePart_078, m_pEnginePart_078_C838) == 0xc838, "EnginePart_078::m_pEnginePart_078_C838");
 
 }  // namespace sow::engine

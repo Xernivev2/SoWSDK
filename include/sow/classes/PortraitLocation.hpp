@@ -68,15 +68,21 @@ public:
     uint8 _pad_019D[0x3];
     saved::FactionMemberInventory* m_pUnk01A0;   // +0x1A0  memory is reached through it, Steam 0x19a6c2, GOG 0x31fb80. It leads to a FactionMemberInventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x1c7bf4, GOG 0x31fc08.
     struct Unk01A8View : ObjectView {
+        // 0x5 bytes, as built by Steam 0x169948, GOG 0x2c9be0
         uint8 _pad_0000[0x4];
         uint8 m_Unk0004;                         // +0x4  only moved: set to 0, Steam 0x169c4c, GOG 0x2c9ee4
     };
     Unk01A8View* m_pUnk01A8;                     // +0x1A8  memory is reached through it, Steam 0x169c4a, GOG 0x2c9ee2
     struct Unk01B0View : ObjectView {
+        // 0x1C0 bytes, as built by Steam 0x2eb4b8, GOG 0x499b54
         uint8 _pad_0000[0x8];
         DynArray<Bytes<0x10>> m_aUnk0008;        // +0x8  a list that grows: what adds to one or frees it is handed this, Steam 0x2e9f60, GOG 0x2ea7b8
+        // +0xE0: 8 bytes moved at once, one field or several: written, Steam 0xfc9613, GOG 0xfeeb33
         uint8 _pad_0020[0x138];
         DynArray<uint64> m_aUnk0158;             // +0x158  a list that grows: what adds to one or frees it is handed this, Steam 0x2ebc00, GOG 0x49a29c
+        uint8 _pad_0170[0x8];
+        uint32 m_aUnk0178[17];                   // +0x178  17 of them: the code has them indexed or built, as at Steam 0x1154265, GOG 0x119403d; each: only moved: written, Steam 0x115423c, GOG 0x1194014
+        uint8 _pad_01BC[0x4];
     };
     Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint8 _pad_01B8[0x10];
@@ -84,10 +90,12 @@ public:
     DynArray<uint64> m_aUnk01E0;                 // +0x1E0  a list that grows: what adds to one or frees it is handed this, Steam 0x169ce8, GOG 0x2c9f80
     uint8 _pad_01F8[0x10];
     struct Unk0208View : ObjectView {
+        // 0x240 bytes, as built by Steam 0x2eb5d4, GOG 0x499c70
         uint8 _pad_0000[0x8];
         uint8 m_nUnk0008;                        // +0x8  used as an integer, Steam 0xd0f8ab, GOG 0xcea8bb
-        uint8 m_Unk0009;                         // +0x9  only moved: written, Steam 0xd0f8c9, GOG 0xcea8d9
+        uint8 m_Unk0009;                         // +0x9  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
         uint8 m_Unk000A;                         // +0xA  only moved: written, Steam 0xd0f8d1, GOG 0xcea8e1
+        uint8 _pad_000B[0x235];
     };
     Unk0208View* m_pUnk0208;                     // +0x208  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -143,9 +151,13 @@ static_assert(offsetof(PortraitLocation::Unk0180View, m_pUnk0010) == 0x10, "Port
 static_assert(offsetof(PortraitLocation::Unk0188View, m_Unk0008) == 0x8, "PortraitLocation::Unk0188View::m_Unk0008");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_Unk0018) == 0x18, "PortraitLocation::Unk0188View::m_Unk0018");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_refUnk0020) == 0x20, "PortraitLocation::Unk0188View::m_refUnk0020");
+static_assert(sizeof(PortraitLocation::Unk01A8View) == 0x5, "PortraitLocation::Unk01A8View size");
 static_assert(offsetof(PortraitLocation::Unk01A8View, m_Unk0004) == 0x4, "PortraitLocation::Unk01A8View::m_Unk0004");
+static_assert(sizeof(PortraitLocation::Unk01B0View) == 0x1C0, "PortraitLocation::Unk01B0View size");
 static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0008) == 0x8, "PortraitLocation::Unk01B0View::m_aUnk0008");
 static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0158) == 0x158, "PortraitLocation::Unk01B0View::m_aUnk0158");
+static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0178) == 0x178, "PortraitLocation::Unk01B0View::m_aUnk0178");
+static_assert(sizeof(PortraitLocation::Unk0208View) == 0x240, "PortraitLocation::Unk0208View size");
 static_assert(offsetof(PortraitLocation::Unk0208View, m_nUnk0008) == 0x8, "PortraitLocation::Unk0208View::m_nUnk0008");
 static_assert(offsetof(PortraitLocation::Unk0208View, m_Unk0009) == 0x9, "PortraitLocation::Unk0208View::m_Unk0009");
 static_assert(offsetof(PortraitLocation::Unk0208View, m_Unk000A) == 0xA, "PortraitLocation::Unk0208View::m_Unk000A");

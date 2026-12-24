@@ -13,14 +13,16 @@ namespace sow {
 //   CWorldUICollectible::m_pUnk0460, CombatProp::m_pUnk0390, FactionMemberProp::m_pUnk0368, InventoryItemUI::m_pUnk0378,
 //   InventoryModelProjectile::m_pUnk0360, Prop::m_pUnk03B0, SpiderObject::m_pUnk0778, WorldPerspectivePuzzle::m_pUnk0398
 struct AnimatedCameraAnchorUnk0360View : ObjectView {
+    // 0x48 bytes, as built by Steam 0x113780, GOG 0x2f2f24
     float m_fUnk0000;                        // +0x0  a float instruction uses it, Steam 0x1ac8b9, GOG 0x165e91
     float m_fUnk0004;                        // +0x4  a float instruction uses it, Steam 0x1ac8c1, GOG 0x165e99
     float m_fUnk0008;                        // +0x8  a float instruction uses it, Steam 0x1ac8ca, GOG 0x165ea2
     uint8 _pad_000C[0x10];
     float m_fUnk001C;                        // +0x1C  a float instruction uses it, Steam 0x1ac8d3, GOG 0x165eab
     uint8 _pad_0020[0x20];
-    void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x1ac81e, GOG 0x110245
+    void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x113806, GOG 0x110245
 };
+static_assert(sizeof(AnimatedCameraAnchorUnk0360View) == 0x48, "AnimatedCameraAnchorUnk0360View size");
 static_assert(offsetof(AnimatedCameraAnchorUnk0360View, m_fUnk0000) == 0x0, "AnimatedCameraAnchorUnk0360View::m_fUnk0000");
 static_assert(offsetof(AnimatedCameraAnchorUnk0360View, m_fUnk0004) == 0x4, "AnimatedCameraAnchorUnk0360View::m_fUnk0004");
 static_assert(offsetof(AnimatedCameraAnchorUnk0360View, m_fUnk0008) == 0x8, "AnimatedCameraAnchorUnk0360View::m_fUnk0008");

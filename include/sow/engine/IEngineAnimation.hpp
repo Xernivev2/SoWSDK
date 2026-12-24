@@ -8,6 +8,10 @@
 // One of the engine's interfaces (roadmap 3.19): sow/engine/Engine.hpp says how they are named.
 namespace sow::engine {
 
+class EngineMade_038_00E;
+class EngineMade_038_015;
+class EngineMade_038_028;
+
 // What the engine's +0x38 leads to: 0xd808 bytes, constructor Steam 0x1199b10, GOG 0x11e09b4.
 // 41 functions, table Steam 0x22c0c18, GOG 0x22d6318.
 class IEngineAnimation {
@@ -32,14 +36,14 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_00B(void* pArg1, uint32 nArg2, void* pArg3);  // slot 0xb; Steam 0x4a92f10, GOG 0x7de0d0; 2 calls
     SOW_UNNAMED_RESULT virtual void Unk_00C(void* pArg1, void* pArg2, uint32 nArg3, uint32 nArg4, uint64 nArg5);  // slot 0xc; Steam 0x5d43ff0, GOG 0x11e0c64
     SOW_UNNAMED_RESULT virtual void Unk_00D(uint32 nArg1, void* pArg2);  // slot 0xd; Steam 0x1199d7c, GOG 0x11e0c20
-    SOW_UNPROVEN_RESULT virtual void CreateTracker(void* pArg1, uint64 nArg2, void* pArg3);  // slot 0xe; Steam 0x1199e58, GOG 0x11e0cfc
+    SOW_UNPROVEN_RESULT virtual void CreateTracker(EngineMade_038_00E** pArg1, uint32 nArg2, void* pArg3);  // slot 0xe; Steam 0x1199e58, GOG 0x11e0cfc; makes a new EngineMade_038_00E, and leaves its address where rdx points
     SOW_UNNAMED_RESULT virtual void Unk_00F(void* pArg1, uint32 nArg2);  // slot 0xf; Steam 0x119a0b8, GOG 0x11e0f5c
     SOW_UNNAMED_RESULT virtual void Unk_010(void* pArg1, void* pArg2);  // slot 0x10; Steam 0x1199f6c, GOG 0x11e0e10
     SOW_UNNAMED_RESULT virtual void Unk_011(void* pArg1, uint32 nArg2, uint32 nArg3);  // slot 0x11; Steam 0x5d45b10, GOG 0x11e0f74
     SOW_UNNAMED_RESULT virtual void Unk_012(void* pArg1, void* pArg2);  // slot 0x12; Steam 0x1199f84, GOG 0x11e0e28
     SOW_UNNAMED_RESULT virtual void Unk_013(void* pArg1);  // slot 0x13; Steam 0x1199cc8, GOG 0x11e0b6c
     SOW_UNNAMED_RESULT virtual void Unk_014(void* pArg1, uint64 nArg2, uint32 nArg3);  // slot 0x14; Steam 0x1199f1c, GOG 0x11e0dc0
-    SOW_UNNAMED_RESULT virtual void Unk_015(void* pArg1, uint64 nArg2, uint64 nArg3);  // slot 0x15; Steam 0x65f6bc, GOG 0x6ba2e0; 1 call
+    SOW_UNNAMED_RESULT virtual void Unk_015(EngineMade_038_015** pArg1, uint32 nArg2, uint64 nArg3);  // slot 0x15; Steam 0x65f6bc, GOG 0x6ba2e0; 1 call; makes a new EngineMade_038_015, and leaves its address where rdx points
     SOW_UNNAMED_RESULT virtual void Unk_016(void* pArg1, void* pArg2, void* pArg3, void* pArg4, uint64 nArg5, uint8 nArg6);  // slot 0x16; Steam 0x4ca56c, GOG 0x2e16cc; 5 calls
     SOW_UNNAMED_RESULT virtual void Unk_017(void* pArg1, void* pArg2, uint32 nArg3, bool bArg4);  // slot 0x17; Steam 0x5eacb0, GOG 0x7c10cc; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_018(void* pArg1);  // slot 0x18; Steam 0x65f2b4, GOG 0x6b9ed8; 1 call
@@ -58,7 +62,7 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_025(void* pArg1, uint32 nArg2, uint32 nArg3);  // slot 0x25; Steam 0x1199fc4, GOG 0x11e0e68; 1 call
     SOW_UNNAMED_SLOT virtual void* Unk_026(void* pArg1, void* pArg2, uint32 nArg3);  // slot 0x26; Steam 0x3f729c, GOG 0x2db7e4; 6 calls; 5 callers' uses
     SOW_UNNAMED_RESULT virtual void Unk_027(uint32 nArg1, uint32 nArg2, uint32 nArg3, uint64 nArg4, uint32 nArg5);  // slot 0x27; Steam 0x175ea4, GOG 0x1e23f8; 7 calls
-    SOW_UNNAMED_RESULT virtual void Unk_028(void* pArg1, uint64 nArg2, uint64 nArg3, uint32 nArg4);  // slot 0x28; Steam 0x113544, GOG 0x2f2d10; 2 calls
+    SOW_UNNAMED_RESULT virtual void Unk_028(EngineMade_038_028** pArg1, uint64 nArg2, uint32 nArg3, uint32 nArg4);  // slot 0x28; Steam 0x113544, GOG 0x2f2d10; 2 calls; makes a new EngineMade_038_028, and leaves its address where rdx points
 
     uint8 _pad_0008[0xd800];
 };

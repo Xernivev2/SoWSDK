@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/WorldUIInteractable.hpp"
-#include "sow/views/CWorldUIGarrisonUnk01D0View.hpp"
+#include "sow/views/CCharacterUnk22B0View.hpp"
 #include "sow/views/WorldUIMenuManagerUnk0338View.hpp"
 #include "sow/views/WorldUIStoreUnk0200View.hpp"
 
@@ -40,7 +40,7 @@ public:
         uint8 m_Unk2090;                         // +0x2090  kind not proven: compared with zero, Steam 0x610ab2, GOG 0x27c8ce
     };
     Unk01D0View* m_pUnk01D0;                     // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x27c8ce
-    CWorldUIGarrisonUnk01D0View* m_pUnk01D8;     // +0x1D8  derived
+    CCharacterUnk22B0View* m_pUnk01D8;           // +0x1D8  derived
     //     WorldUIStore's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
     Reference<WorldUIStoreUnk0200View> m_refUnk01E0; // +0x1E0  a reference: the table of one lies in it, its type's function Steam 0x7f4000, GOG 0x7efdc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x187daac, GOG 0x18a4e44
     Reference<void> m_refUnk0208;                // +0x208  a reference: the table of one lies in it, its type's function Steam 0x7f4150, GOG 0x7eff10; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x18877a2, GOG 0x18ada82

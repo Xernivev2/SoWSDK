@@ -135,7 +135,8 @@ def test_the_pointers_of_the_classes(data):
         "PortraitLocation+0x148": "SMCStorage", "PortraitLocation+0x1a0": "FactionMemberInventory", "Quest+0x210": "SimEvent",
         "WorldUIMenuManager+0x428": "SimEvent"}
     assert all({r["at"] for r in d["held"]} == {pointed.key(at) for at in leads} for d in work.values())
-    assert sorted(savedptrs.behind(objects, leads).values()) == sorted(r["to"] for r in leads.values())
+    behind = savedptrs.behind(objects, leads)          # CCharacter's, CombatProp's and FactionMemberProp's lead to one kind of object
+    assert set(behind.values()) == {r["to"] for r in leads.values()} and len(behind) == 9
 
 
 def unlike(rows, others):
@@ -150,9 +151,9 @@ def test_control_the_classes_use_the_objects_as_their_own_code_does(data):
     leads, own = savedptrs.held(together), fields.agreed(work)
     same = savedptrs.behind(objects, leads)
     got = {name: unlike(objects[name]["fields"], own[to]) for name, to in same.items()}
-    assert (sum(n for n, _bad in got.values()), sum(bad for _n, bad in got.values())) == (318, 0)
+    assert (sum(n for n, _bad in got.values()), sum(bad for _n, bad in got.values())) == (208, 0)
     others = [unlike(objects[name]["fields"], own[to]) for name, mine in same.items() for to in set(same.values()) - {mine}]
-    assert (sum(n for n, _bad in others), sum(bad for _n, bad in others)) == (188, 60)
+    assert (sum(n for n, _bad in others), sum(bad for _n, bad in others)) == (132, 42)
 
 
 def test_control_the_accessors_name_an_event_s_places_as_the_save_code_does(data):

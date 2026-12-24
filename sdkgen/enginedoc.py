@@ -9,7 +9,7 @@ A TABLE is one class's: each of the objects is the only one of its kind. So each
 slotproof.py's rules hold of it as of a class's: what it reads, what the calls through the table pass and leave unset, what it returns and
 what the callers do with that. The object +0x18 of the engine is `Engine+0x18`, its table at +8 `Engine+0x18/0x8`.
 
-TOGETHER (`joined`): the builds are one source compiled twice, so a parameter one shows is one, a list one shows whole is whole where the other
+TOGETHER (`together`): the builds are one source compiled twice, so a parameter one shows is one, a list one shows whole is whole where the other
 reads nothing past it, and a type one proves stands where the other proves no other.
 
 CONTROL (`control`): no call asks a table for a function past its end, and no function that surely reads a parameter on the stack has a call
@@ -22,13 +22,15 @@ import collections
 import json
 import re
 import struct
-from typing import Dict, Iterable, List, Optional, Tuple
+from types import MappingProxyType
+from typing import Callable, Dict, Iterable, List, Mapping, NamedTuple, Optional, Tuple
 
 from . import engine, slotcalls, slotparams, slotproof
 from .callsites import CallSites
 from .engine import At, Entry, Known, Walks
 from .globalobj import GlobalObjects
 from .implreturns import Returns
+from .objwalk import PARAMS
 from .savedwork import tail_jumps
 from .signatures import UNSIGNED
 from .vtables import VTableReader, own_blocks
@@ -59,10 +61,13 @@ def root(go, walks: Walks, slots, candidates: Iterable[int]) -> Optional[int]:
 
 
 def paths(parts: List[engine.Part]) -> List[str]:
-    """Each object by the way to it."""
+    """Each object by the way to it: `Engine+0x18.0x68` is what the function at slot 0x68 of the engine's +0x18 makes."""
     out: List[str] = []
     for p in parts:
-        out.append("Engine" if p.holder is None else f"{out[p.holder[0]]}+{p.holder[1]:#x}")
+        if p.given is not None:
+            out.append(f"{table_name(out[p.given[0]], p.given[1])}.{p.given[2]:#x}")
+        else:
+            out.append("Engine" if p.holder is None else f"{out[p.holder[0]]}+{p.holder[1]:#x}")
     return out
 
 
@@ -108,9 +113,27 @@ def control(rows: List[Dict], data: Dict) -> Dict[str, List[str]]:
     return {"past_a_tables_end": past, "stack_read_and_unset": stack}
 
 
-def read(reader, fg, walks) -> Dict:
-    """engine.json's content. walks: an objwalk.ObjWalks that knows the image's `operator new` and makers."""
-    from .diagnostics import Diagnostics
+def param_rows(sig: Dict, widths: Mapping[str, int]) -> List[List]:
+    """[[where a parameter lies, its type or None, how long that is, or how many bytes of it are read where that is known]] of a signature of slotproof.signatures."""
+    return [[x, t, slotproof.SIZES.get(t, 8) if t else w if (w := WIDTH.get(as_, 8)) < 8 or x in widths else None]
+            for (x, t, _k), (as_, _n) in zip(sig["reads"], sig["params"])]
+
+
+class Model(NamedTuple):
+    """The engine: the global that holds it, its known objects, and what they were read with. slots(t): a table's functions; users(globals): the functions
+    that refer to one; callers(f): those that call f."""
+    root: int
+    known: Known
+    slots: Callable[[int], List[int]]
+    users: Callable[[Iterable[int]], set]
+    callers: Callable[[int], set]
+    go: GlobalObjects
+    destructor: Callable[[int], bool]
+
+
+def know(reader, fg, walks) -> Optional[Model]:
+    """The engine's objects, None where no global holds one. walks: an objwalk.ObjWalks that knows the image's `operator new` and makers; known.walks
+    are those that meet the objects too."""
     pe, go, vt = reader.pe, GlobalObjects(reader), VTableReader(reader.pe)
     stops, jumps, tabled, above = vt.lea_targets(), tail_jumps(pe), {}, {}
 
@@ -120,8 +143,8 @@ def read(reader, fg, walks) -> Dict:
             tabled[t] = vt.whole(t, stops) if s is not None and not s.executable and vt.walk(t, stops)[0] else []
         return tabled[t]
 
-    def fresh(**known) -> Walks:
-        return Walks(reader, fg, walks.ends, walks._block, walks.records, walks.settings, walks.indexed, walks.built, walks.news, walks.makers, **known)
+    def fresh(makers=MappingProxyType({}), **known) -> Walks:
+        return Walks(reader, fg, walks.ends, walks._block, walks.records, walks.settings, walks.indexed, walks.built, walks.news, {**walks.makers, **makers}, **known)
 
     def callers(f: int):
         if f not in above:
@@ -132,21 +155,43 @@ def read(reader, fg, walks) -> Dict:
     def users(gs):
         return {go.holder(a) for g in gs for a in go.references(g)[0]} - {None}
     g = root(go, fresh(), slots, most_called(pe)[:TRIED])
-    if g is None:
-        return {"root": None, "objects": [], "globals": {}, "functions": {}, "unsure": {}, "control": {}}
-    known = engine.known_of(go, fresh, slots, [g], users, callers)
+    return None if g is None else Model(g, engine.known_of(go, fresh, slots, [g], users, callers), slots, users, callers, go, vt._deleting)
+
+
+def members_of(got: Dict, known: Known) -> Dict[Tuple[str, int], int]:
+    """{(class, offset): the known object every new one a member of a class of the game's is seen to hold is} (got: fields.places_of's result, by
+    known.walks): one a function of the engine's made for it, or one of the engine's own."""
+    out = {}
+    for (cls, p), those in got["born"].items():
+        of = {known.walks.number(f, at) for f, at in those} if len(p) == 1 else {None}
+        if len(of) == 1 and None not in of:
+            out[cls, p[0]] = of.pop()
+    return out
+
+
+def read(reader, fg, model: Optional[Model], members: Mapping[Tuple[str, int], int] = MappingProxyType({}), through: Mapping[Tuple[str, Tuple], set] = MappingProxyType({})) -> Dict:
+    """engine.json's content. members: {(class, offset): the known object a member of a class of the game's leads to}; through: the calls through the
+    classes' objects' tables (fields.places_of's)."""
+    from .diagnostics import Diagnostics
+    if model is None:
+        return {"root": None, "objects": [], "globals": {}, "functions": {}, "members": {}, "unsure": {}, "control": {}}
+    known, slots, users, callers = model.known, model.slots, model.users, model.callers
     rows = tables(known, slots)
     entries = {(*r["at"], i): int(f, 16) for r in rows for i, f in enumerate(r["vtable"]["slots"])}
     held: Dict[int, set] = {}
     for e, f in entries.items():
         held.setdefault(f, set()).add(e[:2])
-    calls = engine.calls_of(known.walks, users(known.globals_) | {c for f in known.direct for c in callers(f)}, known.members, held)
+    calls = engine.calls_of(known.walks, users(known.globals_) | {c for f in (*known.direct, *known.makers) for c in callers(f)}, known.members, held)
+    for (cls, p), those in through.items():              # a table of the object such a member leads to
+        if len(p) == 2 and (n := members.get((cls, p[0]))) is not None:
+            calls[n, p[1]] = calls.get((n, p[1]), set()) | those
     data = evidence(reader, fg, rows, calls)
-    named = engine.names_of(Diagnostics(reader, fg, go), known, entries, callers)
-    return document(g, known, rows, data, named, {f for f in set(entries.values()) if vt._deleting(f)})
+    named = engine.names_of(Diagnostics(reader, fg, model.go), known, entries, callers)
+    return document(model.root, known, rows, data, named, {f for f in set(entries.values()) if model.destructor(f)}, members)
 
 
-def document(g: int, known: Known, rows: List[Dict], data: Dict, named: Tuple[Dict[At, str], Dict[Entry, str], Dict[str, List[Entry]]], destructors: Iterable[int]) -> Dict:
+def document(g: int, known: Known, rows: List[Dict], data: Dict, named: Tuple[Dict[At, str], Dict[Entry, str], Dict[str, List[Entry]]], destructors: Iterable[int],
+             members: Mapping[Tuple[str, int], int]) -> Dict:
     """engine.json's content, of what `read` found."""
     interfaces, functions, unsure = named
     path = paths(known.parts)
@@ -165,8 +210,12 @@ def document(g: int, known: Known, rows: List[Dict], data: Dict, named: Tuple[Di
         if e in known.answers:
             to, off = known.answers[e]
             out["gives"] = table_name(path[to], off)
-        params = [[x, t, w if (w := WIDTH.get(as_, 8)) < 8 or t or x in used[f]["widths"] else None] for (x, t, _k), (as_, _n) in zip(sig["reads"], sig["params"])]
-        return {**out, "status": sig["status"], "ret": sig["ret"], "ret_proof": sig["ret_proof"], "params": params, "params_proof": sig["params_proof"], "why": sig["why"]}
+        if int(f, 16) in known.makers:
+            one = known.makers[int(f, 16)]
+            out["makes"] = path[known.walks.kinds[int(f, 16)]]
+            if one.into is not None:
+                out["into"] = PARAMS[one.into]
+        return {**out, "status": sig["status"], "ret": sig["ret"], "ret_proof": sig["ret_proof"], "params": param_rows(sig, used[f]["widths"]), "params_proof": sig["params_proof"], "why": sig["why"]}
     objects = []
     for n, p in enumerate(known.parts):
         objects.append({"at": path[n], "size": f"{p.size:#x}", "constructor": f"{p.by:#x}", "made": [f"{x:#x}" for x in p.made],
@@ -175,6 +224,7 @@ def document(g: int, known: Known, rows: List[Dict], data: Dict, named: Tuple[Di
     return {"root": f"{g:#x}", "objects": objects,
             "globals": {f"{a:#x}": [path[k], f"{off:#x}"] for a, (k, off) in sorted(known.globals_.items())},
             "functions": {f"{f:#x}": [path[k], f"{off:#x}"] for f, (k, off) in sorted(known.direct.items())},
+            "members": {f"{cls}+{off:#x}": path[k] for (cls, off), k in sorted(members.items())},
             "unsure": {n: [f"{table_name(path[k], off)} slot {i:#x}" for k, off, i in es] for n, es in sorted(unsure.items())},
             "control": control(rows, data)}
 
@@ -210,7 +260,7 @@ def shape(doc: Dict) -> List[Tuple]:
     out = [(o["at"], o["size"], [(t["offset"], t["interface"], len(t["slots"])) for t in o["tables"]]) for o in doc["objects"]]
     led = [collections.Counter(tuple(to) for to in doc[k].values()) for k in ("globals", "functions")]
     return [("objects", out), ("globals", sorted(led[0].items())), ("functions", sorted(led[1].items())), ("unsure", doc["unsure"])] + \
-        [(f"{n} slot {i:#x}", (s.get("name"), s.get("destructor", False), s.get("gives"))) for (n, i), s in slots_of(doc).items()]
+        [(f"{n} slot {i:#x}", (s.get("name"), s.get("destructor", False), s.get("gives"), s.get("makes"), s.get("into"))) for (n, i), s in slots_of(doc).items()]
 
 
 def together(a: Dict, b: Dict) -> Tuple[Dict, List[str]]:

@@ -127,6 +127,7 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | CONTROL: texts X::Method whose function lies in a named table: in X's | 9; in another's 0 |
 | Members a printed condition quotes | 4: AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutGangLeader, AISpawnerAmbientGangMember::m_bCanSpawnBeforeGangLeader, AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutTrait, AISpawnerAmbientGangMember::m_bCanSpawnWithoutTrait; 0 refused |
 | Singletons their messages name (global, getters read) | 4: CAvianMgr 0x2aa7b98, 4; CClutterMgr 0x2aa7b60, 3; CNativeLifeMgr 0x2aa7b68, 1; CSpiderMgr 0x2aa7b90, 12; 0 refused |
+| Functions the exe's own texts name (roadmap 3.20) | 182: 62 known to be the class's; signatures partial 54, proven 6, result 122; refused 5: a load, 60: functions say it, 14: its function is a method, 391: its function says another name too |
 | Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | 744: proven 211, return type unproven 526, unproven 7; 116 handlers or names refused |
 | Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 8, unproven 8; 211 handlers or names refused |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1689 |
@@ -148,7 +149,7 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 21624 |
+| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 24913 |
 | CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4fcbc0 (433 classes, at -0x10, -0x8); 0x7efd10 (1 class, at 0x12b); 0x815dec (433 classes, at -0x10, -0x8); 0x816294 (433 classes, at -0x10, -0x8); 0x189e9c0 (1 class, at 0x12a, 0x138); 0x189ecec (1 class, at 0x128, 0x129) |
 | Functions cut (longer than the walk reads) | 0 |
 | Places touched | 8149 in 238 classes |
@@ -166,12 +167,12 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Pointers followed | 2404, to 1348 kinds of object |
+| Pointers followed | 2421, to 1312 kinds of object |
 | ... to an object of a ClassDef class | 134 |
-| References to objects that may go (roadmap 3.18) | 642, of 110 types |
-| Lists that grow (roadmap 3.18) | 504, of 210 types |
-| Places used of what they lead to | 13337 |
-| ... whose width is proven | 11247 |
+| References to objects that may go (roadmap 3.18) | 664, of 111 types |
+| Lists that grow (roadmap 3.18) | 496, of 221 types |
+| Places used of what they lead to | 14285 |
+| ... whose width is proven | 11688 |
 | Proofs of a class that do not agree | 0 |
 
 ## The game database (schemas.json)
@@ -318,11 +319,11 @@ The engine is the object the global 0x26fe6e8 holds: the one most called through
 
 | What | Count |
 | --- | --- |
-| Objects, tables, functions | 22, 35, 1063 |
+| Objects, tables, functions | 47, 58, 1369 |
 | Globals that lead to them | 18 |
-| Calls through their tables | 3777 |
-| Signatures | destructor 32, partial 191, proven 261, result 579 |
-| Interfaces the exe's texts name | Engine/0x8 IEnginePhysics; Engine+0x38 IEngineAnimation; Engine+0x48 IEngineInput |
-| Functions they name | Engine/0x8 slot 0x5 RegisterThread; Engine/0x8 slot 0x6 UnregisterThread; Engine+0x18 slot 0x32 BeginRenderTarget; Engine+0x18 slot 0x37 BeginPerspectiveViewport; Engine+0x38 slot 0xe CreateTracker; Engine+0x48 slot 0xb SetControllerPort; Engine+0x48 slot 0xf SetControllerThumbstickDeadzones |
+| Calls through their tables | 3845 |
+| Signatures | destructor 54, partial 217, proven 286, result 812 |
+| Interfaces the exe's texts name | Engine/0x8 IEnginePhysics; Engine+0x38 IEngineAnimation; Engine+0x48 IEngineInput; Engine+0x18.0x68 CMaterialOverrideHandle |
+| Functions they name | Engine/0x8 slot 0x5 RegisterThread; Engine/0x8 slot 0x6 UnregisterThread; Engine+0x18 slot 0x32 BeginRenderTarget; Engine+0x18 slot 0x37 BeginPerspectiveViewport; Engine+0x38 slot 0xe CreateTracker; Engine+0x48 slot 0xb SetControllerPort; Engine+0x48 slot 0xf SetControllerThumbstickDeadzones; Engine.0x12 slot 0x6 HostMesh; Engine+0x18.0x68 slot 0x1 AddRef; Engine+0x18.0x68 slot 0x2 Release; Engine+0x18.0x68 slot 0x3 SetParamFloat; Engine+0x18.0x68 slot 0x7 SetParamVector; Engine+0x18.0x68 slot 0x9 SetParamVector4; Engine+0x18.0x68 slot 0xb SetParamVector2; Engine+0x18.0x68 slot 0xd SetParamMatrix3x4; Engine+0x18.0x68 slot 0xf SetParamMatrix4x4; Engine+0x18.0x68 slot 0x11 SetParamTexture; Engine+0x18.0x68 slot 0x12 SetParamDynamicTexture; Engine+0x18.0x68 slot 0x13 SetParamTextureAnim; Engine+0x18.0x68 slot 0x14 SetParamRenderTarget; Engine+0x18.0x68 slot 0x15 SetParamRenderTargetVis; Engine+0x18.0x68 slot 0x16 SetParamInt; Engine+0x18.0x68 slot 0x1a CopyParam; Engine+0x18.0x68 slot 0x1d RemoveAllOverrides |
 | CONTROL: calls past a table's end | 0 |
 | CONTROL: calls that leave unset a stack parameter that is read | 0 |

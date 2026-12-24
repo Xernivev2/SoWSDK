@@ -383,7 +383,7 @@ def test_each_unnamed_slot_is_called_as_its_code_reads(have_headers):
     reads its own table entry and leaves each argument in the very place the slot's implementations
     read it from (slot_params: rdx, r8, r9, xmm1-3, or s5 on: [rsp+0x20] at the call)."""
     got = _unnamed()
-    assert len(got) == 230
+    assert len(got) == 233
     src, want = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"], {}
     for (c, s), g in sorted(got.items()):
         call, values = _call(f"Unk_{s:03X}", g)

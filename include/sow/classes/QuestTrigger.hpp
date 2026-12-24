@@ -11,6 +11,10 @@ namespace db {
 struct Quest_CannotTriggerReason;
 }  // namespace db
 
+namespace engine {
+class EngineMade_078_018;
+}  // namespace engine
+
 class CombatProp;
 class DynamicObjectGroup;
 class Quest;
@@ -56,7 +60,7 @@ public:
     };
     Reference<Unk0190View> m_refUnk0170;         // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5540, GOG 0x7f12c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x11cda6, GOG 0x1f98c4
     void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x108178, GOG 0x166067
-    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a
+    engine::EngineMade_078_018* m_pUnk01A0;      // +0x1A0  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a. It leads to an EngineMade_078_018, which the engine makes at each call (sow/engine/): the class's code stores one there.
     struct Unk01A8View : ObjectView {
         uint8 _pad_0000[0x96090];
         void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3

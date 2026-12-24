@@ -207,7 +207,8 @@ public:
     Unk02E0View* m_pUnk02E0;                     // +0x2E0  memory is reached through it, Steam 0x1025a4, GOG 0x10d5f8
     // +0x2E0 ptr/r:i64: Lua CClientCinematicModel:AttachCinemaArmor, CClientCinematicModel:AttachCinemaWeapon
     struct Unk02E8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4c8fba, GOG 0x162e2a
+        // 0xD8 bytes, as built by Steam 0x1a30d34, GOG 0x1a52910
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4607a8, GOG 0x162e2a
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
@@ -218,10 +219,10 @@ public:
         void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
         uint32 m_Unk0050;                        // +0x50  only moved: read, Steam 0x57a5f6, GOG 0x59bba2
-        uint32 m_nUnk0054;                       // +0x54  masked, Steam 0x57a555, GOG 0x59bb01
-        uint32 m_nUnk0058;                       // +0x58  masked, Steam 0x57a559, GOG 0x59bb05
-        uint32 m_nUnk005C;                       // +0x5C  masked, Steam 0x57a55d, GOG 0x59bb09
-        uint32 m_nUnk0060;                       // +0x60  masked, Steam 0x57a561, GOG 0x59bb0d
+        uint32 m_nUnk0054;                       // +0x54  masked, Steam 0x10fe7ce, GOG 0x59bb01
+        uint32 m_nUnk0058;                       // +0x58  masked, Steam 0x10fe7d1, GOG 0x59bb05
+        uint32 m_nUnk005C;                       // +0x5C  masked, Steam 0x10fe7d4, GOG 0x59bb09
+        uint32 m_nUnk0060;                       // +0x60  masked, Steam 0x10fe7d7, GOG 0x59bb0d
         uint32 m_Unk0064;                        // +0x64  only moved: read, Steam 0x57a5e0, GOG 0x59bb8c
         uint32 m_nUnk0068;                       // +0x68  masked, Steam 0x57a565, GOG 0x59bb11
         uint32 m_nUnk006C;                       // +0x6C  masked, Steam 0x57a569, GOG 0x59bb15
@@ -244,8 +245,9 @@ public:
         uint32 m_Unk00B4;                        // +0xB4  only moved: read, Steam 0x57a690, GOG 0x59bc3c
         uint8 m_Unk00B8;                         // +0xB8  kind not proven: combined with another value, Steam 0x57a697, GOG 0x59bc43
         uint8 _pad_00B9[0xF];
-        db::Combat_SeverSetup* m_pUnk00C8;       // +0xC8  it leads to a Combat.SeverSetup record: a getter of its settings is handed it, Steam 0x57c0f8, GOG 0x59a16c; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Combat_SeverSetup* m_pSeverSetup;    // +0xC8  the setting Combat.Tree.SeverSetup fills it, a record of type Combat.SeverSetup, Steam 0x57a255, GOG 0x59dab1; it leads to a Combat.SeverSetup record: a getter of its settings is handed it, Steam 0x579cf8, GOG 0x59a16c; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 m_Unk00D0;                         // +0xD0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+        uint8 _pad_00D1[0x7];
     };
     Unk02E8View* m_pUnk02E8;                     // +0x2E8  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
     struct Unk02F0View : ObjectView {
@@ -332,6 +334,7 @@ static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0268) == 0x268,
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0278) == 0x278, "CClientCinematicModel::Unk02E0View::m_pUnk0278");
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_nUnk0280) == 0x280, "CClientCinematicModel::Unk02E0View::m_nUnk0280");
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_nUnk0284) == 0x284, "CClientCinematicModel::Unk02E0View::m_nUnk0284");
+static_assert(sizeof(CClientCinematicModel::Unk02E8View) == 0xD8, "CClientCinematicModel::Unk02E8View size");
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk02E8View::m_pUnk0000");
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk02E8View::m_pUnk0008");
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0010) == 0x10, "CClientCinematicModel::Unk02E8View::m_pUnk0010");
@@ -364,7 +367,7 @@ static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00A4) == 0xA4, "
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00A8) == 0xA8, "CClientCinematicModel::Unk02E8View::m_Unk00A8");
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00B4) == 0xB4, "CClientCinematicModel::Unk02E8View::m_Unk00B4");
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00B8) == 0xB8, "CClientCinematicModel::Unk02E8View::m_Unk00B8");
-static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk00C8) == 0xC8, "CClientCinematicModel::Unk02E8View::m_pUnk00C8");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pSeverSetup) == 0xC8, "CClientCinematicModel::Unk02E8View::m_pSeverSetup");
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00D0) == 0xD0, "CClientCinematicModel::Unk02E8View::m_Unk00D0");
 static_assert(offsetof(CClientCinematicModel::Unk02F0View, m_aUnk0000) == 0x0, "CClientCinematicModel::Unk02F0View::m_aUnk0000");
 

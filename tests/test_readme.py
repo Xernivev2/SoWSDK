@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""The README's C++ examples compile against the generated headers, warnings as errors."""
+"""The README's C++ examples compile against the generated headers, warnings as errors, and its counts of the checks are the checks'."""
 
 import os
 import re
@@ -7,8 +7,18 @@ import re
 import pytest
 
 from sdkgen.cppcheck import compile_check, find_vcvars
+from tools.mutants import MUTANTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def test_the_readme_counts_the_checks():
+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+        text = f.read()
+    with open(os.path.join(ROOT, "tests", "exe_tests.txt"), encoding="utf-8") as f:
+        listed = [x for x in f.read().splitlines() if x.strip() and not x.startswith("#")]
+    assert re.findall(r"^- \*\*Mutation check\.\*\* ([\d,]+) deliberate bugs", text, re.M) == [f"{len(MUTANTS):,}"]
+    assert re.findall(r"The (\d+) tests that read a game exe", text) == [str(len(listed))]
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")

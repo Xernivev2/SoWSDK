@@ -74,7 +74,7 @@ import collections
 import json
 import re
 from types import MappingProxyType
-from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
+from typing import Callable, Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
 from . import arrays, births, growing, setnames
 from .inner import Inner
@@ -218,7 +218,7 @@ def functions_of(classes: List[Dict], methods: List[Dict]) -> Dict[int, Set[str]
 
 
 def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots, settings: Dict[int, Tuple] = MappingProxyType({}),
-              records: Dict[int, str] = MappingProxyType({}), news: FrozenSet[int] = frozenset()) -> Dict:
+              records: Dict[int, str] = MappingProxyType({}), news: FrozenSet[int] = frozenset(), meets: Callable[[ObjWalks], ObjWalks] = lambda w: w) -> Dict:
     """What the classes' own functions do with their objects, by (class, path): {"places": {class: {path: {(use, width):
     (function, address)}}}, "past": {function: {class: offsets}}, "asked": the pointers whose object is asked for its
     class, "handed": {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it came,
@@ -229,7 +229,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     its object}, "through": {(class, a table's path): the calls through it (objwalk.Reached)}, the class the one the function
     runs on, "walks": the walks}. `settings`: the getters of the database's settings (getters.returns), `records`: the type
     whose records each of them, and of those that pick one of several values, reads (getters.record_types); `news`: `operator new`
-    (births.allocators), "made": what a member leads to where one kind of new object is stored there, "beyond": where one is used past its end, "one_type": the members one constructor's objects are stored in (births.read)."""
+    (births.allocators); `meets`: the walks that meet the engine's objects too, of walks that know who makes one (enginedoc.know); "made": what a member leads to where one kind of new object is stored there, "beyond": where one is used past its end, "one_type": the members one constructor's objects are stored in (births.read)."""
     from .arguments import base_of_classes
     blocks = own_blocks(reader)
     known = ObjectClasses(classes, base_of_classes({c["name"]: c for c in classes}), blocks)
@@ -237,7 +237,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     def fresh(makers=MappingProxyType({})) -> ObjWalks:
         return ObjWalks(reader, fg, ends, blocks, frozenset(known.records), settings, Indexers(reader.pe), Builders(reader.pe), news, makers)
     _ = fg.entries                                      # the reader's call sites
-    walks = fresh(births.makers(news, lambda t: {fg.primary(s) for s in reader.sites.get(t, ())} - {None}, fresh))
+    walks = meets(fresh(births.makers(news, lambda t: {fg.primary(s) for s in reader.sites.get(t, ())} - {None}, fresh)))
     reach = Reach(walks, known.narrow)
     places: Dict[str, Dict[Tuple, Dict]] = collections.defaultdict(dict)
     past: Dict[int, Dict[str, List[int]]] = collections.defaultdict(dict)

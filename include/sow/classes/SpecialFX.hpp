@@ -105,7 +105,7 @@ public:
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x10d315, GOG 0x28b1b0
     ReferenceLink m_refUnk0140;                  // +0x140  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; its pointer is m_pTarget, which the game clears when the object goes
     BaseClass* m_pTarget;                        // +0x160  derived
-    //     Lua SpecialFX:SetTarget: its method 0x1b1fb08 stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x1b1f7dc, GOG 0x1b3e934. It points to a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18.
+    //     Lua SpecialFX:SetTarget: its method 0x1b1fb08 stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x1b1f7dc, GOG 0x1b3e934. It points to a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18.
     uint16 m_Unk0168;                            // +0x168  only moved: read, Steam 0x3d980a, GOG 0x5f96d6
     // +0x168 r:i16: Lua SpecialFX:SetEnabled
     uint8 m_bUnk016A;                            // +0x16A  set to 1, Steam 0x722471, GOG 0x5fa011

@@ -222,7 +222,7 @@ public:
     float m_fUnk0268;                            // +0x268  a float instruction uses it, Steam 0x257699, GOG 0x1135d9
     LTVector m_vTargetOffset;                    // +0x26C  derived
     //     Lua CClientKeyframer:SetTargetOffset: stores its three float arguments here, in order, and does nothing else.
-    Reference<BaseClass> m_refUnk0278;           // +0x278  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0278;           // +0x278  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     struct Unk02A0View : ObjectView {
         uint8 _pad_0000[0x4];
         float m_fUnk0004;                        // +0x4  a float instruction uses it, Steam 0xedab8, GOG 0x50cb98

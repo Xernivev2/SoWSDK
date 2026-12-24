@@ -8,6 +8,11 @@
 
 namespace sow {
 
+namespace engine {
+class CMaterialOverrideHandle;
+class EngineMade_018_067;
+}  // namespace engine
+
 // WorldUIZoneMap
 //   size 0x970 (2416 bytes), concrete, ClassDef flags 0x40
 //   parent: GameBase; 35 virtual slots
@@ -32,8 +37,8 @@ public:
     void* m_pUnk0130;                            // +0x130  an address is stored in it, Steam 0x17ff180, GOG 0x1827a8c
     uint32 m_nUnk0138;                           // +0x138  used as an unsigned number, Steam 0x1e43b9, GOG 0x180a41
     uint8 _pad_013C[0x4];
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1b2ac1, GOG 0x16ce41
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    engine::EngineMade_018_067* m_pUnk0140;      // +0x140  memory is reached through it, Steam 0x1b2ac1, GOG 0x16ce41. It leads to an EngineMade_018_067, which the engine makes at each call (sow/engine/): the class's code stores one there.
+    engine::CMaterialOverrideHandle* m_pUnk0148; // +0x148  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
     uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x115eeba, GOG 0x118b076
     uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x115eeba, GOG 0x118b076
     uint8 _pad_0158[0x14];

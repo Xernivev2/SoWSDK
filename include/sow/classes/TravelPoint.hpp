@@ -85,7 +85,7 @@ public:
     db::Interface_NavMarkerType* m_pUnk01A0;     // +0x1A0  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     Reference<NavMarkerUnk0180View> m_refUnk01A8; // +0x1A8  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at its +0x20: memory is reached through it, Steam 0x108154, GOG 0x19e746
     Reference<BaseClass> m_refUnk01D0;           // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
-    Reference<BaseClass> m_refUnk01F8;           // +0x1F8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk01F8;           // +0x1F8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     uint32 m_Unk0220;                            // +0x220  only moved: read, Steam 0x1cd2d7, GOG 0x203186
     uint32 m_Unk0224;                            // +0x224  only moved: read, Steam 0x3020a0, GOG 0x2031f0
     uint32 m_Unk0228;                            // +0x228  only moved: read, Steam 0x3020a8, GOG 0x2031f8

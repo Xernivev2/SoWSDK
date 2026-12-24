@@ -44,8 +44,8 @@ public:
     SOW_UNNAMED_SLOT void* Unk_046() override;  // slot 0x46, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT void* Unk_047() override;  // slot 0x47, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT void* Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_051() override;  // slot 0x51, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
+    SOW_UNNAMED_RESULT void Unk_051() override;  // slot 0x51, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT float Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,

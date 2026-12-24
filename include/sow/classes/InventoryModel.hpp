@@ -42,7 +42,7 @@ public:
         uint32 m_nUnk0008;                       // +0x8  used as an unsigned number, Steam 0x176316, GOG 0x1e286a
     };
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     DynArray<void*> m_aUnk0158;                  // +0x158  a list that grows: what adds to one or frees it is handed this, Steam 0x114ad5c, GOG 0x187f490
     DynArray<void*> m_aUnk0170;                  // +0x170  a list that grows: code frees it where it lies, Steam 0xd52fe7, GOG 0xd33147
     struct Unk0188View : ObjectView {

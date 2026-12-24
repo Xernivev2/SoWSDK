@@ -33,8 +33,8 @@ public:
     SOW_UNNAMED_SLOT void* Unk_047() override;  // slot 0x47, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT void* Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNNAMED_RESULT void Unk_04C() override;  // slot 0x4C, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_051() override;  // slot 0x51, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
+    SOW_UNNAMED_RESULT void Unk_051() override;  // slot 0x51, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT float Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x1aadf3e, GOG 0x1acee62

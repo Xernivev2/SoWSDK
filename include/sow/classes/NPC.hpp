@@ -1148,7 +1148,7 @@ public:
     //     NPC's constructor stores in it a new 0x188-byte object (built by Steam 0x455448, Gog 0x2dda54); what is stored there after that is not read. Lua NPC:TeleportToNode reach it (r:i64).
     uint32 m_Unk2C80;                            // +0x2C80  kind not proven: compared, Steam 0x11af19, GOG 0x2e443d
     uint32 m_nUnk2C84;                           // +0x2C84  used as an integer, Steam 0x11afcd, GOG 0x2e44f1
-    Reference<BaseClass> m_refUnk2C88;           // +0x2C88  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15dff4, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk2C88;           // +0x2C88  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15dff4, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     uint32 m_Unk2CB0;                            // +0x2CB0  kind not proven: compared with zero, Steam 0x1ad296b, GOG 0x1af1f2b
     float m_fUnk2CB4;                            // +0x2CB4  a float instruction uses it, Steam 0x3ae158, GOG 0x3dd108
     float m_fUnk2CB8;                            // +0x2CB8  a float instruction uses it, Steam 0x3ae163, GOG 0x3dd113
@@ -2369,16 +2369,19 @@ public:
     Unk2D30View* m_pUnk2D30;                     // +0x2D30  derived
     //     NPC's constructor stores in it a new 0xf8-byte object (built by Steam 0x49c0b4, Gog 0x5048c0); what is stored there after that is not read. Lua NPC:LeadPlayer reach it (r:i64).
     struct Unk2D38View : ObjectView {
+        // 0x60 bytes, as built by Steam 0x45cbc4, GOG 0x41d374
+        // +0x0: 8 bytes moved at once, one field or several: written, Steam 0x45cbe7, GOG 0x41d397
         uint8 _pad_0000[0x8];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x123288, GOG 0x13e558
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         DynArray<Bytes<0x18>> m_aUnk0018;        // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x3eb6b4, GOG 0x525254
-        DynArray<Bytes<0x10>> m_aUnk0030;        // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x3eb930, GOG 0x41eddc
+        DynArray<Bytes<0x10>> m_aUnk0030;        // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x3eb930, GOG 0x41d56c
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x191683, GOG 0x1fdd03
         uint8 m_Unk0050;                         // +0x50  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 m_Unk0051;                         // +0x51  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 m_Unk0052;                         // +0x52  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         // +0x58: 8 bytes moved at once, one field or several: written, Steam 0x753d82, GOG 0x4a585e
+        uint8 _pad_0053[0xD];
     };
     Unk2D38View* m_pUnk2D38;                     // +0x2D38  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
     // +0x2D38 ptr/r:i64: Lua NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities
@@ -3569,6 +3572,7 @@ static_assert(offsetof(NPC::Unk2D30View, m_Unk00EE) == 0xEE, "NPC::Unk2D30View::
 static_assert(offsetof(NPC::Unk2D30View, m_Unk00EF) == 0xEF, "NPC::Unk2D30View::m_Unk00EF");
 static_assert(offsetof(NPC::Unk2D30View, m_Unk00F0) == 0xF0, "NPC::Unk2D30View::m_Unk00F0");
 static_assert(offsetof(NPC::Unk2D30View, m_Unk00F1) == 0xF1, "NPC::Unk2D30View::m_Unk00F1");
+static_assert(sizeof(NPC::Unk2D38View) == 0x60, "NPC::Unk2D38View size");
 static_assert(offsetof(NPC::Unk2D38View, m_pUnk0008) == 0x8, "NPC::Unk2D38View::m_pUnk0008");
 static_assert(offsetof(NPC::Unk2D38View, m_pUnk0010) == 0x10, "NPC::Unk2D38View::m_pUnk0010");
 static_assert(offsetof(NPC::Unk2D38View, m_aUnk0018) == 0x18, "NPC::Unk2D38View::m_aUnk0018");

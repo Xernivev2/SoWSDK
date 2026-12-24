@@ -21,6 +21,7 @@
 #include "sow/views/AvianObjectUnk03C8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
 #include "sow/views/CCharacterUnk05C8View.hpp"
+#include "sow/views/CWorldUICharacterUnk01D8View.hpp"
 
 namespace sow {
 
@@ -57,25 +58,7 @@ public:
     //     The methods of SpiderObject store 0x1fa4718 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of SpiderObject store 0x1fa4870 (unnamed, 38 slots) here.
-    struct Unk0130View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x248179, GOG 0x1043a9
-        uint32 m_Unk0010;                        // +0x10  kind not proven: compared, Steam 0x301982, GOG 0x202ad2
-        uint8 _pad_0014[0xC];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x3f2281, GOG 0x37b941
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x301976, GOG 0x202ac6
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x30189c, GOG 0x2029ec
-        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x24f1c0, GOG 0x10b020
-        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x24f1c8, GOG 0x10b028
-        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x24f1d2, GOG 0x10b032
-        float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x24f1c4, GOG 0x10b024
-        float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x24f1cd, GOG 0x10b02d
-        float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x24f1d7, GOG 0x10b037
-        uint8 _pad_0050[0x8];
-        uint8 m_Unk0058;                         // +0x58  kind not proven: compared with zero, Steam 0x2ff97f, GOG 0x200acf
-        uint8 m_bUnk0059;                        // +0x59  set to 1, Steam 0x301920, GOG 0x202a70
-    };
-    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x24816c, GOG 0x10439c
+    CWorldUICharacterUnk01D8View* m_pUnk0130;    // +0x130  memory is reached through it, Steam 0x24816c, GOG 0x10439c
     uint8 _pad_0138[0x4];
     struct Unk013CEntry {
         uint8 _pad_0000[0x10];                 // nothing shows what lies in it
@@ -521,19 +504,6 @@ static_assert(offsetof(SpiderObject, m_nUnk0938) == 0x938, "SpiderObject::m_nUnk
 static_assert(offsetof(SpiderObject, m_pUnk0940) == 0x940, "SpiderObject::m_pUnk0940");
 static_assert(offsetof(SpiderObject, m_pUnk0948) == 0x948, "SpiderObject::m_pUnk0948");
 static_assert(offsetof(SpiderObject, m_aUnk0950) == 0x950, "SpiderObject::m_aUnk0950");
-static_assert(offsetof(SpiderObject::Unk0130View, m_pUnk0008) == 0x8, "SpiderObject::Unk0130View::m_pUnk0008");
-static_assert(offsetof(SpiderObject::Unk0130View, m_Unk0010) == 0x10, "SpiderObject::Unk0130View::m_Unk0010");
-static_assert(offsetof(SpiderObject::Unk0130View, m_pUnk0020) == 0x20, "SpiderObject::Unk0130View::m_pUnk0020");
-static_assert(offsetof(SpiderObject::Unk0130View, m_pUnk0028) == 0x28, "SpiderObject::Unk0130View::m_pUnk0028");
-static_assert(offsetof(SpiderObject::Unk0130View, m_pUnk0030) == 0x30, "SpiderObject::Unk0130View::m_pUnk0030");
-static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk0038) == 0x38, "SpiderObject::Unk0130View::m_fUnk0038");
-static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk003C) == 0x3C, "SpiderObject::Unk0130View::m_fUnk003C");
-static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk0040) == 0x40, "SpiderObject::Unk0130View::m_fUnk0040");
-static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk0044) == 0x44, "SpiderObject::Unk0130View::m_fUnk0044");
-static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk0048) == 0x48, "SpiderObject::Unk0130View::m_fUnk0048");
-static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk004C) == 0x4C, "SpiderObject::Unk0130View::m_fUnk004C");
-static_assert(offsetof(SpiderObject::Unk0130View, m_Unk0058) == 0x58, "SpiderObject::Unk0130View::m_Unk0058");
-static_assert(offsetof(SpiderObject::Unk0130View, m_bUnk0059) == 0x59, "SpiderObject::Unk0130View::m_bUnk0059");
 static_assert(sizeof(SpiderObject::Unk013CEntry) == 0x10, "SpiderObject::Unk013CEntry size");
 static_assert(sizeof(SpiderObject::Unk0448Entry) == 0x1C, "SpiderObject::Unk0448Entry size");
 static_assert(offsetof(SpiderObject::Unk0448Entry, m_Unk0018) == 0x18, "SpiderObject::Unk0448Entry::m_Unk0018");

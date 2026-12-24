@@ -13,8 +13,10 @@ namespace sow {
 //   CWorldUICollectible::m_pUnk0468, CombatProp::m_pUnk0398, FactionMemberProp::m_pUnk0370, InventoryItemUI::m_pUnk0380,
 //   InventoryModelProjectile::m_pUnk0368, Prop::m_pUnk03B8, SpiderObject::m_pUnk0780, WorldPerspectivePuzzle::m_pUnk03A0
 struct AnimatedCameraAnchorUnk0368View : ObjectView {
+    // 0x18 bytes, as built by Steam 0x11164c, GOG 0x2f1198
     DynArray<Bytes<0x30>> m_aUnk0000;        // +0x0  a list that grows: code frees it where it lies, Steam 0x1b1f7f, GOG 0x16c32f
 };
+static_assert(sizeof(AnimatedCameraAnchorUnk0368View) == 0x18, "AnimatedCameraAnchorUnk0368View size");
 static_assert(offsetof(AnimatedCameraAnchorUnk0368View, m_aUnk0000) == 0x0, "AnimatedCameraAnchorUnk0368View::m_aUnk0000");
 
 }  // namespace sow

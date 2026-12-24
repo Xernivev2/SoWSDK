@@ -14,7 +14,9 @@
 #include "sow/views/CCharacterUnk1AD8Entry.hpp"
 #include "sow/views/CCharacterUnk1EA0View.hpp"
 #include "sow/views/CCharacterUnk21B0View.hpp"
+#include "sow/views/CCharacterUnk22B0View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
+#include "sow/views/CCharacterUnk2340View.hpp"
 #include "sow/enums.hpp"
 
 namespace sow {
@@ -34,7 +36,6 @@ struct Faction_GruntTrait;
 struct Interface_MapDisplay_Targets;
 struct Interface_NavMarkerType;
 struct Model_MaterialSet;
-struct Model_SimpleModel;
 struct Ragdoll_Behavior;
 struct Ragdoll_Brain;
 struct Ragdoll_Config;
@@ -48,6 +49,10 @@ struct Tags;
 namespace saved {
 struct Inventory;
 }  // namespace saved
+
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
 
 class BaseClass;
 class CPlayerObj;
@@ -1661,49 +1666,7 @@ public:
     void* m_pUnk22A0;                            // +0x22A0  memory is reached through it, Steam 0x45ff90, GOG 0x2ddda8
     uint32 m_nUnk22A8;                           // +0x22A8  masked, Steam 0xf1324, GOG 0x2204ee
     uint8 _pad_22AC[0x4];
-    struct Unk22B0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-        void* m_pUnk0018;                        // +0x18  an address is stored in it, Steam 0x4dcb31, GOG 0x2ec719
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1c7eb3, GOG 0x2ecac7
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1c7ebe, GOG 0x21eb48
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x251fff, GOG 0x10df47
-        uint8 _pad_0038[0x1];
-        uint8 m_Unk0039;                         // +0x39  kind not proven: compared with zero, Steam 0x4c8d68, GOG 0x1628b0
-        uint8 m_Unk003A;                         // +0x3A  kind not proven: compared with zero, Steam 0x4c8d7c, GOG 0x1628c4
-        uint8 _pad_003B[0x2];
-        uint8 m_Unk003D;                         // +0x3D  kind not proven: set to 1, Steam 0x4c8d58, GOG 0x1628a0
-        uint8 _pad_003E[0x3];
-        uint8 m_Unk0041;                         // +0x41  kind not proven: compared, Steam 0x4c8e6f, GOG 0x1629b7
-        uint8 _pad_0042[0x1E];
-        void* m_pUnk0060;                        // +0x60  an address is stored in it, Steam 0x4dca22, GOG 0x2ecbaa
-        void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        uint8 _pad_0070[0x8];
-        DynArray<uint32> m_aUnk0078;             // +0x78  a list that grows: what adds to one or frees it is handed this, Steam 0x4dd674, GOG 0x2ecb38
-        uint8 _pad_0090[0x10];
-        DynArray<uint32> m_aUnk00A0;             // +0xA0  a list that grows: what adds to one or frees it is handed this, Steam 0x4dd674, GOG 0x2ecb38
-        uint8 _pad_00B8[0x10];
-        void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x2516be, GOG 0x10d606
-        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x317284, GOG 0x2ba758
-        void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x1bf53a, GOG 0x207f82
-        void* m_pUnk00E8;                        // +0xE8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00F0;                        // +0xF0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0x1bd73a, GOG 0x170bf6
-        void* m_aUnk0108[23];                    // +0x108  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x10a08c2, GOG 0x170bf6
-        void* m_pUnk01C0;                        // +0x1C0  memory is reached through it, Steam 0x1094c20, GOG 0x20341f
-        void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
-        DynArray<uint64> m_aUnk01D0;             // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x115edf8, GOG 0x118ad9c
-        Reference<CCharacterUnk05C8View> m_refUnk01E8; // +0x1E8  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
-        DynArray<Reference<CCharacterUnk05C8View>> m_aUnk0210; // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x115eda0, GOG 0x118addc
-        uint8 _pad_0228[0x10];
-        void* m_pUnk0238;                        // +0x238  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
-        void* m_pUnk0240;                        // +0x240  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
-        void* m_pUnk0248;                        // +0x248  memory is reached through it, Steam 0x1b1f5a, GOG 0x10df9c
-    };
-    Unk22B0View* m_pUnk22B0;                     // +0x22B0  memory is reached through it, Steam 0x103ef0, GOG 0x10d5f8
+    CCharacterUnk22B0View* m_pUnk22B0;           // +0x22B0  memory is reached through it, Steam 0x103ef0, GOG 0x10d5f8
     // +0x22B0 r:i64: Lua CCharacter:AttachCharacter, CCharacter:AttachTriggerSpatial, CCharacter:AttachWorldModel, CCharacter:RestoreBaseModelMeshIndex (+2 more)
     struct Unk22B8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -1726,43 +1689,7 @@ public:
     Reference<CCharacterUnk1970View> m_refUnk2310; // +0x2310  a reference: the table of one lies in it, its type's function Steam 0x45a480, GOG 0x192210; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x45a484, GOG 0x192214
     uint64 m_Unk2338;                            // +0x2338  kind not proven: compared with zero, Steam 0x19bb6a5, GOG 0x19df435
     // +0x2338 r:i64/w:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
-    struct Unk2340View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10259d, GOG 0x551e25
-        uint8 _pad_0008[0x8];
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x6ec464, GOG 0x6f1e20
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
-        uint8 _pad_0030[0x8];
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x103f56, GOG 0x13172f
-        uint8 _pad_0040[0x8];
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x1025d5, GOG 0x550a07
-        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x1025e0, GOG 0x550a12
-        uint8 _pad_0058[0x8];
-        void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x103eab, GOG 0x1fd5bc
-        uint8 _pad_0068[0x8];
-        void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x4f3c33, GOG 0x51f663
-        void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x4f3c3e, GOG 0x51f66e
-        uint8 _pad_0080[0x8];
-        uint64 m_Unk0088;                        // +0x88  kind not proven: compared, Steam 0x4f3c22, GOG 0x51f652
-        void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x103ef0, GOG 0x10d5f8
-        // +0x98: 8 bytes moved at once, one field or several: read, Steam 0x103a2a, GOG 0x2ece47
-        uint8 _pad_0098[0x8];
-        db::Character_Models* m_pUnk00A0;        // +0xA0  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x4164a0, GOG 0x445610; memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        db::Model_SimpleModel* m_pSimpleModel;   // +0xA8  the setting Character.Models.SimpleModel fills it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x5a189f; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-        uint8 m_Unk00B0;                         // +0xB0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk00B1;                         // +0xB1  only moved: written, Steam 0x10252c, GOG 0x427078
-        uint8 m_Unk00B2;                         // +0xB2  kind not proven: compared with zero, Steam 0x102532, GOG 0x42707e
-        uint8 m_Unk00B3;                         // +0xB3  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk00B4;                         // +0xB4  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 _pad_00B5[0x3];
-        void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x103ce1, GOG 0x16daeb
-        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x2eadba, GOG 0x33f1ee
-        void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x57be88, GOG 0x59d8cc
-        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x58bdfe, GOG 0x427502
-        uint64 m_Unk00D8;                        // +0xD8  kind not proven: compared, Steam 0x58bdca, GOG 0x4274ce
-    };
-    Unk2340View* m_pUnk2340;                     // +0x2340  memory is reached through it, Steam 0x10252c, GOG 0x1f2512
+    CCharacterUnk2340View* m_pUnk2340;           // +0x2340  memory is reached through it, Steam 0x10252c, GOG 0x1f2512
     // +0x2340 ptr/r:i64: Lua CCharacter:AttachCinemaWeapon, CCharacter:SetIsPlayerFollower, CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride (+2 more)
     saved::Inventory* m_pInventory;              // +0x2348  MEASURED  items, worn pieces and weapons
     //     The inventory methods (Add/Has/RemoveInventoryItem), SheathWeapons, AddScar and the brand methods all go through it. It leads to a Inventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x10c290, GOG 0x109dd8.
@@ -2270,10 +2197,12 @@ public:
     DynArray<void*> m_aUnk27C8;                  // +0x27C8  a list that grows: what adds to one or frees it is handed this, Steam 0x19b2ac8, GOG 0x19d6a18
     DynArray<Reference<CCharacter>> m_aUnk27E0;  // +0x27E0  a list that grows: what adds to one or frees it is handed this, Steam 0x19b29d4, GOG 0x19d6924
     struct Unk27F8View : ObjectView {
+        // 0x38 bytes, as built by Steam 0x736950, GOG 0x426da4
         DynArray<uint64> m_aUnk0000;             // +0x0  a list that grows: code frees it where it lies, Steam 0x73f2c5, GOG 0x73b621
         DynArray<uint64> m_aUnk0018;             // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x458cec, GOG 0x427c0c
         uint8 m_Unk0030;                         // +0x30  kind not proven: compared, Steam 0x10c6b7, GOG 0x19defb
         uint8 m_Unk0031;                         // +0x31  kind not proven: compared with zero, Steam 0x10c6bf, GOG 0x19df03
+        uint8 _pad_0032[0x6];
     };
     Unk27F8View* m_pUnk27F8;                     // +0x27F8  memory is reached through it, Steam 0x10c6b7, GOG 0x19defb
     void* m_pUnk2800;                            // +0x2800  memory is reached through it, Steam 0x1bface, GOG 0x170836
@@ -2307,8 +2236,8 @@ public:
     uint8 _pad_2980[0x24];
     uint8 m_Unk29A4;                             // +0x29A4  kind not proven: set to 1, Steam 0x612b08, GOG 0x6f9e98
     uint8 _pad_29A5[0x3];
-    void* m_pUnk29A8;                            // +0x29A8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
-    Reference<BaseClass> m_refUnk29B0;           // +0x29B0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    engine::CMaterialOverrideHandle* m_pUnk29A8; // +0x29A8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
+    Reference<BaseClass> m_refUnk29B0;           // +0x29B0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     struct Unk29D8Entry {
         struct Unk0000View : ObjectView {
             Reference<BaseClass> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40
@@ -3025,38 +2954,6 @@ static_assert(offsetof(CCharacter::Unk1B40Entry, m_nUnk0040) == 0x40, "CCharacte
 static_assert(offsetof(CCharacter::Unk1B40Entry, m_pUnk0048) == 0x48, "CCharacter::Unk1B40Entry::m_pUnk0048");
 static_assert(sizeof(CCharacter::Unk1F60Entry) == 0xC, "CCharacter::Unk1F60Entry size");
 static_assert(offsetof(CCharacter::Unk1F60Entry, m_Unk0008) == 0x8, "CCharacter::Unk1F60Entry::m_Unk0008");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0000) == 0x0, "CCharacter::Unk22B0View::m_pUnk0000");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0008) == 0x8, "CCharacter::Unk22B0View::m_pUnk0008");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0010) == 0x10, "CCharacter::Unk22B0View::m_pUnk0010");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0018) == 0x18, "CCharacter::Unk22B0View::m_pUnk0018");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0020) == 0x20, "CCharacter::Unk22B0View::m_pUnk0020");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0028) == 0x28, "CCharacter::Unk22B0View::m_pUnk0028");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0030) == 0x30, "CCharacter::Unk22B0View::m_pUnk0030");
-static_assert(offsetof(CCharacter::Unk22B0View, m_Unk0039) == 0x39, "CCharacter::Unk22B0View::m_Unk0039");
-static_assert(offsetof(CCharacter::Unk22B0View, m_Unk003A) == 0x3A, "CCharacter::Unk22B0View::m_Unk003A");
-static_assert(offsetof(CCharacter::Unk22B0View, m_Unk003D) == 0x3D, "CCharacter::Unk22B0View::m_Unk003D");
-static_assert(offsetof(CCharacter::Unk22B0View, m_Unk0041) == 0x41, "CCharacter::Unk22B0View::m_Unk0041");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0060) == 0x60, "CCharacter::Unk22B0View::m_pUnk0060");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0068) == 0x68, "CCharacter::Unk22B0View::m_pUnk0068");
-static_assert(offsetof(CCharacter::Unk22B0View, m_aUnk0078) == 0x78, "CCharacter::Unk22B0View::m_aUnk0078");
-static_assert(offsetof(CCharacter::Unk22B0View, m_aUnk00A0) == 0xA0, "CCharacter::Unk22B0View::m_aUnk00A0");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk00C8) == 0xC8, "CCharacter::Unk22B0View::m_pUnk00C8");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk00D0) == 0xD0, "CCharacter::Unk22B0View::m_pUnk00D0");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk00D8) == 0xD8, "CCharacter::Unk22B0View::m_pUnk00D8");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk00E0) == 0xE0, "CCharacter::Unk22B0View::m_pUnk00E0");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk00E8) == 0xE8, "CCharacter::Unk22B0View::m_pUnk00E8");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk00F0) == 0xF0, "CCharacter::Unk22B0View::m_pUnk00F0");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk00F8) == 0xF8, "CCharacter::Unk22B0View::m_pUnk00F8");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0100) == 0x100, "CCharacter::Unk22B0View::m_pUnk0100");
-static_assert(offsetof(CCharacter::Unk22B0View, m_aUnk0108) == 0x108, "CCharacter::Unk22B0View::m_aUnk0108");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk01C0) == 0x1C0, "CCharacter::Unk22B0View::m_pUnk01C0");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk01C8) == 0x1C8, "CCharacter::Unk22B0View::m_pUnk01C8");
-static_assert(offsetof(CCharacter::Unk22B0View, m_aUnk01D0) == 0x1D0, "CCharacter::Unk22B0View::m_aUnk01D0");
-static_assert(offsetof(CCharacter::Unk22B0View, m_refUnk01E8) == 0x1E8, "CCharacter::Unk22B0View::m_refUnk01E8");
-static_assert(offsetof(CCharacter::Unk22B0View, m_aUnk0210) == 0x210, "CCharacter::Unk22B0View::m_aUnk0210");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0238) == 0x238, "CCharacter::Unk22B0View::m_pUnk0238");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0240) == 0x240, "CCharacter::Unk22B0View::m_pUnk0240");
-static_assert(offsetof(CCharacter::Unk22B0View, m_pUnk0248) == 0x248, "CCharacter::Unk22B0View::m_pUnk0248");
 static_assert(offsetof(CCharacter::Unk22B8View, m_pUnk0000) == 0x0, "CCharacter::Unk22B8View::m_pUnk0000");
 static_assert(offsetof(CCharacter::Unk22B8View, m_pUnk0008) == 0x8, "CCharacter::Unk22B8View::m_pUnk0008");
 static_assert(offsetof(CCharacter::Unk22B8View, m_pUnk0010) == 0x10, "CCharacter::Unk22B8View::m_pUnk0010");
@@ -3068,30 +2965,6 @@ static_assert(offsetof(CCharacter::Unk22B8View, m_pUnk0038) == 0x38, "CCharacter
 static_assert(offsetof(CCharacter::Unk22B8View, m_pUnk0040) == 0x40, "CCharacter::Unk22B8View::m_pUnk0040");
 static_assert(offsetof(CCharacter::Unk22B8View, m_pUnk0048) == 0x48, "CCharacter::Unk22B8View::m_pUnk0048");
 static_assert(offsetof(CCharacter::Unk22B8View, m_Unk00D0) == 0xD0, "CCharacter::Unk22B8View::m_Unk00D0");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0000) == 0x0, "CCharacter::Unk2340View::m_pUnk0000");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0010) == 0x10, "CCharacter::Unk2340View::m_pUnk0010");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0020) == 0x20, "CCharacter::Unk2340View::m_pUnk0020");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0028) == 0x28, "CCharacter::Unk2340View::m_pUnk0028");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0038) == 0x38, "CCharacter::Unk2340View::m_pUnk0038");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0048) == 0x48, "CCharacter::Unk2340View::m_pUnk0048");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0050) == 0x50, "CCharacter::Unk2340View::m_pUnk0050");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0060) == 0x60, "CCharacter::Unk2340View::m_pUnk0060");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0070) == 0x70, "CCharacter::Unk2340View::m_pUnk0070");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0078) == 0x78, "CCharacter::Unk2340View::m_pUnk0078");
-static_assert(offsetof(CCharacter::Unk2340View, m_Unk0088) == 0x88, "CCharacter::Unk2340View::m_Unk0088");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk0090) == 0x90, "CCharacter::Unk2340View::m_pUnk0090");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk00A0) == 0xA0, "CCharacter::Unk2340View::m_pUnk00A0");
-static_assert(offsetof(CCharacter::Unk2340View, m_pSimpleModel) == 0xA8, "CCharacter::Unk2340View::m_pSimpleModel");
-static_assert(offsetof(CCharacter::Unk2340View, m_Unk00B0) == 0xB0, "CCharacter::Unk2340View::m_Unk00B0");
-static_assert(offsetof(CCharacter::Unk2340View, m_Unk00B1) == 0xB1, "CCharacter::Unk2340View::m_Unk00B1");
-static_assert(offsetof(CCharacter::Unk2340View, m_Unk00B2) == 0xB2, "CCharacter::Unk2340View::m_Unk00B2");
-static_assert(offsetof(CCharacter::Unk2340View, m_Unk00B3) == 0xB3, "CCharacter::Unk2340View::m_Unk00B3");
-static_assert(offsetof(CCharacter::Unk2340View, m_Unk00B4) == 0xB4, "CCharacter::Unk2340View::m_Unk00B4");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk00B8) == 0xB8, "CCharacter::Unk2340View::m_pUnk00B8");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk00C0) == 0xC0, "CCharacter::Unk2340View::m_pUnk00C0");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk00C8) == 0xC8, "CCharacter::Unk2340View::m_pUnk00C8");
-static_assert(offsetof(CCharacter::Unk2340View, m_pUnk00D0) == 0xD0, "CCharacter::Unk2340View::m_pUnk00D0");
-static_assert(offsetof(CCharacter::Unk2340View, m_Unk00D8) == 0xD8, "CCharacter::Unk2340View::m_Unk00D8");
 static_assert(offsetof(CCharacter::Unk2350View, m_pUnk0000) == 0x0, "CCharacter::Unk2350View::m_pUnk0000");
 static_assert(offsetof(CCharacter::Unk2350View, m_Unk0020) == 0x20, "CCharacter::Unk2350View::m_Unk0020");
 static_assert(offsetof(CCharacter::Unk2350View, m_Unk0024) == 0x24, "CCharacter::Unk2350View::m_Unk0024");
@@ -3342,6 +3215,7 @@ static_assert(offsetof(CCharacter::SpawnAreaView, m_nUnk0001) == 0x1, "CCharacte
 static_assert(offsetof(CCharacter::SpawnAreaView, m_pUnk0018) == 0x18, "CCharacter::SpawnAreaView::m_pUnk0018");
 static_assert(sizeof(CCharacter::Unk275CEntry) == 0xC, "CCharacter::Unk275CEntry size");
 static_assert(offsetof(CCharacter::Unk275CEntry, m_Unk0000) == 0x0, "CCharacter::Unk275CEntry::m_Unk0000");
+static_assert(sizeof(CCharacter::Unk27F8View) == 0x38, "CCharacter::Unk27F8View size");
 static_assert(offsetof(CCharacter::Unk27F8View, m_aUnk0000) == 0x0, "CCharacter::Unk27F8View::m_aUnk0000");
 static_assert(offsetof(CCharacter::Unk27F8View, m_aUnk0018) == 0x18, "CCharacter::Unk27F8View::m_aUnk0018");
 static_assert(offsetof(CCharacter::Unk27F8View, m_Unk0030) == 0x30, "CCharacter::Unk27F8View::m_Unk0030");

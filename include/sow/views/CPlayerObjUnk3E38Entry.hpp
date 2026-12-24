@@ -7,9 +7,9 @@
 
 namespace sow {
 
-// What 6 lists hold (roadmap 3.18):
-//   CPlayerObj::Unk2FC8View::m_aUnk0858, CPlayerObj::m_aUnk3E38, InventoryItemUI::m_aUnk0840, InventoryItemUISpawner::Unk0188View::m_aUnk0400,
-//   NavMarker::m_aUnk04C0, TravelPoint::m_aUnk0508
+// What 7 lists hold (roadmap 3.18):
+//   AINodeBattleUnk0570View::m_aUnk03A0, CPlayerObj::Unk2FC8View::m_aUnk0858, CPlayerObj::m_aUnk3E38, InventoryItemUI::m_aUnk0840,
+//   InventoryItemUISpawner::Unk0188View::m_aUnk0400, NavMarker::m_aUnk04C0, TravelPoint::m_aUnk0508
 struct CPlayerObjUnk3E38Entry {
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x176305, GOG 0x1e2859
     uint64 m_Unk0008;                        // +0x8  kind not proven: compared, Steam 0x6a9999, GOG 0x282235

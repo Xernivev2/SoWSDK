@@ -14,6 +14,10 @@ struct WorldPuzzle_Focus;
 struct WorldPuzzle_Rumble;
 }  // namespace db
 
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
+
 class QuestTrigger;
 
 // WorldFocusPuzzle
@@ -92,7 +96,7 @@ public:
     // +0x190 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     Reference<QuestTrigger> m_refUnk0198;        // +0x198  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1a07c96, GOG 0x1a29a3e; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     // +0x1B8 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    engine::CMaterialOverrideHandle* m_pUnk01C0; // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
     uint32 m_Unk01C8;                            // +0x1C8  kind not proven: compared with zero, Steam 0x1d73606, GOG 0x1d8d186
     // +0x1C8 r:i32/w:i32: Lua WorldFocusPuzzle:Reset
     uint8 _pad_01CC[0x4];

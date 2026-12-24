@@ -24,7 +24,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNNAMED_RESULT void Unk_023(uint64 nArg1, void* pArg2, uint64 nArg3, void* pArg4) override;  // slot 0x23, declared on EffectPreviewer
+    SOW_UNNAMED_RESULT void Unk_023(uint64 nArg1, void* pArg2, bool bArg3, void* pArg4) override;  // slot 0x23, declared on EffectPreviewer
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on EffectPreviewer
 
     struct Unk0128View : ObjectView {
@@ -47,7 +47,7 @@ public:
         uint64 m_Unk0260;                        // +0x260  kind not proven: compared with zero, Steam 0x1a9d3b, GOG 0x28b1cf
     };
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
 };
 static_assert(sizeof(UIEffectPreviewer) == 0x158, "UIEffectPreviewer size");
 static_assert(offsetof(UIEffectPreviewer, m_pUnk0128) == 0x128, "UIEffectPreviewer::m_pUnk0128");

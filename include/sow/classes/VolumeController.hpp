@@ -48,11 +48,12 @@ public:
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1163393, GOG 0x119463f
     // +0x128 r:i64: Lua VolumeController:SetEnabled
     struct Unk0130View : ObjectView {
+        // 0x38 bytes, as built by Steam 0x7a0db4, GOG 0x1bfd20
         uint32 m_nUnk0000;                       // +0x0  used as an integer, Steam 0x2545f1, GOG 0x110531
         uint8 _pad_0004[0x4];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x2ba1a4, GOG 0x1bfc80
         uint32 m_nUnk0010;                       // +0x10  used as an integer, Steam 0x2ba1ab, GOG 0x1bfc87
-        uint8 _pad_0014[0x4];
+        uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x7a0dce, GOG 0x1bfd3a
         uint8 m_Unk0018;                         // +0x18  kind not proven: compared, Steam 0x5b21f3, GOG 0x4accc7
         uint8 _pad_0019[0x3];
         float m_fUnk001C;                        // +0x1C  a float instruction uses it, Steam 0x3ae15c, GOG 0x3dd10c
@@ -85,9 +86,11 @@ static_assert(offsetof(VolumeController, m_Unk013C) == 0x13C, "VolumeController:
 static_assert(offsetof(VolumeController, m_Unk0140) == 0x140, "VolumeController::m_Unk0140");
 static_assert(offsetof(VolumeController::Unk0120View, m_pUnk96090) == 0x96090, "VolumeController::Unk0120View::m_pUnk96090");
 static_assert(offsetof(VolumeController::Unk0128View, m_pUnk0018) == 0x18, "VolumeController::Unk0128View::m_pUnk0018");
+static_assert(sizeof(VolumeController::Unk0130View) == 0x38, "VolumeController::Unk0130View size");
 static_assert(offsetof(VolumeController::Unk0130View, m_nUnk0000) == 0x0, "VolumeController::Unk0130View::m_nUnk0000");
 static_assert(offsetof(VolumeController::Unk0130View, m_pUnk0008) == 0x8, "VolumeController::Unk0130View::m_pUnk0008");
 static_assert(offsetof(VolumeController::Unk0130View, m_nUnk0010) == 0x10, "VolumeController::Unk0130View::m_nUnk0010");
+static_assert(offsetof(VolumeController::Unk0130View, m_Unk0014) == 0x14, "VolumeController::Unk0130View::m_Unk0014");
 static_assert(offsetof(VolumeController::Unk0130View, m_Unk0018) == 0x18, "VolumeController::Unk0130View::m_Unk0018");
 static_assert(offsetof(VolumeController::Unk0130View, m_fUnk001C) == 0x1C, "VolumeController::Unk0130View::m_fUnk001C");
 static_assert(offsetof(VolumeController::Unk0130View, m_fUnk0020) == 0x20, "VolumeController::Unk0130View::m_fUnk0020");

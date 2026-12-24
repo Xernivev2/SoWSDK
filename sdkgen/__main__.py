@@ -23,8 +23,8 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, arrays, database, derive, diagnostics, emit_cast, emit_db, emit_engine, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, growing, \
-    inheritance, lists, pointed, pointees, propnames, recordtypes, references, savedptrs, savedwork, setnames, signatures, slotproof
+from . import __version__, addresses, arrays, database, derive, diagnostics, emit_cast, emit_db, emit_engine, emit_enums, emit_ids, emit_named, emit_saved, engineptrs, fields, \
+    fills, growing, inheritance, lists, pointed, pointees, propnames, recordtypes, references, said, savedptrs, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -516,7 +516,10 @@ def cmd_headers(args) -> int:
     shown_there = references.shown_to({b: odocs[b]["references"] for b in first}) if odocs else {}
     ref_classes = references.classes_of(objects, own_refs, shown_there)
     same = savedptrs.behind(objects, leads)
-    objects = {n: o for n, o in objects.items() if n not in same}
+    # roadmap 3.20: what leads to an object of the engine's has its class (sow/engine/), and no view
+    engines = emit_engine.agreed({b: cats[b] for b in first}) or {}
+    to_engine = {at: to for at, to in engineptrs.held(engines).items() if at not in leads}
+    objects = {n: o for n, o in objects.items() if n not in same and n not in engineptrs.behind(objects, to_engine)}
     behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
     searches = {b: c["arguments"]["properties"]["machinery"]["lookup"] for b, c in cats.items()} if declared else {}
     grown, not_alike = growing.agreed({b: odocs[b]["lists"] for b in first} if odocs else {})
@@ -547,6 +550,8 @@ def cmd_headers(args) -> int:
     if work:
         savedwork.lead(work["references"], ref_classes)
     to_saved = savedptrs.declare(members, leads)
+    in_engine, not_engine = engineptrs.declare(members, to_engine, emit_engine.names_of(engines[args.primary]) if engines else {})
+    refused += not_engine
     keyed = savedptrs.give_keys(members, work["keys"], work["lookup"], emit_saved.faction_type(saved, work)) if work and work["lookup"] else []
     recordtypes.annotate(records, pointed.named_behind(objects, named_views))
     of_class = pointed.give_classes(objects, members, size)
@@ -589,13 +594,14 @@ def cmd_headers(args) -> int:
                  moved=only_moved, shared=shared, engine=bool(engine_hpp))
     emit_engine.write(INCLUDE, engine_hpp, _w)
     stats["engine_classes"] = emit_engine.classes(engine_hpp)
+    ids = addresses.of_builds(cats)
     for build, cat in sorted(cats.items()):              # roadmap 2.1: every build's IDs
         with open(checked_output(os.path.join(DATA, build, "addresses.json")), "w", encoding="utf-8",
                   newline="\n") as f:
-            json.dump(addresses.addresses_json(cat, f"sdkgen {__version__}"), f, indent=1)
+            json.dump(addresses.addresses_json(cat, ids[build], f"sdkgen {__version__}"), f, indent=1)
             f.write("\n")
     # roadmap 2.2 and 2.3: the IDs as constants, every build's table, the lookup
-    stats["ids"] = emit_ids.write(INCLUDE, {b: addresses.address_ids(c) for b, c in cats.items()}, KNOWN,
+    stats["ids"] = emit_ids.write(INCLUDE, ids, KNOWN,
                                   BANNER.format(ver=__version__), _w)
     # roadmap 3.12: the C++ classes and singletons the exe's own texts name
     _w(os.path.join(INCLUDE, "sow", "named_classes.hpp"),
@@ -604,7 +610,7 @@ def cmd_headers(args) -> int:
     # roadmap 4.2: what class an object of the running game is
     _w(os.path.join(INCLUDE, "sow", "cast.hpp"), emit_cast.cast_hpp(classes, BANNER.format(ver=__version__)))
     # roadmap 3.16: the objects the game saves
-    objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(saved, BANNER.format(ver=__version__), work)
+    objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(saved, BANNER.format(ver=__version__), work, said.together({b: cats[b] for b in first})[0])
     _w(os.path.join(INCLUDE, "sow", "saved.hpp"), objects_hpp)
     # roadmap 3.15: the enums the database's settings hold values of
     _w(os.path.join(INCLUDE, "sow", "enums.hpp"),
@@ -629,7 +635,8 @@ def cmd_headers(args) -> int:
                             (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts,
                             found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)
                             + setnames.report(by_setting, behind, named_twice)
-                            + recordtypes.report(records, rrefused, rboth) + savedptrs.report(to_saved, keyed, same)
+                            + recordtypes.report(records, rrefused, rboth) + savedptrs.report(to_saved, keyed, same) + engineptrs.report(in_engine)
+                            + said.derived_lines({b: cats[b] for b in first})
                             + references.report(in_refs, refs) + lists.report(in_lists) + arrays.report(in_place)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "

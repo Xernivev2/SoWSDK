@@ -252,14 +252,14 @@ def _committed(build):
 
 def test_the_fields_of_both_builds():
     """Measured 2026-12-23: 7,036 fields in 237 classes, none decided two ways and none on one build alone: 7,033 alike on
-    each, and three of which one build shows more. The controls of the whole reading: of some 21,600 functions,
+    each, and three of which one build shows more. The controls of the whole reading: of some 24,900 functions,
     24 calls deep, 6 reach outside their class's exact size (which the walk does not know), the same six on both builds: three
     of the allocator's, handed an object to free, read the block's header before it, and three ask a GameBase for its class in
     a way not read; and what the 1,065 objects in place show of themselves (inner.py) lies within their class's size, all of it."""
     steam, gog = _committed("steam-1.21"), _committed("gog-1.21")
     r = fields.compare(steam, gog)
     assert (r["alike"], r["fuller"], r["differ"], r["one"]) == (7033, ["AINodePatrol+0x2d8", "CPlayerObj+0x2d08", "CPlayerObj+0x2d0c"], [], [])
-    assert (steam["functions"], gog["functions"]) == (21649, 21624) and steam["cut"] == gog["cut"] == []
+    assert (steam["functions"], gog["functions"]) == (24950, 24913) and steam["cut"] == gog["cut"] == []
     assert (steam["in_place"], steam["spilled"]) == (gog["in_place"], gog["spilled"]) == (1065, [])
     header = {"offsets": ["-0x10", "-0x8"], "classes": 433}
     past = [header, {"offsets": ["0x12b"], "classes": 1}, header, header, {"offsets": ["0x12a", "0x138"], "classes": 1},
@@ -380,7 +380,7 @@ def test_the_fields_in_the_headers():
 def test_the_fields_of_an_exe(build, table, request):
     """The committed fields, what the pointers among them lead to (pointers.json, roadmap 3.14) and the calls through the
     tables of the objects they reach (arguments.json's slot_calls and slot_params, 3.11) are what the generator reads from
-    the exe; so are the engine's interfaces (engine.json, 3.19), which the same walks reach."""
+    the exe; so are the engine's interfaces and the members that hold one (engine.json, 3.19 and 3.20), which the same walks reach."""
     from sdkgen import births, enginedoc, getters, pointed, references
     from sdkgen.arguments import classdef_tables, read_slots
     from sdkgen.bindings import BindingReader
@@ -393,9 +393,14 @@ def test_the_fields_of_an_exe(build, table, request):
         with open(os.path.join(ROOT, "data", build, name + ".json"), encoding="utf-8") as f:
             data[name] = json.load(f)
     classes, methods = data["classes"]["classes"], data["arguments"]["functions"]["functions"]
+    engines = []
+
+    def meets(walks):
+        engines.append(enginedoc.know(r, FlowGraph(r), walks))
+        return engines[0].known.walks
     got = fields.places_of(r, FlowGraph(r), HelperReader(r).stack.raises, classes, methods, tables_of(Census(r.pe, classdef_tables(classes))),
                            getters.returns(data["schemas"]["types"]), getters.record_types(data["schemas"]["types"]),
-                           births.allocators(data["arguments"]["members"]["filled"], r.pe, r._block))
+                           births.allocators(data["arguments"]["members"]["filled"], r.pe, r._block), meets)
     assert got["beyond"] == {}, "no new object is used past the length asked for"
     pointers, also = pointed.read(got, fields.functions_of(classes, methods), references.tables_in(data["savedwork"]["references"]))
     names = ("references", "lists", "objects", "classes")
@@ -405,8 +410,8 @@ def test_the_fields_of_an_exe(build, table, request):
     assert slots["slot_params"] == data["arguments"]["slot_params"]
     with open(os.path.join(ROOT, "data", build, "engine.json"), encoding="utf-8") as f:
         whole = json.load(f)
-    doc = json.loads(json.dumps(enginedoc.read(r, FlowGraph(r), got["inner"].reach.walks)))
-    assert doc == {k: v for k, v in whole.items() if k in doc} and {"root", "objects", "globals", "control"} <= set(doc)
+    doc = json.loads(json.dumps(enginedoc.read(r, FlowGraph(r), engines[0], enginedoc.members_of(got, engines[0].known), got["through"])))
+    assert doc == {k: v for k, v in whole.items() if k in doc} and {"root", "objects", "globals", "members", "control"} <= set(doc)
     got, want = fields.read(got, classes, also), _committed(build)
     rest = ("functions", "cut", "past", "in_place", "spilled")
     assert {k: got[k] for k in rest} == {k: want[k] for k in rest}

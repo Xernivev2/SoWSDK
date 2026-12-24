@@ -36,7 +36,7 @@ from __future__ import annotations
 import os
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from . import __version__, arrays, recordtypes, savedptrs
+from . import __version__, arrays, engineptrs, recordtypes, savedptrs
 from .facts import Member
 from .guard import checked_output
 from .inheritance import analyse
@@ -257,6 +257,16 @@ def _users(names: List[str], limit: int = 4) -> str:
     return ", ".join(names[:limit]) + more
 
 
+def method_call(cls: str, f: Dict) -> List[str]:
+    """A method of `cls` that calls the running build's function of its ID (roadmap 2.4). f: {"method", "status", "ret", "params": [(type, name)]}."""
+    ret, names = f["ret"] or "void", [n for _t, n in f["params"]]
+    fn = f"{ret} (*)({', '.join([cls + '*'] + [t for t, _n in f['params']])})"
+    return [f"{MARKERS[f['status']]}{ret} {f['method']}({', '.join(f'{t} {n}' for t, n in f['params'])}) {{",
+            f"    void* at = sow::Address(sow::ids::{cls}::{f['method']});", "    if (at == nullptr) {",
+            f"        sow::detail::Unavailable(sow::ids::{cls}::{f['method']});", "    }",
+            f"    return reinterpret_cast<{fn}>(at)({', '.join(['this'] + names)});", "}"]
+
+
 def script_header(cls: str, statics: List[Dict]) -> str:
     """The free functions static script functions of `cls` name (roadmap 3.10), declared in
     namespace sow::script::<cls> as calls through the running build's address of each (roadmap
@@ -374,7 +384,7 @@ def view_header(v: Dict) -> str:
     """sow/views/<name>.hpp: the view of an object that members of several classes, or several members, point to."""
     lines = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
              f'#include "sow/classes/{v["base"]}.hpp"' if v.get("base") else '#include "sow/core.hpp"',
-             *_enums(inside := arrays.every_field([], {0: v})), "", "namespace sow {", "", *recordtypes.structs(inside), *savedptrs.structs(inside)]
+             *_enums(inside := arrays.every_field([], {0: v})), "", "namespace sow {", "", *recordtypes.structs(inside), *savedptrs.structs(inside), *engineptrs.structs(inside)]
     lines += [f"class {n};" for n in sorted({m.points_to for m in inside if m.points_to})]
     lines += [f"struct {n};" for n in sorted({x["name"] for x in arrays.every_view(v.get("views", {})) if x.get("shared")} - {v["name"]})]
     ps = v["pointers"]
@@ -491,7 +501,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     every = arrays.every_field(members, views)
     lines += _enums(every)
     lines += ["", "namespace sow {", ""]
-    lines += recordtypes.structs(every) + savedptrs.structs(every)
+    lines += recordtypes.structs(every) + savedptrs.structs(every) + engineptrs.structs(every)
 
     used = [sg for sg in sigs.values()] + [sg for *_x, sg in overridden if sg] + calls
     named_types = {t[:-1] for sg in used for t in [sg["ret"] or ""] + [p for p, _n in sg["params"]]
@@ -586,18 +596,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
             "called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return",
             "type is unproven is declared void, marked; calling it warns:"])
         for f in calls:
-            types = [t for t, _n in f["params"]]
-            names = [n_ for _t, n_ in f["params"]]
-            ret = f["ret"] or "void"
-            fn = f"{ret} (*)({', '.join([name + '*'] + types)})"
             lines.append(f"    // Lua {_users(f['evidence'])}; " + ", ".join(f"{b} {a}" for b, a in f["at"]))
-            lines.append(f"    {MARKERS[f['status']]}{ret} {f['method']}({', '.join(f'{t} {n_}' for t, n_ in f['params'])}) {{")
-            lines.append(f"        void* at = sow::Address(sow::ids::{name}::{f['method']});")
-            lines.append("        if (at == nullptr) {")
-            lines.append(f"            sow::detail::Unavailable(sow::ids::{name}::{f['method']});")
-            lines.append("        }")
-            lines.append(f"        return reinterpret_cast<{fn}>(at)({', '.join(['this'] + names)});")
-            lines.append("    }")
+            lines += [f"    {x}" for x in method_call(name, f)]
         lines.append("")
     rest = [f for f in functions if f not in calls]
     if rest:

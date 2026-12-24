@@ -11,6 +11,10 @@ namespace db {
 struct Interface_FrontEndWorld;
 }  // namespace db
 
+namespace engine {
+class EngineMade_078_018;
+}  // namespace engine
+
 // FrontEndWorldManager
 //   size 0x250 (592 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -28,7 +32,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     db::Interface_FrontEndWorld* m_pUnk0120;     // +0x120  it leads to a Interface.FrontEndWorld record: a getter of its settings is handed it, Steam 0x1d6eb40, GOG 0x1d886c0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a
+    engine::EngineMade_078_018* m_pUnk0128;      // +0x128  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a. It leads to an EngineMade_078_018, which the engine makes at each call (sow/engine/): the class's code stores one there.
     uint8 m_Unk0130;                             // +0x130  kind not proven: compared, Steam 0x1e64c6, GOG 0x22eb12
     uint8 _pad_0131[0x107];
     void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x17a0bc, GOG 0x1b4306

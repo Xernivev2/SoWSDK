@@ -30,13 +30,15 @@ callee leaves, `mov r11, rdx; call f; mov [r11 + 8], rdi`), any volatile one at 
 across an earlier call. On the side of a `je` or `jne` where a test of it found it zero,
 what reads no more bytes than the test did reads a zero the compiler had at hand, not the value (measured 2026-12-23: `test rdi, rdi; jne`,
 then `mov byte ptr [rsp + 0x40], dil` to end a text: no byte is passed there).
+A register that only lies where a callee does not look (`unread`: the fatal-error report saves rdx, r8 and r9 and reads none) is handed on to
+nothing there.
 """
 
 from __future__ import annotations
 
 import re
 import types
-from typing import Dict, FrozenSet, List, Optional, Set, Tuple
+from typing import Callable, Collection, Dict, FrozenSet, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
@@ -45,7 +47,8 @@ from .registers import clobbers
 from .returns import WIDE, proves
 from .vtables import _norm, mnemonic, writes_flags
 
-HAND_DEPTH = 3                      # calls a parameter is followed down that hand it on
+HAND_DEPTH = 3                      # calls a parameter is followed down that hand it on, for what is done with it
+HAND_PLACES = 2000                  # places it is followed to at most, for how much of it is read
 MAX_INSNS = 400                     # instructions followed after one call, over its paths
 REACH_BLOCKS = 4000                 # blocks of a caller's control flow walked to find a site
 VOLATILE = frozenset({"rax", "rcx", "rdx", "r8", "r9", "r10", "r11",
@@ -74,6 +77,7 @@ class CallSites:
         self._evidence: Dict[Tuple[int, str, int], Tuple[List[Tuple], bool]] = {}
         self._written: Dict[Tuple[int, int], FrozenSet[str]] = {}
         self._decoder = types.SimpleNamespace(_block=self._block)
+        self.unread: Callable[[int], Collection[str]] = lambda _fn: ()     # the parameter registers a function surely does not read
 
     def _changes(self, t: Optional[int]) -> FrozenSet[str]:
         """The registers a call changes: those its callee is seen to write and its result's; every volatile one through a pointer."""
@@ -165,6 +169,8 @@ class CallSites:
         out = dict.fromkeys(e for e in uses if e[0] not in HANDED_ON)
         whole = True
         for t, r, width, conv in hands:
+            if t is not None and r in self.unread(t):
+                continue
             if t is None or depth <= 0:
                 whole = False
                 continue
@@ -197,12 +203,22 @@ class CallSites:
         uses = self._follow(at + insn.size, _norm(insn.reg_name(ops[0].reg)), hands, width, conv)
         return kind, [("loaded", width, conv, None), *self._with_hands(uses, sorted(set(hands), key=str), HAND_DEPTH - 1)[0]], width
 
-    def param_width(self, fn: int, reg: str, depth: int = HAND_DEPTH) -> int:
-        """How many bytes of a parameter fn, and what it hands it to, may read: 0 where they read none. What goes through a pointer, or further
-        down than `depth` calls, may be read as wide as it is handed on."""
-        own = [w or 8 for u, w, _c, _p in self.param_uses(fn, reg) if u not in HANDED_ON]
-        return max([*own, *(width if t is None or depth <= 0 else min(width, self.param_width(t, r, depth - 1))
-                            for t, r, width, _c in self.param_hands(fn, reg))], default=0)
+    def param_width(self, fn: int, reg: str) -> int:
+        """How many bytes of a parameter fn, and what it hands it to however far down, may read: 0 where they read none. What goes through a
+        pointer, or into code that is not read, may be read as wide as it is handed on."""
+        widest, seen, todo, places = 0, {}, [(fn, reg, 16 if reg.startswith("xmm") else 8)], 0
+        while todo:
+            f, r, given = todo.pop()
+            if given <= max(widest, seen.get((f, r), 0)):
+                continue                                    # nothing wider can come of it
+            places += 1
+            if f is None or not self._block(f) or places > HAND_PLACES:
+                widest = given
+                continue
+            seen[f, r] = given
+            widest = max([widest, *(min(given, w or 8) for u, w, _c, _p in self.param_uses(f, r) if u not in HANDED_ON)])
+            todo += [(t, p, min(given, width)) for t, p, width, _c in self.param_hands(f, r) if t is None or p not in self.unread(t)]
+        return widest
 
     def _follow(self, start: int, reg: str, hands: Optional[List] = None, wide: Optional[int] = None, conv: Tuple = ()) -> List[Tuple]:
         """What is done with the value in `reg` from `start` on: `wide` bytes of it (all), converted so far as `conv` says."""

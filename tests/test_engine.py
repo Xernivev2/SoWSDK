@@ -97,8 +97,8 @@ def world(functions=CODE, roots=(G0,), slots=SLOTS, unseen=(), taken=(), leaves=
     def of(t):
         return [sym[f] for f in slots.get(t, ())]
 
-    def fresh(**kw):
-        return Walks(reader, fg, news=news, makers=plain, **kw)
+    def fresh(makers=(), **kw):
+        return Walks(reader, fg, news=news, makers={**plain, **dict(makers)}, **kw)
     got = engine.known_of(go, fresh, of, roots, lambda gs: {holder(a) for g in gs for a in refs.get(g, ())}, lambda t: calls.get(t, ()))
     return types.SimpleNamespace(known=got, sym=sym, at=at, go=go, fresh=fresh, slots=of, reader=reader, fg=fg, calls=calls)
 
@@ -279,6 +279,69 @@ def test_a_table_with_its_destructor_further_on():
     assert whole(1, 100, 2, 3, stops={0x10}) == [1, 100] and whole(1, 2, 100, 3, stops={0x10}) == [1, 2]
 
 
+# -- objects its functions make ------------------------------------------------------------------------
+TC, TD = (CONST + 0x40 * (len(SLOTS) + i) for i in range(2))
+MADE_SLOTS = {**SLOTS, TA: ["done", "new_c", "into_c", "new_plain", "new_a"], TC: ["done", "c_own", "done"], TD: ["done", "done"]}
+A = load(G1)                                                            # rcx = the engine's A, a global has it
+MADE = {**CODE,
+        "c": [*IN, *table(TC, 0, "rbx"), *ask(0x18), "488BC8", ("E8", "d"), "48894310", "488BC3", *OUT],       # it makes a D of its own, at +0x10
+        "d": [*table(TD), "488BC1", RET], "plain": ["C7010000000048", "488BC1", RET],
+        "c_own": ["488B4910", "488B01", "FF6008"],                                              # its D's slot 1
+        "new_c": ["4883EC28", *ask(0x20), "488BC8", ("E8", "c"), "4883C428", RET],              # rax = a C
+        "into_c": [*IN, "488BDA", *ask(0x20), "488BC8", ("E8", "c"), "488903", "488BC3", *OUT],                 # *rdx = a C
+        "new_plain": ["4883EC28", *ask(8), "488BC8", ("E8", "plain"), "4883C428", RET],         # no table
+        "new_a": ["4883EC28", *ask(0x40), "488BC8", ("E8", "a"), "4883C428", RET],              # one like the engine's own A
+        # a->new_c()->slot 2
+        "asks_c": ["4883EC28", A, CALL, "FF5008", "488BC8", "488B00", "FF5010", "4883C428", RET],
+        # a->into_c(&p); p->slot 1; p = [rsp + 0x20]
+        "holds_c": ["4883EC38", A, CALL, "488D542420", "FF5010", "488B4C2420", CALL, "FF5008", "4883C438", RET],
+        # one that hands on what it was so given, and who calls that one
+        "hands_c": ["4883EC28", A, CALL, "FF5008", "4883C428", RET], "hands_c_on": ["4883EC28", ("E8", "hands_c"), "4883C428", RET],
+        "gets_c": ["4883EC28", ("E8", "hands_c"), "488BC8", CALL, "FF5010", "4883C428", RET],
+        "main_plain": ["4883EC28", *ask(8), "488BC8", ("E8", "plain"), "33C0", "4883C428", RET],
+        "asks_a": ["4883EC28", A, CALL, "FF5020", "488BC8", "488B00", "FF5008", "4883C428", RET]}
+
+
+@pytest.fixture(scope="module")
+def making():
+    return world(MADE, slots=MADE_SLOTS)
+
+
+def test_an_object_a_function_of_the_engines_makes(making):
+    """One kind an object, by its constructor, whichever slots make it, with what its constructor makes in turn; not one without functions of its own."""
+    k, s = making.known, making.sym
+    assert [(p.holder, p.size, p.by, p.tables, p.given) for p in k.parts[3:]] == [
+        (None, 0x20, s["c"], {0: TC}, (1, 0, 1)), ((3, 0x10), 0x18, s["d"], {0: TD}, None)]
+    assert k.members == {(0, 0x18): 1, (0, 0x20): 2, (3, 0x10): 4}
+    left = {n: (0x20, None) for n in ("hands_c_on", "by_register", "asks_a")}              # the last two have one in rax as they end, which no caller reads
+    assert {making.at[f]: (m.size, m.into) for f, m in k.makers.items()} == {"new_c": (0x20, None), "into_c": (0x20, 1), "hands_c": (0x20, None), "new_a": (0x40, None), **left}
+    assert {making.at[f]: n for f, n in k.walks.kinds.items()} == {"new_c": 3, "into_c": 3, "hands_c": 3, "new_a": 1, **dict.fromkeys(left, 3)}, "one like a part it holds is of its kind"
+    assert k.globals_ == {G0: (0, 0), G1: (1, 0), G2: (2, 8), G3: (1, 0)} and not set(k.direct) & set(k.makers)
+
+
+def test_who_calls_an_object_it_makes(making):
+    assert sites(making, "asks_c") == {(1, 0, 1, False), (3, 0, 2, False)} and sites(making, "holds_c") == {(1, 0, 2, False), (3, 0, 1, False)}
+    assert sites(making, "hands_c") == {(1, 0, 1, False)} and sites(making, "gets_c") == {(3, 0, 2, False)}
+    assert sites(making, "asks_a") == {(1, 0, 4, False), (1, 0, 1, False)}
+    k, f = making.known, making.sym["c_own"]
+    got = engine.calls_of(k.walks, (), k.members, {f: {(3, 0)}})
+    assert {(*to, slot) for to, those in got.items() for _f, slot, *_ in those} == {(4, 0, 1)}, "its own functions call what it holds"
+
+
+def test_which_object_a_function_met_where(making):
+    """By the address of the call that made it, or of the load that met it."""
+    w, s = making.known.walks, making.sym
+    assert [w.number(s["holds_c"], n[1]) for n in w.walk(s["holds_c"]).news] == [1, 3] and w.number(s["holds_c"], 0) is None
+    assert [w.number(s["main_plain"], n[1]) for n in w.walk(s["main_plain"]).news] == [None], "what it makes for itself"
+
+
+def test_an_object_a_call_made_is_nowhere_twice():
+    """A global that holds one leads to no known object, for another call makes another; nor is a function that returns one a way to the engine's own."""
+    w = world({**MADE, "keeps_c": ["4883EC28", A, CALL, "FF5008", ("488905", G4), "4883C428", RET]}, slots=MADE_SLOTS)
+    assert G4 not in w.known.globals_ and w.sym["keeps_c"] in w.known.makers and w.sym["keeps_c"] not in w.known.direct
+    assert w.known.walks.kind(w.sym["keeps_c"]) == 3 and w.known.walks.kind(w.sym["new_c"]) is None and w.known.walks.kind(w.sym["done"]) is None
+
+
 # -- names ---------------------------------------------------------------------------------------------
 def test_a_name_in_a_text():
     of = engine.name_in
@@ -290,6 +353,7 @@ def test_a_name_in_a_text():
     assert of("not declared in IResourceMgr.h") is of("english") is None
     assert of("CThingMgr.AddThread called twice") == (None, "AddThread"), "the class behind an interface: it names no table"
     assert of("AddThread called before CThingMgr.Term") is None, "another function than the one that says it"
+    assert of("CThing::AddThing() is being called") is None, "a class's own: names_of reads those"
 
 
 def says(text):
@@ -302,7 +366,7 @@ def test_which_texts_name_a_function():
         return m is not None and m.group().decode() == text
     for text in ("Invalid EngineTimer passed to IEngineAnimation.CreateTracker", "IEnginePhysics.UnregisterThread called from an invalid thread.",
                  "BeginRenderTarget() -- Cannot start", "BeginPerspectiveViewport: Vertical FOV", "Invalid controller passed to SetControllerPort",
-                 "CThingMgr.AddThread called twice"):
+                 "CThingMgr.AddThread called twice", "CThing::AddThing() is being called"):
         assert whole(engine.SAYS, text), text
     for text in ("ERROR: no", "Failed: it", "not declared in IResourceMgr.h", "Invalid thing passed to it", "FileName.txt", "%s passed to Foo"):
         assert not whole(engine.SAYS, text), text
@@ -346,6 +410,18 @@ def test_a_slot_is_named_by_what_its_function_says(small):
     assert names(small, lambda f: {s["far"], s["uses"]}, said=shared) == ({}, {}, {"MakeBase": [(0, 0, 6)]}), "one of them is no slot's"
 
 
+def test_a_classs_own_function_says_its_name(small):
+    """`CThing::GetIt() is being called ...` names the table's class too, where one class's functions say so of it; not where a function it calls does."""
+    s = small.sym
+    own = {"CThing::GetIt() is being called too late": [(1, s["get_a"])], "CThing::GetFar: no": [(2, s["far"])]}
+    assert names(small, said=own) == ({(0, 0): "CThing"}, {(0, 0, 0): "GetIt", (0, 0, 6): "GetFar"}, {})
+    assert names(small, lambda f: {s["far"]}, said={"CThing::GetIt() is late": [(1, s["base"])]}) == ({}, {}, {})
+    two = {**own, "COther::GetEither() -- no": [(3, s["either"])]}
+    assert names(small, said=two) == ({}, {(0, 0, 0): "GetIt", (0, 0, 3): "GetEither", (0, 0, 6): "GetFar"}, {}), "of two classes"
+    apart = {**own, "CThing::GetBase() -- no": [(3, s["base_a"])]}
+    assert names(small, said=apart)[0] == {}, "one class's of two tables"
+
+
 def test_what_speaks_is_a_function_where_others_begin_so(small):
     """`GetAThing: ...` where some text says a function's name that begins with Get; a class speaks alike."""
     s = small.sym
@@ -361,6 +437,19 @@ def test_a_name_two_slots_say_is_neithers(small):
     assert names(small, said={"SetThing() -- no": [(1, s["done"])]})[1] == {}, "one function in several slots"
     apart = {"x passed to IOne.GetThis": [(1, s["get_a"])], "x passed to IOne.GetThat": [(2, s["base_a"])]}
     assert names(small, said=apart)[0] == {}, "one name of two tables"
+
+
+def test_two_classes_may_each_have_a_function_of_one_name(small):
+    """Each text says whose function it is; where one does not, or one class's two functions say it, it is no slot's."""
+    s = small.sym
+    each = {"COne::Release() -- no": [(1, s["get_a"])], "CTwo::Release() -- no": [(2, s["base_a"])]}
+    assert names(small, said=each)[1:] == ({(0, 0, 0): "Release", (0, 8, 0): "Release"}, {})
+    ways = {"x passed to IOne.Release": [(1, s["get_a"])], "x passed to ITwo.Release": [(2, s["base_a"])]}
+    assert names(small, said=ways)[1:] == ({(0, 0, 0): "Release", (0, 8, 0): "Release"}, {})
+    third = {**each, "CTwo::Release: again": [(3, s["far"])]}
+    assert names(small, said=third)[1:] == ({(0, 0, 0): "Release"}, {"Release": [(0, 0, 6), (0, 8, 0)]})
+    nobodys = {**each, "Release() -- no": [(3, s["far"])]}
+    assert names(small, said=nobodys)[1:] == ({}, {"Release": [(0, 0, 0), (0, 0, 6), (0, 8, 0)]}), "whose the third is, it does not say"
 
 
 def test_an_interface_that_could_not_be_initialized(small):

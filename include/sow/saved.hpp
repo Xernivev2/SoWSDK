@@ -661,6 +661,40 @@ struct FactionMgr {
     uint8 m_Unk0288;  // +0x288; kind not proven: compared, Steam 0xfd8c9a, GOG 0x100af9a
     uint8 _pad_0289[0x3];
     uint32 m_Unk028C;  // +0x28C; only moved: read, Steam 0xfd8c90, GOG 0x100af90
+
+    // Functions that name themselves in the exe's own texts (roadmap 3.20); call sow::Init first.
+    // Steam 0x746138, GOG 0x73f588
+    SOW_UNPROVEN_RESULT void EquipFortUpgrade(void* pArg1, void* pArg2) {
+        void* at = sow::Address(sow::ids::FactionMgr::EquipFortUpgrade);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FactionMgr::EquipFortUpgrade);
+        }
+        return reinterpret_cast<void (*)(FactionMgr*, void*, void*)>(at)(this, pArg1, pArg2);
+    }
+    // Steam 0x1b5e39c, GOG 0x1b7c898
+    SOW_UNPROVEN_RESULT void RemoveFortUpgrade(void* pArg1, void* pArg2) {
+        void* at = sow::Address(sow::ids::FactionMgr::RemoveFortUpgrade);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FactionMgr::RemoveFortUpgrade);
+        }
+        return reinterpret_cast<void (*)(FactionMgr*, void*, void*)>(at)(this, pArg1, pArg2);
+    }
+    // Steam 0x1b5e540, GOG 0x1b7ca44
+    SOW_UNPROVEN_RESULT void RemoveNonPlayerPurchasedFortUpgrade(void* pArg1, void* pArg2) {
+        void* at = sow::Address(sow::ids::FactionMgr::RemoveNonPlayerPurchasedFortUpgrade);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FactionMgr::RemoveNonPlayerPurchasedFortUpgrade);
+        }
+        return reinterpret_cast<void (*)(FactionMgr*, void*, void*)>(at)(this, pArg1, pArg2);
+    }
+    // Steam 0x1b5f440, GOG 0x1b7d968
+    SOW_UNPROVEN_RESULT void UnequipFortUpgrade(void* pArg1, void* pArg2) {
+        void* at = sow::Address(sow::ids::FactionMgr::UnequipFortUpgrade);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FactionMgr::UnequipFortUpgrade);
+        }
+        return reinterpret_cast<void (*)(FactionMgr*, void*, void*)>(at)(this, pArg1, pArg2);
+    }
 };
 
 // FortUpgrades, 0x48 bytes (freed at Steam 0x1c1b060, GOG 0x1c35f20); in the save code of Steam 0x1bf6e00, 0x1bf72b8; GOG 0x1c14ae0

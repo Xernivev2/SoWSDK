@@ -587,6 +587,6 @@ def test_the_exes_texts(build):
         classes = json.load(f)["classes"]
     reader = BindingReader(ClassTable(PEImage(_exe(build))).scan())
     af = ArgFlow(reader, [], classes)
-    got = read(reader, af.fg, af.go, classes)
+    got = read(Diagnostics(reader, af.fg, af.go), classes)
     holds(got, build)
     assert got == _data(build)

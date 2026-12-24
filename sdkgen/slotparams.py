@@ -25,7 +25,11 @@ name is read more than once, the read resting on no kept register, then the lowe
 - A home slot ([entry rsp + 8 .. 0x20]) holding a parameter register's entry value: storing it
   there, through rsp or any register copied from it (`mov rax, rsp`, `lea r11, [rsp + ..]`, `lea
   rbp, [rsp - ..]`), is no read; reading it back is. A variadic function saves rdx, r8 and r9 there
-  whatever it is passed (GOG's logger 0x19EBAC4 does so through rax = rsp).
+  whatever it is passed (GOG's logger 0x19EBAC4 does so through rax = rsp), whole: a part of one saved
+  (`mov dword ptr [rsp + 0x10], edx`), or an xmm register, is a parameter the function declares, as wide
+  as that, and the save its read (measured 2026-12-23: CMaterialOverrideHandle's setters save a name's
+  hash so, and hand the address of the value saved beside it on), but where another value is stored over it
+  before anything can read it (Steam 0x6C4BD4 saves r9d and puts 5 there; its callers leave r9 unset).
 - A direct call or tail jump made while a register holds its entry value on every path passes on
   the callee's definite reads of it, callees walked DEPTH calls down; a tail jump at the entry rsp
   passes on its stack positions too. A call or jump through `this`'s own table (`mov rax, [rcx];
@@ -273,6 +277,7 @@ class _Block:
         self.rec = rec
         self.walked = 0
         self.rax: Optional[int] = None                  # a constant rax holds in this block (__chkstk's size)
+        self.parts: Dict[Tuple[int, int], Tuple[str, Optional[Tuple]]] = {}   # (home slot, how wide): the parameter saved there in part, its sure read
 
     def state(self) -> Tuple:
         return (frozenset(self.wu), frozenset(self.wi), frozenset(self.kept), frozenset(self.homes_i),
@@ -286,6 +291,14 @@ class _Block:
         self.rec.definite[name] = _evidence(self.rec.definite.get(name), (at, via, kept))
         if name not in PARAMS:
             self.rec.loads.setdefault(name, set()).add((at, via))
+
+    def settle(self, e: int = 0, size: int = STACK):
+        """What was saved in these bytes of the home slots, in part, is read, for all that is known."""
+        for at in [p for p in self.parts if p[0] < e + size and e < p[0] + p[1]]:
+            r, sure = self.parts.pop(at)
+            if sure is not None:
+                self.definite(r, *sure)
+            self.rec.possible.add(r)
 
     def drop(self, regs):
         """Registers written: they no longer hold `this`, its table, a slot or a frame address."""
@@ -468,6 +481,7 @@ class SlotParams:
             rec = records[key] = Walk()
             b = _Block(st, rsp, rec, fn)
             work.extend(self._block_walk(prim, depth, blk, pos, b, joins))
+            b.settle()
             n += b.walked
             if n > BUDGET:
                 return _cut(out, f"longer than {BUDGET} instructions")
@@ -498,6 +512,7 @@ class SlotParams:
             if ends_path(insn, m):
                 return []
             if m in ("call", "jmp"):
+                b.settle()
                 t = ops[0].imm - base if ops and ops[0].type == X86_OP_IMM else None
                 if m == "jmp" and t is not None and self.fg.local(t, prim):
                     return [((t, b.rsp), b.state())]
@@ -632,6 +647,7 @@ class SlotParams:
             if HOME <= e < STACK:
                 over = {(o, r) for o, r in b.homes_u if o < e + size and e < o + 8}
                 if how:
+                    b.settle(e, size)
                     for o, r in over:
                         if how == 2 and (o, r) in b.homes_i:
                             b.definite(r, at)           # its home slot read back
@@ -639,13 +655,16 @@ class SlotParams:
                 if written:
                     b.homes_i.difference_update(over)
                     b.homes_u.difference_update(over)
+                    b.parts = {p: r for p, r in b.parts.items() if p[0] < e or p[0] + p[1] > e + size}
                     src = reg_name(insn, ops[1].reg) if i == 0 and len(ops) == 2 and ops[1].type == X86_OP_REG \
                         and m in SPILLS else None
-                    if src in PARAMS and src not in b.wi and (e - HOME) % 8 == 0:
+                    if src in INT_PARAMS and size == 8 and src not in b.wi and (e - HOME) % 8 == 0:
                         spilled = src                   # saved in its home slot: read where it is read back
                         if src not in b.wu:
                             b.homes_i.add((e, src))
                         b.homes_u.add((e, src))
+                    elif src in PARAMS and src not in b.wi:
+                        spilled, b.parts[e, size] = src, (src, None if src in b.wu else (at, None, src in b.kept))
             for p in positions(e, size):
                 if how and p not in b.wi:
                     b.rec.possible.add(p)
@@ -750,6 +769,15 @@ class SlotParams:
         if w.loads and loaded is not None:
             out["stack"] = {name: stack_type([loaded(at) for at in sorted(self.reads_of(fn, name))]) for name in order(w.loads)}
         return out
+
+    def unread(self, fn: int) -> FrozenSet[str]:
+        """The parameter registers fn surely does not read, whatever calls it, nor hands on to a call through a pointer or a table: none where
+        its code is not read whole."""
+        w = self.walk(fn)
+        if w is None or w.possible is None:
+            return frozenset()
+        on = {r for site in (*w.this_calls.values(), *w.object_calls.values()) for v in site.values() if isinstance(v, (set, frozenset)) for r in v}
+        return PARAMS - w.possible - on
 
     def reads_of(self, fn: int, name: str) -> Set[int]:
         """The instructions that surely load a stack position of fn's: its own, and those of the functions it jumps to at the end."""

@@ -8,7 +8,8 @@ its descendants'), and `NPC::GetFollowers` for a non-virtual method item 1.7 nam
 ClassDef line that the exe's own texts name (item 3.12) has `Ctor:` and `VTable:` alike, and a
 singleton `Global:CAvianMgr`, the pointer that holds its one object; `Global:GameDatabase` is the pointer
 to the game's loaded database (item 3.15), `Global:Engine` the pointer to its engine (item 3.19). `Saved:FactionMgr` is the pointer the way to an object the game saves
-begins at (item 3.16). Each build's
+begins at (item 3.16). A function the exe's own texts name, shown to be a method of the class they say (item 3.20), has
+its name: `FactionMgr::EquipFortUpgrade`. Each build's
 IDs map to its RVAs in `data/<build>/addresses.json`.
 
 PAIRING: the builds are paired by ID, never by address. A method's ID pairs only where both builds
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
+from . import said
 from .functions import starts_function
 
 KINDS = ("ClassDef", "Ctor", "Dtor", "Global", "Saved", "VTable")      # a class's IDs: `Kind:Class`
@@ -92,11 +94,17 @@ def address_ids(cat: Dict) -> Dict[str, str]:
     return dict(sorted(out.items()))
 
 
+def of_builds(cats: Dict[str, Dict]) -> Dict[str, Dict[str, str]]:
+    """{build: its IDs}, those of the functions the texts name included, which take every build to say (said.together)."""
+    named = said.ids(cats)
+    return {b: dict(sorted({**named[b], **address_ids(c)}.items())) for b, c in cats.items()}
+
+
 def pair_ids(a: Dict, b: Dict) -> Dict:
     """The IDs both builds derive alike, and those only one does: a class's IDs by name, a method's
     by name and the handlers that name it (a name the builds give from other handlers is no pair,
     nor one that is a method on one build and a free function on the other)."""
-    ia, ib = address_ids(a), address_ids(b)
+    ia, ib = of_builds({"a": a, "b": b}).values()
     ma = method_ids((a.get("arguments") or {}).get("functions"))
     mb = method_ids((b.get("arguments") or {}).get("functions"))
     fa, fb = free_functions(a), free_functions(b)
@@ -123,9 +131,8 @@ def agrees(r: Dict) -> bool:
     return not r["unlike"] and not [i for i in r["only_a"] + r["only_b"] if "::" not in i]
 
 
-def addresses_json(cat: Dict, generator: str) -> Dict:
+def addresses_json(cat: Dict, ids: Dict[str, str], generator: str) -> Dict:
     """data/<build>/addresses.json: the build (its exe's identity) and its IDs' RVAs, by kind."""
-    ids = address_ids(cat)
     return {"generator": generator, "build": cat["build"], "counts": id_kinds(ids, free_functions(cat)), "ids": ids}
 
 

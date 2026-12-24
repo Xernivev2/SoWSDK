@@ -285,7 +285,7 @@ def test_the_committed_fields_the_settings_fill():
 
     def every(doc):
         return {(k, r["offset"], u, w) for k, rs in doc["classes"].items() for r in rs for u, w, *_at in r["uses"] if u.startswith("set ")}
-    for name, count in (("fields", 176), ("pointers", 423)):
+    for name, count in (("fields", 176), ("pointers", 446)):
         a, b = (every(ds[x][name]) for x in BUILDS)
         assert a == b and len(a) == count
         assert {u[4:] for _k, _o, u, _w in a} <= {f"{t['path']}.{s['name']}" for t in ds[BUILDS[0]]["schemas"]["types"] for s in t["settings"]}
@@ -315,7 +315,7 @@ def test_the_names_in_the_headers():
 
 
 def test_every_name_a_setting_gives():
-    """110 members of the classes and 132 fields of the views and of what arrays and lists hold; 7 and 200 more say what fills them and keep their offset's
+    """110 members of the classes and 140 fields of the views and of what arrays and lists hold; 7 and 203 more say what fills them and keep their offset's
     name, for the setting fills another field of the object too, or is a `Value`."""
     got = collections.Counter()
     for folder in ("classes", "views"):
@@ -328,7 +328,7 @@ def test_every_name_a_setting_gives():
                     named = re.search("Unk[0-9A-F]{4}$", m[1]) is None
                     assert named == m[2].startswith("the setting"), line
                     got["view" if view else "class", named] += 1
-    assert got == {("class", True): 110, ("view", True): 132, ("class", False): 7, ("view", False): 200}
+    assert got == {("class", True): 110, ("view", True): 140, ("class", False): 7, ("view", False): 203}
 
 
 def test_the_report_of_the_committed_builds():

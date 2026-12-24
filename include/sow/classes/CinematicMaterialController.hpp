@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
+
 // CinematicMaterialController
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x2000
 //   parent: CinematicEditorBase; 39 virtual slots
@@ -23,7 +27,7 @@ public:
 
     // slots 0x23..0x26: first declared on this class
     SOW_UNNAMED_SLOT virtual void Unk_023();  // slot 0x23, 1 implementation; one function with CClientCinematicNonAnimPropEdit's; returns void: 1 of 1 implementations returns nothing, none a value
-    SOW_UNNAMED_RESULT virtual void Unk_024(uint64 nArg1);  // slot 0x24, 1 implementation
+    SOW_UNNAMED_RESULT virtual void Unk_024(uint32 nArg1);  // slot 0x24, 1 implementation
     SOW_UNNAMED_RESULT virtual void Unk_025();  // slot 0x25, 1 implementation; one function with CClientCinematicNonAnimPropEdit's
     SOW_UNNAMED_RESULT virtual void Unk_026();  // slot 0x26, 1 implementation; one function with CClientCinematicNonAnimPropEdit's
 
@@ -38,7 +42,7 @@ public:
     uint32 m_Unk0134;                            // +0x134  only moved: written, Steam 0x4d86734, GOG 0x7efd34
     uint8 m_Unk0138;                             // +0x138  kind not proven: compared, Steam 0x187760a, GOG 0x189e9ca
     uint8 _pad_0139[0x7];
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    engine::CMaterialOverrideHandle* m_pUnk0140; // +0x140  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
     uint32 m_aUnk0148[6];                        // +0x148  6 of them: the code has them indexed or built, as at Steam 0x1d74036, GOG 0x1d8dbb6; each: used as an integer, Steam 0x423e8c, GOG 0x4373bc
     uint32 m_aUnk0160[6];                        // +0x160  6 of them: the code has them indexed or built, as at Steam 0x1d7404e, GOG 0x1d8dbce; each: used as an integer, Steam 0x423e8c, GOG 0x4373bc
     uint32 m_aUnk0178[6];                        // +0x178  6 of them: the code has them indexed or built, as at Steam 0x1d74066, GOG 0x1d8dbe6; each: used as an integer, Steam 0x423e8c, GOG 0x4373bc

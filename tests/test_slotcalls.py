@@ -481,15 +481,15 @@ def _committed(build):
 
 def test_the_committed_calls_of_both_builds():
     """1,213 calls through the tables of known objects on each build (2026-12-22): 373 classes have 1,581 between
-    them, 198 objects of no known class 753 (since 3.18 a list has one first element, and members whose objects one
+    them, 166 objects of no known class 708 (since 3.18 a list has one first element, and members whose objects one
     constructor builds lead to one). Each class and each object has the same slots called on both; what a
     call passes or does with the result differs at 3 (a register one compiler reuses)."""
     from collections import Counter
     steam, gog = _committed("steam-1.21")["slot_calls"], _committed("gog-1.21")["slot_calls"]
     for got in (steam, gog):
         sites = got["sites"].values()
-        assert (len(got["classes"]), len(got["objects"]), len(sites)) == (374, 197, 1213)
-        assert (sum(map(len, got["classes"].values())), sum(map(len, got["objects"].values()))) == (1582, 752)
+        assert (len(got["classes"]), len(got["objects"]), len(sites)) == (374, 166, 1213)
+        assert (sum(map(len, got["classes"].values())), sum(map(len, got["objects"].values()))) == (1582, 708)
         assert not any(s.get("rax") for s in sites if s["tail"])
         assert {at for k in ("classes", "objects") for ats in got[k].values() for at in ats} == set(got["sites"])
     for k in ("classes", "objects"):

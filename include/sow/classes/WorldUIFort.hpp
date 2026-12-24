@@ -4,11 +4,15 @@
 #pragma once
 
 #include "sow/classes/WorldUIInteractable.hpp"
-#include "sow/views/CWorldUIGarrisonUnk01D0View.hpp"
+#include "sow/views/CCharacterUnk22B0View.hpp"
 #include "sow/views/WorldUIFactionHierarchyUnk01B8View.hpp"
 #include "sow/views/WorldUIFactionHierarchyUnk01E8View.hpp"
 
 namespace sow {
+
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
 
 // WorldUIFort
 //   size 0x278 (632 bytes), concrete, ClassDef flags 0x20020
@@ -43,7 +47,7 @@ public:
     };
     Unk01D8View* m_pUnk01D8;                     // +0x1D8  derived
     //     WorldUIFort's constructor stores in it a new 0x20-byte object (built by Steam 0x629ce4, Gog 0x5b39b4); what is stored there after that is not read.
-    CWorldUIGarrisonUnk01D0View* m_pUnk01E0;     // +0x1E0  derived
+    CCharacterUnk22B0View* m_pUnk01E0;           // +0x1E0  derived
     //     WorldUIFort's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
     void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     DynArray<Reference<void>> m_aUnk01F0;        // +0x1F0  a list that grows: what adds to one or frees it is handed this, Steam 0x629cfc, GOG 0x5b39cc
@@ -55,7 +59,7 @@ public:
     uint8 _pad_0240[0xC];
     uint8 m_Unk024C;                             // +0x24C  kind not proven: compared, Steam 0x1a7986d, GOG 0x1a9b375
     uint8 _pad_024D[0x3];
-    void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    engine::CMaterialOverrideHandle* m_pUnk0250; // +0x250  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
     uint8 _pad_0258[0x8];
     struct Unk0260View : ObjectView {
         uint8 _pad_0000[0x96090];

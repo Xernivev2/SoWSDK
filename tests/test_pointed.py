@@ -628,28 +628,28 @@ KINDS = {"BaseClass": 12, "CPlayerObj": 4, "CWorldUICharacter": 3, "CCharacter":
 
 
 def test_the_pointers_of_both_builds():
-    """Measured 2026-12-23: 2,404 pointers lead to 1,348 kinds of object, the same on both builds, 45 of them of a ClassDef
-    class (134 pointers) and none refused; 11,248 fields in 1,091 of them (38 more places lie before the address the
+    """Measured 2026-12-23: 2,421 pointers lead to 1,312 kinds of object, the same on both builds, 45 of them of a ClassDef
+    class (134 pointers) and none refused; 11,689 fields in 1,054 of them (38 more places lie before the address the
     pointer holds), none decided two ways and three on one build alone, one of an object the GOG build shows nothing else of.
     The control: the 820 fields those 45 show that the class's own functions show too are the same."""
     docs = {b: _committed(b) for b in ("steam-1.21", "gog-1.21")}
     r = pointed.compare(docs["steam-1.21"], docs["gog-1.21"])
     assert (r["objects"], r["differ"], len(r["fuller"])) == ([], [], 11)
-    assert (r["alike"], r["one"]) == (11273, ["AINodeUsableAbstract+0x1f0+0x0", "UISceneCamera+0x190+0x78", "WorldUIMenuManager+0x3f0+0xd8"])
+    assert (r["alike"], r["one"]) == (11714, ["AINodeUsableAbstract+0x1f0+0x0", "UISceneCamera+0x190+0x78", "WorldUIMenuManager+0x3f0+0xd8"])
     assert set(docs["steam-1.21"]["objects"]) - set(docs["gog-1.21"]["objects"]) == {"AINodeUsableAbstract+0x1f0"}
     for d, only in zip(docs.values(), (1, 0)):
         objs = d["objects"].values()
-        assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1348 + only, 2404 + only) and not [o for o in objs if "refused" in o]
+        assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1312 + only, 2421 + only) and not [o for o in objs if "refused" in o]
         known = [o for o in objs if o["is"]]
         assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (45, 134, 820)
         assert collections.Counter(o["is"] for o in known) == KINDS
         with open(os.path.join(ROOT, "data", d["build"]["name"], "report.md"), encoding="utf-8") as f:
             text = f.read()
-        assert f"| Pointers followed | {2404 + only}, to {1348 + only} kinds of object |\n| ... to an object of a ClassDef class | 134 |" in text
+        assert f"| Pointers followed | {2421 + only}, to {1312 + only} kinds of object |\n| ... to an object of a ClassDef class | 134 |" in text
         assert "| Proofs of a class that do not agree | 0 |" in text
     got = pointed.together(docs)
     at = [[off for off in o["fields"] if off >= 0] for o in got.values()]
-    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (11248, 1091, 11286)
+    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (11689, 1054, 11727)
     assert collections.Counter(o["by"][0] for o in got.values() if o["by"]) == {"uses": 33, "method": 12}
 
 
@@ -671,7 +671,7 @@ def test_the_pointers_in_the_headers():
     for p in glob.glob(os.path.join(ROOT, "include", "sow", "classes", "*.hpp")):
         with open(p, encoding="utf-8") as f:
             used |= set(re.findall(r'#include "sow/views/(\w+)\.hpp"', f.read()))
-    assert used == views and len(views) == 58 and sum(v.endswith("Entry") for v in views) == 8
+    assert used == views and len(views) == 63 and sum(v.endswith("Entry") for v in views) == 8
     for v in sorted(views):
         n, those = re.search(r"^// What (\d+) (?:members point to \(roadmap 3.14|lists hold \(roadmap 3.18)\):\n((?://   .*\n)+)", read(f"views/{v}.hpp"), re.M).groups()
         members = re.findall(r"(\w+)::(?:\w+(?:Entry|View)::)*(\w+)", those)

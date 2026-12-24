@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace engine {
+class CMaterialOverrideHandle;
+}  // namespace engine
+
 // WorldUIMapPointOfInterest
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x20
 //   parent: WorldMapNavMarker; 37 virtual slots
@@ -57,7 +61,7 @@ public:
     uint8 _pad_0188[0x4];
     uint8 m_Unk018C;                             // +0x18C  kind not proven: compared, Steam 0x1a7986d, GOG 0x1a9b375
     uint8 _pad_018D[0x3];
-    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    engine::CMaterialOverrideHandle* m_pUnk0190; // +0x190  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa. It leads to a CMaterialOverrideHandle, which the engine makes at each call (sow/engine/): the class's code stores one there.
     DynArray<void*> m_aUnk0198;                  // +0x198  a list that grows: what adds to one or frees it is handed this, Steam 0x435c70, GOG 0x68daa0
 };
 static_assert(sizeof(WorldUIMapPointOfInterest) == 0x1B0, "WorldUIMapPointOfInterest size");

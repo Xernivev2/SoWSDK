@@ -86,12 +86,12 @@ def test_the_data_ids():
     433 constructors and destructors, 436 tables, 744 methods, 23 free functions), and since
     2026-12-21 the 156 of the classes the exe's texts name (item 3.12: 77 constructors, 75 tables, 4
     singletons' pointers), the pointer to the game's database (item 3.15) and the ways in to four objects the game saves
-    (item 3.16), and the engine (item 3.19); GameBase::HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
+    (item 3.16), the engine (item 3.19) and 66 methods more, named by the exe's texts (item 3.20); GameBase::HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
     steam, gog = _data("steam-1.21"), _data("gog-1.21")
     for d in (steam, gog):
-        assert d["counts"] == {"ClassDef": 443, "Ctor": 433 + 77, "Dtor": 433, "Global": 4 + 1 + 1, "Saved": 4, "VTable": 436 + 75, "methods": 744,
+        assert d["counts"] == {"ClassDef": 443, "Ctor": 433 + 77, "Dtor": 433, "Global": 4 + 1 + 1, "Saved": 4, "VTable": 436 + 75, "methods": 744 + 66,
                                "free functions": 23}
-        assert len(d["ids"]) == 2512 + 156 + 1 + 4 + 1
+        assert len(d["ids"]) == 2512 + 156 + 1 + 4 + 1 + 66
     assert set(steam["ids"]) == set(gog["ids"])
     assert (steam["ids"]["GameBase::HasScriptTag"], gog["ids"]["GameBase::HasScriptTag"]) == ("0x50035c", "0x21f384")
     assert steam["ids"]["System::GetPlayer"] == "0x2f9f90"

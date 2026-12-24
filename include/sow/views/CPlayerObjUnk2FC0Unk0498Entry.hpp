@@ -8,8 +8,8 @@
 namespace sow {
 
 class BaseClass;
-// What 3 lists hold (roadmap 3.18):
-//   CPlayerObj::Unk2FC0View::m_aUnk0498, CPlayerObj::Unk2FC0View::m_aUnk04B0, CPlayerObj::Unk2FC0View::m_aUnk04E0
+// What 4 lists hold (roadmap 3.18):
+//   CPlayerObj::Unk2FC0View::m_aUnk0498, CPlayerObj::Unk2FC0View::m_aUnk04B0, CPlayerObj::Unk2FC0View::m_aUnk04C8, CPlayerObj::Unk2FC0View::m_aUnk04E0
 struct CPlayerObjUnk2FC0Unk0498Entry {
     uint8 _pad_0000[0x18];
     Reference<BaseClass> m_refUnk0018;       // +0x18  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
