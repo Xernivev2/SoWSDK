@@ -204,6 +204,21 @@ makes and fills (read by `sdkgen/registry.py`, which walks every registration):
   key, moves it below the value (`lua_insert(L, -2)`), and jumps to `lua_settable(L, i')`, which
   hands the table's slot, the key's and the value's to the VM's table store, then pops both.
 
+## Running a text of a mod's
+
+Read on 2026-12-24 (roadmap 3.22). `data/<build>/lua.json` has every address of this section, found again on each generation by `sdkgen/gamelua.py`
+and `sdkgen/scriptapi.py`, and `tests/test_gamelua.py` holds it to both exes.
+
+- **The compiler is there.** `loadstring` calls `load(L, options, text, size, name)`, with the options at global +0x560, and `pcall` calls `call(L, arguments, results, error function)`. Both return 0 where it went well, and
+  leave the error's text on the stack where it did not. At every start the game hands the same two a text of its own, some 4 KB that define `WBLinkedList` and a few helpers.
+- **One state.** The game makes one Lua state as it starts and keeps it in its script manager: `[[[global] + 0x6CE8] + 0x58]`.
+- **What it registers.** One function registers a class (`register(L, name, base, alias, functions)`), one a library, one the table of a category's records, one a global function; `functions` is an array of `{name, function}` that ends in two
+  nulls. A library's functions are called with a colon too, for each handler counts the value before the colon as its first argument.
+- **An object** is a userdata whose C++ object begins with one table (`Lua:Handle`), the same for all classes; it tells an object from a file, which is a userdata of Lua's own. The class's `None` is one too, and leads to no object.
+- **A record** is a table with the record's name's hash and its category's; the game looks it up each time it is handed over.
+- **`type(v)`** pushes a text the state copied as it was made, from texts that one of the exe's static initializers builds. A program that runs this code without the exe's start-up code gets empty texts.
+- **A push does not make the stack longer.** Whoever pushes asks for room first: [L + 0x58] is the stack's end.
+
 ## What a static walk cannot settle
 
 Two calls are taken on trust, and `sdkgen/luastack.py` names both as PREMISE:

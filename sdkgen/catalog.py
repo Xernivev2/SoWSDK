@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, arrays, births, categories, database, enginedoc, fields, getters, pointed, recordparams, references, said, saved, savedwork, schemas, startup
+from . import __version__, arrays, births, categories, database, enginedoc, fields, getters, luadoc, pointed, recordparams, references, said, saved, savedwork, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -237,6 +237,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "saved": keeps,
         "savedwork": works,
         "engine": interfaces,
+        "lua": luadoc.read(reader, HelperReader(reader), helpers["helpers"], bindings, held["categories"], classes),      # roadmap 3.22: what the game registers with its Lua, and runs it
     }
 
 
@@ -276,7 +277,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database", "saved", "savedwork", "engine")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database", "saved", "savedwork", "engine", "lua")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -316,6 +317,9 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     if "engine" in cat:
         with open(checked_output(os.path.join(folder, "engine.json")), "w", encoding="utf-8", newline="\n") as f:
             f.write(enginedoc.dump(cat["engine"], {"generator": cat["generator"], "build": cat["build"]}))
+    if "lua" in cat:
+        with open(checked_output(os.path.join(folder, "lua.json")), "w", encoding="utf-8", newline="\n") as f:
+            f.write(luadoc.dump(cat["lua"], {"generator": cat["generator"], "build": cat["build"]}))
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -411,6 +415,8 @@ def report_md(cat: Dict) -> str:
         lines += savedwork.report_lines(cat["savedwork"])
     if cat.get("engine"):
         lines += enginedoc.report_lines(cat["engine"])
+    if cat.get("lua"):
+        lines += luadoc.report_lines(cat["lua"])
     lines.append("")
     return "\n".join(lines)
 
@@ -575,6 +581,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "engine" in a and "engine" in b:
         out["engine"] = enginedoc.compare(a["engine"], b["engine"])
         out["agree"] = out["agree"] and not out["engine"]["differ"]
+    if "lua" in a and "lua" in b:
+        out["lua"] = luadoc.compare(a["lua"], b["lua"])
+        out["agree"] = out["agree"] and not out["lua"]["differ"]
     if all("said" in (c.get("arguments") or {}) for c in (a, b)):
         out["said"] = said.compare(a, b)
         out["agree"] = out["agree"] and not out["said"]["differ"]
@@ -667,6 +676,8 @@ def compare_md(r: Dict) -> str:
         lines.append(savedwork.compare_line(r["savedwork"]))
     if r.get("engine"):
         lines.append(enginedoc.compare_line(r["engine"]))
+    if r.get("lua"):
+        lines.append(luadoc.compare_line(r["lua"]))
     if r.get("said"):
         lines.append(said.compare_line(r["said"]))
     if r.get("records"):

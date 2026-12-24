@@ -47,7 +47,7 @@
   "stack": 1
  },
  "handler_control": {
-  "checked": 1549,
+  "checked": 1550,
   "unknown": 23,
   "never_return": [
    "System:ForceAISpawnWithName"
@@ -547,6 +547,26 @@
    ]
   },
   {
+   "helper": "0x1d25584",
+   "users": 8,
+   "kind": "raises",
+   "slots": null
+  },
+  {
+   "helper": "0x1d261dc",
+   "users": 8,
+   "kind": "push",
+   "tag": 4,
+   "lua_type": "string",
+   "c_type": "const char*",
+   "register": "rdx",
+   "through_calls": true,
+   "form": "format",
+   "slots": [
+    1
+   ]
+  },
+  {
    "helper": "0x1b90dd0",
    "users": 7,
    "kind": "cast",
@@ -570,26 +590,6 @@
    "register": "rax",
    "slots": [
     -1
-   ]
-  },
-  {
-   "helper": "0x1d25584",
-   "users": 7,
-   "kind": "raises",
-   "slots": null
-  },
-  {
-   "helper": "0x1d261dc",
-   "users": 7,
-   "kind": "push",
-   "tag": 4,
-   "lua_type": "string",
-   "c_type": "const char*",
-   "register": "rdx",
-   "through_calls": true,
-   "form": "format",
-   "slots": [
-    1
    ]
   },
   {

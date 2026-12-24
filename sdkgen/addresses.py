@@ -8,7 +8,8 @@ its descendants'), and `NPC::GetFollowers` for a non-virtual method item 1.7 nam
 ClassDef line that the exe's own texts name (item 3.12) has `Ctor:` and `VTable:` alike, and a
 singleton `Global:CAvianMgr`, the pointer that holds its one object; `Global:GameDatabase` is the pointer
 to the game's loaded database (item 3.15), `Global:Engine` the pointer to its engine (item 3.19). `Saved:FactionMgr` is the pointer the way to an object the game saves
-begins at (item 3.16). A function the exe's own texts name, shown to be a method of the class they say (item 3.20), has
+begins at (item 3.16). `Lua:Load` and the rest are the functions that run Lua in the game, `Lua:Game` the pointer the way to its Lua state
+begins at (item 3.22). A function the exe's own texts name, shown to be a method of the class they say (item 3.20), has
 its name: `FactionMgr::EquipFortUpgrade`. Each build's
 IDs map to its RVAs in `data/<build>/addresses.json`.
 
@@ -20,17 +21,17 @@ inline a function Steam keeps.
 CHECKS (tests/test_addresses.py, against each exe): every function's ID (a method, a constructor,
 a destructor) starts a function (functions.starts_function: a `.pdata` row's primary entry, or a
 leaf no row holds); every table's slot 0 is a function's start; every ClassDef record's first
-field points at the class's own name; every pointer (`Global:`, `Saved:`) lies in the image, outside its code.
+field points at the class's own name; every pointer (`Global:`, `Saved:`, `Lua:Game`) lies in the image, outside its code.
 """
 
 from __future__ import annotations
 
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
-from . import said
+from . import luadoc, said
 from .functions import starts_function
 
-KINDS = ("ClassDef", "Ctor", "Dtor", "Global", "Saved", "VTable")      # a class's IDs: `Kind:Class`
+KINDS = ("ClassDef", "Ctor", "Dtor", "Global", "Lua", "Saved", "VTable")      # a class's IDs: `Kind:Class`
 
 
 def class_ids(classes: List[Dict]) -> Dict[str, str]:
@@ -74,7 +75,7 @@ def free_functions(cat: Dict) -> Set[str]:
 
 
 def id_kinds(ids, free: Set[str]) -> Dict[str, int]:
-    """How many of `ids` are of each kind: a class's (ClassDef:, Ctor:, Dtor:, Global:, VTable:), a saved object's, a method's
+    """How many of `ids` are of each kind: a class's (ClassDef:, Ctor:, Dtor:, Global:, VTable:), the Lua's, a saved object's, a method's
     and a free function's."""
     return {k: sum(1 for i in ids if i.startswith(k + ":")) for k in KINDS} \
         | {"methods": sum(1 for i in ids if "::" in i and i not in free),
@@ -90,6 +91,7 @@ def address_ids(cat: Dict) -> Dict[str, str]:
         out["Global:GameDatabase"] = cat["database"]["database"]
     if (cat.get("engine") or {}).get("root"):
         out["Global:Engine"] = cat["engine"]["root"]
+    out.update(luadoc.ids(cat["lua"]) if cat.get("lua") else {})
     out.update({f"Saved:{o['name']}": o["ways"][0]["global"] for o in cat.get("saved", {}).get("objects", []) if o["ways"]})
     return dict(sorted(out.items()))
 
@@ -158,18 +160,18 @@ def check(ids: Dict[str, str], pe, block: Callable[[int], list]) -> List[str]:
     for i, text in ids.items():
         rva = int(text, 16)
         kind, _, name = i.partition(":")
-        if "::" in i or kind in ("Ctor", "Dtor"):
+        if "::" in i or kind in ("Ctor", "Dtor") or kind == "Lua" and name not in ("Game", "Handle"):
             why = "it lies outside the code" if not pe.is_exec(rva) else \
                 starts_function(rva, pe.function_of, block, pe.image_base)
             if why:
                 out.append(f"{i}: {why}")
-        elif kind == "VTable":
+        elif kind == "VTable" or i == "Lua:Handle":
             slot0 = pointee(rva)
             why = "it points outside the code" if slot0 is None or not pe.is_exec(slot0) else \
                 starts_function(slot0, pe.function_of, block, pe.image_base)
             if why:
                 out.append(f"{i}: slot 0: {why}")
-        elif kind in ("Global", "Saved"):
+        elif kind in ("Global", "Lua", "Saved"):
             if pe.section_of(rva) is None or pe.is_exec(rva):
                 out.append(f"{i}: it lies in no data section")
         elif kind == "ClassDef":

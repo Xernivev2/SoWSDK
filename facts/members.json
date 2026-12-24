@@ -25,9 +25,10 @@
           "evidence": "Three floats read by GameBase:GetDistanceToObject, GameBase:CopyXForm and Camera:MoveTo."
         },
         {
-          "offset": "0xC8", "name": "m_fScale", "type": "float", "status": "LEAD",
+          "offset": "0xC8", "name": "m_fScale", "type": "float", "status": "IN-GAME CONFIRMED",
+          "note": "the object's size, 1 as it was made",
           "proof": ["lua:Prop.UpdateAnimDims", "lua:NPC.TeleportToNode"],
-          "evidence": "A float read and written by Prop:UpdateAnimDims and the character-model overrides; that it is the object's scale is not yet proven by a binding."
+          "evidence": "Steam 1.21, 2026-12-24: the engine's function that stores its float here (0x402810) was called on the player with 2, 0.5 and 1, and the player was twice as tall, half as tall and as before (docs/in-game.md)."
         }
       ]
     },

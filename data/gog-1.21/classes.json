@@ -72,7 +72,7 @@
   },
   "vtables_unresolved": [],
   "bindings": {
-   "handlers": 1573,
+   "handlers": 1574,
    "classes": 142,
    "with_self": 1085,
    "touching_fields": 864,
@@ -88,7 +88,7 @@
     "fields_outside_class": [],
     "slots_checked": 107,
     "slots_outside_table": [],
-    "results_checked": 943,
+    "results_checked": 944,
     "results_mismatched": []
    }
   },

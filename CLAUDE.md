@@ -26,13 +26,14 @@ protocol, and update its status line when it lands.
 - A rule counts only once its test has been seen to fail: give each new rule a mutant in
   `tools/mutants/` (the module for its part of the roadmap), which `tools/mutation_check.py`
   runs. Pin readers to measured values in `tests/`.
+- The state tables of README.md and ROADMAP.md are held to `data/` by `tests/test_status.py`: a count that moves with a scan fails until both follow.
 - A test that reads an exe goes in `tests/exe_tests.txt`: CI has no exe, and any skip that list
   does not name fails it. A mutant whose tests read an exe names it (`needs`).
 - Steam and GOG must agree (`python -m sdkgen compare`); a disagreement is a reader bug until
   shown otherwise.
 - LithTech style in C++: `uint8` .. `uint64`, `LTVector`, `LTRotation`, `m_` + type prefix.
 - American spelling. No emojis anywhere. Files under 1,500 lines.
-- Generated files (`include/`, `data/`) are never edited by hand: change the generator or
+- Generated files (`include/`, `data/`, `lua/library/`) are never edited by hand: change the generator or
   `facts/members.json` and regenerate.
 
 ## Commands
@@ -65,7 +66,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   access (a frame buffer in `rcx`, the Lua state in `rdx`) and its table store (the Lua state in
   `rcx`, the two top slots' addresses in `r8` and `r9`) are balanced, and so are the GC hook (GC
   state +0x128; the game's own state sets none) and a collection step (`rcx` = `[L + 0x10] +
-  0x58`, `rdx` = L). The handler control checks them (0 of 1,549 off) without
+  0x58`, `rdx` = L). The handler control checks them (0 of 1,550 off) without
   applying the handler's own guard; every other call is followed, and one it cannot follow makes
   the top unknown on its own path only. A function that calls itself has the least effect that
   holds of every call back into it (the VM's table internals); a guard built inline (the count
@@ -267,7 +268,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   returns it or a setter whose method stores it (retpaths, storepaths); it is declared in a view
   nested in the member's class, with no size, typed by the accessor's C type (members of `this`
   keep the binding rule's types). A member a view hangs from that no one named is
-  `m_pUnk<offset>`: 35 fields in 8 views. NPC's constructor fills its
+  `m_pUnk<offset>`: 33 fields in 7 views. NPC's constructor fills its
   +0x2CE8 through the member's address (`0x49CB20`: 0xFF8 bytes, constructed by `0x45F354`).
 - Constructor fills (`sdkgen/fills.py`, measured 2026-12-18): a ClassDef class's constructor (the
   end of its vtable's `ctor_path`: what its ClassDef record's constructor reaches that stores its
@@ -343,7 +344,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   zeros has none. A use within 32 bytes of a field compared with a constant other than 0 may be a union's part: in
   doubt ("pointer?"), it proves nothing. A register a loop changes is not known after it, but where it follows a
   link (from a widget to its parent). A callee that reaches below the address it is handed reads a block's header (the allocator's three). A field
-  takes both builds' uses together and must be used on both: 7,029 in 237 classes, 0 differ.
+  takes both builds' uses together and must be used on both: 7,092 in 238 classes, 0 differ.
 - Pointers (`sdkgen/pointed.py`, `pointers.json`, measured 2026-12-22): the field walk one step further, at what
   a field points to. A place's own table is, of those stored there, the one stored at the fewest places; places
   with one own table hold one class, so their pointers at one offset have one type (2,421 pointers, 1,312 kinds
@@ -510,6 +511,13 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   the name (CAICommandMgr::HandlePieceMsg in one of NPC's). CONTROL: of 138 whose class is known otherwise 136 are of it, one of a derived one, one written out in place. 66 and 95.
 - Parameters, more exactly (`slotparams.py`, `callsites.py`, measured 2026-12-23): how wide one is that a function hands on is what the callees below read (`param_width`); one a callee surely never reads is not
   read by handing it on (`unread`); a part of a register saved in its home slot is a parameter as wide as that, unless another value is stored over it before anything can read it (Steam 0x6C4BD4).
+- The game's own Lua (`sdkgen/scriptapi.py`, `gamelua.py`, `luadoc.py`, `luameta.py`, `emit_lua.py`, `lua.json`, measured 2026-12-24): the exe holds HavokScript's whole compiler and runs a text of its own at every start. Four registrars (class,
+  library, a category's records, global function), each call of which is run on `emulate.Program` with its own calls skipped (`_Run`): 147 classes and libraries, 1,604 functions, 200 tables, none unread; `against` holds them to `bindings.py`'s handlers.
+  What compiles, calls and registers is found from the names Lua gives its base library (`loadstring`, `pcall`); the state's place, `[[[global] + 0x6CE8] + 0x58]`, by running the game's own start code with its makers returning made-up addresses.
+  A handler's two names may be stored through any register that points into its frame (`_names_at`). CHECKED outside the game: GOG's Lua code mapped into a program of its own (it holds the game's code: never in the repository). PREMISE: the window's thread
+  runs the scripts. `lua/library/` and `include/sow/lua.hpp` are generated: change `luameta.py` or `emit_lua.py`.
+- What ran in the game is in `docs/in-game.md` (Steam, 2026-12-24): a unit is about a centimeter, y is up, `m_vPos` of a character is the body's middle, a captain's name is Windows-1252 text. A mod's work is done on the thread of the game's window
+  (`examples/common/game_thread.hpp`).
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

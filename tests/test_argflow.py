@@ -1024,13 +1024,13 @@ def test_every_argument_is_accounted_for(steam_rows):
     import collections
     assert sum(1 for r in steam_rows if r["lost"]) == 0
     counts = collections.Counter(a["status"] for r in steam_rows for a in r["args"].values())
-    assert dict(counts) == {"self": 1085, "flows": 1447, "receiver": 493, "discarded": 220, "condition": 5,
-                            "computed": 2, "read inline": 2}
+    assert dict(counts) == {"self": 1085, "flows": 1449, "receiver": 493, "discarded": 220, "condition": 5,
+                            "computed": 2, "read inline": 4}
     c = control(steam_rows)
-    assert c["calls_over_bound"] == [] and c["calls_checked"] == 1689       # 1,691 before the home slots
+    assert c["calls_over_bound"] == [] and c["calls_checked"] == 1696
     m = c["returns"]
     assert (m["checked"], m["mismatched"], m["never_return"], m["unknown"]) == \
-        (1572, [], ["System:ForceAISpawnWithName"], [])
+        (1573, [], ["System:ForceAISpawnWithName"], [])
 
 
 def test_a_handler_hands_an_object_along_a_global_on(steam_flow):
@@ -1070,7 +1070,7 @@ def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
     gog = read_arguments(reader, raw, classes)
     steam = {"bindings": steam_rows, "globals": read_globals(steam_flow.af, steam_rows), "registry": steam_registry}
     got = compare_arguments({"arguments": steam}, {"arguments": gog})
-    assert (got["bindings"], got["differ"], got["globals_agree"], got["registry_agree"]) == (1573, [], True, True)
+    assert (got["bindings"], got["differ"], got["globals_agree"], got["registry_agree"]) == (1574, [], True, True)
     assert collections.Counter(g["status"] for g in gog["globals"]) == \
         {"record": 8, "resolved": 6, "object": 5, "unresolved": 6}
     assert sorted((g["slot_count"], g["size"]) for g in gog["globals"] if g["status"] == "resolved") == \

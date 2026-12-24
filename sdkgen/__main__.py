@@ -23,8 +23,8 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, arrays, categories, database, derive, diagnostics, emit_cast, emit_db, emit_engine, emit_enums, emit_ids, emit_named, emit_saved, engineptrs, fields, \
-    fills, growing, inheritance, lists, pointed, pointees, propnames, recordparams, recordtypes, references, said, savedptrs, savedwork, setnames, signatures, slotproof
+from . import __version__, addresses, arrays, categories, database, derive, diagnostics, emit_cast, emit_db, emit_engine, emit_enums, emit_ids, emit_lua, emit_named, emit_saved, engineptrs, fields, \
+    fills, growing, inheritance, lists, luameta, pointed, pointees, propnames, recordparams, recordtypes, references, said, savedptrs, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -38,6 +38,7 @@ from .guard import checked_output
 
 DATA = os.path.join(REPO_ROOT, "data")
 INCLUDE = os.path.join(REPO_ROOT, "include")
+SCRIPTS = os.path.join(REPO_ROOT, "lua", "library")      # what the game gives its Lua, for a script's editor
 FACTS = os.path.join(REPO_ROOT, "facts", "members.json")
 SLOT_FACTS = os.path.join(REPO_ROOT, "facts", "slots.json")
 
@@ -87,6 +88,10 @@ def _catalogs() -> Dict[str, Dict]:
         if os.path.isfile(ep):
             with open(ep, encoding="utf-8") as f:
                 cat["engine"] = json.load(f)
+        lp = os.path.join(os.path.dirname(p), "lua.json")
+        if os.path.isfile(lp):
+            with open(lp, encoding="utf-8") as f:
+                cat["lua"] = json.load(f)
         out[cat["build"]["name"]] = cat
     return out
 
@@ -626,6 +631,15 @@ def cmd_headers(args) -> int:
     objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(saved, BANNER.format(ver=__version__), work, said.together({b: cats[b] for b in first})[0],
                                                               known.method if known else dict)
     _w(os.path.join(INCLUDE, "sow", "saved.hpp"), objects_hpp)
+    # roadmap 3.22: the game's own Lua
+    if to_lua := emit_lua.agreed(cats):
+        _w(os.path.join(INCLUDE, "sow", "lua.hpp"), emit_lua.lua_hpp(to_lua, BANNER.format(ver=__version__)))
+        structs = {c: record_types.struct[t["type"]] for c, t in category_types.items()}
+        leads = {(m.cls, m.offset): m.cpp_type[4:-1] for ms in members.values() for m in ms if m.cpp_type.startswith("db::")}
+        meta = luameta.Meta({b: cats[b] for b in (args.primary, *(b for b in cats if b != args.primary))}, structs, leads).files()
+        for name, text in meta.items():
+            _w(os.path.join(SCRIPTS, name), text)
+        stats["scripts"] = len(meta)
     # roadmap 3.15: the enums the database's settings hold values of
     _w(os.path.join(INCLUDE, "sow", "enums.hpp"),
        emit_enums.enums_hpp(cats, args.primary, BANNER.format(ver=__version__)))
@@ -662,8 +676,8 @@ def cmd_headers(args) -> int:
 
 
 def cmd_check(_args) -> int:
-    ok, out = check_umbrella(INCLUDE, "sow/db/all.hpp")            # the database's records are included by who uses them
-    print(("PASS" if ok else "FAIL") + ": include/sow/sow.hpp and include/sow/db/all.hpp compiled with MSVC /Zs")
+    ok, out = check_umbrella(INCLUDE, "sow/db/all.hpp", "sow/lua.hpp")      # the database's records and the Lua are included by who uses them
+    print(("PASS" if ok else "FAIL") + ": include/sow/sow.hpp, include/sow/db/all.hpp and include/sow/lua.hpp compiled with MSVC /Zs")
     if not ok:
         print(out[-4000:])
     return 0 if ok else 1

@@ -57,10 +57,13 @@ from .passing import MUTANTS as _passing
 from .made import MUTANTS as _made
 from .said import MUTANTS as _said
 from .categories import MUTANTS as _categories
+from .gamelua import MUTANTS as _gamelua
+from .bridge import MUTANTS as _bridge
 
 MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
            + _limits + _second + _names + _naming + _functions + _addresses + _registration + _pointees + _fills + _registers
            + _propnames + _slotparams + _slotproof
            + _accessors + _diagnostics + _insns + _imports + _objwalk + _fields + _pointed + _schemas + _setnames + _database + _example
            + _saved + _savedwork + _picks + _inplace + _telemetry + _rooms + _savedptrs + _references + _arrays
-           + _growing + _lists + _births + _engine + _enginedoc + _passing + _made + _said + _categories)
+           + _growing + _lists + _births + _engine + _enginedoc + _passing + _made + _said + _categories
+           + _gamelua + _bridge)

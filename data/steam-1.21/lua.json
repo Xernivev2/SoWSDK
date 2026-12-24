@@ -1,0 +1,4026 @@
+{
+ "generator": "sdkgen 0.2.0",
+ "build": {
+  "name": "steam-1.21",
+  "label": "Steam, version 1.21 (protected exe)",
+  "sha256": "ED0D95CABB033CD66AAA99D699374881846C3CB03EC345F1123D82D45E0BDAEF",
+  "file_size": 117732784,
+  "image_base": "0x140000000",
+  "pe_timestamp": "0x5b7f5782"
+ },
+ "api": {
+  "Call": "0x406344",
+  "GetField": "0x4081e4",
+  "Load": "0x55b920",
+  "PopObject": "0x4ff6ac",
+  "PopRecordKey": "0x407ff8",
+  "PushFunction": "0x1d09e00",
+  "PushObject": "0x4fdf5c",
+  "PushRecord": "0x4ffc8c",
+  "PushText": "0x4082d8",
+  "Register": "0x1d094f4",
+  "ToText": "0x564708"
+ },
+ "options": "0x560",
+ "handle": "0x1db4fa8",
+ "state": {
+  "global": "0x26ffaa8",
+  "manager": "0x6ce8",
+  "state": "0x58"
+ },
+ "found_by": {
+  "creator": "0x1cfe890",
+  "setup": "0x1cfebcc",
+  "keeper": "0x1d00374",
+  "holder": "0x17acd74",
+  "run_text": "0x6a682c",
+  "own_text": "0x230de00",
+  "base_library": "0x22be230"
+ },
+ "class_registrar": "0x1cff130",
+ "library_registrar": "0x1cff53c",
+ "classes": {
+  "AINavMeshObstacle": {
+   "registered_at": "0x1b90811",
+   "base": "GameBase",
+   "alias": "AINavMeshObstacle",
+   "functions": {
+    "Cast": "0x1b76ca8",
+    "Create": "0x7dcd78",
+    "Serialize": "0x1ba464c"
+   }
+  },
+  "AINodeAbstract": {
+   "registered_at": "0x1b90a03",
+   "base": "GameBase",
+   "alias": "AINodeAbstract",
+   "functions": {
+    "Cast": "0x4fe7d4",
+    "ClearReactivationTimer": "0x1b7c6ac",
+    "ClearSelectionPriority": "0x1b7c950",
+    "Create": "0x7d8578",
+    "GetActivator": "0x1b8386c",
+    "GetEnabled": "0x7a96a4",
+    "GetNodeSet": "0x1b88048",
+    "IsAvailable": "0x1b8be64",
+    "IsUsable": "0x1b8d404",
+    "Serialize": "0x1ba46bc",
+    "SetEnabled": "0x35944c",
+    "SetSelectionPriority": "0x1bae614",
+    "SetSmartObject": "0x1bae8e0",
+    "SetSmartObjectPicker": "0x1bae9dc"
+   }
+  },
+  "AINodeAnimate": {
+   "registered_at": "0x1b90aea",
+   "base": "AINodeAbstract",
+   "alias": "AINodeAnimate",
+   "functions": {
+    "Cast": "0x1b76d44",
+    "Create": "0x1b7cee8",
+    "Serialize": "0x1ba472c"
+   }
+  },
+  "AINodeAnimatedAttack": {
+   "registered_at": "0x1b90bce",
+   "base": "AINodeAbstract",
+   "alias": "AINodeAnimatedAttack",
+   "functions": {
+    "Cast": "0x1b76de0",
+    "Create": "0x1b7cf4c",
+    "Serialize": "0x1ba479c"
+   }
+  },
+  "AINodeAttackFixedTarget": {
+   "registered_at": "0x1b90cfd",
+   "base": "AINodeAbstract",
+   "alias": "AINodeAttackFixedTarget",
+   "functions": {
+    "AddTarget": "0x1b74678",
+    "Cast": "0x1b76e7c",
+    "Create": "0x7b82d8",
+    "GetTargets": "0x1b8a06c",
+    "RemoveTarget": "0x1ba32f8",
+    "Serialize": "0x1ba480c"
+   }
+  },
+  "AINodeAttract": {
+   "registered_at": "0x1b90e85",
+   "base": "AINodeAbstract",
+   "alias": "AINodeAttract",
+   "functions": {
+    "Cast": "0x1b76f18",
+    "Create": "0x1b7cfb0",
+    "GetApproachers": "0x1b83d20",
+    "GetApproachingCount": "0x1b83dac",
+    "GetAttractionPaused": "0x1b8405c",
+    "GetUserCount": "0x1b8a5e0",
+    "GetUsers": "0x1b8a6fc",
+    "Serialize": "0x1ba487c",
+    "SetAttractionPaused": "0x1ba85a4",
+    "SetMovementSpeed": "0x1bac7f8"
+   }
+  },
+  "AINodeBattle": {
+   "registered_at": "0x1b910de",
+   "base": "AINodeAbstract",
+   "alias": "AINodeBattle",
+   "functions": {
+    "Cast": "0x7a9900",
+    "ClearCaptureLimit": "0x1b7baf0",
+    "Create": "0x7a9998",
+    "GetCaptureAllowed": "0x1b841b4",
+    "GetCaptureAmount": "0x1b84224",
+    "GetCaptureLimit": "0x1b842a4",
+    "GetCaptureNumber": "0x1b84324",
+    "GetPaused": "0x1b88cf4",
+    "GetReachedCount": "0x1b8920c",
+    "GetUserCount": "0x1b8a664",
+    "GetUsers": "0x1b8a788",
+    "IsCaptured": "0x1b8bed8",
+    "ResetCapture": "0x1ba3568",
+    "Serialize": "0x1ba48ec",
+    "SetCaptureAllowed": "0x1ba8e80",
+    "SetCaptureLimit": "0x1ba8ef0",
+    "SetCaptureNumber": "0x7c8370",
+    "SetCaptured": "0x7b164c",
+    "SetPaused": "0x1bad3ec"
+   }
+  },
+  "AINodeConfinement": {
+   "registered_at": "0x1b911c6",
+   "base": "AINodeAbstract",
+   "alias": "AINodeConfinement",
+   "functions": {
+    "Cast": "0x1b76fb4",
+    "Create": "0x7dcddc",
+    "Serialize": "0x1ba495c"
+   }
+  },
+  "AINodeElevateTransientAlarm": {
+   "registered_at": "0x1b912aa",
+   "base": "AINodeAbstract",
+   "alias": "AINodeElevateTransientAlarm",
+   "functions": {
+    "Cast": "0x1b77050",
+    "Create": "0x1b7d014",
+    "Serialize": "0x1ba49cc"
+   }
+  },
+  "AINodeFixedArcher": {
+   "registered_at": "0x1b913ac",
+   "base": "AINodeAbstract",
+   "alias": "AINodeFixedArcher",
+   "functions": {
+    "Cast": "0x1b770ec",
+    "Create": "0x1b7d078",
+    "Serialize": "0x1ba4a3c",
+    "SetSetupRecord": "0x750038"
+   }
+  },
+  "AINodeFlee": {
+   "registered_at": "0x1b91492",
+   "base": "AINodeAbstract",
+   "alias": "AINodeFlee",
+   "functions": {
+    "Cast": "0x1b77188",
+    "Create": "0x1b7d0dc",
+    "Serialize": "0x1ba4aac"
+   }
+  },
+  "AINodeGather": {
+   "registered_at": "0x1b91576",
+   "base": "AINodeAbstract",
+   "alias": "AINodeGather",
+   "functions": {
+    "Cast": "0x1b77224",
+    "Create": "0x1b7d140",
+    "Serialize": "0x1ba4b1c"
+   }
+  },
+  "AINodeGoto": {
+   "registered_at": "0x1b9165a",
+   "base": "AINodeAbstract",
+   "alias": "AINodeGoto",
+   "functions": {
+    "Cast": "0x1b772d8",
+    "Create": "0x1b7d1a4",
+    "Serialize": "0x1ba4b8c"
+   }
+  },
+  "AINodeMenacePlace": {
+   "registered_at": "0x1b9173e",
+   "base": "AINodeAbstract",
+   "alias": "AINodeMenacePlace",
+   "functions": {
+    "Cast": "0x1b77374",
+    "Create": "0x7a78c0",
+    "Serialize": "0x1ba4bfc"
+   }
+  },
+  "AINodePatrol": {
+   "registered_at": "0x1b91840",
+   "base": "AINodeAbstract",
+   "alias": "AINodePatrol",
+   "functions": {
+    "Cast": "0x1b77428",
+    "Create": "0x1b7d208",
+    "Serialize": "0x1ba4c6c",
+    "SetMovementSpeed": "0x1bac86c"
+   }
+  },
+  "AINodeRangedAttack": {
+   "registered_at": "0x1b91926",
+   "base": "AINodeAbstract",
+   "alias": "AINodeRangedAttack",
+   "functions": {
+    "Cast": "0x1b774c4",
+    "Create": "0x1b7d26c",
+    "Serialize": "0x1ba4cdc"
+   }
+  },
+  "AINodeRetreat": {
+   "registered_at": "0x1b91a0a",
+   "base": "AINodeAbstract",
+   "alias": "AINodeRetreat",
+   "functions": {
+    "Cast": "0x1b77560",
+    "Create": "0x1b7d2d0",
+    "Serialize": "0x1ba4d4c"
+   }
+  },
+  "AINodeRoute": {
+   "registered_at": "0x1b91aee",
+   "base": "AINodeAbstract",
+   "alias": "AINodeRoute",
+   "functions": {
+    "Cast": "0x1b775fc",
+    "Create": "0x1b7d334",
+    "Serialize": "0x1ba4dbc"
+   }
+  },
+  "AINodeSet": {
+   "registered_at": "0x1b91c50",
+   "base": "GameBase",
+   "alias": "AINodeSet",
+   "functions": {
+    "Cast": "0x1b77698",
+    "Create": "0x7af324",
+    "GetEnabled": "0x1b84c74",
+    "GetNodes": "0x1b880c0",
+    "Serialize": "0x1ba4e2c",
+    "SetEnabled": "0x7af3bc",
+    "SetSmartObjectOverride": "0x1bae960",
+    "SetSmartObjectPickerOverride": "0x1baea5c"
+   }
+  },
+  "AISpawnCloset": {
+   "registered_at": "0x1b91d5b",
+   "base": "GameBase",
+   "alias": "AISpawnCloset",
+   "functions": {
+    "Cast": "0x1b77738",
+    "Create": "0x1b7d398",
+    "Serialize": "0x1ba4e9c",
+    "SetFortAssaultSide": "0x1bab598"
+   }
+  },
+  "AISpawnManager": {
+   "registered_at": "0x1b91ef3",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "AddScenarioOverrideRecord": "0x7b91dc",
+    "AddScenarioOverrideRecordPersistent": "0xf77760",
+    "CalcNumFactionMembersForHijackRecord": "0x1b76b58",
+    "Debug_ResetScenarioMgr": "0x1b812f0",
+    "Disable": "0x1b819d4",
+    "Enable": "0x1b81fb4",
+    "ForceAISpawnerSet": "0x1b830a8",
+    "ForceAISpots": "0x7b9264",
+    "RemoveAllAmbientAI": "0x1ba2ab8",
+    "RemoveScenarioOverrideRecord": "0x1ba317c",
+    "SummonGrunts": "0x1bb138c",
+    "SummonNPCs": "0x1bb1468"
+   }
+  },
+  "AISpawnVolume": {
+   "registered_at": "0x1b9205f",
+   "base": "GameBase",
+   "alias": "AISpawnVolume",
+   "functions": {
+    "Cast": "0x1b777d4",
+    "Create": "0x1b7d3fc",
+    "IsEnabled": "0x1b8c0c4",
+    "Reset": "0x1ba33f8",
+    "Serialize": "0x1ba4f0c",
+    "SetDirectionBackFront": "0x1ba9d28",
+    "SetDirectionFrontBack": "0x1ba9d88",
+    "SetDirectionLeftRight": "0x1ba9de4",
+    "SetDirectionRightLeft": "0x1ba9e40",
+    "SetEnabled": "0x7bb154",
+    "SetLayoutColumns": "0x1babf50",
+    "SetLayoutRows": "0x1babfb0"
+   }
+  },
+  "AISpawnerAmbientBase": {
+   "registered_at": "0x1b921da",
+   "base": "GameBase",
+   "alias": "AISpawnerAmbientBase",
+   "functions": {
+    "Cast": "0x102b3c",
+    "Create": "0x7befc8",
+    "GetDesiredGangSize": "0x1b849cc",
+    "HasGangLeaderTrait": "0x1b8ae7c",
+    "ResetPredicate": "0x1ba39b4",
+    "Serialize": "0x1ba4f7c",
+    "SetAutoNodeTag": "0x1ba8614",
+    "SetEnabled": "0x501290",
+    "SetPredicate": "0x776780"
+   }
+  },
+  "AISpawnerAmbientBodyGuard": {
+   "registered_at": "0x1b922f7",
+   "base": "AISpawnerAmbientBase",
+   "alias": "AISpawnerAmbientBodyGuard",
+   "functions": {
+    "Cast": "0x1b77870",
+    "Create": "0x1b7d460",
+    "Serialize": "0x1ba4fec",
+    "SetBoss": "0x1ba8878",
+    "SetReferenceSpawner": "0x1badc28"
+   }
+  },
+  "AISpawnerAmbientGangMember": {
+   "registered_at": "0x1b92429",
+   "base": "AISpawnerAmbientBase",
+   "alias": "AISpawnerAmbientGangMember",
+   "functions": {
+    "Cast": "0x1b7790c",
+    "Create": "0x1b7d4c4",
+    "GetGangSize": "0x1b86804",
+    "Serialize": "0x1ba505c",
+    "SetGangLeader": "0x1bab858",
+    "SetReferenceSpawner": "0x1badc9c"
+   }
+  },
+  "AISpawnerAmbientGangSimEvent": {
+   "registered_at": "0x1b9252c",
+   "base": "AISpawnerAmbientBase",
+   "alias": "AISpawnerAmbientGangSimEvent",
+   "functions": {
+    "Cast": "0x1b779a8",
+    "Create": "0x1b7d528",
+    "GetGangSize": "0x1b86888",
+    "Serialize": "0x1ba50cc"
+   }
+  },
+  "AISpawnerAmbientLocation": {
+   "registered_at": "0x1b92647",
+   "base": "AISpawnerAmbientBase",
+   "alias": "AISpawnerAmbientLocation",
+   "functions": {
+    "Cast": "0x1b77a44",
+    "Create": "0x1b7d58c",
+    "GetLocation": "0x1b87c90",
+    "Serialize": "0x1ba513c",
+    "SetLocation": "0x1bac0a4"
+   }
+  },
+  "AISpawnerAmbientQuestJob": {
+   "registered_at": "0x1b9287f",
+   "base": "AISpawnerAmbientBase",
+   "alias": "AISpawnerAmbientQuestJob",
+   "functions": {
+    "Cast": "0x1b77b7c",
+    "Create": "0x1b7d654",
+    "GetJob": "0x1b87798",
+    "Serialize": "0x1ba521c",
+    "SetJob": "0x1babed8"
+   }
+  },
+  "AISpawnerAmbientQuestJobNormal": {
+   "registered_at": "0x1b92763",
+   "base": "AISpawnerAmbientBase",
+   "alias": "AISpawnerAmbientQuestJobNormal",
+   "functions": {
+    "Cast": "0x1b77ae0",
+    "Create": "0x1b7d5f0",
+    "GetJob": "0x1b8772c",
+    "Serialize": "0x1ba51ac",
+    "SetJob": "0x1babe60"
+   }
+  },
+  "AISpawnerAmbientSet": {
+   "registered_at": "0x1b92d9a",
+   "base": "GameBase",
+   "alias": "AISpawnerAmbientSet",
+   "functions": {
+    "Cast": "0x1b77c18",
+    "Create": "0x7c547c",
+    "ForceScenarioShutdown": "0x5eb2d0",
+    "ForceUpdate": "0x1b834e4",
+    "GetAISpawned": "0x5ebb34",
+    "GetAIToSpawn": "0x1b836f8",
+    "GetAreaRecord": "0x1b83e9c",
+    "GetAutoNodeTagRecord": "0x1b840cc",
+    "GetCount": "0x1b84728",
+    "GetDisableOnScenarioSpawn": "0x1b84a5c",
+    "GetEnableReplenish": "0x1b84b60",
+    "GetEnableRestock": "0x1b84be4",
+    "GetEnabled": "0x1b84ce4",
+    "GetForceNextScenario": "0x1b86724",
+    "GetMaxDistance": "0x1b87ea8",
+    "GetOptionalMaxDistance": "0x1b88af4",
+    "GetOptionalMinDistance": "0x1b88b74",
+    "GetPersistentScenario": "0x1b88d70",
+    "GetRemovalRecord": "0x1b892a4",
+    "GetRestockThreshold": "0x1b89310",
+    "GetRestockWaitTime": "0x1b893a8",
+    "GetScenarioSetup": "0x1b89648",
+    "GetSpawnCount": "0x1b89b54",
+    "GetSpawnGroup": "0x4fc874",
+    "GetSpawnPredicate": "0x1b89c78",
+    "GetSpawnerList": "0x1b89e0c",
+    "HasScenarioCategory": "0x1b8b070",
+    "Serialize": "0x1ba528c",
+    "SetAIToSpawn": "0x5eb1f8",
+    "SetAutoNodeTag": "0x1ba868c",
+    "SetDisableOnScenarioSpawn": "0x1ba9ea0",
+    "SetEnableReplenish": "0x1baa0f4",
+    "SetEnableRestock": "0x1baa17c",
+    "SetEnableSpawnDelay": "0x1baa204",
+    "SetEnabled": "0x5ec2f0",
+    "SetForceNextScenario": "0x1bab358",
+    "SetInstanceCooldownTime": "0x1babb2c",
+    "SetOptionalDistance": "0x1bacfe8",
+    "SetPersistentScenario": "0x1bad558",
+    "SetRemovalRecord": "0x1bade8c",
+    "SetRestockThreshold": "0x1bae078",
+    "SetRestockWaitTime": "0x1bae100",
+    "SetSpawnGroup": "0x1baebe0",
+    "SetSpawnPredicate": "0x1baec68"
+   }
+  },
+  "AISpawnerVignetteSet": {
+   "registered_at": "0x1b92ebb",
+   "base": "AISpawnerAmbientSet",
+   "alias": "AISpawnerVignetteSet",
+   "functions": {
+    "Cast": "0x1b77cb8",
+    "Create": "0x1b7d6b8",
+    "GatherAI": "0x1b835dc",
+    "Serialize": "0x1ba52fc",
+    "SetGatherParams": "0x1bab8cc"
+   }
+  },
+  "AIStimulusEmitterEvent": {
+   "registered_at": "0x1b92fc7",
+   "base": "GameBase",
+   "alias": "AIStimulusEmitterEvent",
+   "functions": {
+    "Activate": "0x1b73438",
+    "Cast": "0x1b77d54",
+    "Create": "0x1b7d71c",
+    "Serialize": "0x1ba536c"
+   }
+  },
+  "AIStimulusEmitterPersistent": {
+   "registered_at": "0x1b930ea",
+   "base": "GameBase",
+   "alias": "AIStimulusEmitterPersistent",
+   "functions": {
+    "Cast": "0x1b77df0",
+    "Create": "0x1b7d780",
+    "GetEnabled": "0x1b84d64",
+    "Serialize": "0x1ba53dc",
+    "SetEnabled": "0x1baa28c"
+   }
+  },
+  "AISystem": {
+   "registered_at": "0x1b9318a",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "RemoveBodyStimuli": "0x1ba2c88"
+   }
+  },
+  "AlarmAreaListener": {
+   "registered_at": "0x1b9324a",
+   "base": "GameBase",
+   "alias": "AlarmAreaListener",
+   "functions": {
+    "Cast": "0x1b77e8c",
+    "Create": "0x1b7d7e4",
+    "GetAlarmAreaRecord": "0x1b83a4c",
+    "GetAlarmLevel": "0x1b83ab8",
+    "Serialize": "0x1ba544c"
+   }
+  },
+  "AreaListener": {
+   "registered_at": "0x1b93384",
+   "base": "GameBase",
+   "alias": "AreaListener",
+   "functions": {
+    "Cast": "0x1b77f28",
+    "Create": "0x1b7d848",
+    "GetAreaForAILocations": "0x1b83e30",
+    "GetAreaRecord": "0x1b83f08",
+    "GetFaction": "0x1b857d4",
+    "Serialize": "0x1ba54bc"
+   }
+  },
+  "ArenaCameraDirector": {
+   "registered_at": "0x1b934a6",
+   "base": "GameBase",
+   "alias": "ArenaCameraDirector",
+   "functions": {
+    "Cast": "0x1b77fc4",
+    "Create": "0x1b7d8ac",
+    "Finish": "0x1b82da8",
+    "Serialize": "0x1ba552c",
+    "Start": "0x1bb0118"
+   }
+  },
+  "AtmosphereController": {
+   "registered_at": "0x1b935ca",
+   "base": "GameBase",
+   "alias": "AtmosphereController",
+   "functions": {
+    "Cast": "0x1b78060",
+    "Create": "0x1b7d910",
+    "GetEnabled": "0x1b84dd4",
+    "Serialize": "0x1ba559c",
+    "SetEnabled": "0x7caf8c"
+   }
+  },
+  "AtmosphereLinear": {
+   "registered_at": "0x1b936b2",
+   "base": "AtmosphereController",
+   "alias": "AtmosphereLinear",
+   "functions": {
+    "Cast": "0x1b780fc",
+    "Create": "0x1b7d974",
+    "Serialize": "0x1ba560c"
+   }
+  },
+  "AtmosphereSpatialBlend": {
+   "registered_at": "0x1b93796",
+   "base": "AtmosphereController",
+   "alias": "AtmosphereSpatialBlend",
+   "functions": {
+    "Cast": "0x1b781b0",
+    "Create": "0x1b7d9d8",
+    "Serialize": "0x1ba567c"
+   }
+  },
+  "AtmosphereVolume": {
+   "registered_at": "0x1b9387a",
+   "base": "AtmosphereController",
+   "alias": "AtmosphereVolume",
+   "functions": {
+    "Cast": "0x1b78264",
+    "Create": "0x7c657c",
+    "Serialize": "0x1ba56ec"
+   }
+  },
+  "AvianMarker": {
+   "registered_at": "0x1b939dc",
+   "base": "GameBase",
+   "alias": "AvianMarker",
+   "functions": {
+    "Cast": "0x1b78300",
+    "ClearAvianRenderIDSetup": "0x1b7ba94",
+    "Create": "0x1b7da3c",
+    "GetEnabled": "0x1b84e4c",
+    "Script_StartAttack": "0x1ba43d4",
+    "Serialize": "0x1ba575c",
+    "SetAvianRenderIDSetup": "0x1ba8704",
+    "SetEnabled": "0x1baa300"
+   }
+  },
+  "CCharacter": {
+   "registered_at": "0x1b94e4a",
+   "base": "GameBase",
+   "alias": "CCharacter",
+   "functions": {
+    "AddAudioHookKey": "0x1b73b30",
+    "AddBrand": "0x1b73bac",
+    "AddCombatHitCategory": "0x659ea8",
+    "AddFactionEvent": "0x1b73e80",
+    "AddInventoryItem": "0x500768",
+    "AddScar": "0x1b74488",
+    "AllowInterrogationTarget": "0x1b748d4",
+    "ApplyBuff": "0x7341c0",
+    "ApplyCombatState": "0x1b751f4",
+    "ApplyCombatStatePreDeath": "0x1b752ec",
+    "ApplyCommandSet": "0x1b75368",
+    "ApplyThreatRecord": "0x1b758d8",
+    "AttachCharacter": "0x1b75a4c",
+    "AttachCinemaWeapon": "0x1b75b64",
+    "AttachCombatProp": "0xf78480",
+    "AttachStateTagVolume": "0x1b75ce8",
+    "AttachTriggerSpatial": "0x1b75dd8",
+    "AttachWorldModel": "0x1b75e74",
+    "Cast": "0x1b7839c",
+    "CinematicHUD": "0x1b7b82c",
+    "ClearAllWeaponModes": "0x1b7ba38",
+    "ClearCharacterRenderIDSetup": "0x1b7bb50",
+    "ClearCombatHitCategories": "0x1b7bd24",
+    "ClearDistanceToObjectEvents": "0x1b7bfbc",
+    "ClearMount": "0x1b7c388",
+    "ClearPerceptionTargetType": "0x1b7c5f4",
+    "ClearStateTagVolume": "0x1b7ca0c",
+    "ClearVisionModeFXSetup": "0x1b7cc90",
+    "ClearWeaponModeScriptLock": "0x1b7ccec",
+    "Create": "0x1b7daa0",
+    "DEBUG_ConvertToFactionMember": "0x1b7fc44",
+    "DEBUG_GiveTrait": "0x1b7ff88",
+    "DEBUG_ReInitInventory": "0x1b801f8",
+    "DEBUG_SetCombatVariableFloat": "0x1b805e0",
+    "DEBUG_SetLevel": "0x1b80848",
+    "DEBUG_SetRow": "0x1b80914",
+    "DEBUG_StartDeferredCooldown": "0x1b80aa0",
+    "DEMO_NeverRemoveDeadBody": "0x1b80ce8",
+    "DEMO_SetPlayerCanLoseStruggle": "0x1b80d38",
+    "DEMO_SetPlayerCanLoseStruggleAim": "0x1b80dac",
+    "Damage": "0x1b80e90",
+    "DamageFromAttack": "0x1b80f04",
+    "DetachCharacter": "0x1b816ec",
+    "DetachCinemaWeapons": "0x1b81760",
+    "DetachCombatProp": "0xf79660",
+    "DetachTriggerSpatial": "0x1b81890",
+    "DetachWorldModel": "0x1b81904",
+    "Die": "0x1b81978",
+    "DisableTraitCatalyst": "0x1b81b34",
+    "EnableSheathing": "0x1b822f0",
+    "EvalCanActivateWeaponMode": "0x1b825d8",
+    "Find": "0x1b82d58",
+    "ForceSetHidden": "0x1b83470",
+    "GetAIWithinDistance": "0x1b83790",
+    "GetActiveQuest": "0x1b839d8",
+    "GetAmmoAmount": "0x1b83c18",
+    "GetAmmoMax": "0x1b83c9c",
+    "GetCharacterTypeOnList": "0x5007ec",
+    "GetCombatCharacterType": "0x7c47a4",
+    "GetCurrentCombatState": "0x1b847ac",
+    "GetCurrentTargetOrLastDamager": "0x1b8481c",
+    "GetFaction": "0x1b85850",
+    "GetHasSummonOnSpawnTrait": "0x1b869ac",
+    "GetHealth": "0x1b86a1c",
+    "GetHealthMax": "0x1b86aa0",
+    "GetHealthPct": "0x1b86b24",
+    "GetIsPlayerFollower": "0x7584a8",
+    "GetIsRidingCharacterType": "0x1b87588",
+    "GetLastDamager": "0x1b87c14",
+    "GetMount": "0x1b87fcc",
+    "GetNumHenchmen": "0x1b8814c",
+    "GetObjectAttachedTo": "0x1b881d0",
+    "GetRevengeCameraEnabled": "0x1b8943c",
+    "GetRider": "0x1b895cc",
+    "GetSpawnArea": "0x1b89ae8",
+    "GetTraitCatalystEnabled": "0x1b8a200",
+    "GetXPLevel": "0x1b8a89c",
+    "HasAmbientQuest": "0x1b8abc8",
+    "HasBrand": "0x1b8acb4",
+    "HasBuff": "0x1b8ad24",
+    "HasInventoryItem": "0x500878",
+    "HasRider": "0x1b8b000",
+    "HasTag": "0x1b8b0fc",
+    "HasTraitFromList": "0x1b8b278",
+    "Heal": "0x1b8b304",
+    "Hide": "0x1b8b378",
+    "HideHealthBar": "0x1b8b3ec",
+    "HideHealthBarObjective": "0x1b8b448",
+    "IgnoreDeadBody": "0x1b8b8bc",
+    "IncrementDynamicChallenge": "0x1b8b918",
+    "IsAI": "0x1b8bc60",
+    "IsAlive": "0x7db4c8",
+    "IsDead": "0x1b8bfd0",
+    "IsFactionMember": "0x1b8c1e0",
+    "IsFactionMemberSpy": "0x7b7e3c",
+    "IsGangLeader": "0x1b8c2c0",
+    "IsGangMember": "0x1b8c33c",
+    "IsPlayer": "0x1b8cf3c",
+    "IsRidingMount": "0x7d44bc",
+    "IsSpeaking": "0x1b8d2e4",
+    "IsVisionModeOn": "0x1b8d48c",
+    "PreventFactionMemberDeath": "0xf7a000",
+    "RegenResource": "0x1b90714",
+    "ReleaseCommandSet": "0x1ba2888",
+    "Remove": "0x1ba29f8",
+    "RemoveBrand": "0x1ba2d08",
+    "RemoveInventoryItem": "0x76ffa8",
+    "RequestDistanceToObjectEvents": "0x1ba336c",
+    "ResetCombatHint": "0x1ba35c4",
+    "ResetCombatHints": "0x1ba3644",
+    "ResetEnergy": "0x1ba36d4",
+    "RestoreBaseModelMeshIndex": "0x1ba3b54",
+    "SendSoundEvent": "0x1ba45f4",
+    "Serialize": "0x1ba57cc",
+    "SetActiveQuest": "0x1ba7e30",
+    "SetAllowEscapedNotice": "0x1ba8000",
+    "SetBaseModelMeshIndex": "0x1ba877c",
+    "SetCanDamage": "0x1ba8abc",
+    "SetCanGainMenaceXP": "0x1ba8c10",
+    "SetCanSummonOnSpawn": "0x1ba8e10",
+    "SetCharacterRenderIDSetup": "0x1ba8fd8",
+    "SetCheckpointRespawnObject": "0x1ba914c",
+    "SetCombatHintEnabled": "0x1ba93e4",
+    "SetDepthOfField": "0x1ba9a50",
+    "SetDepthOfFieldToDefaults": "0x1ba9b94",
+    "SetEnergyPercent": "0x1baac24",
+    "SetFactionMemberHighPrioritySimEventSelection": "0x1baac98",
+    "SetFactionMemberNavmarkerVisible": "0x7badbc",
+    "SetGruntTrait": "0x1bab9b8",
+    "SetHealthPct": "0x1baba44",
+    "SetIsPlayerFollower": "0x1babc88",
+    "SetLinkToPresetMember": "0x1bac00c",
+    "SetLocationSimEventResultType": "0x1bac194",
+    "SetMinHealth": "0x1bac3dc",
+    "SetMinHealthPct": "0x1bac450",
+    "SetMotionBlur": "0x1bac5d8",
+    "SetMotionBlurToDefaults": "0x1bac6dc",
+    "SetMount": "0x1bac754",
+    "SetOverrideNavMarker": "0x1bad080",
+    "SetOverrideNavMarkerCharacterStates": "0x1bad194",
+    "SetPerceptionTargetType": "0x1bad4dc",
+    "SetPersonality": "0x1bad5c8",
+    "SetRevengeCameraEnabled": "0x1bae2b0",
+    "SetSheathState": "0x1bae68c",
+    "SetSpawnAlarmArea": "0x1baead8",
+    "SetSpawnArea": "0x1baeb5c",
+    "SetTargetable": "0x1baf2e4",
+    "SetTraitCatalystEnabled": "0x7832f0",
+    "SetVisionModeFXSetup": "0x1baf5c8",
+    "SetWeaponModeActive": "0x1baf644",
+    "SheathWeapons": "0x1baf72c",
+    "ShowAttachedFX": "0x1baf7a0",
+    "ShowAttachedFXSeq": "0x1baf828",
+    "ShowFactionMemberArrivedAlert": "0x1baf920",
+    "ShowHUD": "0x1baf97c",
+    "ShowHealthBar": "0x1bafac0",
+    "ShowHealthBarObjective": "0x1bafb1c",
+    "ShowHealthNavMarker": "0x1bafbb4",
+    "ShowMapTarget": "0x1bafc28",
+    "ShowNavMarker": "0x1bafc9c",
+    "ShowPossibleActionNavMarker": "0x1bafd10",
+    "ShowWeatherFX": "0x1bafd84",
+    "ShowWeatherFXSeq": "0x1bafde4",
+    "StartDeferredCooldown": "0x1bb0628",
+    "StartEffectOnCharacter": "0x1bb06b8",
+    "StartEffectSequenceOnCharacter": "0x1bb0734",
+    "StartScriptInterrogation": "0x1bb0a20",
+    "StartScriptInterrogationWithCaptive": "0x1bb0a9c",
+    "StartScriptedInterrogation": "0x1bb0ba0",
+    "StartVisionModeLookAt": "0x1bb0d30",
+    "StopAllEffectSequences": "0x1bb0de8",
+    "StopAllEffects": "0x1bb0e44",
+    "StopCurrentDialog": "0x1bb1050",
+    "StopEffectOnCharacter": "0x1bb10ac",
+    "StopEffectSequenceOnCharacter": "0x1bb1128",
+    "TeleportToLastKnowNavMeshPos": "0x1bb183c",
+    "TeleportToObject": "0x658ae4",
+    "TeleportToPoint": "0x1bb1914",
+    "TrackCombatBehaviorState": "0x1bb1c24",
+    "TriggerBehaviorStateDispatchEvents": "0xf7c5a0",
+    "TutorialGameplayHide": "0x1bb1fc8",
+    "TutorialGameplayShow": "0x1bb2028",
+    "TutorialPausingHide": "0x1bb20a8",
+    "TutorialPausingShow": "0x1bb2108"
+   }
+  },
+  "CClientCinematicModel": {
+   "registered_at": "0x1b95029",
+   "base": "GameBase",
+   "alias": "CClientCinematicModel",
+   "functions": {
+    "ApplySeverAction": "0x1b75848",
+    "AttachCinemaArmor": "0x1b75ae8",
+    "AttachCinemaWeapon": "0x1b75be0",
+    "Cast": "0x1b7843c",
+    "Create": "0x1b7db04",
+    "DetachCinemaWeapons": "0x1b817bc",
+    "Serialize": "0x1ba583c",
+    "StartCinemaEffectOnCharacter": "0x1bb0530",
+    "StartCinemaEffectSequenceOnCharacter": "0x1bb05ac",
+    "StopCinemaEffectOnCharacter": "0x1bb0ea0",
+    "StopCinemaEffectSequenceOnCharacter": "0x1bb0f1c",
+    "StopCinemaEffectSequences": "0x1bb0f98",
+    "StopCinemaEffects": "0x1bb0ff4"
+   }
+  },
+  "CClientKeyframer": {
+   "registered_at": "0x1b95205",
+   "base": "GameBase",
+   "alias": "CClientKeyframer",
+   "functions": {
+    "Cast": "0x1b784dc",
+    "ClearTargetObject": "0x1b7ca68",
+    "Create": "0x1b7db68",
+    "GotoKey": "0x1b8aa24",
+    "MoveTo": "0x1b8dd48",
+    "MoveToLabel": "0x1b8dea4",
+    "Serialize": "0x1ba58ac",
+    "SetEnabled": "0x1baa370",
+    "SetForward": "0x1bab7e4",
+    "SetPause": "0x1bad304",
+    "SetTargetObject": "0x1baefb4",
+    "SetTargetOffset": "0x1baf184",
+    "ToggleDirection": "0x1bb1a84"
+   }
+  },
+  "CPlayerObj": {
+   "registered_at": "0x1b955c7",
+   "base": "CCharacter",
+   "alias": "CPlayerObj",
+   "functions": {
+    "ActivateAchievement": "0x1b73660",
+    "AddMaterialState": "0x1b741a8",
+    "AddXPEvent": "0x1b74760",
+    "AllowMovement": "0x1b749c0",
+    "AtmosphereTransitionOverride": "0x1b759f0",
+    "BaitTypeActivated": "0x1b75f78",
+    "Cast": "0x1b78578",
+    "CheckForPowerVacuum": "0x1b7b7d0",
+    "ClearPlayAsFactionMemberNPC": "0x1b7c650",
+    "Create": "0x1b7dbcc",
+    "DEMO_ShowGenericBanner": "0x1b80e20",
+    "ForceRecalculateRespawnLocation": "0x1b833a4",
+    "GetPlayerBeingTargeted": "0x1b88de0",
+    "GivePlayerHint": "0x1b8a920",
+    "IncrementProfileDataInteger": "0x1b8bbd8",
+    "OnNPCReleasedFromCage": "0xf79d60",
+    "QueuePresentation": "0x734ba0",
+    "RemMaterialState": "0x1ba297c",
+    "Script_ClearCharacterModelOverride": "0x1ba4230",
+    "Script_OnEnterThermalVent": "0xf7b200",
+    "Script_OnExitThermalVent": "0xf7b6f0",
+    "Script_SetCameraObject": "0x1ba42c8",
+    "Script_SetCharacterModelOverride": "0x1ba433c",
+    "Serialize": "0x1ba591c",
+    "SetAISpectatorInvisible": "0x1ba7d48",
+    "SetPlayAsFactionMemberNPC": "0x1bad72c",
+    "SetProfileDataInteger": "0x1bad944",
+    "SetSpectatorInvisible": "0x1baece0",
+    "SlaveLiberated": "0x1baff58",
+    "StartAttackType": "0x1bb03e8",
+    "StartPresentation": "0x1bb08d0",
+    "Suicide": "0x1bb133c"
+   }
+  },
+  "Camera": {
+   "registered_at": "0x1b9585e",
+   "base": "GameBase",
+   "alias": "Camera",
+   "functions": {
+    "Cast": "0x1b786b4",
+    "Create": "0x1b7dc94",
+    "EaseToFOV": "0x1b81ea0",
+    "GetEnabled": "0x1b84ec8",
+    "GetTargetFOV": "0x1b89fec",
+    "MoveTo": "0x1b8ddbc",
+    "Serialize": "0x1ba59fc",
+    "SetEnabled": "0x1baa3e4",
+    "SetTransitionOut": "0x1baf43c",
+    "Skip": "0x1bafefc",
+    "SnapToFOV": "0x1bb0094"
+   }
+  },
+  "CameraPoint": {
+   "registered_at": "0x1b956b9",
+   "base": "GameBase",
+   "alias": "CameraPoint",
+   "functions": {
+    "Cast": "0x1b78618",
+    "Create": "0x1b7dc30",
+    "Serialize": "0x1ba598c"
+   }
+  },
+  "CharacterProp": {
+   "registered_at": "0x1b95991",
+   "base": "Prop",
+   "alias": "CharacterProp",
+   "functions": {
+    "Cast": "0x1b78750",
+    "ClearNodeTracking": "0x1b7c4e0",
+    "Create": "0x1b7dcf8",
+    "Serialize": "0x1ba5a6c",
+    "SetNodeTrackingCamera": "0x1bacb44",
+    "SetNodeTrackingTarget": "0x1bacbc0"
+   }
+  },
+  "CinemaPlayer": {
+   "registered_at": "0x1b95ade",
+   "base": "GameBase",
+   "alias": "CinemaPlayer",
+   "functions": {
+    "Cast": "0x1b787ec",
+    "Create": "0x1b7dd5c",
+    "GetCinematicModel": "0x1b84488",
+    "Play": "0x1b8e534",
+    "PreRenderPrepComplete": "0x1b8e67c",
+    "Serialize": "0x1ba5adc",
+    "Stop": "0x1bb0d8c"
+   }
+  },
+  "CombatExplosion": {
+   "registered_at": "0x1b95c2e",
+   "base": "GameBase",
+   "alias": "CombatExplosion",
+   "functions": {
+    "Cast": "0x1b78888",
+    "Create": "0x4fd22c",
+    "Explode": "0x695e60",
+    "ExplodeAt": "0x1b82744",
+    "ExplodeFrom": "0x1b827ec",
+    "Serialize": "0x1ba5b4c",
+    "SetOwner": "0x695d24"
+   }
+  },
+  "CombatListener": {
+   "registered_at": "0x1b95d68",
+   "base": "GameBase",
+   "alias": "CombatListener",
+   "functions": {
+    "Cast": "0x1b78924",
+    "ClearAll": "0x1b7b9dc",
+    "Create": "0x1b7ddc0",
+    "Serialize": "0x1ba5bbc",
+    "StartListen": "0x1bb0854",
+    "StopListen": "0x1bb11a4"
+   }
+  },
+  "CombatManager": {
+   "registered_at": "0x1b95e06",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "DoesAttackUseCategory": "0x7a7924"
+   }
+  },
+  "CombatProjectileEmitter": {
+   "registered_at": "0x1b95ec6",
+   "base": "GameBase",
+   "alias": "CombatProjectileEmitter",
+   "functions": {
+    "Cast": "0x1b789c0",
+    "Create": "0x1b7de24",
+    "FireProjectile": "0x1b82e04",
+    "Serialize": "0x1ba5c2c",
+    "SetItemOverride": "0x1babde8"
+   }
+  },
+  "CombatProp": {
+   "registered_at": "0x1b96042",
+   "base": "GameBase",
+   "alias": "CombatProp",
+   "functions": {
+    "ApplyCombatState": "0x1b75270",
+    "Cast": "0x1b78a5c",
+    "ClearRenderIDSetup": "0x1b7c70c",
+    "Create": "0x65a82c",
+    "PlayAttack": "0x1b8e5ec",
+    "Serialize": "0x1ba5c9c",
+    "SetDefaultState": "0x1ba99d8",
+    "SetHiddenIgnoreWorldModel": "0x1babab8",
+    "SetRenderIDSetup": "0x1badf80"
+   }
+  },
+  "CombatTrapPlacement": {
+   "registered_at": "0x1b96166",
+   "base": "GameBase",
+   "alias": "CombatTrapPlacement",
+   "functions": {
+    "Cast": "0x1b78af8",
+    "Create": "0x1b7de88",
+    "CreateTrapInstance": "0x1b7f5c8",
+    "RemoveTrapInstance": "0xf7b0f0",
+    "Serialize": "0x1ba5d0c"
+   }
+  },
+  "CombatTrapWorld": {
+   "registered_at": "0x1b96255",
+   "base": "GameBase",
+   "alias": "CombatTrapWorld",
+   "functions": {
+    "Cast": "0x1b78b94",
+    "Create": "0x1b7deec",
+    "Serialize": "0x1ba5d7c"
+   }
+  },
+  "ConstraintBase": {
+   "registered_at": "0x1b9635f",
+   "base": "GameBase",
+   "alias": "ConstraintBase",
+   "functions": {
+    "Cast": "0x1b78c30",
+    "Create": "0x1b7df50",
+    "Reset": "0x1ba3454",
+    "Serialize": "0x1ba5dec"
+   }
+  },
+  "DOGMgr": {
+   "registered_at": "0x1b9642a",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "SetDOGsToState": "0x1ba96b8",
+    "SetDOGsToStateList": "0x1ba9758",
+    "SetVisGroupVisible": "0x1baf530"
+   }
+  },
+  "DOGTagOverrideVolume": {
+   "registered_at": "0x1b96516",
+   "base": "GameBase",
+   "alias": "DOGTagOverrideVolume",
+   "functions": {
+    "Cast": "0x1b78ccc",
+    "Create": "0x7d7260",
+    "GetDOGs": "0x1b84898",
+    "GetDOGsWithTag": "0x1b84924",
+    "Serialize": "0x1ba5e5c",
+    "SetDOGsWithTag": "0x1ba9834",
+    "SetDOGsWithTagList": "0x1ba98cc"
+   }
+  },
+  "DecalLightDirectional": {
+   "registered_at": "0x1b965fe",
+   "base": "LightBase",
+   "alias": "DecalLightDirectional",
+   "functions": {
+    "Cast": "0x1b78d68",
+    "Create": "0x1b7dfb4",
+    "Serialize": "0x1ba5ecc"
+   }
+  },
+  "DifficultyMgr": {
+   "registered_at": "0x1b966f7",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "ClearLockedAITemplates": "0x1b7c2d8",
+    "GetSpawnLimit": "0x1b89bd8",
+    "LockAITemplate": "0x1b8d93c",
+    "SetScriptDifficultyRange": "0x1bae47c",
+    "UnlockAITemplate": "0x1bb2188"
+   }
+  },
+  "DynamicObjectGroup": {
+   "registered_at": "0x1b96992",
+   "base": "GameBase",
+   "alias": "DynamicObjectGroup",
+   "functions": {
+    "Cast": "0x1b78eb8",
+    "Create": "0x4fe770",
+    "GetScriptID": "0x1b896b4",
+    "GetStateRecord": "0x5aca6c",
+    "Script_SetState": "0x5acd4c",
+    "Serialize": "0x1ba5fac",
+    "SetDOGVisible": "0x1ba9644"
+   }
+  },
+  "DynamicObjectGroupBrush": {
+   "registered_at": "0x1b96842",
+   "base": "GameBase",
+   "alias": "DynamicObjectGroupBrush",
+   "functions": {
+    "Cast": "0x1b78e1c",
+    "ClearRenderIDSetup": "0x1b7c768",
+    "Create": "0x4fd290",
+    "GetAlignment": "0x56c398",
+    "ResetAlignment": "0x1ba350c",
+    "Serialize": "0x1ba5f3c",
+    "SetAlignment": "0x56c558",
+    "SetCanTakeDamage": "0x56c404",
+    "SetMinHealth": "0x56c304",
+    "SetPhysicallySimulated": "0x1bad644",
+    "SetRenderIDSetup": "0x56c474"
+   }
+  },
+  "DynamicOffMeshLink": {
+   "registered_at": "0x1b96ab6",
+   "base": "GameBase",
+   "alias": "DynamicOffMeshLink",
+   "functions": {
+    "Cast": "0x1b78f54",
+    "Create": "0x4fce94",
+    "GetEnabled": "0x1b84f38",
+    "Serialize": "0x1ba601c",
+    "SetEnabled": "0x1baa458"
+   }
+  },
+  "Engine": {
+   "registered_at": "0x1c0185f",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "GetActivePlayer": "0x1b83964",
+    "IsObjectOfType": "0x4ff5cc"
+   }
+  },
+  "EventCounter": {
+   "registered_at": "0x1b96bf0",
+   "base": "GameBase",
+   "alias": "EventCounter",
+   "functions": {
+    "Cast": "0x1b78ff0",
+    "Create": "0x1b7e018",
+    "EventDecrement": "0x1b82664",
+    "EventIncrement": "0x1b826d4",
+    "Serialize": "0x1ba608c",
+    "SetLock": "0x1bac210"
+   }
+  },
+  "Faction": {
+   "registered_at": "0x1b97541",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "AddFactionEventJobSourceAndOther": "0x1b73efc",
+    "AddFactionEventJobSourceAndOtherForFaction": "0x1b73fbc",
+    "AddFactionSimEventPicker": "0x1b74094",
+    "ApplyAreaOwnershipTransform": "0x1b75178",
+    "ApplyFortUpgradeTransform": "0x1b756e4",
+    "AutoFillAssaultGroups": "0x1b75f10",
+    "CanSpawnLocation": "0x1b76c04",
+    "ClearForcedBundleVolume": "0x1b7c1ac",
+    "CreateAndProcessFactionEvent_Job": "0x1b7f330",
+    "CreateEmergencyPlayerFollower": "0x1b7f4c0",
+    "CreateFactionMemberBuilder": "0x1b7f544",
+    "DEBUG_ActivateSimEventSequence": "0x1b7f684",
+    "DEBUG_AddFactionEvent": "0x1b7f6f8",
+    "DEBUG_AddFactionEventJobOther": "0x1b7f75c",
+    "DEBUG_AddFactionEventJobSourceAndOther": "0x1b7f7d0",
+    "DEBUG_AddFactionEventPos": "0x1b7f854",
+    "DEBUG_AddFactionEventSubjectAndOtherRowCol": "0x1b7f8c8",
+    "DEBUG_AddZonePower": "0x1b7f94c",
+    "DEBUG_ApplyFortUpgradeTransform": "0x1b7fa70",
+    "DEBUG_ClearBundlePredicates": "0x1b7fb48",
+    "DEBUG_GetFactionBundleCountX": "0x1b7fc94",
+    "DEBUG_GetFactionBundleCountY": "0x1b7fd2c",
+    "DEBUG_GetFactionTarget": "0x1b7fe04",
+    "DEBUG_GrantFortUpgrade": "0x1b7ffe8",
+    "DEBUG_LoadFactionBundle": "0x1b800b4",
+    "DEBUG_PassBundlePredicate": "0x1b80164",
+    "DEBUG_ResetAllMonuments": "0x1b80248",
+    "DEBUG_ResetAllMonumentsForFaction": "0x1b802a4",
+    "DEBUG_ResetFaction": "0x1b80310",
+    "DEBUG_ResetFactionRole": "0x1b80364",
+    "DEBUG_ResetFactionTrait": "0x1b803c8",
+    "DEBUG_SetFortToUpgradeGroup": "0x1b80648",
+    "DEBUG_SetFortUpgrade": "0x1b806c4",
+    "DEBUG_SetJobFillChance": "0x1b80770",
+    "DEBUG_SetJobGroupSize": "0x1b807dc",
+    "DEBUG_SetLocationSimEvent": "0x1b808a0",
+    "DEBUG_SetZoneOwnership": "0x1b80974",
+    "DEBUG_StartAutomatedInfighting": "0x1b80a3c",
+    "DoJobsOverlap": "0x4fddfc",
+    "FlipAllSpies": "0x1b82f34",
+    "ForceInsideBundleVolume": "0x1b83238",
+    "ForceOutsideAllBundleVolumes": "0x1b83330",
+    "ForceRemoveAllSimEvents": "0x1b83400",
+    "ForceRepickBundles": "0xf79830",
+    "GenerateSimEventForOverlord": "0x1b83668",
+    "GetAreaPlayerOwned": "0x695dc0",
+    "GetFactionPlayerOwned": "0x7a2800",
+    "GetMonumentIsAlive": "0x1b87f28",
+    "GetOutpostCount_PlayerFollowerOrEmpty": "0xf798e0",
+    "GetOverlordTribe": "0x1b88bf4",
+    "GetPlayerFollowerCount": "0x1b88f58",
+    "GetPlayerFollowerCountWithFilter": "0xf79a30",
+    "HasFactionMemberAtPosition": "0x1b8adb0",
+    "HasFortUpgrade": "0x7d6754",
+    "HasFortUpgradeEquipped": "0x4ff1d8",
+    "IsEventOnEventList": "0x77e27c",
+    "IsOverlordTribeOnList": "0x1b8ce78",
+    "IsPlayerFollower": "0x1b8cfac",
+    "IsTraitOnTraitList": "0x1b8d354",
+    "RemoveFortUpgradeList": "0x1ba2e5c",
+    "SetAllCurrentWorldAreasPlayerOwned": "0x1ba7f34",
+    "SetAreaPlayerOwned": "0x1ba8440",
+    "SetMonumentIsAlive": "0x1bac4c4",
+    "SetPlayerBodyguard": "0x1bad7b4",
+    "TriggerAmbush": "0x1bb1f44",
+    "VacateLocationList": "0xf7c770"
+   }
+  },
+  "FactionEventListener": {
+   "registered_at": "0x1b96cdd",
+   "base": "GameBase",
+   "alias": "FactionEventListener",
+   "functions": {
+    "Cast": "0x1b7908c",
+    "Create": "0x1b7e07c",
+    "Serialize": "0x1ba60fc"
+   }
+  },
+  "FactionMemberProp": {
+   "registered_at": "0x1b96de7",
+   "base": "GameBase",
+   "alias": "FactionMemberProp",
+   "functions": {
+    "Cast": "0x1b79140",
+    "Create": "0x1b7e0e0",
+    "Serialize": "0x1ba616c",
+    "SetRenderID": "0x1badf04"
+   }
+  },
+  "FireManager": {
+   "registered_at": "0x1b975ae",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "ExtinguishAllFire": "0x7dbae4",
+    "StartAllFiresOnScreen": "0x1bb02d4",
+    "StartFire": "0x1bb07b0"
+   }
+  },
+  "FireProp": {
+   "registered_at": "0x1b97693",
+   "base": "ParticleSurface",
+   "alias": "FireProp",
+   "functions": {
+    "ActivateFakeFire": "0x1b737f0",
+    "Cast": "0x1b791dc",
+    "ClearRenderIDSetup": "0x1b7c7c4",
+    "Create": "0x1b7e144",
+    "DeactivateFakeFire": "0x1b80ff4",
+    "Serialize": "0x1ba61dc",
+    "SetRenderIDSetup": "0x1badffc"
+   }
+  },
+  "FireVolume": {
+   "registered_at": "0x1b977b6",
+   "base": "GameBase",
+   "alias": "FireVolume",
+   "functions": {
+    "Cast": "0x1b79278",
+    "Create": "0x1b7e1a8",
+    "GetEnabled": "0x4a6228",
+    "Serialize": "0x1ba624c",
+    "SetEnabled": "0x1baa4cc"
+   }
+  },
+  "FortAssaultMgr": {
+   "registered_at": "0x1b97988",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "ActivateJobGroup": "0x1b73878",
+    "ChangeComposition": "0x1b7b5b8",
+    "DeactivateJobGroup": "0x7db03c",
+    "DisableTagGroup": "0x7db118",
+    "GetCurrentStage": "0x4ffc1c",
+    "GetEnabled": "0x7a6010",
+    "GetJobGroupActive": "0x1b87904",
+    "GetJobGroupGangMembers": "0x7ceb44",
+    "GetPlayerSide": "0x7ac808",
+    "InstantiateTagGroup": "0x7b666c",
+    "PublishDemoOrc": "0xf7a110",
+    "SelectAllNPCsMatchingFilter": "0x7cb07c",
+    "SetStage": "0x7d4e5c",
+    "TelemetryMarkAsWon": "0x1bb17e8"
+   }
+  },
+  "GameBase": {
+   "registered_at": "0x1b97bb7",
+   "base": "ScriptGameObject",
+   "alias": "GameBase",
+   "functions": {
+    "AddScriptTag": "0x607408",
+    "Cast": "0x1b79314",
+    "CopyXForm": "0x1b7ce74",
+    "Create": "0x7dd910",
+    "GetDistanceToObject": "0x1b84acc",
+    "GetHidden": "0x7aa010",
+    "GetIsFacingTarget": "0x1b87114",
+    "GetName": "0x5005a0",
+    "GetSolid": "0x1b89a78",
+    "GetVisible": "0x1b8a828",
+    "HasScriptTag": "0x500110",
+    "RemoveAllScriptTags": "0x1ba2b70",
+    "RemoveFromWorld": "0x6c0020",
+    "RemoveScriptTag": "0x6d6fec",
+    "Serialize": "0x1ba62bc",
+    "SetCastsShadow": "0x1ba8f64",
+    "SetGore": "0x1bab944",
+    "SetHidden": "0x56dd74",
+    "SetPinRigidBody": "0x1bad6b8",
+    "SetSolid": "0x741010",
+    "SetVisible": "0x31eb7c"
+   }
+  },
+  "GameConsole": {
+   "registered_at": "0x1c758ed",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "ChannelDebug": "0x4febf8",
+    "ChannelError": "0x4fd5b4",
+    "ChannelMessage": "0x4feaec",
+    "ChannelWarning": "0x4feb38",
+    "ClearDebugText": "0x7f9420",
+    "PrintDebug": "0x7a27b4",
+    "PrintError": "0x7aa2d0",
+    "PrintMessage": "0x796988",
+    "PrintToScreen": "0x65b068",
+    "PrintWarning": "0x4fe2b0",
+    "SetDebugText": "0x1c758fc"
+   }
+  },
+  "GameDataBool": {
+   "registered_at": "0x1b46ee4",
+   "base": null,
+   "alias": "GameDataBool",
+   "functions": {
+    "GetSerializeId": "0x1b46a14",
+    "GetValue": "0x59afa4",
+    "SetValue": "0x59af48",
+    "SetValueByRecord": "0x1b4754c",
+    "TestPredicate": "0x1b4762c"
+   }
+  },
+  "GameDataFloat": {
+   "registered_at": "0x1b46f94",
+   "base": null,
+   "alias": "GameDataFloat",
+   "functions": {
+    "GetSerializeId": "0x1b46a34",
+    "GetValue": "0x1b46aac",
+    "SetValue": "0x1b47444",
+    "SetValueByRecord": "0x1b47598",
+    "TestPredicate": "0x1b4768c"
+   }
+  },
+  "GameDataInt": {
+   "registered_at": "0x1b47044",
+   "base": null,
+   "alias": "GameDataInt",
+   "functions": {
+    "GetSerializeId": "0x1b46a54",
+    "GetValue": "0x1b46b04",
+    "SetValue": "0x59c77c",
+    "SetValueByRecord": "0x1b475e0",
+    "TestPredicate": "0x1b476ec"
+   }
+  },
+  "GameStartPoint": {
+   "registered_at": "0x1b97cbb",
+   "base": "GameBase",
+   "alias": "GameStartPoint",
+   "functions": {
+    "Cast": "0x1b793a8",
+    "Create": "0x1b7e20c",
+    "Remove": "0x1ba2a58",
+    "Serialize": "0x1ba632c"
+   }
+  },
+  "Group": {
+   "registered_at": "0x1b97e20",
+   "base": "GameBase",
+   "alias": "Group",
+   "functions": {
+    "Cast": "0x4fccbc",
+    "Create": "0x4fdd30",
+    "GetFilteredGroup": "0x1b86514",
+    "GetFilteredObjectsWithTag": "0x1b865bc",
+    "GetGroup": "0x4a5264",
+    "GetObjectsWithTag": "0x1b88a54",
+    "IsEmpty": "0x1b8c054",
+    "Serialize": "0x1ba639c"
+   }
+  },
+  "InventoryItemUI": {
+   "registered_at": "0x1b97fe7",
+   "base": "GameBase",
+   "alias": "InventoryItemUI",
+   "functions": {
+    "Cast": "0x1b79444",
+    "Collect": "0x1b7cd8c",
+    "Create": "0x7a11e4",
+    "GetLocationRevealed": "0x1b87dc8",
+    "IsCollected": "0x1b8bf60",
+    "Respawn": "0x1ba3af8",
+    "Serialize": "0x1ba640c",
+    "SetLocationRevealed": "0x1bac120",
+    "SetLookAtEnabled": "0x1bac2f4",
+    "SetOverrideNavMarker": "0x1bad118",
+    "SetScriptEnabled": "0x1bae510",
+    "SetScriptNavMarkerEnabled": "0x1bae5a4"
+   }
+  },
+  "KeyFramer": {
+   "registered_at": "0x1b98233",
+   "base": "GameBase",
+   "alias": "KeyFramer",
+   "functions": {
+    "Cast": "0x1b794e0",
+    "ClearTargetObject": "0x1b7cac4",
+    "Create": "0x7a91c8",
+    "GetEnabled": "0x1b84fa8",
+    "GetForward": "0x1b86794",
+    "GetPause": "0x1b88c78",
+    "GetTotalTime": "0x1b8a180",
+    "GotoKey": "0x1b8aa98",
+    "GotoLabel": "0x7628f0",
+    "MoveTo": "0x1b8de30",
+    "MoveToLabel": "0x76287c",
+    "Serialize": "0x1ba647c",
+    "SetEnabled": "0x762660",
+    "SetForward": "0x762750",
+    "SetPause": "0x1bad378",
+    "SetTargetObject": "0x1baf028",
+    "SetTargetOffset": "0x1baf234",
+    "ToggleDirection": "0x1bb1ae0"
+   }
+  },
+  "LightBase": {
+   "registered_at": "0x1b98398",
+   "base": "GameBase",
+   "alias": "LightBase",
+   "functions": {
+    "Cast": "0x1b7957c",
+    "Create": "0x1b7e270",
+    "GetIntensity": "0x1b86c68",
+    "Serialize": "0x1ba64ec",
+    "SetAlpha": "0x1ba81cc",
+    "SetColor": "0x1ba9344",
+    "SetIntensity": "0x1babba0",
+    "SetRadius": "0x1badbb4"
+   }
+  },
+  "LightController": {
+   "registered_at": "0x1b984d0",
+   "base": "GameBase",
+   "alias": "LightController",
+   "functions": {
+    "Cast": "0x1b79618",
+    "Create": "0x1b7e2d4",
+    "RestoreDefaults": "0x1ba3bb0",
+    "Serialize": "0x1ba655c",
+    "SetDestinationIntensity": "0x1ba9c0c",
+    "Start": "0x1bb01a4"
+   }
+  },
+  "LightCube": {
+   "registered_at": "0x1b985d4",
+   "base": "LightBase",
+   "alias": "LightCube",
+   "functions": {
+    "Cast": "0x1b796b4",
+    "Create": "0x1b7e338",
+    "Serialize": "0x1ba65cc",
+    "SetCubeProjectionTexture": "0x1ba9508"
+   }
+  },
+  "LightDirectional": {
+   "registered_at": "0x1b987bc",
+   "base": "LightBase",
+   "alias": "LightDirectional",
+   "functions": {
+    "Cast": "0x1b79804",
+    "Create": "0x1b7e400",
+    "Serialize": "0x1ba66ac",
+    "SetProjectionTexture": "0x1bad9cc"
+   }
+  },
+  "LightDirectionalShadow": {
+   "registered_at": "0x1b986ba",
+   "base": "LightBase",
+   "alias": "LightDirectionalShadow",
+   "functions": {
+    "Cast": "0x1b79750",
+    "Create": "0x1b7e39c",
+    "Serialize": "0x1ba663c"
+   }
+  },
+  "LightPoint": {
+   "registered_at": "0x1b988a2",
+   "base": "LightBase",
+   "alias": "LightPoint",
+   "functions": {
+    "Cast": "0x1b798a0",
+    "Create": "0x1b7e464",
+    "Serialize": "0x1ba671c"
+   }
+  },
+  "LightSpot": {
+   "registered_at": "0x1b989bb",
+   "base": "LightBase",
+   "alias": "LightSpot",
+   "functions": {
+    "Cast": "0x1b79954",
+    "Create": "0x1b7e4c8",
+    "Serialize": "0x1ba678c",
+    "SetSpotFOV": "0x1baee40",
+    "SetSpotProjectionTexture": "0x1baeecc"
+   }
+  },
+  "LightStaticVolume": {
+   "registered_at": "0x1b98ac0",
+   "base": "LightBase",
+   "alias": "LightStaticVolume",
+   "functions": {
+    "Cast": "0x1b799f0",
+    "Create": "0x1b7e52c",
+    "Serialize": "0x1ba67fc",
+    "SetSpecularDetailEnvMap": "0x1baed54"
+   }
+  },
+  "LookAtTrigger": {
+   "registered_at": "0x1b98c24",
+   "base": "GameBase",
+   "alias": "LookAtTrigger",
+   "functions": {
+    "AttachTo": "0x1b75d64",
+    "Cast": "0x1b79a8c",
+    "Create": "0x1b7e590",
+    "GetEnabled": "0x1b85024",
+    "LockLookAt": "0x1b8d9a0",
+    "LockLookAway": "0x1b8da10",
+    "Serialize": "0x1ba686c",
+    "SetEnabled": "0x1baa540"
+   }
+  },
+  "MapCanvas": {
+   "registered_at": "0x1b98d2f",
+   "base": "GameBase",
+   "alias": "MapCanvas",
+   "functions": {
+    "Cast": "0x7a01ac",
+    "Create": "0x7a0248",
+    "Serialize": "0x1ba68dc",
+    "SetCanvasSettingsOverride": "0x7a02ac"
+   }
+  },
+  "MapMarker": {
+   "registered_at": "0x1b98ea6",
+   "base": "GameBase",
+   "alias": "MapMarker",
+   "functions": {
+    "Cast": "0x1b79b28",
+    "ClearNavMarkerObject": "0x1b7c484",
+    "Create": "0x1b7e5f4",
+    "Serialize": "0x1ba694c",
+    "SetNavMarkerObject": "0x1bac974"
+   }
+  },
+  "MapMarkerUtilities": {
+   "registered_at": "0x1b98de4",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "ClearNavMarkerObject": "0x1b7c408",
+    "SetNavMarkerObject": "0x1bac8e0"
+   }
+  },
+  "MapPath": {
+   "registered_at": "0x1b98fca",
+   "base": "GameBase",
+   "alias": "MapPath",
+   "functions": {
+    "Cast": "0x1b79bc4",
+    "Create": "0x1b7e658",
+    "GetEnabled": "0x1b85094",
+    "Serialize": "0x1ba69bc",
+    "SetEnabled": "0x1baa5b4"
+   }
+  },
+  "Math": {
+   "registered_at": "0x1b990df",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "Ceiling": "0x1b7b524",
+    "Floor": "0x1b82fb8",
+    "GetRandomFloat": "0x56bf08",
+    "GetRandomInt": "0x56c264",
+    "Modulus": "0x1b8db68",
+    "Round": "0x1ba3e50"
+   }
+  },
+  "MobController": {
+   "registered_at": "0x1b99214",
+   "base": "GameBase",
+   "alias": "MobController",
+   "functions": {
+    "ActivateMob": "0x1b73978",
+    "ActivateMobWithSeed": "0x1b739d4",
+    "AddMood": "0x1b74224",
+    "AddMoodList": "0x1b742a0",
+    "Cast": "0x1b79c60",
+    "ClearMoods": "0x1b7c32c",
+    "Create": "0x1b7e6bc",
+    "DeactivateMob": "0x1b81050",
+    "RemoveMoodList": "0x1ba2f94",
+    "Serialize": "0x1ba6a2c"
+   }
+  },
+  "Movie": {
+   "registered_at": "0x1b99336",
+   "base": "GameBase",
+   "alias": "Movie",
+   "functions": {
+    "Cache": "0x1b7692c",
+    "Cast": "0x1b79cfc",
+    "Create": "0x1b7e720",
+    "Play": "0x1b8e590",
+    "Serialize": "0x1ba6a9c"
+   }
+  },
+  "NPC": {
+   "registered_at": "0x1b9a2eb",
+   "base": "CCharacter",
+   "alias": "NPC",
+   "functions": {
+    "ActivateBrand": "0x1b736dc",
+    "AddNodeTag": "0x500008",
+    "AddSensorSet": "0x1b74504",
+    "AllowMoveTowardSpawner": "0x1b7494c",
+    "AllowNodeSelection": "0x78275c",
+    "AmbientAnimateSmartObject": "0x1b74a34",
+    "AmbientAnimateSmartObjectPicker": "0x1b74ab0",
+    "AmbientAnimateSmartObjectPickerLooping": "0x1b74b2c",
+    "AmbientAnimateSmartObjectPickerWithTarget": "0x1b74bc0",
+    "AmbientAnimateSmartObjectPickerWithTargetLooping": "0x1b74c50",
+    "AmbientAnimateSmartObjectWithTarget": "0x1b74cf8",
+    "AnimateClear": "0x1b74d88",
+    "AnimateComplete": "0x1b74de8",
+    "AnimateSmartObject": "0x1b74ea0",
+    "AnimateSmartObjectPicker": "0x757cf0",
+    "AnimateSmartObjectPickerLooping": "0x1b74f1c",
+    "AnimateSmartObjectPickerWithTarget": "0x1b74fb0",
+    "AnimateSmartObjectPickerWithTargetLooping": "0x1b75040",
+    "AnimateSmartObjectWithTarget": "0x1b750e8",
+    "ApplyMoraleModifier": "0x1b757b8",
+    "AssignNode": "0x6901ac",
+    "BattleNode": "0x1b75ff4",
+    "BattleNodeClear": "0x1b76068",
+    "Cast": "0x4fd5e4",
+    "CircleAlly": "0x1b7b8a4",
+    "CircleMidPoint": "0x1b7b934",
+    "ClearCircleAlly": "0x1b7bc6c",
+    "ClearCircleMidPoint": "0x1b7bcc8",
+    "ClearCombatScriptedTarget": "0x1b7bd80",
+    "ClearDispatchConfig": "0x1b7bf60",
+    "ClearFollow": "0x1b7c14c",
+    "ClearGoto": "0x1b7c220",
+    "ClearLeadPlayer": "0x1b7c27c",
+    "ClearOffMeshCapabilities": "0x1b7c53c",
+    "ClearPerceptionOverride": "0x1b7c598",
+    "ClearRoute": "0x1b7c898",
+    "ClearSearch": "0x1b7c8f4",
+    "ClearTask": "0x1b7cb7c",
+    "ClearThreat": "0x1b7cbd8",
+    "CopyAutoNodeRestrictedList": "0x1b7ce00",
+    "Create": "0x1b7e784",
+    "CreateCharacterFact": "0x1b7f448",
+    "DEBUG_Animate": "0x1b7f9a8",
+    "DEBUG_AnimateAttack": "0x1b7fa08",
+    "DEBUG_AnimateRecoil": "0xf793c0",
+    "DEBUG_SetAssaultSide": "0x1b80580",
+    "DEBUG_TriggerCatalyst": "0x1b80c28",
+    "DEMO_DoNotSimulate": "0x1b80c98",
+    "DeactivateBrand": "0x1b80f98",
+    "Debug": "0x1b810ac",
+    "DespawnAwayFromPlayer": "0x1b814e8",
+    "DespawnAwayFromPlayerWhileBranded": "0x608900",
+    "DespawnOffscreen": "0x1b8155c",
+    "DespawnPause": "0x1b815bc",
+    "FixedArcherNode": "0x1b82e60",
+    "FixedArcherNodeClear": "0x1b82ed4",
+    "ForceFlee": "0x1b83138",
+    "ForceFleeToNode": "0x1b831ac",
+    "GetAlertness": "0x1b83ba8",
+    "GetFAStage": "0x1b85760",
+    "GetFollowers": "0x1b8667c",
+    "GetJobBattleNode": "0x1b87804",
+    "GetLeader": "0x79fbb8",
+    "GetMandatoryNodeTags": "0x1b87e38",
+    "GetRemovalPolicy": "0x7bdf40",
+    "GetSpawnSet": "0x1b89ce4",
+    "GotoNode": "0x6900b0",
+    "GotoNodeType": "0x1b8ab0c",
+    "HasAnyNodeTags": "0x1b8ac44",
+    "HasNodeTag": "0x1b8aeec",
+    "HidePiece": "0x1b8b5d8",
+    "IsDispatched": "0x7d444c",
+    "IsFleeing": "0x1b8c250",
+    "IsInfighting": "0x1b8c3ac",
+    "IsLeaderOfBand": "0x1b8ccdc",
+    "IsMoraleInRange": "0x1b8cd4c",
+    "IsPresetFactionMember": "0x1b8d0f4",
+    "IsRetreating": "0x1b8d180",
+    "LeadPlayer": "0x1b8d6a0",
+    "Menace": "0x1b8da80",
+    "MenaceClear": "0x1b8db0c",
+    "MonitorCharacter": "0x1b8dc04",
+    "MonitorCharacterClear": "0x1b8dc78",
+    "MonitorCharacterClearAll": "0x1b8dcec",
+    "NodeAnimate": "0x1b8df18",
+    "Patrol": "0x1b8e2c4",
+    "PatrolClear": "0x1b8e338",
+    "PatrolForced": "0x1b8e394",
+    "QueuePresentation": "0xf7a1b0",
+    "RaiseAlarm": "0x1b905c8",
+    "RaiseAlarmNode": "0x1b90638",
+    "RemoveAllNodeTags": "0x1ba2b14",
+    "RemoveNodeTag": "0x7bc8d0",
+    "ResetAlignment": "0x7d71d0",
+    "Retreat": "0x1ba3d50",
+    "RetreatToNode": "0x1ba3dc4",
+    "Route": "0x1ba3ed8",
+    "RouteClear": "0x1ba3f4c",
+    "Search": "0x1ba4464",
+    "SearchNear": "0x1ba44f4",
+    "Serialize": "0x1ba6b0c",
+    "SetAlertnessProfile": "0x4ffac0",
+    "SetAlignment": "0x7d2e58",
+    "SetAmbientMovementSpeed": "0x1ba83cc",
+    "SetBlockMountedBehavior": "0x1ba8804",
+    "SetCanFleeAlarmWave": "0x1ba8ba0",
+    "SetCanGiveUpOnPlayer": "0x1ba8c84",
+    "SetCombatScriptedTarget": "0x1ba947c",
+    "SetConfinement": "0x7641e8",
+    "SetDispatchedOnBrandActivation": "0x1ba9f10",
+    "SetDisptachConfig": "0x1ba9f84",
+    "SetFollowLeader": "0x1bab2c8",
+    "SetInvestigateDeadBodies": "0x1babc14",
+    "SetMandatoryNodeTags": "0x1bac368",
+    "SetMorale": "0x1bac55c",
+    "SetNeverSimulate": "0x1bacad0",
+    "SetOffMeshCapabilities": "0x4feee0",
+    "SetPathfindingVIP": "0x1bad28c",
+    "SetPerceptionOverride": "0x1bad460",
+    "SetPursuitConstraint": "0x1bada40",
+    "SetQuestAssociation": "0x1badabc",
+    "SetRemovalPolicy": "0x6087ec",
+    "SetRouteSuspension": "0x1bae408",
+    "SetSenses": "0x4fe86c",
+    "TalkAdvance": "0x1bb1544",
+    "TalkClear": "0x1bb15a0",
+    "TalkLinkPause": "0x1bb15fc",
+    "TalkLinkResume": "0x1bb1658",
+    "TalkPause": "0x1bb16b4",
+    "TalkResume": "0x1bb1710",
+    "TalkToPlayer": "0x1bb176c",
+    "TeleportToNode": "0x1bb1898",
+    "TrackAimAt": "0x1bb1b3c",
+    "TrackAimAtCamera": "0x1bb1bc8",
+    "TrackLookAt": "0x1bb1ca0",
+    "TrackLookAtCamera": "0x1bb1d2c",
+    "TrackNone": "0x1bb1d88",
+    "TrackRelaxedAimAt": "0x1bb1de8",
+    "TrackRelaxedAimAtCamera": "0x1bb1e74",
+    "TrackSuspend": "0x1bb1ed0",
+    "UseRigidBodyWeightSet": "0x1bb22c4"
+   }
+  },
+  "NavMarker": {
+   "registered_at": "0x1b9a4f5",
+   "base": "GameBase",
+   "alias": "NavMarker",
+   "functions": {
+    "Cast": "0x1b79db0",
+    "Create": "0x7b0a20",
+    "DisplayMapTarget": "0x1b81bb0",
+    "GetEnabled": "0x1b85100",
+    "GetQuestRecord": "0x1b89054",
+    "Serialize": "0x1ba6b7c",
+    "SetEnabled": "0x1baa628",
+    "SetOffset": "0x1bacf40",
+    "SetOn": "0x76197c",
+    "SetOverrideNavMarkerCharacterStates": "0x1bad210",
+    "SetQuestRecord": "0x1badb38",
+    "SetTargetObject": "0x1baf09c",
+    "SetType": "0x1baf4b4",
+    "StartScriptTimer": "0x1bb0b2c",
+    "StopScriptTimer": "0x1bb1220"
+   }
+  },
+  "ParticleSurface": {
+   "registered_at": "0xf7a580",
+   "base": "WorldModelBase",
+   "alias": "ParticleSurface",
+   "functions": {
+    "Cast": "0xf78690",
+    "Create": "0xf788c0",
+    "Serialize": "0xf7b8a0"
+   }
+  },
+  "PhysicsImpulseDirectional": {
+   "registered_at": "0x1b9a62c",
+   "base": "GameBase",
+   "alias": "PhysicsImpulseDirectional",
+   "functions": {
+    "Activate": "0x1b73494",
+    "AddObject": "0x1b7431c",
+    "Cast": "0x1b79e4c",
+    "Create": "0x1b7e7e8",
+    "RemoveObject": "0x1ba3010",
+    "Serialize": "0x1ba6bec"
+   }
+  },
+  "PhysicsImpulseRadial": {
+   "registered_at": "0x1b9a737",
+   "base": "GameBase",
+   "alias": "PhysicsImpulseRadial",
+   "functions": {
+    "Activate": "0x1b734f0",
+    "Cast": "0x1b79ee8",
+    "Create": "0x1b7e84c",
+    "Serialize": "0x1ba6c5c"
+   }
+  },
+  "PhysicsTestCollect": {
+   "registered_at": "0x1b9a85a",
+   "base": "GameBase",
+   "alias": "PhysicsTestCollect",
+   "functions": {
+    "Cast": "0x1b79f84",
+    "Create": "0x1b7e8b0",
+    "GetEnabled": "0x1b85170",
+    "Serialize": "0x1ba6ccc",
+    "SetEnabled": "0x1baa69c"
+   }
+  },
+  "PhysicsTestRay": {
+   "registered_at": "0x1b9a9aa",
+   "base": "GameBase",
+   "alias": "PhysicsTestRay",
+   "functions": {
+    "Cast": "0x1b7a020",
+    "Create": "0x1b7e914",
+    "GetEnabled": "0x1b851e4",
+    "GetTriggeringCharacter": "0x1b8a270",
+    "GetTriggeringObject": "0x1b8a368",
+    "Serialize": "0x1ba6d3c",
+    "SetEnabled": "0x1baa714"
+   }
+  },
+  "Prop": {
+   "registered_at": "0x1b9ab26",
+   "base": "GameBase",
+   "alias": "Prop",
+   "functions": {
+    "Animate": "0x6d3870",
+    "AnimateLoop": "0x6d377c",
+    "AnimateLoopStop": "0x1b74e44",
+    "Cast": "0x1b7a0bc",
+    "Create": "0x7c9050",
+    "EnableRigidBody": "0x1b8227c",
+    "Serialize": "0x1ba6dac",
+    "SetDims": "0x1ba9c80",
+    "UpdateAnimDims": "0x1bb21ec"
+   }
+  },
+  "Quest": {
+   "registered_at": "0x1b9c496",
+   "base": "GameBase",
+   "alias": "Quest",
+   "functions": {
+    "Activate": "0x1b735a8",
+    "ActivateBypassTrigger": "0x1b73794",
+    "AddQuestItem": "0x1b7440c",
+    "AddStateTag": "0x1b745fc",
+    "ApplyCommandSet": "0x1b753e0",
+    "ApplyFactionEvent": "0x1b75524",
+    "CalcJobsAssignedFromGroup": "0x1b76ab8",
+    "Cast": "0x1b7a290",
+    "ClearFailObject": "0x1b7c0f0",
+    "Create": "0x1b7e9dc",
+    "DEBUG_ActivateCheckpoint": "0x1b7f624",
+    "DEBUG_LaunchQuest": "0x1b80064",
+    "DEBUG_SelectNextObjectiveFromPicker": "0x1b804a8",
+    "DEBUG_StartSimEvent": "0x1b80b68",
+    "DEBUG_StartSimEventMakeBodyguardsPlayerFollower": "0x1b80bc8",
+    "DecrementObjective": "0x1b813c0",
+    "DisplayObjective": "0x1b81cd4",
+    "DisplayObjectiveList": "0x1b81df4",
+    "EndChallenge": "0x1b823c0",
+    "FailObjective": "0x1b829f8",
+    "FailObjectiveList": "0x1b82af0",
+    "FailQuest": "0x1b82c44",
+    "FailQuestSilent": "0x1b82cfc",
+    "ForceNoTarget": "0x1b832bc",
+    "GetAreaRecord": "0x1b83fe4",
+    "GetCheckpointRecord": "0x1b84418",
+    "GetCombatHint": "0x1b8459c",
+    "GetCombatHintCount": "0x1b846a4",
+    "GetFactionMemberCombatTree": "0x1b859bc",
+    "GetFactionMemberHasPersonality": "0x1b85ae8",
+    "GetFactionMemberHasTrait": "0x1b85c30",
+    "GetFactionMemberHenchmenCount": "0x1b85d6c",
+    "GetFactionMemberIsGangLeader": "0x1b85e8c",
+    "GetFactionMemberIsPlayerFollower": "0x1b85f9c",
+    "GetFactionMemberLevel": "0x1b860bc",
+    "GetFactionMemberOnRoleList": "0x1b861f8",
+    "GetFactionMemberOnTribeList": "0x1b86340",
+    "GetFactionMemberRow": "0x1b8647c",
+    "GetIsActive": "0x1b86f18",
+    "GetIsComplete": "0x1b870a4",
+    "GetIsJobAssigned": "0x1b871b4",
+    "GetIsJobGroupAssigned": "0x1b872cc",
+    "GetIsQuestOverrideOnQuestList": "0x1b873e4",
+    "GetIsQuestRecordOnQuestList": "0x1b874fc",
+    "GetIsSimEventRecordOnSimEventList": "0x1b876a0",
+    "GetJobForNPC": "0x1b8787c",
+    "GetJobHenchmenCount": "0x1b87a54",
+    "GetJobItem": "0x1b87b84",
+    "GetLocationRecord": "0x1b87d68",
+    "GetObjectiveComplete": "0x1b8830c",
+    "GetObjectiveFailed": "0x1b884e8",
+    "GetObjectiveListComplete": "0x1b88600",
+    "GetObjectiveListFailed": "0x1b88718",
+    "GetObjectivePicker": "0x1b88828",
+    "GetObjectivePickerCount": "0x1b88930",
+    "GetObjectiveProgress": "0x1b889b4",
+    "GetPlayerFactionMemberIndex": "0x1b88ed4",
+    "GetQuestOverride": "0x1b88fe8",
+    "GetQuestRecord": "0x1b890c0",
+    "GetQuestTypeRecord": "0x1b8919c",
+    "GetRewardForJob": "0x1b8953c",
+    "GetSimEventRecord": "0x1b89928",
+    "GetSimEventUnlockSubjectTrait": "0x1b89a08",
+    "GetSpawnerList": "0x1b89f0c",
+    "HideObjectiveHealthBar": "0x1b8b55c",
+    "IncrementObjective": "0x1b8ba64",
+    "IncrementObjectiveList": "0x1b8bb5c",
+    "RegisterForCleanup": "0x1b9f628",
+    "ReleaseCommandSet": "0x1ba2900",
+    "RemoveQuestItem": "0x1ba3100",
+    "RemoveStateTag": "0x1ba327c",
+    "ResetObjective": "0x1ba3840",
+    "ResetObjectiveList": "0x1ba3938",
+    "ResetToCheckpoint": "0x1ba3a84",
+    "ScriptLaunchQuest": "0x1ba41d4",
+    "Serialize": "0x1ba6efc",
+    "SetAllowWarchiefReplay": "0x1ba8158",
+    "SetAsStreamingOverrideQuest": "0x1ba84d4",
+    "SetAsTarget": "0x1ba8548",
+    "SetCanAwardItems": "0x1ba8960",
+    "SetCanAwardPower": "0x1ba8a48",
+    "SetCheckpointRecord": "0x1ba90d0",
+    "SetClearSimEventOnCleanup": "0x1ba92d4",
+    "SetDistanceFailureReason": "0x1baa07c",
+    "SetFactionMemberTarget": "0x1baad70",
+    "SetFactionMemberTarget_Job": "0x1baae68",
+    "SetFailObject": "0x1baafa8",
+    "SetFailObjectWithFakeObjective": "0x1bab110",
+    "SetFailureReason": "0x1bab250",
+    "SetFortAssaultComplete": "0x1bab43c",
+    "SetFortAssaultCompleteNoPresentation": "0x1bab524",
+    "SetFortDefenseComplete": "0x1bab688",
+    "SetFortDefenseCompleteNoPresentation": "0x1bab770",
+    "SetNavMarkerTarget": "0x1baca5c",
+    "SetObjectiveHealthBar": "0x1baccfc",
+    "SetObjectiveListProgressMax": "0x1bace20",
+    "SetObjectiveProgressMax": "0x1baceb0",
+    "SetPlayerDeathFailureReason": "0x1bad8cc",
+    "SetSimEventMemberResolution": "0x1bae780",
+    "SetSimEventResultType": "0x1bae864",
+    "SimulateSimEvent": "0x1bafea0",
+    "StartChallenge": "0x1bb04d4",
+    "StartSlowMo": "0x1bb0cb4",
+    "StopSlowMo": "0x1bb12e0"
+   }
+  },
+  "QuestRelay": {
+   "registered_at": "0x1b9b62e",
+   "base": "GameBase",
+   "alias": "QuestRelay",
+   "functions": {
+    "Activate": "0x1b7354c",
+    "ActivateBypassTrigger": "0x1b73738",
+    "AddQuestItem": "0x1b74390",
+    "AddStateTag": "0x1b74580",
+    "ApplyCommandSet": "0x7d2114",
+    "ApplyFactionEvent": "0x1b7545c",
+    "CalcJobsAssignedFromGroup": "0x1b76a18",
+    "Cast": "0x1b7a158",
+    "ClearFailObject": "0x1b7c018",
+    "Create": "0x7b4e04",
+    "DEBUG_SelectNextObjectiveFromPicker": "0x1b8042c",
+    "DEBUG_StartSimEvent": "0x1b80b08",
+    "DecrementObjective": "0x1b81344",
+    "DisplayObjective": "0x7d3ad8",
+    "DisplayObjectiveList": "0x1b81d64",
+    "EndChallenge": "0x1b82364",
+    "FailObjective": "0x1b828e4",
+    "FailObjectiveList": "0x1b82a74",
+    "FailQuest": "0x1b82b6c",
+    "FailQuestSilent": "0x1b82ca0",
+    "ForceNoTarget": "0x625c98",
+    "GetAreaRecord": "0x1b83f74",
+    "GetCheckpointRecord": "0x1b843a8",
+    "GetCombatHint": "0x1b84518",
+    "GetCombatHintCount": "0x1b84620",
+    "GetFactionMemberCombatTree": "0x1b85934",
+    "GetFactionMemberHasPersonality": "0x1b85a44",
+    "GetFactionMemberHasTrait": "0x1b85b8c",
+    "GetFactionMemberHenchmenCount": "0x1b85cd4",
+    "GetFactionMemberIsGangLeader": "0x1b85e04",
+    "GetFactionMemberIsPlayerFollower": "0x1b85f14",
+    "GetFactionMemberLevel": "0x1b86024",
+    "GetFactionMemberOnRoleList": "0x1b86154",
+    "GetFactionMemberOnTribeList": "0x1b8629c",
+    "GetFactionMemberRow": "0x1b863e4",
+    "GetIsActive": "0x7c6134",
+    "GetIsComplete": "0x1b86f88",
+    "GetIsJobAssigned": "0x4f8e84",
+    "GetIsJobGroupAssigned": "0x1b87240",
+    "GetIsQuestOverrideOnQuestList": "0x1b87358",
+    "GetIsQuestRecordOnQuestList": "0x1b87470",
+    "GetIsSimEventRecordOnSimEventList": "0x1b87614",
+    "GetJobForNPC": "0x4f97e0",
+    "GetJobHenchmenCount": "0x1b879b4",
+    "GetJobItem": "0x1b87af4",
+    "GetLocationRecord": "0x1b87cfc",
+    "GetObjectiveComplete": "0x4f8cf8",
+    "GetObjectiveFailed": "0x1b88398",
+    "GetObjectiveListComplete": "0x1b88574",
+    "GetObjectiveListFailed": "0x1b8868c",
+    "GetObjectivePicker": "0x1b887a4",
+    "GetObjectivePickerCount": "0x1b888ac",
+    "GetObjectiveProgress": "0x7beef4",
+    "GetPlayerFactionMemberIndex": "0x1b88e50",
+    "GetQuestOverride": "0x4f7de8",
+    "GetQuestRecord": "0x7d81a4",
+    "GetQuestTypeRecord": "0x1b8912c",
+    "GetRewardForJob": "0x1b894ac",
+    "GetSimEventRecord": "0x1b898b8",
+    "GetSimEventUnlockSubjectTrait": "0x1b89998",
+    "GetSpawnerList": "0x1b89e98",
+    "HideObjectiveHealthBar": "0x1b8b4e0",
+    "IncrementObjective": "0x4ae5b0",
+    "IncrementObjectiveList": "0x1b8bae0",
+    "RegisterForCleanup": "0x1b9f520",
+    "ReleaseCommandSet": "0x7ce0fc",
+    "RemoveQuestItem": "0x1ba3084",
+    "RemoveStateTag": "0x1ba3200",
+    "ResetObjective": "0x1ba37c4",
+    "ResetObjectiveList": "0x1ba38bc",
+    "ResetToCheckpoint": "0x1ba3a10",
+    "Serialize": "0x1ba6e1c",
+    "SetAllowWarchiefReplay": "0x1ba80e4",
+    "SetCanAwardItems": "0x1ba88ec",
+    "SetCanAwardPower": "0x1ba89d4",
+    "SetCheckpointRecord": "0x1ba9054",
+    "SetClearSimEventOnCleanup": "0x1ba9260",
+    "SetDistanceFailureReason": "0x1baa000",
+    "SetFactionMemberTarget": "0x1baacf4",
+    "SetFactionMemberTarget_Job": "0x1baadec",
+    "SetFailObject": "0x56be64",
+    "SetFailObjectWithFakeObjective": "0x1bab04c",
+    "SetFailureReason": "0x1bab1d4",
+    "SetFortAssaultComplete": "0x1bab3c8",
+    "SetFortAssaultCompleteNoPresentation": "0x1bab4b0",
+    "SetFortDefenseComplete": "0x1bab614",
+    "SetFortDefenseCompleteNoPresentation": "0x1bab6fc",
+    "SetNavMarkerTarget": "0x1bac9e8",
+    "SetObjectiveHealthBar": "0x1bacc68",
+    "SetObjectiveListProgressMax": "0x1bacd90",
+    "SetObjectiveProgressMax": "0x4ae48c",
+    "SetPlayerDeathFailureReason": "0x1bad850",
+    "SetSimEventMemberResolution": "0x1bae718",
+    "SetSimEventResultType": "0x1bae7e8",
+    "SimulateSimEvent": "0x1bafe44",
+    "StartChallenge": "0x1bb0478",
+    "StartSlowMo": "0x1bb0c38",
+    "StopSlowMo": "0x1bb1284"
+   }
+  },
+  "QuestSystem": {
+   "registered_at": "0x1b9b858",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "ActivateQuest": "0x1b73ab4",
+    "ClearFailObject": "0x1b7c074",
+    "DEBUG_CompleteQuest": "0x1b7fbe0",
+    "DisplayObjective": "0x1b81c24",
+    "FailObjective": "0x1b82960",
+    "FailQuest": "0x1b82bc8",
+    "GetActiveOrActivatingQuest": "0x1b838e4",
+    "GetActiveQuest": "0x7c5284",
+    "GetIsActive": "0x1b86e70",
+    "GetIsComplete": "0x1b86ff8",
+    "GetObjectiveComplete": "0x1b88244",
+    "GetObjectiveFailed": "0x1b88424",
+    "IncrementObjective": "0x1b8b9cc",
+    "IsAnyCheckpointSet": "0x1b8bd50",
+    "MarkQuestComplete": "0xf79c40",
+    "RegisterForCleanup": "0x1b9f594",
+    "SetFailObject": "0x1baaee4",
+    "StartAmbientQuest": "0x1bb035c"
+   }
+  },
+  "QuestTrigger": {
+   "registered_at": "0x1b9b8e9",
+   "base": "GameBase",
+   "alias": "QuestTrigger",
+   "functions": {
+    "Cast": "0x1b7a1f4",
+    "Create": "0x1b7e978",
+    "Serialize": "0x1ba6e8c"
+   }
+  },
+  "RemoteScript": {
+   "registered_at": "0x1b9c585",
+   "base": "GameBase",
+   "alias": "RemoteScript",
+   "functions": {
+    "Cast": "0x1b7a330",
+    "Create": "0x1b7ea40",
+    "Serialize": "0x1ba6f6c"
+   }
+  },
+  "ResurrectionPoint": {
+   "registered_at": "0x1b9c68f",
+   "base": "GameBase",
+   "alias": "ResurrectionPoint",
+   "functions": {
+    "Cast": "0x1b7a3e4",
+    "Create": "0x1b7eaa4",
+    "GetEnabled": "0x1b85258",
+    "Serialize": "0x1ba6fdc"
+   }
+  },
+  "ResurrectionTower": {
+   "registered_at": "0x1b9c7c8",
+   "base": "GameBase",
+   "alias": "ResurrectionTower",
+   "functions": {
+    "Cast": "0x1b7a480",
+    "Create": "0x1b7eb08",
+    "IsActive": "0x1b8bce0",
+    "OverrideCombatMaterialTransform": "0x1b8e248",
+    "Serialize": "0x1ba704c",
+    "SetActive": "0x1ba7dbc"
+   }
+  },
+  "ScaleAlpha": {
+   "registered_at": "0x1b9c8ea",
+   "base": "GameBase",
+   "alias": "ScaleAlpha",
+   "functions": {
+    "Cast": "0x1b7a51c",
+    "Create": "0x1b7eb6c",
+    "Serialize": "0x1ba70bc",
+    "SetAlphaLinear": "0x1ba8240",
+    "SetAlphaSine": "0x1ba8340"
+   }
+  },
+  "ScenarioOverrideVolume": {
+   "registered_at": "0x1b9ca50",
+   "base": "GameBase",
+   "alias": "ScenarioOverrideVolume",
+   "functions": {
+    "Activate": "0x1b73604",
+    "Cast": "0x1b7a5b8",
+    "Create": "0x1b7ebd0",
+    "GetEnabled": "0x1b852d4",
+    "GetSets": "0x1b89784",
+    "GetSetsFromCategory": "0x1b89810",
+    "Serialize": "0x1ba712c",
+    "SetEnabled": "0x1baa78c"
+   }
+  },
+  "ScriptAudioManager": {
+   "registered_at": "0x1b9cb8f",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "AddConversation": "0x1b73ca4",
+    "AddConversationOneSpeaker": "0x7b08b0",
+    "AddConversationSoundObject": "0x1b73d28",
+    "AddConversationTwoSpeakers": "0x1b73dd4",
+    "KillConversation": "0x1b8d4fc",
+    "KillConversationByCharacter": "0x1b8d5cc",
+    "PauseConversation": "0x1b8e464",
+    "ResumeConversation": "0x1ba3c80"
+   }
+  },
+  "ScriptGameObject": {
+   "registered_at": "0x1c017f7",
+   "base": null,
+   "alias": "ScriptGameObject",
+   "functions": {
+    "GetActivePlayer": "0x1b83964",
+    "IsObjectOfType": "0x4ff5cc"
+   }
+  },
+  "ScriptObject": {
+   "registered_at": "0x1d876c8",
+   "base": "ScriptGameObject",
+   "alias": "ScriptObject",
+   "functions": {
+    "Create": "0x501cac",
+    "Load": "0x1c35a30",
+    "Serialize": "0x1c35a70"
+   }
+  },
+  "ScriptRelay": {
+   "registered_at": "0x1b9cc56",
+   "base": "GameBase",
+   "alias": "ScriptRelay",
+   "functions": {
+    "Cast": "0x4fd0c8",
+    "Create": "0x4fd164",
+    "Serialize": "0x1ba719c",
+    "SetLocked": "0x1bac280",
+    "Trigger": "0x4fcd58"
+   }
+  },
+  "ScriptTimer": {
+   "registered_at": "0x1b9ce4b",
+   "base": "GameBase",
+   "alias": "ScriptTimer",
+   "functions": {
+    "AddTime": "0x1b746ec",
+    "Cast": "0x1b7a654",
+    "Create": "0x7a785c",
+    "GetIntervalElapseTime": "0x1b86ce8",
+    "GetIntervalMax": "0x1b86d68",
+    "GetIntervalRemaining": "0x1b86df0",
+    "GetTickLength": "0x1b8a0f8",
+    "Pause": "0x1b8e408",
+    "Resume": "0x1ba3c24",
+    "Serialize": "0x1ba720c",
+    "SetIsPositive": "0x1babcfc",
+    "SetTickLength": "0x1baf3c8",
+    "Start": "0x1bb0218",
+    "Stop": "0x7b450c"
+   }
+  },
+  "SeeingStone": {
+   "registered_at": "0x1b9cfb0",
+   "base": "GameBase",
+   "alias": "SeeingStone",
+   "functions": {
+    "Cast": "0x1b7a6f0",
+    "Create": "0x1b7ec34",
+    "GetCanExit": "0x1b84138",
+    "GetEnabled": "0x1b85344",
+    "IsPlayerOwned": "0x7b7d68",
+    "Serialize": "0x1ba727c",
+    "SetCanExit": "0x1ba8b30",
+    "SetEnabled": "0x1baa800"
+   }
+  },
+  "ShadowVolume": {
+   "registered_at": "0x1b9d0d2",
+   "base": "GameBase",
+   "alias": "ShadowVolume",
+   "functions": {
+    "Cast": "0x1b7a78c",
+    "Create": "0x1b7ec98",
+    "GetEnabled": "0x1b853b4",
+    "Serialize": "0x1ba72ec",
+    "SetEnabled": "0x1baa874"
+   }
+  },
+  "SnowVolume": {
+   "registered_at": "0x1b9d1f6",
+   "base": "GameBase",
+   "alias": "SnowVolume",
+   "functions": {
+    "Cast": "0x1b7a828",
+    "Create": "0x1b7ecfc",
+    "GetEnabled": "0x1b8542c",
+    "Serialize": "0x1ba735c",
+    "SetEnabled": "0x1baa8e8"
+   }
+  },
+  "Sound": {
+   "registered_at": "0x1b9d330",
+   "base": "GameBase",
+   "alias": "Sound",
+   "functions": {
+    "Cast": "0x1b7a8c4",
+    "Create": "0x7bacc4",
+    "SendAudioHookKey": "0x74e580",
+    "SendEvent": "0x1ba459c",
+    "Serialize": "0x1ba73cc",
+    "SetOn": "0x74e510"
+   }
+  },
+  "SpecialFX": {
+   "registered_at": "0x1b9d626",
+   "base": "GameBase",
+   "alias": "SpecialFX",
+   "functions": {
+    "Cast": "0x1b7a9fc",
+    "Create": "0x4fd4ec",
+    "GetEnabled": "0x1b85524",
+    "Serialize": "0x1ba74ac",
+    "SetEnabled": "0x7222e8",
+    "SetTarget": "0x1baef40",
+    "Toggle": "0x1bb1a28"
+   }
+  },
+  "SpecialFXSeq": {
+   "registered_at": "0x1b9d4d6",
+   "base": "GameBase",
+   "alias": "SpecialFXSeq",
+   "functions": {
+    "Cast": "0x1b7a960",
+    "Create": "0x4fd550",
+    "GetEnabled": "0x1b854b4",
+    "IsPlaying": "0x1b8d084",
+    "QuickShutdown": "0x1b9049c",
+    "QuickStart": "0x1b904f8",
+    "Serialize": "0x1ba743c",
+    "SetEnabled": "0x1baa95c",
+    "Shutdown": "0x74f144",
+    "Start": "0x74f088",
+    "Toggle": "0x1bb19cc"
+   }
+  },
+  "SpiderHabitatMarker": {
+   "registered_at": "0x1b9d776",
+   "base": "GameBase",
+   "alias": "SpiderHabitatMarker",
+   "functions": {
+    "Cast": "0x1b7aa98",
+    "ClearSpiderRenderIDSetup": "0x1b7c9b0",
+    "Create": "0x1b7ed60",
+    "GetEnabled": "0x1b855a0",
+    "Serialize": "0x1ba751c",
+    "SetEnabled": "0x1baa9d0",
+    "SetSpiderRenderIDSetup": "0x1baedc8"
+   }
+  },
+  "StreamingStamp": {
+   "registered_at": "0x1b9d883",
+   "base": "GameBase",
+   "alias": "StreamingStamp",
+   "functions": {
+    "Cast": "0x1b7ab34",
+    "Create": "0x1b7edc4",
+    "Serialize": "0x1ba758c",
+    "UseAlternateStampGeom": "0x1bb2250"
+   }
+  },
+  "System": {
+   "registered_at": "0x1b9e341",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "ActivatePerspectivePuzzle": "0x1b73a44",
+    "ActivateRemoteScript": "0x605678",
+    "AddCharacterTypeInventoryItem": "0x1b73c0c",
+    "AddGlobalFXContext": "0x1b74130",
+    "AdvanceDemoSequence": "0x1b747c0",
+    "AdvanceTimeOfDay": "0x1b74878",
+    "ApplyFactionTransform": "0x1b755ec",
+    "BenchmarkBegin": "0x1b760c4",
+    "BenchmarkEnd": "0x1b76120",
+    "CacheLoadWorldVideo": "0x1b76988",
+    "ChangeForecast": "0x1b7b654",
+    "ChangeWeather": "0x1b7b6c4",
+    "ChangeWeatherPattern": "0x1b7b734",
+    "ClearCharacterTypeInventoryItems": "0x1b7bbac",
+    "ClearCurrentTarget": "0x1b7bde0",
+    "ClearCustomGPSPath": "0x1b7be48",
+    "ClearCustomHuntLoop": "0x1b7bef0",
+    "ClearRetreatCount": "0x1b7c820",
+    "ClearUIHUDCapturePointWidget": "0x1b7cc34",
+    "CreateAndProcessFactionEvent": "0x1b7f210",
+    "DEBUG_AssignFactionTargetToLocation": "0x1b7fae4",
+    "DEBUG_GetInfoTarget": "0x1b7fe70",
+    "DEBUG_GetNPC": "0x1b7feec",
+    "DEBUG_SetAllFactionMemberLevel": "0x1b80524",
+    "DEBUG_SimulateFramerateHitch": "0x1b809e0",
+    "DebugScreenFade": "0x1b81258",
+    "DemoPerformInterrogation": "0x1b8143c",
+    "DestroyBadAI": "0x1b81630",
+    "DisableAlarm": "0x1b81a38",
+    "DisableAlarmWaves": "0x1b81aa8",
+    "DisplayTrialModeUpsell": "0xf79780",
+    "ElevateAlarmLevel": "0x1b81f44",
+    "EnableAlarm": "0x1b82018",
+    "EnableAlarmWaves": "0x1b820b4",
+    "EnableCombatWidget": "0x1b82114",
+    "EnableFireObstacles": "0x1b8218c",
+    "EnableLevelUpWidget": "0x1b82204",
+    "EndOfDemo": "0x1b8241c",
+    "EnterFortAssaultCompleteFlow": "0x1b824cc",
+    "EnterQuestCompleteMenu": "0x1b8254c",
+    "FactionSimEventGenerate": "0x1b82860",
+    "ForceAISpawnWithName": "0x1b83040",
+    "FortDefenseEliminateFactionMember": "0x1b83534",
+    "GetAlarmLevel": "0x1b83b28",
+    "GetFaction": "0x1b858bc",
+    "GetHierarchyTutorialViewed": "0x1b86ba4",
+    "GetObjectsWithTag": "0x4a5d20",
+    "GetPlayer": "0x4fd2f4",
+    "GetRegion": "0x79daa4",
+    "GetSpawnableFactionMemberLocation": "0x1b89d60",
+    "GiveRandomFactionIntel": "0x1b8a978",
+    "HasRandomIntelToGive": "0x1b8af78",
+    "HierarchyResetPreSetMemberData": "0x1b8b664",
+    "HierarchyUnlockPreSetMemberData": "0x1b8b714",
+    "HierarchyUnlockPreSetMemberDataTutorial": "0x1b8b7e8",
+    "IsAnyFullScreenVideoPlaying": "0x1b8bddc",
+    "IsDayTime": "0x7d36d0",
+    "IsNPCBundleListLoaded": "0x1b8cdd8",
+    "IsRetreatingEnabled": "0x1b8d1f0",
+    "IsTrialMode": "0xf79b70",
+    "LoadDefaultNPCBundleList": "0x1b8d730",
+    "LoadOverrideNPCBundleList": "0x1b8d79c",
+    "LoadWorld": "0x1b8d820",
+    "LoadWorldCustom": "0x1b8d8a0",
+    "OnGameCompleted": "0x1b8dfa4",
+    "OpenHierarchyMenuCommand": "0x1b8e038",
+    "OpenHierarchyMenuInterrogation": "0x1b8e094",
+    "OpenHierarchyMenuNormal": "0x1b8e0f0",
+    "OpenHierarchyMenuReplay": "0x1b8e14c",
+    "OverrideAlarmWaveTimer": "0x1b8e1a8",
+    "QuitGame": "0x1b90554",
+    "RecalcFactionSpawnConditions": "0x1b906c0",
+    "RemoveBadAI": "0x1ba2bcc",
+    "RemoveCharacterTypeInventoryItem": "0x1ba2d68",
+    "RemoveDeadBodies": "0x1ba2e00",
+    "RemoveGlobalFXContext": "0x1ba2f1c",
+    "ResetHierarchyTutorial": "0x1ba3730",
+    "ScreenFade": "0x1ba3fa8",
+    "ScreenFadeForAll": "0x1ba4058",
+    "ScreenFadeWaitForStreamingStamps": "0x1ba40f0",
+    "SetAICount": "0x1ba7c8c",
+    "SetAlarmLevel": "0x1ba7ea4",
+    "SetCanInterrogateAboutPresetFactionMember": "0x1ba8cfc",
+    "SetCanSave": "0x1ba8db4",
+    "SetCinematicReference": "0x1ba91c4",
+    "SetCustomHuntLoopObjects": "0x1ba957c",
+    "SetEnabledAvians": "0x1baab9c",
+    "SetItemLocationRevealed": "0x1babd6c",
+    "SetRegion": "0x1badd10",
+    "SetRegionFaction": "0x1badd8c",
+    "SetRetreatCount": "0x1bae188",
+    "SetRetreatingEnabled": "0x1bae1f8",
+    "ShowDebugMenu": "0x1baf8b0",
+    "ShowHUDFortDefenseWave": "0x1baf9f4",
+    "SlowMoStart": "0x1baffb4",
+    "SlowMoStop": "0x1bb002c",
+    "WorldReset": "0x1bb2338"
+   }
+  },
+  "TeleportPoint": {
+   "registered_at": "0x1b9e3ef",
+   "base": "GameBase",
+   "alias": "TeleportPoint",
+   "functions": {
+    "Cast": "0x1b7abd0",
+    "Create": "0x7a6f64",
+    "Serialize": "0x1ba75fc",
+    "SetRelativeObject": "0x1bade18"
+   }
+  },
+  "TravelPoint": {
+   "registered_at": "0x1b9e4dd",
+   "base": "GameBase",
+   "alias": "TravelPoint",
+   "functions": {
+    "Cast": "0x1b7ac6c",
+    "Create": "0x1b7ee28",
+    "Serialize": "0x1ba766c"
+   }
+  },
+  "TriggerSpatialBase": {
+   "registered_at": "0x1b9e6b9",
+   "base": "GameBase",
+   "alias": "TriggerSpatialBase",
+   "functions": {
+    "Cast": "0x1b7ad20",
+    "Create": "0x4fd1c8",
+    "DebugDumpState": "0x1b81108",
+    "DebugEnter": "0x1b81168",
+    "DebugExit": "0x1b811e0",
+    "GetEnabled": "0x1b85610",
+    "GetTriggeringCharacter": "0x1b8a2ec",
+    "GetTriggeringObject": "0x1b8a3e4",
+    "GetTriggeringObjectX": "0x1b8a460",
+    "GetTriggeringObjectY": "0x1b8a4e0",
+    "GetTriggeringObjectZ": "0x1b8a560",
+    "Serialize": "0x1ba76dc",
+    "SetEnabled": "0x6977ac"
+   }
+  },
+  "TriggerSpatialDims": {
+   "registered_at": "0x1b9e79e",
+   "base": "TriggerSpatialBase",
+   "alias": "TriggerSpatialDims",
+   "functions": {
+    "Cast": "0x1b7adbc",
+    "Create": "0x7a4490",
+    "Serialize": "0x1ba774c"
+   }
+  },
+  "TriggerSpatialShape": {
+   "registered_at": "0x1b9e8a0",
+   "base": "TriggerSpatialBase",
+   "alias": "TriggerSpatialShape",
+   "functions": {
+    "Cast": "0x1b7ae58",
+    "Create": "0x1b7ee8c",
+    "Serialize": "0x1ba77bc",
+    "SetDebugDraw": "0x1ba9964"
+   }
+  },
+  "VolumeController": {
+   "registered_at": "0x1b9e9c2",
+   "base": "GameBase",
+   "alias": "VolumeController",
+   "functions": {
+    "Cast": "0x1b7aef4",
+    "Create": "0x1b7eef0",
+    "GetEnabled": "0x1b85684",
+    "Serialize": "0x1ba782c",
+    "SetEnabled": "0x7448d0"
+   }
+  },
+  "WBEventSystem": {
+   "registered_at": "0x1d22a41",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "Add": "0x500618",
+    "ClearAll": "0x7c668c",
+    "Remove": "0x356280"
+   }
+  },
+  "WorldActiveTag": {
+   "registered_at": "0x1b9ec0f",
+   "base": "GameBase",
+   "alias": "WorldActiveTag",
+   "functions": {
+    "Cast": "0x1b7b044",
+    "Create": "0x1b7efb8",
+    "GetTagRecord": "0x1b89f80",
+    "Serialize": "0x1ba790c"
+   }
+  },
+  "WorldActiveTagMgr": {
+   "registered_at": "0x1b9eb64",
+   "base": null,
+   "alias": null,
+   "functions": {
+    "GetGroup": "0x1b8690c",
+    "HasTag": "0x1b8b188"
+   }
+  },
+  "WorldActiveTagMgrScript": {
+   "registered_at": "0x1b9eab1",
+   "base": "GameBase",
+   "alias": "WorldActiveTagMgrScript",
+   "functions": {
+    "Cast": "0x1b7af90",
+    "Create": "0x1b7ef54",
+    "Serialize": "0x1ba789c"
+   }
+  },
+  "WorldCameraController": {
+   "registered_at": "0x1b9ed5e",
+   "base": "GameBase",
+   "alias": "WorldCameraController",
+   "functions": {
+    "AreHintsAllowed": "0x1b75980",
+    "Cast": "0x1b7b0e0",
+    "Create": "0x1b7f01c",
+    "IsEnabled": "0x1b8c134",
+    "Serialize": "0x1ba797c",
+    "SetAllowHints": "0x1ba8070",
+    "SetEnabled": "0x1baaa40"
+   }
+  },
+  "WorldFocusPuzzle": {
+   "registered_at": "0x1b9eeae",
+   "base": "GameBase",
+   "alias": "WorldFocusPuzzle",
+   "functions": {
+    "Cast": "0x1b7b17c",
+    "Create": "0x1b7f080",
+    "GetEnabled": "0x1b856f0",
+    "Reset": "0x1ba34b0",
+    "ScriptActivate": "0x1ba4178",
+    "Serialize": "0x1ba79ec",
+    "SetEnabled": "0x1baaab4"
+   }
+  },
+  "WorldModel": {
+   "registered_at": "0x1b9f11b",
+   "base": "WorldModelBase",
+   "alias": "WorldModel",
+   "functions": {
+    "AttachObject": "0x1b75c5c",
+    "Cast": "0x1b7b2b4",
+    "Create": "0x1b7f0e4",
+    "DetachObject": "0x1b81818",
+    "Serialize": "0x1ba7acc"
+   }
+  },
+  "WorldModelBase": {
+   "registered_at": "0x1b9effe",
+   "base": "GameBase",
+   "alias": "WorldModelBase",
+   "functions": {
+    "Cast": "0x1b7b218",
+    "Create": "0x7c90b4",
+    "Serialize": "0x1ba7a5c",
+    "SetAlphaScale": "0x1ba82cc",
+    "SetRigidBody": "0x1bae320",
+    "SetRigidBodyInSimulation": "0x1bae394",
+    "Settle": "0x1baf6d4"
+   }
+  },
+  "WorldNote": {
+   "registered_at": "0x1b9f26a",
+   "base": "GameBase",
+   "alias": "WorldNote",
+   "functions": {
+    "Cast": "0x1b7b350",
+    "ClearTargetObject": "0x1b7cb20",
+    "Create": "0x7b258c",
+    "Serialize": "0x1ba7b3c",
+    "SetEnabled": "0x1baab28",
+    "SetTargetObject": "0x1baf110",
+    "SetText": "0x1baf354"
+   }
+  },
+  "WorldPerspectivePuzzle": {
+   "registered_at": "0x1b9f38e",
+   "base": "GameBase",
+   "alias": "WorldPerspectivePuzzle",
+   "functions": {
+    "Cast": "0x1b7b3ec",
+    "Create": "0x1b7f148",
+    "IsSolved": "0x1b8d274",
+    "Serialize": "0x1ba7bac",
+    "StartPuzzle": "0x1bb0968"
+   }
+  },
+  "WorldPuzzleDoor": {
+   "registered_at": "0x1b9f4b2",
+   "base": "GameBase",
+   "alias": "WorldPuzzleDoor",
+   "functions": {
+    "Cast": "0x1b7b488",
+    "Create": "0x1b7f1ac",
+    "EndPuzzle": "0x1b82470",
+    "Serialize": "0x1ba7c1c",
+    "StartPuzzle": "0x1bb09c4"
+   }
+  }
+ },
+ "record_registrar": "0x1cff2e4",
+ "records": {
+  "DBAIAlarmLevel": "AI/SpawnAmbient/AlarmLevels",
+  "DBAIAlertnessLevel": "AI/Alertness/Level",
+  "DBAIAlertnessProfile": "AI/Alertness/Profile",
+  "DBAICircleAlly": "AI/CircleAlly",
+  "DBAICount": "AI/Count",
+  "DBAIDispatchConfig": "AI/DispatchConfig",
+  "DBAIInvestigation": "AI/Investigation",
+  "DBAIMoraleModifier": "AI/Morale/Modifiers",
+  "DBAIMoraleRange": "AI/Morale/Ranges",
+  "DBAISensorSet": "AI/SensorSets",
+  "DBAISpawnTemplate": "AI/SpawnAmbient/AITypes",
+  "DBAISummonData": "Combat/SummonData",
+  "DBAITalk": "AI/Talk",
+  "DBAITemplate": "AI/Templates",
+  "DBAchievements": "Interface/Achievements",
+  "DBAlarmArea": "AI/SpawnAmbient/AlarmAreas",
+  "DBAlignments": "Character/Alignments",
+  "DBAnimationNames": "ReferencedAssets/Animation",
+  "DBArea": "AI/SpawnAmbient/Areas",
+  "DBArmorData": "Inventory/ArmorData",
+  "DBAudioHookAction": "AudioHooks/Actions",
+  "DBAudioHookConversation": "AudioHooks/Conversations",
+  "DBAudioHookKey": "AudioHooks/Keys",
+  "DBAudioHookMixState": "AudioHooks/MixStates",
+  "DBAutoNodeTag": "AI/SpawnAmbient/AutoNodeTag",
+  "DBBandType": "AI/BandTypes",
+  "DBBattleNodeSetup": "AI/BattleNodeSetup",
+  "DBCameraTransition": "Camera/Transition",
+  "DBCharacterBundle": "Server/NPCBundle",
+  "DBCharacterModels": "Character/Models",
+  "DBCharacterModelsSkeletonsNodes": "Character/Models/Skeletons/Nodes",
+  "DBCharacterRenderID": "Character/RenderIDs/IDs",
+  "DBCharacterRenderIDSetup": "Character/RenderIDs/Setup",
+  "DBCharacterStateTagVolume": "Character/StateTagVolume",
+  "DBCinematicReference": "Character/CinematicsReferences",
+  "DBCollectables": "Interface/Collectables",
+  "DBCombatAOE": "Combat/AOE",
+  "DBCombatAimAtNode": "Combat/AimAtNode/Nodes",
+  "DBCombatAppliedState": "Combat/States/AppliedState",
+  "DBCombatAttack": "Combat/Attack",
+  "DBCombatAttackType": "Combat/Predicates/TypeOfAttack",
+  "DBCombatAttackTypePicker": "Combat/AttackTypePicker",
+  "DBCombatBehaviorState": "Combat/BehaviorState",
+  "DBCombatBuff": "Combat/Buffs",
+  "DBCombatCategory": "Combat/Category",
+  "DBCombatCharacterType": "Combat/CharacterType",
+  "DBCombatCharacterTypeList": "Combat/Predicates/CharacterType",
+  "DBCombatCollider": "Combat/Collider",
+  "DBCombatCooldown": "Combat/Cooldown",
+  "DBCombatDispatchPredicate": "Quest/AutoObjectives",
+  "DBCombatHint": "Combat/Hint",
+  "DBCombatInterrogationOption": "Combat/Interrogation/Options",
+  "DBCombatNode": "Combat/Node",
+  "DBCombatProp": "Combat/Prop",
+  "DBCombatResourceGain": "Combat/ResourceGain",
+  "DBCombatScarType": "Combat/Scar/Type",
+  "DBCombatSeverAction": "Combat/Sever/Actions",
+  "DBCombatSeverFX": "Combat/Sever/FX",
+  "DBCombatState": "Combat/States/Definitions",
+  "DBCombatThreat": "Combat/Threat",
+  "DBCombatTree": "Combat/Tree",
+  "DBCombatVariableFloat": "Combat/Stat/Variable/Float",
+  "DBCombatVisionModeFXSetup": "Combat/FX/VisionModeSetup",
+  "DBCombatWeaponMode": "Combat/PlayerWeaponModes/Modes",
+  "DBCombatWeaponModeData": "Combat/PlayerWeaponModes/Data",
+  "DBCombatWeaponModeSlowMo": "Combat/PlayerWeaponModes/SlowMo",
+  "DBDOGScriptID": "DynamicObjectGroup/ScriptID",
+  "DBDOGStateType": "DynamicObjectGroup/StateType",
+  "DBDOGTag": "DynamicObjectGroup/Tag",
+  "DBDOGTagList": "DynamicObjectGroup/TagList",
+  "DBDOGVisGroup": "DynamicObjectGroup/VisGroup",
+  "DBDemoSequence": "DemoSequence/Definition",
+  "DBDemoSequenceScriptCall": "DemoSequence/Attribute/ScriptCall",
+  "DBDialogEvent": "AudioHooks/DialogEvents",
+  "DBDifficultyRange": "Difficulty/Ranges",
+  "DBDynamicChallenge": "Quest/DynamicChallenge",
+  "DBDynamicChallengeGoal": "Quest/DynamicChallengeGoal",
+  "DBEquippableItem": "Inventory/EquippedWeaponData",
+  "DBFAComposition": "FortAssault/Composition",
+  "DBFAFilter": "FortAssault/Filter",
+  "DBFASide": "FortAssault/Side",
+  "DBFASpawnTag": "FortAssault/SpawnTag",
+  "DBFX": "Client/ClientFXList",
+  "DBFXSeq": "Client/ClientFXSequence",
+  "DBFaction": "Faction/Definition",
+  "DBFactionAmbushDef": "Faction/Ambush/Definition",
+  "DBFactionAreaOwnershipTransform": "Faction/AreaOwnershipTransform",
+  "DBFactionBundlePredicate": "Faction/Bundle/Predicate",
+  "DBFactionBundleVolume": "Faction/Bundle/Volume",
+  "DBFactionDefinition": "Faction/Definition",
+  "DBFactionEvent": "Faction/Events/Events",
+  "DBFactionEventList": "Faction/Events/EventLists",
+  "DBFactionFortUpgradeDefinitionList": "Faction/FortUpgrade/Lists",
+  "DBFactionFortUpgradeTransform": "Faction/FortUpgrade/Transforms",
+  "DBFactionLocationList": "Faction/LocationLists",
+  "DBFactionMemberBuilder": "Faction/FactionMemberBuilder",
+  "DBFactionMemberCountFilter": "Faction/CountFilters",
+  "DBFactionMonument": "Faction/Monuments",
+  "DBFactionPersonality": "Faction/Personalities",
+  "DBFactionPreset": "Faction/PresetMembers",
+  "DBFactionReward": "Faction/Rewards/Definitions",
+  "DBFactionRole": "Faction/Roles/Definitions",
+  "DBFactionRoleList": "Faction/Predicates/RoleLists",
+  "DBFactionRow": "Faction/Rows",
+  "DBFactionSimEvent": "Faction/Events/SimEvent",
+  "DBFactionSimEventList": "Faction/Events/SimEventList",
+  "DBFactionSimEventPicker": "Faction/Events/SimEventPicker",
+  "DBFactionSimEventResultTypePicker": "Faction/Events/SimEventResultTypePicker",
+  "DBFactionSimEventSequence": "Faction/SimEvent/Sequence",
+  "DBFactionSimEventSequenceGroup": "Faction/SimEvent/SequenceGroup",
+  "DBFactionTrait": "Faction/Traits/Definitions",
+  "DBFactionTraitList": "Faction/Predicates/TraitLists",
+  "DBFactionTraitSpawnerHijack": "Faction/Traits/SpawnerHijack",
+  "DBFactionTransform": "Faction/Transforms",
+  "DBFactionTribe": "Faction/Tribes/Definitions",
+  "DBFactionTribeList": "Faction/Tribes/Lists",
+  "DBFireIgnitionType": "Fire/IgnitionTypes",
+  "DBFixedArcherSetup": "AI/FixedArcherSetup",
+  "DBFortUpgradeDefinition": "Faction/FortUpgrade/Definitions",
+  "DBFortUpgradeGroup": "Faction/FortUpgrade/Group",
+  "DBGameDataBool": "GameData/Predicate/Bools",
+  "DBGameDataFloat": "GameData/Predicate/Floats",
+  "DBGameDataInt": "GameData/Predicate/Ints",
+  "DBGameDataPredicate": "GameData/Predicate",
+  "DBGameDataVariable": "GameData/Variables",
+  "DBGameProfileData": "Interface/GameProfileData",
+  "DBGatherParams": "AI/SpawnAmbient/GatherParams",
+  "DBGroupFilter": "ScriptGroupFilter",
+  "DBGruntTrait": "Faction/Grunt/Trait",
+  "DBHierarchyTutorial": "Faction/HierarchyTutorial",
+  "DBInventoryItem": "Inventory/Items",
+  "DBInventoryItemCategoryList": "Inventory/ItemCategoryList",
+  "DBInventoryItemDisplayPredicate": "Inventory/DisplayPredicate",
+  "DBLeadPlayer": "AI/LeadPlayer",
+  "DBLoadingScreen": "Interface/LoadingScreen",
+  "DBLocation": "AI/SpawnAmbient/Locations",
+  "DBMapCanvasSettings": "Interface/MapCanvasSettings",
+  "DBMapDisplayTarget": "Interface/MapDisplay/Targets",
+  "DBMapMarker": "Interface/MapMarker",
+  "DBMaterialState": "Combat/FX/MaterialController/States",
+  "DBMaterialXForm": "Combat/FX/MaterialController/Transforms",
+  "DBMobMood": "Mob/MobMood",
+  "DBMobMoodList": "Mob/MobMood/List",
+  "DBNPCBundle": "Server/NPCBundle",
+  "DBNPCBundleList": "Server/NPCBundle/Lists",
+  "DBNavMarkerCharacterOverride": "Interface/NavMarkerCharacterData/Override",
+  "DBNavMarkerType": "Interface/NavMarkerTypes",
+  "DBNodeTag": "AI/SpawnAmbient/NodeTags",
+  "DBNodeTrackingContext": "Character/NodeTrackingContext",
+  "DBObstacleCosts": "PathSystem/ObstacleCosts",
+  "DBOffMeshCapabilitySet": "PathSystem/OffMeshCapabilitySets",
+  "DBOutputChannel": "ScriptOutputChannel",
+  "DBPerception": "AI/Perception",
+  "DBPerceptionTargetType": "AI/Perception/TargetTypes",
+  "DBPerspectivePuzzle": "PerspectivePuzzle/Puzzle",
+  "DBPlayerMovement": "Client/PlayerMovement",
+  "DBPresentationElement": "Presentation/Elements",
+  "DBPresentationEvent": "Presentation/Events",
+  "DBPresentationRelay": "Presentation/Relays",
+  "DBPresentationScriptKey": "Presentation/ScriptKey",
+  "DBPresentationTicket": "Presentation/Tickets",
+  "DBProfileCommandSet": "Profile/CommandSets",
+  "DBPursuitConstraint": "AI/PursuitConstraint",
+  "DBQuest": "Quest/Quests",
+  "DBQuestCheckpoint": "Quest/Checkpoints",
+  "DBQuestFailureReason": "Quest/FailureReason",
+  "DBQuestJob": "Quest/Jobs/Definition",
+  "DBQuestJobGroup": "Quest/Jobs/Group",
+  "DBQuestList": "Quest/QuestLists",
+  "DBQuestMemberResolution": "Quest/UIMemberResolution",
+  "DBQuestObjective": "Quest/Objectives",
+  "DBQuestObjectiveList": "Quest/ObjectiveLists",
+  "DBQuestObjectivePicker": "Quest/ObjectivePicker/Lists",
+  "DBQuestType": "Quest/Types",
+  "DBRegion": "Regions/Region",
+  "DBRemoteScript": "RemoteScript",
+  "DBRemovalPolicy": "AI/SpawnAmbient/Removal",
+  "DBSKillItem": "Inventory/Skill/Skills",
+  "DBScenarioCategory": "AI/SpawnAmbient/SpawnScenarioCategory",
+  "DBScenarioOverride": "AI/SpawnAmbient/SpawnScenarioOverrideList",
+  "DBScenarioSetup": "AI/SpawnAmbient/SpawnScenarioSetup",
+  "DBSetMountData": "Combat/MountData",
+  "DBSlowMo": "SlowMo",
+  "DBSmartObjectPicker": "AI/SmartObjectPicker",
+  "DBSmartObjects": "AI/SmartObjects",
+  "DBSpawnPredicate": "AI/SpawnAmbient/Predicates",
+  "DBTag": "Tags",
+  "DBText": "Interface/GFX/Text",
+  "DBTravelPoint": "Regions/TravelPoint",
+  "DBTutorialGameplay": "Interface/Tutorial/Gameplay",
+  "DBTutorialPausing": "Interface/Tutorial/Pausing",
+  "DBVisionMode": "Client/VisionMode",
+  "DBWeatherDefinition": "Weather/Predicates/Forecast",
+  "DBWeatherForecast": "Weather/Predicates/Forecast",
+  "DBWeatherPattern": "Weather/Patterns",
+  "DBWeatherType": "Weather/Types",
+  "DBWorldActiveTagDef": "WorldActiveTag/Definition",
+  "DBWorldInfo": "WorldInfo",
+  "DBXPEvent": "XPEvent",
+  "FAStage": "FortAssault/Stage"
+ },
+ "global_registrar": "0x1cff484",
+ "globals": {
+  "LithLoadScriptId": "0x1cfeed4",
+  "LithLoadTypeMT": "0x1cfef2c",
+  "LithLoadUserdata": "0x1cfef50",
+  "LithThreadSleep": "0x56bfa0",
+  "WBDBRecordLookup": "0x408d54",
+  "WBNullObject": "0x1d8760c",
+  "WBScriptPropBool": "0x662c7c",
+  "WBScriptPropFloat": "0x662b48",
+  "WBScriptPropInt": "0x662be0",
+  "WBScriptPropString": "0x662d1c",
+  "WBUserDataCompare": "0x4093dc",
+  "WBUserDataDestroy": "0x5eb958",
+  "WBUserDataIsType": "0x406a30",
+  "WBUserDataToString": "0x4ff2f8"
+ },
+ "unread": [],
+ "against_handlers": {
+  "only_registered": [
+   "GameConsole:ChannelDebug",
+   "GameConsole:ChannelError",
+   "GameConsole:ChannelMessage",
+   "GameConsole:ChannelWarning",
+   "GameConsole:ClearDebugText",
+   "GameConsole:PrintDebug",
+   "GameConsole:PrintError",
+   "GameConsole:PrintMessage",
+   "GameConsole:PrintToScreen",
+   "GameConsole:PrintWarning",
+   "GameConsole:SetDebugText",
+   "GameDataBool:GetSerializeId",
+   "GameDataBool:GetValue",
+   "GameDataBool:SetValue",
+   "GameDataBool:SetValueByRecord",
+   "GameDataBool:TestPredicate",
+   "GameDataFloat:GetSerializeId",
+   "GameDataFloat:GetValue",
+   "GameDataFloat:SetValue",
+   "GameDataFloat:SetValueByRecord",
+   "GameDataFloat:TestPredicate",
+   "GameDataInt:GetSerializeId",
+   "GameDataInt:GetValue",
+   "GameDataInt:SetValue",
+   "GameDataInt:SetValueByRecord",
+   "GameDataInt:TestPredicate",
+   "ScriptGameObject:GetActivePlayer",
+   "ScriptGameObject:IsObjectOfType",
+   "ScriptObject:Create",
+   "ScriptObject:Load"
+  ],
+  "only_found": [],
+  "other_handler": []
+ },
+ "others": {
+  "GameConsole:ChannelDebug": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    },
+    "2": {
+     "status": "taken",
+     "at": "popped at 0x4fec10"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:ChannelError": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    },
+    "2": {
+     "status": "taken",
+     "at": "popped at 0x4fd5cc"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:ChannelMessage": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    },
+    "2": {
+     "status": "taken",
+     "at": "popped at 0x4feb04"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:ChannelWarning": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    },
+    "2": {
+     "status": "taken",
+     "at": "popped at 0x4feb50"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:ClearDebugText": {
+   "lua_args": 0,
+   "lua_results": 0,
+   "args": {},
+   "results": []
+  },
+  "GameConsole:PrintDebug": {
+   "lua_args": 1,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:PrintError": {
+   "lua_args": 1,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:PrintMessage": {
+   "lua_args": 1,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:PrintToScreen": {
+   "lua_args": 1,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:PrintWarning": {
+   "lua_args": 1,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    }
+   },
+   "results": []
+  },
+  "GameConsole:SetDebugText": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "receiver"
+    },
+    "2": {
+     "status": "discarded",
+     "fetch": {
+      "by": "0x407bac",
+      "kind": "fetch",
+      "c_type": "db::Record*",
+      "category": "Interface/GFX/Text"
+     }
+    }
+   },
+   "results": []
+  },
+  "GameDataBool:GetValue": {
+   "lua_args": 1,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x59afc6 mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "unknown"
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "GameDataBool:SetValue": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x59af6b mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x501444",
+      "kind": "fetch",
+      "c_type": "bool"
+     }
+    }
+   },
+   "results": []
+  },
+  "GameDataBool:SetValueByRecord": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b4757e mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407bac",
+      "kind": "fetch",
+      "c_type": "db::Record*",
+      "category": "GameData/Predicate/Bools"
+     }
+    }
+   },
+   "results": []
+  },
+  "GameDataBool:TestPredicate": {
+   "lua_args": 2,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b47653 mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407bac",
+      "kind": "fetch",
+      "c_type": "db::Record*",
+      "category": "GameData/Predicate"
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "bool",
+        "conv": [
+         "setne"
+        ],
+        "through": [
+         "0x1dfc4c"
+        ]
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "GameDataFloat:GetValue": {
+   "lua_args": 1,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b46acd mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 3,
+       "lua_type": "number",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "output",
+         "call": {
+          "kind": "call",
+          "function": "0x1b46b5c"
+         },
+         "via": "r8",
+         "offset": "0x0"
+        },
+        "register": "xmm",
+        "width": 4,
+        "conv": []
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "GameDataFloat:SetValue": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b47464 mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "discarded",
+     "fetch": {
+      "by": "0x56c0a8",
+      "kind": "fetch",
+      "c_type": "float"
+     }
+    }
+   },
+   "results": []
+  },
+  "GameDataFloat:SetValueByRecord": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b475c7 mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407bac",
+      "kind": "fetch",
+      "c_type": "db::Record*",
+      "category": "GameData/Predicate/Floats"
+     }
+    }
+   },
+   "results": []
+  },
+  "GameDataFloat:TestPredicate": {
+   "lua_args": 2,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b476b3 mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407bac",
+      "kind": "fetch",
+      "c_type": "db::Record*",
+      "category": "GameData/Predicate"
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "bool",
+        "conv": [
+         "setne"
+        ],
+        "through": [
+         "0x1dfc4c"
+        ]
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "GameDataInt:GetValue": {
+   "lua_args": 1,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b46b21 mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 3,
+       "lua_type": "number",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "output",
+         "call": {
+          "kind": "call",
+          "function": "0x1e152c"
+         },
+         "via": "r8",
+         "offset": "0x0"
+        },
+        "register": "xmm",
+        "width": 4,
+        "conv": [
+         "i2f"
+        ]
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "GameDataInt:SetValue": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x59c79f mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x5009b0",
+      "kind": "fetch",
+      "c_type": "int32"
+     }
+    }
+   },
+   "results": []
+  },
+  "GameDataInt:SetValueByRecord": {
+   "lua_args": 2,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b47612 mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407bac",
+      "kind": "fetch",
+      "c_type": "db::Record*",
+      "category": "GameData/Predicate/Ints"
+     }
+    }
+   },
+   "results": []
+  },
+  "GameDataInt:TestPredicate": {
+   "lua_args": 2,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "computed",
+     "at": "0x1b47713 mov rdx, qword ptr [rax + 0x18]",
+     "fetch": {
+      "by": "0x59af84",
+      "kind": "unlisted",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407bac",
+      "kind": "fetch",
+      "c_type": "db::Record*",
+      "category": "GameData/Predicate"
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "bool",
+        "conv": [
+         "setne"
+        ],
+        "through": [
+         "0x1dfc4c"
+        ]
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "LithLoadTypeMT": {
+   "lua_args": 1,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407b80",
+      "kind": "fetch",
+      "c_type": "const char*"
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 5,
+       "lua_type": "table",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x5665c8"
+        },
+        "register": "rax",
+        "width": 8,
+        "conv": []
+       }
+      },
+      {
+       "by": "table read",
+       "tag": null,
+       "lua_type": null,
+       "value": null,
+       "table": [
+        {
+         "by": "registry",
+         "tag": null,
+         "lua_type": null,
+         "value": null
+        }
+       ],
+       "key": [
+        {
+         "by": "0x408300",
+         "tag": 4,
+         "lua_type": "string",
+         "value": {
+          "from": "argument",
+          "arg": 1,
+          "c_type": "const char*",
+          "conv": [],
+          "through": []
+         },
+         "c_type": "const char*",
+         "width": 8
+        },
+        {
+         "by": "inline",
+         "tag": 0,
+         "lua_type": "nil",
+         "value": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ScriptGameObject:IsObjectOfType": {
+   "lua_args": 3,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "receiver"
+    },
+    "2": {
+     "status": "self"
+    },
+    "3": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407b80",
+      "kind": "fetch",
+      "c_type": "const char*"
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "argument",
+        "arg": 3,
+        "c_type": "bool",
+        "conv": [
+         "setne"
+        ],
+        "through": [
+         "a global's object slot 0xc (0x4836270)"
+        ]
+       },
+       "width": 4
+      },
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "constant",
+        "value": 0
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "WBDBRecordLookup": {
+   "lua_args": 2,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "receiver"
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x564708",
+      "kind": "read by index",
+      "c_type": null
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "argument",
+       "tag": null,
+       "lua_type": null,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "by": "inline",
+       "tag": 5,
+       "lua_type": "table",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x5665c8"
+        },
+        "register": "rax",
+        "width": 8,
+        "conv": []
+       }
+      },
+      {
+       "by": "inline",
+       "tag": null,
+       "lua_type": null,
+       "value": null
+      },
+      {
+       "by": "store",
+       "tag": null,
+       "lua_type": null,
+       "value": null
+      }
+     ]
+    }
+   ]
+  },
+  "WBNullObject": {
+   "lua_args": 1,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407b80",
+      "kind": "fetch",
+      "c_type": "const char*"
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "0x4079fc",
+       "tag": 7,
+       "lua_type": "userdata",
+       "value": {
+        "from": "constant",
+        "value": 0
+       },
+       "c_type": "BaseClass*",
+       "form": "object",
+       "class": "GameBase",
+       "width": 8
+      },
+      {
+       "by": "0x4079fc",
+       "tag": 7,
+       "lua_type": "userdata",
+       "value": {
+        "from": "constant",
+        "value": 0
+       },
+       "c_type": "BaseClass*",
+       "form": "object",
+       "width": 8
+      }
+     ]
+    }
+   ]
+  },
+  "WBScriptPropBool": {
+   "lua_args": 3,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "flows"
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407b80",
+      "kind": "fetch",
+      "c_type": "const char*"
+     }
+    },
+    "3": {
+     "status": "taken",
+     "at": "popped at 0x662cde"
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "argument",
+       "tag": null,
+       "lua_type": null,
+       "value": {
+        "from": "argument",
+        "arg": 3,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x1b1d99c"
+        },
+        "register": "rax",
+        "width": 1,
+        "conv": [
+         "setne"
+        ]
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "WBScriptPropFloat": {
+   "lua_args": 3,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "flows"
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407b80",
+      "kind": "fetch",
+      "c_type": "const char*"
+     }
+    },
+    "3": {
+     "status": "taken",
+     "at": "popped at 0x662b93"
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "argument",
+       "tag": null,
+       "lua_type": null,
+       "value": {
+        "from": "argument",
+        "arg": 3,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "by": "inline",
+       "tag": 3,
+       "lua_type": "number",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x114e124"
+        },
+        "register": "xmm0",
+        "width": 4,
+        "conv": []
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "WBScriptPropInt": {
+   "lua_args": 3,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "flows"
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407b80",
+      "kind": "fetch",
+      "c_type": "const char*"
+     }
+    },
+    "3": {
+     "status": "taken",
+     "at": "popped at 0x662c2b"
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "argument",
+       "tag": null,
+       "lua_type": null,
+       "value": {
+        "from": "argument",
+        "arg": 3,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "by": "inline",
+       "tag": 3,
+       "lua_type": "number",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x11603d4"
+        },
+        "register": "rax",
+        "width": 4,
+        "conv": [
+         "i2f"
+        ]
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "WBScriptPropString": {
+   "lua_args": 3,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "flows"
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x407b80",
+      "kind": "fetch",
+      "c_type": "const char*"
+     }
+    },
+    "3": {
+     "status": "taken",
+     "at": "popped at 0x662d67"
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "0x408300",
+       "tag": 4,
+       "lua_type": "string",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x1159200"
+        },
+        "register": "rax",
+        "width": 8,
+        "conv": []
+       },
+       "c_type": "const char*",
+       "width": 8
+      },
+      {
+       "by": "argument",
+       "tag": null,
+       "lua_type": null,
+       "value": {
+        "from": "argument",
+        "arg": 3,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "by": "inline",
+       "tag": 0,
+       "lua_type": "nil",
+       "value": null
+      }
+     ]
+    }
+   ]
+  },
+  "WBUserDataCompare": {
+   "lua_args": 2,
+   "lua_results": 1,
+   "args": {
+    "1": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x40945c",
+      "kind": "unclassified",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x40945c",
+      "kind": "unclassified",
+      "c_type": null
+     }
+    }
+   },
+   "results": [
+    {
+     "position": 1,
+     "pushes": [
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "table",
+         "owner": {
+          "of": "arg",
+          "arg": 2
+         },
+         "slot": 4,
+         "function": null,
+         "in_loop": false
+        },
+        "register": "rax",
+        "width": 1,
+        "conv": [
+         "chosen by a test",
+         "zext"
+        ]
+       },
+       "width": 4
+      },
+      {
+       "by": "inline",
+       "tag": 1,
+       "lua_type": "boolean",
+       "value": {
+        "from": "constant",
+        "value": 0
+       },
+       "width": 4
+      }
+     ]
+    }
+   ]
+  },
+  "WBUserDataDestroy": {
+   "lua_args": 1,
+   "lua_results": 0,
+   "args": {
+    "1": {
+     "status": "flows",
+     "fetch": {
+      "by": "0x40945c",
+      "kind": "unclassified",
+      "c_type": null
+     }
+    }
+   },
+   "results": []
+  }
+ }
+}

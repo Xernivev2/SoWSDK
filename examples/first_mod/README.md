@@ -1,6 +1,6 @@
 # A first mod
 
-`first_mod.cpp` is a whole mod for Middle-earth: Shadow of War, some 160 lines with its comments: a DLL that
+`first_mod.cpp` is a whole mod for Middle-earth: Shadow of War, some 180 lines with its comments: a DLL that
 
 - finds out which build of the game it is in (Steam or GOG, version 1.21);
 - waits until the game has loaded its database, and writes down how much it holds and what the player's movement
@@ -8,9 +8,10 @@
 - waits until there is a player, and writes down where they are and how much health they have, once a second, ten times;
 - writes down the captains the Nemesis System knows, with their level and tribe, whom they serve, and which are dead or
   the player's;
-- sets the player's speed in the loaded database, but only if you ask it to.
+- throws the player into the air, but only if you ask it to.
 
-It writes to `first_mod.log`, beside the DLL. It hooks nothing, and changes no file of the game.
+It writes to `first_mod.log`, beside the DLL. It changes no code and no file of the game. All of it happens on the game's own thread, once a second:
+`../common/game_thread.hpp` asks Windows to call the mod when that thread takes a message.
 
 ## Build it
 
@@ -34,8 +35,9 @@ SoWSDK does not load mods: use the loader you trust that loads a plain DLL into 
 ```
 build: steam-1.21
 database: ... categories, ... records, ... of a known type
-player movement ...: speed ..., fall damage from ... to ...
+player movement ...: fall damage from ... to ...
 player at ..., ..., ..., health ... of ...
+thrown ... meters up
 captain ...: level ..., tribe ..., serves ...
 captains: ... in ... pools
 done
@@ -43,13 +45,12 @@ done
 
 `a build of the game the SDK does not know` means that your exe is not one the SDK was made from; the mod then does nothing.
 
-To change something, put a file `first_mod.txt` with a number from 0.5 to 3 beside the DLL before you start the game. The
-mod sets it as `BaseSpeedMultiplier` in the player's movement records. The change is to what the game has loaded: it is
-gone when the game ends. Whether the game reads the number again after it has made the player is not known yet; if nothing
-changes at once, load a save.
+To change something, put a file `first_mod.txt` with a number from 1 to 40 beside the DLL before you start the game: the player is
+thrown that many meters into the air, once, as soon as there is one. Load your save in the open.
 
-**Not run in the game yet.** The mod is built and run by the SDK's tests in a program that stands in for the game, with a
-made-up database at the addresses of the real one (`tests/test_example.py`). If you run it, please open an issue with your log.
+**This mod has not been run in the game yet**, but another one has that finds the player, throws them 20 meters up and reads the captains in the same way:
+[docs/in-game.md](../../docs/in-game.md) says what happened (they lost no health). The SDK's tests build this one and run it in a program that stands in for the
+game, with a made-up database at the addresses of the real one (`tests/test_example.py`). If you run it, please open an issue with your log.
 
 ## Make it yours
 
@@ -61,5 +62,5 @@ made-up database at the addresses of the real one (`tests/test_example.py`). If 
   looks, what is true of them (`HasFlag(sow::EFactionMemberFlags::Spy)`), the state of the quests, what the player carries.
   `sow::saved::GetFactionMember(pNpc)` gives what it remembers of a character you meet, `GetBoss` the captain another serves.
 - `sow::Cast<sow::NPC>(object)` tells what an object is before you read its members.
-- A Get, a Set and a read of a member are plain memory accesses from the mod's own thread. That does for a first look;
-  a mod that changes the game as it runs should do so on the game's thread, from a function of the game it hooks.
+- What reads or changes the game belongs on the game's own thread: in `Work`, or in what it calls. The mod's thread (`Run`) only waits.
+- For a mod without C++, see [examples/lua_mod](../lua_mod/README.md): the game's own Lua, from a text file.

@@ -22,7 +22,7 @@ measured. The counts are those of the day each was closed: the roadmap's status 
   or a leaf no row holds), a table's slot 0 starts one, a ClassDef record's first field points at
   the class's name, each in code where code is meant; a control of wrong IDs fails every check.
 
-### 2.2 Tables and lookup (DONE 2026-12-18; BUILT, NOT RUN in the game)
+### 2.2 Tables and lookup (DONE 2026-12-18; IN-GAME CONFIRMED on Steam 2026-12-24)
 
 - **Produces:** generated `include/sow/ids.hpp` (one constexpr per ID) and `include/sow/address.hpp`,
   where `sow::Address(id)` returns module base + RVA for the running build.
@@ -46,7 +46,7 @@ measured. The counts are those of the day each was closed: the roadmap's status 
   `mov rax, QWORD PTR g_address+off` and `ret`; a program run against made-up headers returns
   null before `Init`, on an unknown header and for an ID a build lacks.
 
-### 2.3 Runtime build detection (DONE 2026-12-18; BUILT, NOT RUN in the game)
+### 2.3 Runtime build detection (DONE 2026-12-18; IN-GAME CONFIRMED on Steam 2026-12-24)
 
 - **Method:** read the running module's PE header (TimeDateStamp, SizeOfImage and a hash of the
   header page) and match it against the known builds. On an unknown build every lookup returns null,
@@ -57,13 +57,13 @@ measured. The counts are those of the day each was closed: the roadmap's status 
   `0x2E3D000`, each held to its exe by a test). No hash of the header page: the Steam exe is
   protected, and what its protection leaves in memory is not measured; the two values already
   tell the builds apart. A known stamp with another size, a missing signature and a null module
-  are refused; `sow::BuildName()` says which build `Init` found. Not yet run in the game.
+  are refused; `sow::BuildName()` says which build `Init` found.
 
-### 2.4 Typed calls (DONE 2026-12-18; BUILT, NOT RUN in the game)
+### 2.4 Typed calls (DONE 2026-12-18; a free function IN-GAME CONFIRMED on Steam 2026-12-24)
 
 - `sow::Call<Id>(args...)` only for IDs whose signature milestone 1 proved; the rest are addresses
   only.
-- **Status after milestone 2:** BUILT, NOT RUN until a mod using it runs in the game (milestone 4).
+- **Status:** `sow::script::System::GetPlayer` was called so in the game; no class's non-virtual method yet ([in-game.md](in-game.md)).
 - **Done 2026-12-18:** each class declares the non-virtual methods item 1.7 names as members that
   call through the running build's address (`this` first, as the x64 ABI passes it): 737 of 744.
   One whose return type is unproven is declared `void` and marked `SOW_UNPROVEN_RESULT`, as a
@@ -76,5 +76,5 @@ measured. The counts are those of the day each was closed: the roadmap's status 
   `std::abort`; a method is declared only where every known build has its address (`everywhere`).
 
 **Milestone 2 is built (2026-12-18):** a mod calls an engine function by a stable name on either
-supported build. Every item is BUILT, NOT RUN until a mod using it runs in the game (milestone 4);
-tagging 0.3.0 is the maintainer's call.
+supported build. A mod did so in the running game on Steam on 2026-12-24 ([in-game.md](in-game.md)); on GOG none has yet.
+Tagging 0.3.0 is the maintainer's call.

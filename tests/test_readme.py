@@ -25,8 +25,8 @@ def test_the_readme_counts_the_checks():
 def test_the_readmes_examples_compile():
     with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
         blocks = re.findall(r"```cpp\n(.*?)```", f.read(), re.S)
-    assert ["sow::Init" in b for b in blocks] == [True, False, False, False]
-    assert "sow::saved::" in blocks[1] and "sow/db/" in blocks[2] and "ApplyBuff" in blocks[3]
+    assert ["sow::Init" in b for b in blocks] == [True, False, False, False, False]
+    assert "sow::lua::" in blocks[1] and "sow::saved::" in blocks[2] and "sow/db/" in blocks[3] and "ApplyBuff" in blocks[4]
     for b in blocks:
         ok, out = compile_check(os.path.join(ROOT, "include"), b + "\nint main() { return 0; }\n")
         assert ok, out[-3000:]

@@ -14233,6 +14233,32 @@
   },
   {
    "class": "CPlayerObj",
+   "member": "Script_OnEnterThermalVent",
+   "handler": "0xf9d600",
+   "lua_args": 4,
+   "lua_results": 0,
+   "handler_returns": [
+    0
+   ],
+   "self_cast": null,
+   "self_class": null,
+   "lua_fetches": [
+    "0x1d261dc",
+    "0x1d261dc",
+    "0x1d25584",
+    "0x1d25584",
+    "0x1d261dc",
+    "0x1d261dc",
+    "0x1d25584",
+    "0x1d25584"
+   ],
+   "calls": [],
+   "vslots": [],
+   "fields": {},
+   "paths": []
+  },
+  {
+   "class": "CPlayerObj",
    "member": "Script_OnExitThermalVent",
    "handler": "0xf9daf0",
    "lua_args": 2,

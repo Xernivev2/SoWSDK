@@ -677,7 +677,7 @@ def test_the_data_names_and_types_the_functions():
 def test_the_data_names_the_free_functions():
     """arguments.json's free functions (roadmap 3.10), measured 2026-12-18: 23 on both builds, alike
     in name, signature, status and handler: 7 proven whole, 8 with proven parameters, 8 unproven.
-    211 refusals, each with why, account for the other 214 of the 237 static handlers besides
+    212 refusals, each with why, account for the other 215 of the 238 static handlers besides
     Create and Serialize: 47 call their function on an object a global leads to (a method of its
     class: step 2), 8 shaped as a method, 48 call no engine function, 8 another too, and 3
     functions are reached by two script functions each. Steam and GOG refuse the same, at their
@@ -691,7 +691,7 @@ def test_the_data_names_the_free_functions():
     for got in (steam, gog):
         st = collections.Counter(f["status"] for f in got["statics"])
         assert (len(got["statics"]), st["proven"], st["result"], st["unproven"], len(got["statics_refused"])) == \
-            (23, 7, 8, 8, 211)
+            (23, 7, 8, 8, 212)
         why = [w.split(": ", 1)[1] for w in got["statics_refused"]]
         assert (sum(1 for w in why if w.endswith("a method of that object's class, not a free function")),
                 sum(1 for w in why if "position 1 may be a method's this" in w),

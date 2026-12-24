@@ -18,12 +18,12 @@ Layouts come from the same source code, so every field below must agree. A disag
 | slot_count differs | 0 of 436  |
 | destructor differs | 0 of 436  |
 | overrides differs | 0 of 436  |
-| Lua bindings in both | 1573 |
+| Lua bindings in both | 1574 |
 | Bindings only in gog-1.21 | 0  |
 | Bindings only in steam-1.21 | 0  |
-| Bindings that decode differently (self, slots, fields, paths, argument counts) | 0 of 1573  |
-| Lua helper calls classified differently, paired by handler | 0 of 1573 handlers (3670 calls)  |
-| Bindings whose arguments go elsewhere (status, fetch, targets, parameters) | 0 of 1573  |
+| Bindings that decode differently (self, slots, fields, paths, argument counts) | 0 of 1574  |
+| Lua helper calls classified differently, paired by handler | 0 of 1574 handlers (3678 calls)  |
+| Bindings whose arguments go elsewhere (status, fetch, targets, parameters) | 0 of 1574  |
 | Globals the bindings read, resolved alike (status, slots, size, stores, record name) | yes |
 | Script classes' None, read alike (references, each metatable's types, reads typed) | yes |
 | Member pointers and inner objects of ClassDef classes (roadmap 3.4), and the one class each holds, alike | yes |
@@ -49,9 +49,10 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Objects the game saves, by the names its save code gives them (roadmap 3.16) | 26 alike, 228 named values, 0 differ |
 | What the code that works on the saved objects shows (roadmap 3.16) | 998 places alike, 35 on one build only, 31 pointers and keys, 72 lists, 74 that grow, 7 arrays in place, 10 sizes, 4 rooms of texts, 31 references and 41 heads of linked lists alike, 17 places and 16 functions the reports name, 0 differ |
 | The engine's objects, their tables and names, and what is proven of their functions (roadmap 3.19) | 0 differ of 48 objects, 59 tables, 1383 functions (1107 with their parameters)  |
+| Script classes the game registers with its Lua, their functions, and the way to the Lua state, alike (roadmap 3.22) | 0 of 147 classes (1604 functions) differ  |
 | Functions the exe's own texts name (roadmap 3.20) | 161 alike, 66 of them shown to be of the class named, 5 on one build only; 0 signatures differ  |
 | Parameters that are records (roadmap 3.21) | 148 read alike, 89 of them by getters of a type; 455 arguments of the Lua methods looked up in one category; 0 differ  |
-| Address IDs both builds derive alike (roadmap 2.1) | 2740: ClassDef 443, Ctor 510, Dtor 433, Global 6, Saved 4, VTable 511, methods 810, free functions 23 |
+| Address IDs both builds derive alike (roadmap 2.1) | 2753: ClassDef 443, Ctor 510, Dtor 433, Global 6, Lua 13, Saved 4, VTable 511, methods 810, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |
 | Method IDs the builds name from other handlers | 0  |

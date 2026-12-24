@@ -662,7 +662,7 @@ Each the one engine function a static script function's handler calls with every
 | System::OpenHierarchyMenuReplay | System:OpenHierarchyMenuReplay | 0x1d86e80 | `void OpenHierarchyMenuReplay()` | unproven | its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
 | System::SetAlarmLevel | System:SetAlarmLevel | 0x1aa0a80 | `void SetAlarmLevel(db::Record* pArg1, db::Record* pArg2, uint32 nArg3)` | unproven | the call also passes the constant 0 in r8, which its code reads |
 
-Static handlers that name no free function, and names refused (211):
+Static handlers that name no free function, and names refused (212):
 
 - 0x1d86bcc: 2 script functions name it (System::ChangeForecast, System::ChangeWeather)
 - 0x1d86f28: 2 script functions name it (System::DebugScreenFade, System::ScreenFadeForAll)
@@ -683,6 +683,7 @@ Static handlers that name no free function, and names refused (211):
 - CCharacter:PreventFactionMemberDeath: it calls through a table
 - CCharacter:TriggerBehaviorStateDispatchEvents: it stores a Lua argument in memory and calls through a table
 - CPlayerObj:OnNPCReleasedFromCage: it calls through a table
+- CPlayerObj:Script_OnEnterThermalVent: it calls through a table
 - CPlayerObj:Script_OnExitThermalVent: it calls through a table
 - CombatTrapPlacement:RemoveTrapInstance: it calls through a table
 - DOGMgr:SetDOGsToState: it calls 0x19fd584 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function

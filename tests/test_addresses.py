@@ -52,6 +52,25 @@ def test_the_way_in_to_an_object_the_game_saves():
     assert check(ids, pe, None) == ["Saved:Code: it lies in no data section", "Global:None: it lies in no data section"]
 
 
+def test_what_runs_lua_in_the_game():
+    """The functions, the pointer the way to the Lua state begins at and the table of a handle (item 3.22): a function starts one, the pointer is
+    data, and the table's slot 0 starts a function."""
+    from types import SimpleNamespace
+
+    from sdkgen.addresses import check
+    lua = {"api": {"Load": "0x40", "Call": "0x60"}, "state": {"global": "0x900", "manager": 8}, "handle": "0x700"}
+    assert address_ids(dict(cat("x", [NPC]), lua=lua)) == dict(address_ids(cat("x", [NPC])), **{
+        "Lua:Load": "0x40", "Lua:Call": "0x60", "Lua:Game": "0x900", "Lua:Handle": "0x700"})
+    slot0 = {0x700: 0x60, 0x40: 0x60, 0x708: 0x900, 0x710: 0x64}
+    pe = SimpleNamespace(section_of=lambda rva: object(), is_exec=lambda rva: rva < 0x100, image_base=0, va_to_rva=lambda va: va,
+                         read=lambda rva, n: slot0[rva].to_bytes(n, "little"), function_of=lambda rva: (rva & ~0x1F, 0))
+    assert check(address_ids(dict(cat("x", []), lua=lua)), pe, None) == []
+    wrong = {"Lua:Load": "0x44", "Lua:Call": "0x700", "Lua:Game": "0x40"}
+    assert check(wrong, pe, None) == ["Lua:Load: it lies inside the function at 0x40", "Lua:Call: it lies outside the code", "Lua:Game: it lies in no data section"]
+    assert check({"Lua:Handle": "0x708"}, pe, None) == ["Lua:Handle: slot 0: it points outside the code"]
+    assert check({"Lua:Handle": "0x710"}, pe, None) == ["Lua:Handle: slot 0: it lies inside the function at 0x60"]
+
+
 def test_two_builds_pair_by_id_never_by_address():
     """Every RVA differs between the builds, and every ID pairs; a method the builds name from other
     handlers is no pair, and an ID one build lacks is reported."""
@@ -64,7 +83,7 @@ def test_two_builds_pair_by_id_never_by_address():
     got = pair_ids(a, b)
     assert (got["both"], got["only_a"], got["only_b"], got["unlike"]) == (6, [], ["NPC::Hide"], ["NPC::Track"])
     # a free function (item 3.10) is counted apart from the methods, though spelled as one's ID is
-    assert got["kinds"] == {"ClassDef": 1, "Ctor": 1, "Dtor": 1, "VTable": 1, "Global": 0, "Saved": 0, "methods": 1,
+    assert got["kinds"] == {"ClassDef": 1, "Ctor": 1, "Dtor": 1, "VTable": 1, "Global": 0, "Lua": 0, "Saved": 0, "methods": 1,
                             "free functions": 1}
     # a method named from other handlers disagrees; one only a build names does not; a class ID
     # only one build derives does (both read the same classes)
@@ -86,12 +105,12 @@ def test_the_data_ids():
     433 constructors and destructors, 436 tables, 744 methods, 23 free functions), and since
     2026-12-21 the 156 of the classes the exe's texts name (item 3.12: 77 constructors, 75 tables, 4
     singletons' pointers), the pointer to the game's database (item 3.15) and the ways in to four objects the game saves
-    (item 3.16), the engine (item 3.19) and 66 methods more, named by the exe's texts (item 3.20); GameBase::HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
+    (item 3.16), the engine (item 3.19), 66 methods more, named by the exe's texts (item 3.20), and the 13 of the game's Lua (item 3.22); GameBase::HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
     steam, gog = _data("steam-1.21"), _data("gog-1.21")
     for d in (steam, gog):
-        assert d["counts"] == {"ClassDef": 443, "Ctor": 433 + 77, "Dtor": 433, "Global": 4 + 1 + 1, "Saved": 4, "VTable": 436 + 75, "methods": 744 + 66,
+        assert d["counts"] == {"ClassDef": 443, "Ctor": 433 + 77, "Dtor": 433, "Global": 4 + 1 + 1, "Lua": 13, "Saved": 4, "VTable": 436 + 75, "methods": 744 + 66,
                                "free functions": 23}
-        assert len(d["ids"]) == 2512 + 156 + 1 + 4 + 1 + 66
+        assert len(d["ids"]) == 2512 + 156 + 1 + 4 + 1 + 66 + 13
     assert set(steam["ids"]) == set(gog["ids"])
     assert (steam["ids"]["GameBase::HasScriptTag"], gog["ids"]["GameBase::HasScriptTag"]) == ("0x50035c", "0x21f384")
     assert steam["ids"]["System::GetPlayer"] == "0x2f9f90"

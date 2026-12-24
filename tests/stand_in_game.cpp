@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 // A program a mod takes for the game (tests/test_example.py): its PE header says it is a build the SDK knows, and what a mod
 // reads of the game lies where that build has it. It holds nothing of the game: the database is made up by
-// tests/made_records.py, the player here.
+// tests/made_records.py, the player here. It has a window, whose thread takes its messages as a game's does.
 //
 //   stand_in_game <mod.dll> <its log> <TimeDateStamp> <SizeOfImage> <RVA of the database's global> <RVA of System::GetPlayer>
 //                 <RVA of CPlayerObj's record> <RVA of GameBase's> <a made-up database> <where it lies> <where to write it after>
 //                 <RVA of the global that leads to the captains, or 0 for a game without any>
 //
 // All numbers are hexadecimal. It loads the mod first and gives it what the game would later have, one thing at a time,
-// waiting each time for what the mod says of the last. 0 where it said all of it.
+// waiting each time for what the mod says of the last. 0 where it said all of it. It prints where the mod had the player put, and from which thread.
 
 #include <windows.h>
 
@@ -20,9 +20,12 @@
 #include <iterator>
 #include <string>
 
+#pragma comment(lib, "user32.lib")
+
 static unsigned char g_aImage[0x7400000];         // the program reaches as far as the largest build does
 
 static unsigned char* g_pBase = nullptr;
+static const DWORD g_nThread = GetCurrentThreadId();        // the one that will have the window
 
 template <class T>
 static void Put(unsigned char* p, T Value) { std::memcpy(p, &Value, sizeof(T)); }
@@ -42,9 +45,25 @@ static std::string Read(const char* pFile, std::ios::openmode nHow = std::ios::i
     return std::string(std::istreambuf_iterator<char>(File), {});
 }
 
+// Lets the window's thread, this one, take its messages for a while.
+static void Wait(int nMilliseconds) {
+    for (const ULONGLONG nEnd = GetTickCount64() + static_cast<ULONGLONG>(nMilliseconds); GetTickCount64() < nEnd; Sleep(5)) {
+        for (MSG Message; PeekMessageW(&Message, nullptr, 0, 0, PM_REMOVE);) {
+            DispatchMessageW(&Message);
+        }
+    }
+}
+
+// What the player's class has in slot 0x6E.
+static void TeleportToPoint(unsigned char* pPlayer, float x, float y, float z) {
+    std::printf("put at %g %g %g by %s thread\n", x, y, z, g_nThread == GetCurrentThreadId() ? "the game's" : "another");
+    const float afPos[3] = {x, y, z};
+    std::memcpy(pPlayer + 0xAC, afPos, sizeof(afPos));
+}
+
 // Waits until the mod's log holds a line, and says whether it held it already.
 static bool Said(const char* pLog, const char* pLine) {
-    for (int i = 0; i < 600; ++i, Sleep(50)) {
+    for (int i = 0; i < 600; ++i, Wait(50)) {
         if (Read(pLog).find(pLine) != std::string::npos) {
             return i == 0;
         }
@@ -80,6 +99,9 @@ int main(int nArgs, char** a) {
 
     // the records of two classes, and an object of each: +0x78 leads to its class info, which leads to the record
     static unsigned char s_aPlayer[0x4000], s_aOther[0x4000], s_aCombat[0x1000];
+    static void* s_apTable[0x100] = {};
+    s_apTable[0x6E] = reinterpret_cast<void*>(&TeleportToPoint);
+    Put(s_aPlayer, &s_apTable[0]);
     static unsigned char* s_apInfo[2] = {At(a[7]), At(a[8])};
     Put(s_apInfo[0], "CPlayerObj");
     Put(s_apInfo[0] + 8, s_apInfo[1]);
@@ -130,15 +152,24 @@ int main(int nArgs, char** a) {
         return 4;
     }
 
+    // seen by Windows, but by no one: it lies outside the screen, and never takes the keyboard
+    WNDCLASSW Class{};
+    Class.lpfnWndProc = DefWindowProcW;
+    Class.hInstance = GetModuleHandleW(nullptr);
+    Class.lpszClassName = L"stand_in_game";
+    RegisterClassW(&Class);
+    ShowWindow(CreateWindowExW(WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, Class.lpszClassName, L"", WS_POPUP, -30000, -30000, 640, 480, nullptr, nullptr, Class.hInstance, nullptr),
+               SW_SHOWNOACTIVATE);
+
     if (LoadLibraryA(a[1]) == nullptr) {
         std::printf("the mod does not load: %lu\n", GetLastError());
         return 5;
     }
     Said(pLog, "build: ");
-    Sleep(1500);                                  // the mod asks once a second: it must find nothing, twice
+    Wait(1500);                                   // the mod asks once a second: it must find nothing, twice
     static char s_aEmpty[0x100] = {};             // a database that is there, with nothing in it yet
     Put(At(a[5]), &s_aEmpty[0]);
-    Sleep(1500);
+    Wait(1500);
     if (Read(pLog).find("database: ") != std::string::npos) {
         return 6;
     }
@@ -147,7 +178,7 @@ int main(int nArgs, char** a) {
     if (Said(pLog, "player movement ")) {
         return 7;
     }
-    Sleep(1500);
+    Wait(1500);
     if (Read(pLog).find("player at ") != std::string::npos || Read(pLog).find("no player") != std::string::npos) {
         return 8;
     }
@@ -158,7 +189,7 @@ int main(int nArgs, char** a) {
     s_pPlayer = s_aPlayer;
     Said(pLog, "player at ");
     Put(s_aPlayer + 0x26A8, nullptr);             // a player with no combat state
-    Said(pLog, "-3\n");
+    Said(pLog, "-3\n");                           // said without a health after it
     Said(pLog, "done");
     std::ofstream(a[11], std::ios::binary).write(pMade, static_cast<std::streamsize>(sMade.size()));
     return 0;

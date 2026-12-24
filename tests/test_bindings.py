@@ -16,7 +16,7 @@ def steam_bindings(steam_table):
 
 def test_handler_table(steam_bindings):
     by, meta, _ = steam_bindings
-    assert len(by) == 1573
+    assert len(by) == 1574
     assert list(meta["arg_check_helpers"]) == ["0x500930"]
 
 
@@ -60,7 +60,7 @@ def test_controls_hold(steam_table, steam_vtables, steam_bindings):
     ctl = _binding_controls(steam_table, steam_vtables, steam_bindings[2])
     assert ctl["fields_checked"] == 1915 and ctl["fields_outside_class"] == []
     assert ctl["slots_checked"] == 107 and ctl["slots_outside_table"] == []
-    assert ctl["results_checked"] == 943 and ctl["results_mismatched"] == []
+    assert ctl["results_checked"] == 944 and ctl["results_mismatched"] == []
 
 
 def test_controls_catch_a_lost_self(steam_table, steam_vtables, steam_bindings):
@@ -160,3 +160,26 @@ def test_what_constants_a_write_stores():
         assert dict(ev["consts"]) == want, hex(a)
     b = Binding("A", "SetX", 0x10, 0x10, consts={0x30: {1}, 0x40: {None}, 0x50: {0, None}, 0x60: {2, 0}})
     assert BindingReader.to_json(b)["constants"] == {"0x30": [1], "0x60": [0, 2]}
+
+
+def test_names_stored_through_any_register_that_points_into_the_frame():
+    """A handler's class and function lie side by side on its stack; each may be stored through rsp, a copy of it or an address made of it, taken before
+    or after room was made (roadmap 3.22)."""
+    from sdkgen.insns import Decoder
+    from test_startup import CONST, image
+    names = b"Npc\0Load\0"
+
+    def read(*into):
+        """What is read before the call, with the class at rsp + 0x28 after a push and room for 0x40 bytes."""
+        code = [*into[0], "53", "4883EC40", *into[1], ("488D05", CONST), "4889442428", ("488D05", CONST + 4), into[2], "41B802000000", "41B901000000"]
+        pe, sym = image({"f": [*code, ("E8", "check")], "check": ["C3"]}, const=names)
+        site = next(a for a in range(sym["f"], sym["check"]) if pe.read(a, 1) == b"\xe8" and a + 5 + int.from_bytes(pe.read(a + 1, 4), "little", signed=True) == sym["check"])
+        pe._fn_end[0] = site + 5
+        r = BindingReader.__new__(BindingReader)
+        r.md, r.pe = Decoder(), pe
+        return r._names_at(site)
+    named = ("Npc", "Load", 2, 1)
+    assert read([], [], "4889442430") == named, "through rsp"
+    assert read(["4C8BDC"], [], "498943E8") == named, "through r11, a copy of rsp at the entry"
+    assert read([], ["4C8D5C2408"], "49894328") == named, "through r11, rsp + 8 after it"
+    assert read(["4C8BDC"], [], "498943F0") is None and read(["4C8BDC"], [], "498943E0") is None and read(["4C8BDC"], ["4C8BD9"], "498943E8") is None, "elsewhere, and through another object"

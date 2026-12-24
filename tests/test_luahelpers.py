@@ -98,7 +98,7 @@ def test_every_frequent_helper_is_accounted_for(steam_helpers):
     # and ParticleSurface:Cast are decided since luastack follows the VM's table internals (their
     # least effect, as they call each other) and guards built inline (2026-12-16)
     assert (hc["checked"], hc["unknown"], hc["never_return"], hc["mismatched"]) == \
-        (1549, 23, ["System:ForceAISpawnWithName"], [])
+        (1550, 23, ["System:ForceAISpawnWithName"], [])
 
 
 def test_pushes_through_calls(steam_helpers):

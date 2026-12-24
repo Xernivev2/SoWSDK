@@ -163,7 +163,8 @@ class BindingReader:
         code = self.pe.read(begin, site + 5 - begin)
         base = self.pe.image_base
         regstr: Dict[str, int] = {}
-        slots: Dict[Tuple[str, int], int] = {}
+        slots: Dict[int, int] = {}                   # by distance from the return address, whichever register reaches it
+        frame = {"rsp": 0}                           # the registers that point into the frame, and how far from there
         imm: Dict[str, int] = {}
         for insn in self.md.disasm(code, base + begin):
             a = insn.address - base
@@ -174,6 +175,20 @@ class BindingReader:
                 slots.clear()
                 regstr.clear()
                 continue
+            if m == "push":
+                frame["rsp"] -= 8
+                continue
+            if m == "sub" and ops[0].type == X86_OP_REG and insn.reg_name(ops[0].reg) == "rsp" and ops[1].type == X86_OP_IMM:
+                frame["rsp"] -= ops[1].imm
+                continue
+            if m in ("mov", "lea") and ops[0].type == X86_OP_REG and ops[0].size == 8:
+                to = _norm(insn.reg_name(ops[0].reg))
+                if m == "mov" and ops[1].type == X86_OP_REG and _norm(insn.reg_name(ops[1].reg)) in frame:
+                    frame[to] = frame[_norm(insn.reg_name(ops[1].reg))]
+                elif m == "lea" and ops[1].mem.index == 0 and ops[1].mem.base and _norm(insn.reg_name(ops[1].mem.base)) in frame:
+                    frame[to] = frame[_norm(insn.reg_name(ops[1].mem.base))] + ops[1].mem.disp
+                elif to != "rsp":
+                    frame.pop(to, None)
             if m == "lea" and len(ops) == 2 and ops[1].type == X86_OP_MEM \
                     and ops[1].mem.base == X86_REG_RIP:
                 dst = _norm(insn.reg_name(ops[0].reg))
@@ -205,8 +220,8 @@ class BindingReader:
                 if x.type == X86_OP_MEM and y.type == X86_OP_REG and x.size == 8:
                     b = _norm(insn.reg_name(x.mem.base)) if x.mem.base else None
                     src = _norm(insn.reg_name(y.reg))
-                    if b in ("rsp", "r11") and x.mem.index == 0 and src in regstr:
-                        slots[(b, x.mem.disp)] = regstr[src]
+                    if b in frame and x.mem.index == 0 and src in regstr:
+                        slots[frame[b] + x.mem.disp] = regstr[src]
                     continue
                 if x.type == X86_OP_REG:
                     dst = _norm(insn.reg_name(x.reg))
@@ -231,11 +246,12 @@ class BindingReader:
                 n = _norm(insn.reg_name(r))
                 regstr.pop(n, None)
                 imm.pop(n, None)
-        pairs = sorted(k for k in slots if (k[0], k[1] + 8) in slots)
+                if n != "rsp":
+                    frame.pop(n, None)
+        pairs = sorted(d for d in slots if d + 8 in slots)
         if not pairs:
             return None
-        b, d = pairs[0]
-        cls, mem = self._string(slots[(b, d)]), self._string(slots[(b, d + 8)])
+        cls, mem = self._string(slots[pairs[0]]), self._string(slots[pairs[0] + 8])
         if not cls or not mem:
             return None
         return cls, mem, imm.get("r8"), imm.get("r9")

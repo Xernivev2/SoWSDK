@@ -351,7 +351,7 @@ def test_the_named_members_have_the_types_their_uses_prove():
                 same += 1
             else:
                 other.append(f"{cls}::{name}")
-        assert (same, other) == (379, []), build
+        assert (same, other) == (380, []), build
 
 
 def test_the_fields_in_the_headers():
@@ -365,7 +365,7 @@ def test_the_fields_in_the_headers():
     assert re.fullmatch(r"    db::Record\* m_pUnk0050; +// \+0x50  it leads to a record: [^;]*; memory is reached through it, Steam 0x[0-9a-f]+, GOG 0x[0-9a-f]+", line)
     assert lead.startswith("    // +0x50 r:i64: Lua AINodeAbstract:GetNodeSet, ")
     assert 'static_assert(offsetof(BaseClass, m_pUnk0050) == 0x50, "BaseClass::m_pUnk0050");' in text
-    assert "\n    void* m_pUnk0000" not in text and "    // LEAD: +0xC8 float m_fScale - " in text
+    assert "\n    void* m_pUnk0000" not in text and "    float m_fScale;                              // +0xC8  IN-GAME CONFIRMED  the object's size" in text
     rx, n = re.compile(r"^    \S+ m_[pfnbd]?Unk[0-9A-F]{4}(?:\[4\])?; +// \+0x[0-9A-F]+  (?!derived)", re.M), 0
     moved = 0
     for path in glob.glob(os.path.join(ROOT, "include", "sow", "classes", "*.hpp")):

@@ -12,27 +12,27 @@
   "computed": 2,
   "condition": 5,
   "discarded": 220,
-  "flows": 1447,
-  "read inline": 2,
+  "flows": 1449,
+  "read inline": 4,
   "receiver": 493,
   "self": 1085
  },
  "targets": {
-  "call": 1489,
+  "call": 1495,
   "field": 55,
   "global": 8,
   "path": 6,
   "result": 40,
   "slot": 57,
-  "table": 143
+  "table": 144
  },
  "bindings_with_premise": 3,
  "bindings_lost": 0,
  "control": {
-  "calls_checked": 1689,
+  "calls_checked": 1696,
   "calls_over_bound": [],
   "returns": {
-   "checked": 1572,
+   "checked": 1573,
    "unknown": [],
    "never_return": [
     "System:ForceAISpawnWithName"
@@ -73747,6 +73747,7 @@
    "CCharacter:PreventFactionMemberDeath: it calls through a table",
    "CCharacter:TriggerBehaviorStateDispatchEvents: it stores a Lua argument in memory and calls through a table",
    "CPlayerObj:OnNPCReleasedFromCage: it calls through a table",
+   "CPlayerObj:Script_OnEnterThermalVent: it calls through a table",
    "CPlayerObj:Script_OnExitThermalVent: it calls through a table",
    "CombatTrapPlacement:RemoveTrapInstance: it calls through a table",
    "DOGMgr:SetDOGsToState: it calls 0x1a1f584 on an object the global 0x26ff1c8 leads to: a method of that object's class, not a free function",
@@ -130954,6 +130955,642 @@
    "results": [],
    "returns": [],
    "fields": [],
+   "premise": [],
+   "lost": [],
+   "handed": []
+  },
+  {
+   "class": "CPlayerObj",
+   "member": "Script_OnEnterThermalVent",
+   "lua_args": 4,
+   "lua_results": 0,
+   "self_arg": null,
+   "args": {
+    "1": {
+     "status": "flows",
+     "fetch": {
+      "by": "0xf9da1c",
+      "kind": "read inline",
+      "c_type": null
+     }
+    },
+    "2": {
+     "status": "flows"
+    },
+    "3": {
+     "status": "read inline",
+     "at": "0xf9d7ee mov edx, dword ptr [rax]",
+     "fetch": {
+      "by": "0xf9d898",
+      "kind": "read inline",
+      "c_type": null
+     }
+    },
+    "4": {
+     "status": "read inline",
+     "at": "0xf9d670 mov edx, dword ptr [rax]",
+     "fetch": {
+      "by": "0xf9d72f",
+      "kind": "read inline",
+      "c_type": null
+     }
+    }
+   },
+   "flows": [
+    {
+     "site": "0xf9da41",
+     "target": {
+      "kind": "table",
+      "owner": {
+       "of": "arg",
+       "arg": 1
+      },
+      "slot": 1,
+      "function": null,
+      "in_loop": false
+     },
+     "rcx": null,
+     "params": [
+      {
+       "position": 1,
+       "arg": 1,
+       "via": "rcx",
+       "c_type": null,
+       "width": 8,
+       "conv": [
+        "slot value",
+        "add 0x20"
+       ],
+       "through": [],
+       "set": true,
+       "read": null
+      }
+     ]
+    },
+    {
+     "site": "0xf9da8a",
+     "target": {
+      "kind": "call",
+      "function": "0xe6d8c0"
+     },
+     "rcx": null,
+     "params": [
+      {
+       "position": 1,
+       "arg": 2,
+       "via": "rcx",
+       "c_type": null,
+       "width": 8,
+       "conv": [
+        "lookup"
+       ],
+       "through": [
+        "0x435e04",
+        "search of [*0x2700ed8 + 0x38]"
+       ],
+       "set": true,
+       "read": true
+      }
+     ],
+     "live": []
+    },
+    {
+     "site": "0xf9da98",
+     "target": {
+      "kind": "call",
+      "function": "0x2f6874"
+     },
+     "rcx": null,
+     "params": [
+      {
+       "position": 2,
+       "arg": 2,
+       "via": "rdx",
+       "c_type": null,
+       "width": 8,
+       "conv": [],
+       "through": [
+        "0xe6d8c0"
+       ],
+       "set": true,
+       "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 1,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
+      }
+     ]
+    },
+    {
+     "site": "0xf9daa0",
+     "target": {
+      "kind": "call",
+      "function": "0xe6d560"
+     },
+     "rcx": null,
+     "params": [
+      {
+       "position": 1,
+       "arg": 2,
+       "via": "rcx",
+       "c_type": null,
+       "width": 8,
+       "conv": [
+        "lookup"
+       ],
+       "through": [
+        "0x435e04",
+        "search of [*0x2700ed8 + 0x38]"
+       ],
+       "set": true,
+       "read": true
+      }
+     ],
+     "live": []
+    },
+    {
+     "site": "0xf9daae",
+     "target": {
+      "kind": "call",
+      "function": "0x1e32bc"
+     },
+     "rcx": null,
+     "params": [
+      {
+       "position": 2,
+       "arg": 2,
+       "via": "rdx",
+       "c_type": null,
+       "width": 8,
+       "conv": [],
+       "through": [
+        "0xe6d560"
+       ],
+       "set": true,
+       "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "xmm2",
+       "position": 3,
+       "width": 16,
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "indirect",
+         "operand": "qword ptr [rip + 0xe0e874]"
+        },
+        "register": "rax",
+        "width": 4,
+        "conv": [
+         "i2f"
+        ]
+       }
+      },
+      {
+       "via": "xmm2",
+       "position": 3,
+       "width": 16,
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "indirect",
+         "operand": "qword ptr [rip + 0xe0e898]"
+        },
+        "register": "xmm0",
+        "width": 8,
+        "conv": [
+         "d2f"
+        ]
+       }
+      },
+      {
+       "via": "xmm2",
+       "position": 3,
+       "width": 16,
+       "value": {
+        "from": "unknown"
+       }
+      }
+     ]
+    },
+    {
+     "site": "0xf9dab6",
+     "target": {
+      "kind": "call",
+      "function": "0xe6dc20"
+     },
+     "rcx": null,
+     "params": [
+      {
+       "position": 1,
+       "arg": 2,
+       "via": "rcx",
+       "c_type": null,
+       "width": 8,
+       "conv": [
+        "lookup"
+       ],
+       "through": [
+        "0x435e04",
+        "search of [*0x2700ed8 + 0x38]"
+       ],
+       "set": true,
+       "read": true
+      }
+     ],
+     "live": []
+    },
+    {
+     "site": "0xf9dac5",
+     "target": {
+      "kind": "call",
+      "function": "0x1e32bc"
+     },
+     "rcx": null,
+     "params": [
+      {
+       "position": 2,
+       "arg": 2,
+       "via": "rdx",
+       "c_type": null,
+       "width": 8,
+       "conv": [],
+       "through": [
+        "0xe6dc20"
+       ],
+       "set": true,
+       "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "xmm2",
+       "position": 3,
+       "width": 16,
+       "value": {
+        "from": "unknown"
+       }
+      }
+     ]
+    }
+   ],
+   "moved": [
+    -4
+   ],
+   "moved_unknown": [],
+   "results": [],
+   "returns": [
+    {
+     "call": {
+      "kind": "call",
+      "function": "0x1191500"
+     },
+     "register": "rax",
+     "width": 4,
+     "conv": [],
+     "uses": [
+      "condition"
+     ],
+     "c_type": "int32",
+     "proof": "its uses here, and the callee returns only 0 and 1"
+    },
+    {
+     "call": {
+      "kind": "call",
+      "function": "0x1191530"
+     },
+     "register": "rax",
+     "width": 4,
+     "conv": [],
+     "uses": [
+      "condition"
+     ],
+     "c_type": "int32",
+     "proof": "its uses here, and the callee returns only 0 and 1"
+    },
+    {
+     "call": {
+      "kind": "call",
+      "function": "0x11985c8"
+     },
+     "register": "rax",
+     "width": 4,
+     "conv": [
+      "inc",
+      "sext"
+     ],
+     "uses": [
+      "computed"
+     ],
+     "c_type": "int32",
+     "proof": "its uses here and at its 7 call sites in the exe"
+    },
+    {
+     "call": {
+      "kind": "call",
+      "function": "0xe6d560"
+     },
+     "register": "rax",
+     "width": 8,
+     "conv": [],
+     "uses": [
+      {
+       "passed": {
+        "kind": "call",
+        "function": "0x1e32bc"
+       },
+       "position": 2
+      }
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "call",
+      "function": "0xe6d8c0"
+     },
+     "register": "rax",
+     "width": 8,
+     "conv": [],
+     "uses": [
+      {
+       "passed": {
+        "kind": "call",
+        "function": "0x2f6874"
+       },
+       "position": 2
+      }
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "call",
+      "function": "0xe6dc20"
+     },
+     "register": "rax",
+     "width": 8,
+     "conv": [],
+     "uses": [
+      {
+       "passed": {
+        "kind": "call",
+        "function": "0x1e32bc"
+       },
+       "position": 2
+      }
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "indirect",
+      "operand": "qword ptr [rax + 8]"
+     },
+     "register": "rax",
+     "width": 8,
+     "conv": [],
+     "uses": [
+      "computed",
+      "condition",
+      "dereferenced",
+      "stored"
+     ],
+     "c_type": "void*"
+    },
+    {
+     "call": {
+      "kind": "indirect",
+      "operand": "qword ptr [rip + 0xe0e874]"
+     },
+     "register": "rax",
+     "width": 4,
+     "conv": [
+      "i2f"
+     ],
+     "uses": [
+      {
+       "passed": {
+        "kind": "call",
+        "function": "0x1e32bc"
+       },
+       "position": 3
+      }
+     ],
+     "c_type": "int32"
+    },
+    {
+     "call": {
+      "kind": "indirect",
+      "operand": "qword ptr [rip + 0xe0e898]"
+     },
+     "register": "xmm0",
+     "width": 8,
+     "conv": [
+      "d2f"
+     ],
+     "uses": [
+      {
+       "passed": {
+        "kind": "call",
+        "function": "0x1e32bc"
+       },
+       "position": 3
+      }
+     ],
+     "c_type": "double"
+    },
+    {
+     "call": {
+      "kind": "indirect",
+      "operand": "qword ptr [rip + 0xe0edfc]"
+     },
+     "register": "rax",
+     "width": 4,
+     "conv": [],
+     "uses": [
+      "condition"
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "indirect",
+      "operand": "qword ptr [rip + 0xe0ee21]"
+     },
+     "register": "rax",
+     "width": 4,
+     "conv": [],
+     "uses": [
+      "condition",
+      "stored"
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "indirect",
+      "operand": "qword ptr [rip + 0xe0ef6a]"
+     },
+     "register": "rax",
+     "width": 4,
+     "conv": [],
+     "uses": [
+      "condition"
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "indirect",
+      "operand": "qword ptr [rip + 0xe0ef8a]"
+     },
+     "register": "rax",
+     "width": 4,
+     "conv": [],
+     "uses": [
+      "condition"
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "output",
+      "call": {
+       "kind": "indirect",
+       "operand": "qword ptr [rip + 0xe0e874]"
+      },
+      "via": "rdx",
+      "offset": "0x0"
+     },
+     "register": "mem",
+     "width": 8,
+     "conv": [
+      "inc"
+     ],
+     "uses": [
+      "computed",
+      "dereferenced"
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "output",
+      "call": {
+       "kind": "indirect",
+       "operand": "qword ptr [rip + 0xe0e898]"
+      },
+      "via": "rdx",
+      "offset": "0x0"
+     },
+     "register": "mem",
+     "width": 8,
+     "conv": [
+      "inc"
+     ],
+     "uses": [
+      "compared",
+      "computed",
+      "dereferenced"
+     ],
+     "c_type": "void*"
+    },
+    {
+     "call": {
+      "kind": "output",
+      "call": {
+       "kind": "indirect",
+       "operand": "qword ptr [rip + 0xe0e9dd]"
+      },
+      "via": "rdx",
+      "offset": "0x0"
+     },
+     "register": "mem",
+     "width": 8,
+     "conv": [
+      "inc"
+     ],
+     "uses": [
+      "computed",
+      "dereferenced"
+     ],
+     "c_type": null
+    },
+    {
+     "call": {
+      "kind": "output",
+      "call": {
+       "kind": "indirect",
+       "operand": "qword ptr [rip + 0xe0ea01]"
+      },
+      "via": "rdx",
+      "offset": "0x0"
+     },
+     "register": "mem",
+     "width": 8,
+     "conv": [
+      "inc"
+     ],
+     "uses": [
+      "compared",
+      "computed",
+      "dereferenced"
+     ],
+     "c_type": "void*"
+    },
+    {
+     "call": {
+      "kind": "table",
+      "owner": {
+       "of": "arg",
+       "arg": 1
+      },
+      "slot": 1,
+      "function": null,
+      "in_loop": false
+     },
+     "register": "rax",
+     "width": 8,
+     "conv": [],
+     "uses": [
+      "computed",
+      "condition",
+      "stored"
+     ],
+     "c_type": null
+    }
+   ],
+   "fields": [
+    {
+     "field": {
+      "kind": "global",
+      "global": "0x2700ed8",
+      "offsets": [
+       "0x28"
+      ]
+     },
+     "register": "mem",
+     "width": 4,
+     "conv": [
+      "sub 0x1"
+     ],
+     "uses": [
+      "compared signed",
+      "computed"
+     ],
+     "c_type": null
+    }
+   ],
    "premise": [],
    "lost": [],
    "handed": []

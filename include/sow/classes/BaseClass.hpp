@@ -140,9 +140,8 @@ public:
     float m_fUnk00BC;                            // +0xBC  a float instruction uses it, Steam 0x1860af, GOG 0x1033a8
     float m_fUnk00C0;                            // +0xC0  a float instruction uses it, Steam 0x1860c8, GOG 0x1033a0
     float m_fUnk00C4;                            // +0xC4  a float instruction uses it, Steam 0x1860e1, GOG 0x1033b0
-    // LEAD: +0xC8 float m_fScale - A float read and written by Prop:UpdateAnimDims and the character-model overrides; that it is the object's scale is not yet proven by a binding.
-    // +0xC8 r:f32/w:f32: Lua CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC, NPC:AnimateClear (+2 more)
-    uint8 _pad_00C8[0x4];
+    float m_fScale;                              // +0xC8  IN-GAME CONFIRMED  the object's size, 1 as it was made
+    //     Steam 1.21, 2026-12-24: the engine's function that stores its float here (0x402810) was called on the player with 2, 0.5 and 1, and the player was twice as tall, half as tall and as before (docs/in-game.md).
     uint32 m_nUnk00CC;                           // +0xCC  masked, Steam 0xf131a, GOG 0x1bb686
     // +0xCC r:i32/r:i8/w:i32: Lua DynamicObjectGroupBrush:SetPhysicallySimulated, GameBase:SetGore, GameBase:SetSolid, InventoryItemUI:Respawn (+4 more)
     float m_fUnk00D0;                            // +0xD0  a float instruction uses it, Steam 0x59ab44, GOG 0x268e14
@@ -188,6 +187,7 @@ static_assert(offsetof(BaseClass, m_fUnk00B8) == 0xB8, "BaseClass::m_fUnk00B8");
 static_assert(offsetof(BaseClass, m_fUnk00BC) == 0xBC, "BaseClass::m_fUnk00BC");
 static_assert(offsetof(BaseClass, m_fUnk00C0) == 0xC0, "BaseClass::m_fUnk00C0");
 static_assert(offsetof(BaseClass, m_fUnk00C4) == 0xC4, "BaseClass::m_fUnk00C4");
+static_assert(offsetof(BaseClass, m_fScale) == 0xC8, "BaseClass::m_fScale");
 static_assert(offsetof(BaseClass, m_nUnk00CC) == 0xCC, "BaseClass::m_nUnk00CC");
 static_assert(offsetof(BaseClass, m_fUnk00D0) == 0xD0, "BaseClass::m_fUnk00D0");
 static_assert(offsetof(BaseClass, m_Unk00D4) == 0xD4, "BaseClass::m_Unk00D4");

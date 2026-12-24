@@ -332,7 +332,7 @@ def test_effects_do_not_depend_on_query_order(steam_stack):
     assert first == second and ctl_a == ctl_b
     assert first[0x407BAC] == frozenset({-1})
     assert (ctl_a["checked"], ctl_a["unknown"], ctl_a["never_return"], ctl_a["mismatched"]) == \
-        (1549, 23, ["System:ForceAISpawnWithName"], [])
+        (1550, 23, ["System:ForceAISpawnWithName"], [])
 
 
 def test_guard_recognizers(synthetic):

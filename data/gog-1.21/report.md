@@ -51,7 +51,7 @@ none
 
 | What | Count |
 | --- | --- |
-| Handlers (one per class method) | 1573 |
+| Handlers (one per class method) | 1574 |
 | Script classes | 142 |
 | Argument-check helper(s) | 0x22ec5c |
 | Methods with a proven `self` (cast to a ClassDef class) | 1085 |
@@ -60,7 +60,7 @@ none
 | Casts unrelated to the method's class, treated as arguments | 2 |
 | CONTROL: fields outside their self class | 0 of 1915 |
 | CONTROL: slots outside their self table | 0 of 107 |
-| CONTROL: handlers returning other than their declared result count | 0 of 943 |
+| CONTROL: handlers returning other than their declared result count | 0 of 944 |
 
 ## Lua helpers (lua_helpers.json)
 
@@ -71,7 +71,7 @@ Every helper at least 5 handlers call is classified from its own code; 254 helpe
 | Type names, by tag (read from the exe) | -1 no value, 0 nil, 1 boolean, 2 userdata, 3 number, 4 string, 5 table, 6 function, 7 userdata, 8 thread, 9 function, 10 function, 11 ui64, 12 struct |
 | Type-error function | 0x1d25748 |
 | Helpers by kind | cast 35, fetch 5, push 6, raises 1, shared 2, stack 1 |
-| CONTROL: handlers whose effect across calls is not results - arguments | 0 of 1549 (23 not determined; never returning: System:ForceAISpawnWithName) |
+| CONTROL: handlers whose effect across calls is not results - arguments | 0 of 1550 (23 not determined; never returning: System:ForceAISpawnWithName) |
 
 | Helper | Handlers | Kind | Tag | Lua type | C type | Register | Slots |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Every helper at least 5 handlers call is classified from its own code; 254 helpe
 | 0x434750 | 52 | fetch | 4 | string | const char* | rax | -1 |
 | 0x11982c0 | 20 | push (through calls) | 5, 12 | table or struct | void* | rdx | +1 |
 | 0x70b9b0 | 9 | push (through calls) | 7 | userdata | BaseClass* | r8 | +1 |
-| 0x1d261dc | 7 | push (through calls) | 4 | string | const char* | rdx | +1 |
+| 0x1d261dc | 8 | push (through calls) | 4 | string | const char* | rdx | +1 |
 
 Forms read through calls: 0x434660 record (the record in rax: fields 1 and 2 as light userdata); 0x553a88 object (the object in r8, the script class name in rdx; a null object, or one not of that class, gets the class's "None"); 0x22fb30 record (the record in rdx: fields 1 and 2 as light userdata, metatable WBRecordMT); 0x11982c0 list (the container in rdx: a WBLinkedList of the object at element + 32 as GameBase, 40-byte elements); 0x70b9b0 object (the object in r8, the script class name in rdx; a null object, or one not of that class, gets the class's "None"); 0x1d261dc format (the format in rdx, its values after it)
 
@@ -94,7 +94,7 @@ Casts (35): the object in rax, or null. 0x55406c GameBase (tag 7); 0x22ec30 CCha
 
 Shared method bodies (2), which fetch their own arguments: 0x1c8112c (with 0x434750); 0x230338 (with 0x2303d4, 0x434750)
 
-Raise a Lua error on every path (1): 0x1d25584 (7 handlers)
+Raise a Lua error on every path (1): 0x1d25584 (8 handlers)
 
 Unclassified: none.
 
@@ -104,8 +104,8 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Arguments by status | computed 2, condition 5, discarded 220, flows 1447, read inline 2, receiver 493, self 1085 |
-| Flows by target | call 1489, field 55, global 8, path 6, result 40, slot 57, table 143 |
+| Arguments by status | computed 2, condition 5, discarded 220, flows 1449, read inline 4, receiver 493, self 1085 |
+| Flows by target | call 1495, field 55, global 8, path 6, result 40, slot 57, table 144 |
 | Bindings relying on the table-access premise | 3 |
 | Bindings with an argument the walk lost | 0 |
 | Globals the bindings read, resolved to a constructor and table | 6 of 25; 0x26fe768 (constructor 0x11deffc, 17 slots); 0x26ff1b0 (constructor 0x17990a8, 40 slots); 0x26ff1c8 (constructor 0x17b12bc, 30 slots); 0x26ff218 (constructor 0x18af8b4, 3 slots); 0x26ff328 (constructor 0x1ac1b38, 2 slots); 0x2701ca8 (constructor 0x1799aa0, 1 slots) |
@@ -129,9 +129,9 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Singletons their messages name (global, getters read) | 4: CAvianMgr 0x2aa7b98, 4; CClutterMgr 0x2aa7b60, 3; CNativeLifeMgr 0x2aa7b68, 1; CSpiderMgr 0x2aa7b90, 12; 0 refused |
 | Functions the exe's own texts name (roadmap 3.20) | 182: 62 known to be the class's; signatures partial 54, proven 6, result 122; refused 5: a load, 60: functions say it, 14: its function is a method, 391: its function says another name too |
 | Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | 744: proven 211, return type unproven 526, unproven 7; 116 handlers or names refused |
-| Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 8, unproven 8; 211 handlers or names refused |
-| CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1689 |
-| CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
+| Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 8, unproven 8; 212 handlers or names refused |
+| CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1696 |
+| CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1573 (0 not determined; never returning: System:ForceAISpawnWithName) |
 | References to the text "None", by where it goes | escapes 165, lua 130 |
 | Metatables whose None a registration stores, by the Lua tags stored | [5, None] 200, [7] 125 |
 | CONTROL: None stores no name resolves; Lua uses of the text no walk read; walks cut | 0; 0; 0 |
@@ -142,8 +142,8 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 614 of 730 |
 | Handlers whose results the walk cannot read (a stack lost) | 0 |
 | Pushes by Lua type | argument 126, boolean 324, nil 1, number 113, string 2, table or struct 24, table 89, userdata 787 |
-| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, db::Record* 30, float 9, int32 326, not proven 43, uint32 4, void* 72 |
-| Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, db::Record* 2, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, db::Record* 30, double 1, float 9, int32 330, not proven 53, uint32 4, void* 75 |
+| Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, db::Record* 2, double 1, float 9, int32 3, not proven 15, uint16 2, uint8 1 |
 
 ## Fields the classes' own functions use
 
@@ -327,3 +327,19 @@ The engine is the object the global 0x26fe6e8 holds: the one most called through
 | Functions they name | Engine/0x8 slot 0x5 RegisterThread; Engine/0x8 slot 0x6 UnregisterThread; Engine+0x18 slot 0x32 BeginRenderTarget; Engine+0x18 slot 0x37 BeginPerspectiveViewport; Engine+0x38 slot 0xe CreateTracker; Engine+0x48 slot 0xb SetControllerPort; Engine+0x48 slot 0xf SetControllerThumbstickDeadzones; Engine.0x12 slot 0x6 HostMesh; Engine+0x18.0x68 slot 0x1 AddRef; Engine+0x18.0x68 slot 0x2 Release; Engine+0x18.0x68 slot 0x3 SetParamFloat; Engine+0x18.0x68 slot 0x7 SetParamVector; Engine+0x18.0x68 slot 0x9 SetParamVector4; Engine+0x18.0x68 slot 0xb SetParamVector2; Engine+0x18.0x68 slot 0xd SetParamMatrix3x4; Engine+0x18.0x68 slot 0xf SetParamMatrix4x4; Engine+0x18.0x68 slot 0x11 SetParamTexture; Engine+0x18.0x68 slot 0x12 SetParamDynamicTexture; Engine+0x18.0x68 slot 0x13 SetParamTextureAnim; Engine+0x18.0x68 slot 0x14 SetParamRenderTarget; Engine+0x18.0x68 slot 0x15 SetParamRenderTargetVis; Engine+0x18.0x68 slot 0x16 SetParamInt; Engine+0x18.0x68 slot 0x1a CopyParam; Engine+0x18.0x68 slot 0x1d RemoveAllOverrides |
 | CONTROL: calls past a table's end | 0 |
 | CONTROL: calls that leave unset a stack parameter that is read | 0 |
+
+## The game's Lua (lua.json)
+
+| What | Count |
+| --- | --- |
+| Script classes the game registers | 130 |
+| Libraries (functions with no object) | 17: AISpawnManager, AISystem, CombatManager, DOGMgr, DifficultyMgr, Engine, Faction, FireManager, FortAssaultMgr, GameConsole, MapMarkerUtilities, Math, QuestSystem, ScriptAudioManager, System, WBEventSystem, WorldActiveTagMgr |
+| Functions | 1604 |
+| Tables of a category's records, by their names | 200 |
+| Global functions of the game's own | 14: LithLoadScriptId, LithLoadTypeMT, LithLoadUserdata, LithThreadSleep, WBDBRecordLookup, WBNullObject, WBScriptPropBool, WBScriptPropFloat, WBScriptPropInt, WBScriptPropString, WBUserDataCompare, WBUserDataDestroy, WBUserDataIsType, WBUserDataToString |
+| CONTROL: calls of the four registering functions no run reached | 0 |
+| CONTROL: script functions whose handler checks its arguments under another name, or is another | 0 |
+| CONTROL: ... that nothing registers | 0 |
+| Functions registered whose handler names no arguments | 30 |
+
+The Lua state: [[[0x26ff1c0] + 0x6ce8] + 0x58]. What runs Lua: Call 0x432e24, GetField 0x434d14, Load 0x55d6e0, PopObject 0x55406c, PopRecordKey 0x434b10, PushFunction 0x1d247e0, PushObject 0x553a88, PushRecord 0x22fb30, PushText 0x434e08, Register 0x1d23ed4, ToText 0x5663b8.

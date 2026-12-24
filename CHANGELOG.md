@@ -446,6 +446,17 @@ virtual function is a breaking change.
 - 13 more arrays in place are known (eight of 36 elements, such as `CPlayerObj::m_aUnk3BF8`), two more lists that grow, and one more object of the
   engine's, made by the physics, with 14 functions (`include/sow/engine/`). `Unk04E0` and `Unk04F0` of `CCharacterCombatView` are arrays of two now.
   164 new mutants: 3,588 in all.
+- Item 3.22: the game's own Lua, for mods. The exe holds Lua's whole compiler, so a mod can run a script from plain text with everything the game's scripts have.
+  - `sow/lua.hpp`: `sow::lua::Run(L, text)`, calls by name with C++ values (`CallLibrary(L, 1, "System", "GetPlayer")`, `CallMethod`), C++ functions given to scripts (`Register`), values there and back.
+  - `examples/lua_mod`: a DLL that runs `lua_mod.lua`, the file beside it, in the game's Lua, and again each time it is saved. No C++ is needed.
+  - `lua/library/`: all the game registers with its Lua, 130 classes, 17 libraries, 1,604 functions and 200 tables of records, described for an editor, with what each function takes and gives. `data/<build>/lua.json` has it with its addresses.
+  - `examples/common/game_thread.hpp`: runs a mod's function on the game's own thread, with nothing of the game patched.
+  - 13 address IDs, `Lua:Load` and the rest. NOT RUN in the game yet; the Lua code of the GOG exe was run outside the game with all of its registrations, the header and the example DLL.
+- One more script function's handler is read, `CPlayerObj:Script_OnEnterThermalVent`: a handler may store its names through any register that points into its frame. 1,574 in all.
+- The SDK ran in the game for the first time, on Steam: `docs/in-game.md` says what was tried and what happened. `BaseClass::m_fScale` (+0xC8), a comment until now, is a member: IN-GAME CONFIRMED.
+- CHANGED: `examples/first_mod` works on the game's own thread, and a number in `first_mod.txt` throws the player that many meters up. It set a speed before, which no code of the game was found to read again.
+  167 new mutants: 3,755 in all.
+- The counts in the state tables of README.md and ROADMAP.md are held to `data/` by a test (`tests/test_status.py`); those that had gone stale are right again, and the roadmap's items say where each stands today.
 
 ## 0.2.0 (2026-12-18)
 

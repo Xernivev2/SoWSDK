@@ -46,15 +46,15 @@ jobs:
       # as deleted, not linger as a stale committed file.
       - name: Generated files are what the generator makes
         run: |
-          rm -rf include/sow
+          rm -rf include/sow lua/library
           python -m sdkgen headers
           python -m sdkgen compare
-          changed="$(git status --porcelain --untracked-files=all -- include data)"
+          changed="$(git status --porcelain --untracked-files=all -- include data lua/library)"
           if [ -n "$changed" ]; then
-            echo "::error::include/ or data/ differs from what python -m sdkgen headers / compare writes from the committed data. Generated files are never edited by hand: regenerate and commit."
+            echo "::error::include/, data/ or lua/library/ differs from what python -m sdkgen headers / compare writes from the committed data. Generated files are never edited by hand: regenerate and commit."
             echo "$changed"
-            git --no-pager diff --stat -- include data
-            git --no-pager diff -- include data | head -n 200 || true
+            git --no-pager diff --stat -- include data lua/library
+            git --no-pager diff -- include data lua/library | head -n 200 || true
             exit 1
           fi
 

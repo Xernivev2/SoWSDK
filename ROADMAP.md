@@ -1,43 +1,44 @@
 # SoWSDK roadmap
 
-Status as of 2026-12-21; last release 0.2.0. Work from the top. Each item states its
+Status as of 2026-12-24; last release 0.2.0. Work from the top. Each item states its
 goal, its method, what it produces and the measurable checks that close it.
 
-## Where `main` stands (2026-12-22; last release 0.2.0)
+## Where `main` stands (2026-12-24; last release 0.2.0)
 
 | Part | State |
 | --- | --- |
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
 | Virtual tables with slot counts | all 433 concrete classes (item 3.2); 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for all of the other 7; 394 slots declared, each on the class that introduces it, every class on its C++ base (items 3.3, 3.9) |
-| Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
+| Lua handlers decoded | 1,574 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
-| Stack effects across calls | 1,549 handlers determined, 0 off their declared results minus arguments; 1 never returns (items 1.2, 1.4) |
-| Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 slots a binding names receives every argument of its method (item 1.3) |
-| Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 1,115 of the 1,160 call results (by their uses, the function's other call sites in the exe, what the function returns, and what a callee they are handed to does with them; item 3.4 in progress) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
+| Stack effects across calls | 1,550 handlers determined, 0 off their declared results minus arguments; 1 never returns (items 1.2, 1.4) |
+| Lua arguments | all 3,258 arguments of the 1,574 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 slots a binding names receives every argument of its method (item 1.3) |
+| Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 1,124 of the 1,177 call results (by their uses, the function's other call sites in the exe, what the function returns, and what a callee they are handed to does with them; item 3.4 in progress) and 25 of the 40 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 64 (56 by the Lua method that calls the slot, 8 by the very function a named slot holds, item 1.6): 51 signatures proven whole, 13 with proven parameters, none unproven; every proven override declared (1,068; the 326 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Virtual functions without a name | 327: 117 signatures proven whole by the game's code, 116 with proven parameters, 94 open; 41 more callable since the calls on every object of a known class are read (item 3.11, step 7) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
-| The objects the game saves | 26, with 228 values by the names the game's own save code gives them: the Nemesis System's captains (25 flags of theirs too: dead, a spy, the player's), factions, events and gear, the quests' state, the player's inventory; 72 lists beside the save code's own, 74 of all of them the engine's list that grows, 31 references and lists of them, 7 arrays, 16 linked lists' places and 10 objects' sizes that the code shows; 7 fields, and the functions behind 16 more names, by what the game reports (item 3.17); 11 pointers and 4 keys of the engine's classes lead to them; 4 reached from a global (`sow::saved::GetFactionMgr()`), in `include/sow/saved.hpp` (item 3.16); BUILT, NOT RUN in the game |
-| Address IDs | 2,740 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), 66 functions the exe's own texts name (item 3.20), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12), the pointer to the game's database (item 3.15), the ways in to 4 saved objects (item 3.16) and the pointer to the engine (item 3.19) |
+| The objects the game saves | 26, with 228 values by the names the game's own save code gives them: the Nemesis System's captains (25 flags of theirs too: dead, a spy, the player's), factions, events and gear, the quests' state, the player's inventory; 72 lists beside the save code's own, 74 of all of them the engine's list that grows, 31 references and lists of them, 7 arrays, 15 linked lists' places and 10 objects' sizes that the code shows; 7 fields, and the functions behind 16 more names, by what the game reports (item 3.17); 11 pointers and 4 keys of the engine's classes lead to them; 4 reached from a global (`sow::saved::GetFactionMgr()`), in `include/sow/saved.hpp` (item 3.16); the captains RUN in the game on Steam (`docs/in-game.md`), the rest BUILT |
+| Address IDs | 2,753 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), 66 functions the exe's own texts name (item 3.20), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12), the pointer to the game's database (item 3.15), the ways in to 4 saved objects (item 3.16), the pointer to the engine (item 3.19) and 13 for the game's Lua (item 3.22) |
 | The engine's interfaces | 48 objects, 22 that the engine is made of and 26 kinds its functions make, with 59 tables of 1,383 functions, 55 of them destructors; of the 1,328 others 1,107 have every parameter proven, 287 of them the return type too, 221 are open; 24 functions and 4 interfaces named by the exe's own texts; 3,848 calls read on Steam, 3,846 on GOG (items 3.19, 3.20); 27 members of the classes hold one (item 3.20) |
 | Functions the exe's texts name | 161 on both builds beside the engine's: 66 shown to be a method of the class the text names, each with an address ID, and 95 LEADs (item 3.20) |
 | Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
-| Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 67 table pointers (item 3.1; 129 more are references'); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 30 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
-| Fields declared by offset | 4,224 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 7,092 fields in 238 classes are proven so (3,536 pointers, 857 floats, 25 doubles, 408 integers, 147 flags, 2,119 of a proven width alone), and none of the 379 members already declared at one is contradicted (items 3.13, 3.14) |
-| What the pointers point to | 2,424 pointers lead to 1,309 kinds of object, 44 of them of a ClassDef class (133 pointers), 118 of an exact length, by what builds them; 11,729 fields of them on both builds; 566 views declared, 55 of them named by several members (items 3.14, 3.18); 305 are the references' in 107 classes, and 359 more references lie in 88 kinds of object behind the pointers: 664 of 111 types, 492 of the 661 declared here say what they lead to (item 3.18); 11 lead to objects the game saves, whose structs they have (item 3.16); those that lead to a record of the database have its type's struct (items 3.15, 3.21) |
+| The game's Lua | 130 classes, 17 libraries, 1,604 functions, 200 tables of records and 14 global functions, all the game registers with it, alike on both builds; `sow::lua::Run` compiles and runs a text in it; editor definitions in `lua/library/`; checked against the GOG exe's own Lua code outside the game (item 3.22); NOT RUN in the game |
+| Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); `Init` and `System::GetPlayer` RUN in the game on Steam (`docs/in-game.md`), the rest BUILT |
+| Members named | 293 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs; 1 seen to work in the game); 67 table pointers (item 3.1; 129 more are references'); 33 fields of what 7 members point to, in views, and 6 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 30 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Fields declared by offset | 4,224 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 7,092 fields in 238 classes are proven so (3,536 pointers, 857 floats, 25 doubles, 408 integers, 147 flags, 2,119 of a proven width alone), and none of the 380 members already declared at one is contradicted (items 3.13, 3.14) |
+| What the pointers point to | 2,424 pointers lead to 1,309 kinds of object, 45 of them of a ClassDef class (135 pointers), 118 of an exact length, by what builds them; 11,729 fields of them on both builds; 566 views declared, 55 of them named by several members (items 3.14, 3.18); 305 are the references' in 107 classes, and 359 more references lie in 88 kinds of object behind the pointers: 664 of 111 types, 492 of the 661 declared here say what they lead to (item 3.18); 11 lead to objects the game saves, whose structs they have (item 3.16); those that lead to a record of the database have its type's struct (items 3.15, 3.21) |
 | Arrays in place | 51 in 34 classes and 55 in 28 kinds of object their pointers lead to, by the code that indexes or builds them, alike on both builds; 90 declared, 50 of them with a struct of their elements; the rest lie in objects the game saves (item 3.18) |
 | Lists that grow | 498, of 222 types, by the functions that add to one or free it, run on made-up lists, and by the code that frees one where it lies; alike on both builds; 473 declared `DynArray<T>`, 236 of them in 80 classes; what an element holds is known of 193; the other 25 lie in objects the game saves, whose own code shows 74 (item 3.18) |
 | Fields named by the database | 110 members of classes and 140 fields of views and elements, by the one setting that fills each on both builds; 467 places so filled in all, 2 of them named by another rule too, by the same words (item 3.15) |
 | The game's database | 3,137 types of record with 25,061 settings (11,325 of them links to other records), each with its name, type and default, and 400 enums with 3,793 values (`include/sow/enums.hpp`), as the exe declares them; every setting's hash is its name's; 10,603 functions on each build that return one setting (item 3.15) |
-| The database's records as C++ | 3,137 structs with 41,029 functions, one to read and one to change each setting, and the count of each list; what they read of made-up records, 130,666 results, is right in every one, and so is what the game's own getters return of them, 21,994 calls on each build; 398 pointers lead to records, 377 of them of 168 types, and the elements of 40 lists (item 3.15); BUILT, NOT RUN in the game |
+| The database's records as C++ | 3,137 structs with 41,029 functions, one to read and one to change each setting, and the count of each list; what they read of made-up records, 130,666 results, is right in every one, and so is what the game's own getters return of them, 21,994 calls on each build; 519 pointers lead to records, 484 of them of 209 types, and the elements of 40 lists (items 3.15, 3.21); BUILT, NOT RUN in the game |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 17 / 17 places and 16 / 16 functions the game's reports name, 2,740 / 2,740 address IDs, 48 / 48 objects of the engine's and their 1,383 / 1,383 functions, 161 / 161 functions the texts name, 73 / 73 classes and 4 / 4 singletons the texts name, 7,092 / 7,092 fields' widths, kinds and signs, 1,309 / 1,309 kinds of object behind the pointers with 11,729 fields alike, 118 / 118 objects' exact lengths, 664 / 664 references, 106 / 106 arrays in place, 498 / 498 lists that grow, 3,137 / 3,137 types of record and 400 / 400 enums, 525 / 525 pointers to records, 148 / 148 parameters read as a record and 455 / 455 looked up in a category |
-| Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 1,709 passing (172 of them read an exe, so CI skips them); 3,588 / 3,588 mutants killed |
-| A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,574 / 1,574 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 64 / 64 named and 327 / 327 unnamed slots' signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 17 / 17 places and 16 / 16 functions the game's reports name, 2,753 / 2,753 address IDs, 48 / 48 objects of the engine's and their 1,383 / 1,383 functions, 161 / 161 functions the texts name, 73 / 73 classes and 4 / 4 singletons the texts name, 7,092 / 7,092 fields' widths, kinds and signs, 1,309 / 1,309 kinds of object behind the pointers with 11,729 fields alike, 118 / 118 objects' exact lengths, 664 / 664 references, 106 / 106 arrays in place, 498 / 498 lists that grow, 3,137 / 3,137 types of record and 400 / 400 enums, 525 / 525 pointers to records, 148 / 148 parameters read as a record and 455 / 455 looked up in a category |
+| Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 944 result counts off |
+| Tests | 1,746 passing (174 of them read an exe, so CI skips them); 3,755 / 3,755 mutants killed |
+| A full scan | 5.2 GB of memory at most a build (47 GB before item 0.4); 7 minutes on 2026-12-21, longer with what items 3.11 to 3.22 read since: 68 to 72 minutes on 2026-12-24, beside other heavy work on the same PC |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -125,8 +126,8 @@ the corrections that closed them, is in [docs/milestone-1.md](docs/milestone-1.m
 
 ### 1.6 Name more virtual functions (BLOCKED: the exe names no more but the 8 of 2026-12-20; names come confirmed in game)
 
-- **Goal:** more of the 429 virtual slots the headers declare get names, each with evidence
-  (56 are named now, each by the one Lua method that calls exactly that slot).
+- **Goal:** more of the 391 virtual slots the headers declare beside the destructors get names, each with
+  evidence (64 are named now: 56 by the one Lua method that calls exactly that slot, 8 by their function).
 - **Method:** measure first which evidence reaches more slots: Lua methods that reach a slot
   through a helper rather than calling it directly, and strings an implementation passes (debug or
   log names). Each source becomes a rule only once it is measured on both builds.
@@ -196,15 +197,15 @@ complete (2026-12-18): released as 0.2.0.
 
 **Goal:** a mod calls an engine function by a stable name on any supported build.
 
-Built on 2026-12-18, and BUILT, NOT RUN until a mod that uses it runs in the game (milestone 4). Its record is in
+Built on 2026-12-18, and run in the game on Steam on 2026-12-24 ([docs/in-game.md](docs/in-game.md)). Its record is in
 [docs/milestone-2.md](docs/milestone-2.md):
 
 | Item | Done |
 | --- | --- |
 | 2.1 Stable IDs | 2026-12-18 |
-| 2.2 Tables and lookup | 2026-12-18; BUILT, NOT RUN in the game |
-| 2.3 Runtime build detection | 2026-12-18; BUILT, NOT RUN in the game |
-| 2.4 Typed calls | 2026-12-18; BUILT, NOT RUN in the game |
+| 2.2 Tables and lookup | 2026-12-18; IN-GAME CONFIRMED on Steam |
+| 2.3 Runtime build detection | 2026-12-18; IN-GAME CONFIRMED on Steam |
+| 2.4 Typed calls | 2026-12-18; a free function IN-GAME CONFIRMED on Steam, a class's method not yet tried |
 
 Tagging 0.3.0 is the maintainer's call.
 
@@ -224,7 +225,7 @@ Done; its record is in [docs/milestone-3.md](docs/milestone-3.md).
 
 Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 3 of the 10 tables recovered, a lower bound for 6 more.
 
-### 3.4 Pointee types (IN PROGRESS)
+### 3.4 Pointee types (IN PROGRESS; items 3.13, 3.14 and 3.18 carry it on)
 
 The class behind a member pointer (`m_pCombat`, `m_pInventory`). Find the code that stores into the
 member (an allocation of a known size, then a constructor that stores a table). If that table has
@@ -690,7 +691,20 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   (shader constants in Steam's protected code) and the database schemas' 13,700 key accessors
   (report B's second family): walk each initializer for the literal it hashes.
 
-### 3.10 Static script functions (IN PROGRESS: step 1 DONE 2026-12-18; step 2 awaits the user's choice of names, measured 2026-12-19; step 3 needs its object's class)
+### 3.7 Reconcile 435 vs 443 (DONE 2026-12-18)
+
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 435 classes are in the engine's list, in one order on both builds; nothing refers to the other 8.
+
+### 3.8 Microsoft Store build (TODO)
+
+Its exe cannot be read from disk. Accept a memory image the user provides, identified by content.
+sdkgen itself never attaches to a game.
+
+### 3.9 C++ bases that are not the ClassDef parent (DONE 2026-12-16, `6c174e6`)
+
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 7 classes.
+
+### 3.10 Static script functions (IN PROGRESS: step 1 DONE 2026-12-18; step 2 goes on in item 3.23; step 3 TODO)
 
 - **Goal:** the 488 script functions with no self (System:, Faction:, each class's `Create` and
   `Serialize`) named as the engine functions they reach.
@@ -731,7 +745,7 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   return type not proven placed between `inline` and the type (standard C++ forbids it; MSVC
   accepts it), handlers given nothing skipped, functions shaped as methods named, and five rules
   untested: each fixed with its test.
-- **Step 2, methods of the objects globals lead to:** the 41 handlers whose function is called on
+- **Step 2, methods of the objects globals lead to:** the 47 handlers whose function is called on
   an object a global leads to (argflow's `handed`: `Faction:SetAreaPlayerOwned` calls `0x1B5ECA8`
   on `[0x26FFAA8] + 0x6C68`): once item 3.4 names the class of each such object, the function is
   that class's method, named as item 1.7 names a ClassDef class's.
@@ -747,7 +761,7 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   error report ("Multiple CAvianMgrs constructed", "Failed to destroy the previous
   CGameModeClientHydra prior to creating a new instance"). So naming step 2's functions is a
   decision about the public API, not a measurement.
-- **Proposal (awaiting the user's choice):** name each of the 31 after the one script function that
+- **Proposal (what item 3.23 goes by; the user may still choose otherwise):** name each of the 31 after the one script function that
   reaches it, as step 1 names free functions (`Faction::SetAreaPlayerOwned`): an address ID that
   stays when a class name is confirmed in game later (the class's header would then call the same
   ID). Declare it in `sow::script::<Class>` as a call on the object read along its global's path
@@ -758,19 +772,6 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   goes through such an object's table, given every Lua argument, names that slot as item 1.5
   names a ClassDef class's; one whose one direct call is given every argument names a free
   function after the script function (step 1).
-
-### 3.7 Reconcile 435 vs 443 (DONE 2026-12-18)
-
-Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 435 classes are in the engine's list, in one order on both builds; nothing refers to the other 8.
-
-### 3.8 Microsoft Store build (TODO)
-
-Its exe cannot be read from disk. Accept a memory image the user provides, identified by content.
-sdkgen itself never attaches to a game.
-
-### 3.9 C++ bases that are not the ClassDef parent (DONE 2026-12-16, `6c174e6`)
-
-Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 7 classes.
 
 ### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 to 7 DONE 2026-12-22)
 
@@ -905,10 +906,11 @@ void returns, the builds agreeing on every position, type and return.
   (DebugEnter, DebugExit and SetDepthOfFieldToDefaults are bare rets: the 3 short lists), so a list
   proven whole says how the slot can be called, not how the source declares it; the marker's comment
   in `core.hpp` says so.
-- **Left:** the 99 open slots. What keeps them open, by implementation: a call through an object a global holds
+- **Since then:** what items 3.19 to 3.21 put right in the readers makes it 117 whole and 116 with their parameters: 233 callable, 94 open.
+- **Left:** the 94 open slots. What keeps them open, by implementation: a call through an object a global holds
   (`mov rax, [rip + g]; lea rcx, [rip + g]; call [rax + 118h]`: item 3.4 names those objects' tables), one
-  handed as an argument, a callback's address, a COM-style object of the system's, what a getter returns. 26 are
-  open for a float register alone, which such a call could take, and 10 for the stack alone. The audit left two
+  handed as an argument, a callback's address, a COM-style object of the system's, what a getter returns. Of the 99 of
+  step 7, 26 were open for a float register alone, which such a call could take, and 10 for the stack alone. The audit left two
   improvements: a parameter only read in part could have a tighter type than `uint64` (14 slots), and five
   functions that only a recovered abstract table holds are not read. BaseClass's 13 count three times, once each
   for BaseLayerClass and BrushBase, which hold the same functions; the engine's creation routine and its loops
@@ -924,13 +926,13 @@ Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 73 classes ou
 
 ### 3.13 Every field the classes' own code uses (DONE 2026-12-22)
 
-Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 7,029 fields today, 0 of which differ between the builds.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 7,092 fields today, 0 of which differ between the builds.
 
 - **Left:** a float vector copied as 8 and 4 bytes is not told from two fields; the members of strings and variants
   built in place are read as their owner's; the rule for unions costs some 44 fields that are no union's part, until
   those types are told by their shape (item 3.14, step 4); what the pointers lead to (item 3.14).
 
-### 3.14 What the pointers point to (IN PROGRESS: steps 1 to 3 DONE 2026-12-22)
+### 3.14 What the pointers point to (IN PROGRESS: steps 1 to 3 DONE 2026-12-22, step 6 by item 3.18; steps 4 and 5 TODO)
 
 The walk of item 3.13 follows a value read from the object one step further: what is done at each offset of what
 a pointer leads to, which functions the pointer is handed to, and whether the object there is asked for its
@@ -958,8 +960,8 @@ class. Continues item 3.4. `data/<build>/pointers.json` holds all of it, with ev
    variant (16 bytes, its tag at +8). (Records are item 3.15's step 3.) The rule for unions of item
    3.13 then doubts only what lies in one of them.
 5. **Kinds from what is stored:** a parameter's or another field's value, a call's result, a float's constant.
-6. **Sizes and tables of the objects a constructor fills a pointer with** (item 3.4's 32): the view's own size,
-   and the functions of its table.
+6. **Sizes and tables of the objects a constructor fills a pointer with (DONE 2026-12-23, by item 3.18's step 6)** (item
+   3.4's 32): all 32 have their exact size, and the functions of their tables are read.
 
 - **Controls, both builds.** The 813 fields that the 42 typed kinds show and the class's own functions show too
   are the same, every one. What the 1,058 objects in place show of themselves lies within the exact size of the
@@ -1071,8 +1073,8 @@ default, and for a link the type of record it leads to.
     (`BlendDB` 375, `FXDB` 50, `ToolDB`, `BehaviorOptionsDB`) and 3 by none; `Find` and `ForEach` do not compile for them.
   - Two of step 2's getters on each build were none: 10,603. No name came from them.
 - **Left.** Where the running game keeps the other modules' databases, so that a mod reaches their records too. Getters of
-  vectors (some 900) write their value where rcx says, and are not read. 201 fields share their setting with another. The type of the 21 records not known: the lookups by name that fill many of them say a category
-  (`AI/Factions`), whose type only the game's data files say. Whether an object's own record (`BaseClass +0x50`) has a
+  vectors (some 900) write their value where rcx says, and are not read. 201 fields share their setting with another. The type of the 35 pointers to records that no getter, setting or category
+  shows (item 3.21 gave most of the others theirs, by the category a record is looked up in). Whether an object's own record (`BaseClass +0x50`) has a
   category is not known. To be confirmed in the game: that the shipped records are laid out so, and what a `Set` does.
 
 ### 3.16 The objects the game saves (steps 1 to 5 DONE 2026-12-22)
@@ -1185,8 +1187,6 @@ classes the reports say nothing new.
    (`saved::Inventory`'s two, of 10 and 15 elements of 0x28 bytes, each with a pointer and a place in a list). LEAD: what `CPlayerObj` +0x2FC8 leads to has 10 pairs of lists
    0x398 bytes apart, from +0xBA0 on: an array no function indexes.
 
----
-
 ### 3.19 The engine's interfaces (steps 1 to 4 DONE 2026-12-23; what is left is in step 5)
 
 The ClassDef list holds the game's own classes. What they stand on is reached through one object that no list names: the game loads a global, and calls a
@@ -1287,31 +1287,69 @@ where the game finds one. The game's own code says both.
    A parameter nothing names is called by its record's type. A header declares the structs its functions name, and a mod includes those it uses.
 5. **Left.** 25 parameters and results are records of a type not known: no name and no getter says what lies in their categories (the category's own record does, in the game's files). Lists of records handed to a function. The save code's walks do not follow a category's records. Members that hold a category's own address.
 
+### 3.22 The game's own Lua, for mods (steps 1 to 5 DONE 2026-12-24; to be run in the game by the user)
+
+The level scripts of the game run in a Lua inside the exe, and `bindings.py` had found the C++ side of 1,573 of their functions. This item asks for the rest: can a mod run a script of its own, with
+everything the game's scripts have, and without a line of C++? The exe says yes: its Lua has the whole compiler, and the game compiles a script of its own from plain text at every start.
+
+1. **What the game registers (`sdkgen/scriptapi.py`, `lua.json`).** Four functions of the game give its Lua names: one a class with its base, one a library, one the table of a category's records, one a global function. Each
+   function that calls one of them is run on `emulate.Program` with its own calls skipped, and what lies in the registers and on the stack at the call is what the game registers.
+   - 130 classes, 17 libraries, 1,604 functions, 200 tables of records, 14 global functions; no call of the four is left unread, on either build.
+   - CONTROLS: every one of the handlers `bindings.py` finds by the name it checks its arguments under is registered under that name, and none under another. All 153 categories a script's argument is looked up in have a table. The
+     classes whose `None` the registry reads as a userdata are the classes, those with another `None` the tables of records.
+   - It found a handler the binding reader had missed: `CPlayerObj:Script_OnEnterThermalVent` stores its two names through a copy of `rsp`. The reader now follows every register that points into the frame: 1,574 handlers.
+2. **What runs a text (`sdkgen/gamelua.py`).** From the names Lua gives its own base library: what `loadstring` compiles with, what `pcall` calls with, what registers a library; from the handlers, what pushes and takes objects, records and texts. The one
+   Lua state is found by running the game's own start code: `[[[global] + 0x6CE8] + 0x58]`, the same way on both builds.
+3. **From C++ (`sow/lua.hpp`).** `sow::lua::Run(L, "System:GetPlayer():SetVisible(false)")`, calls by name with C++ values (`CallLibrary`, `CallMethod`), C++ functions given to scripts (`Register`). No Lua error leaves it as a C++ exception.
+4. **From text alone (`examples/lua_mod`, `lua/`).** A DLL that runs `lua_mod.lua` in the game's Lua, and again each time it is saved. `lua/library/` describes every class, function and table for an editor: what a function takes and gives is what `arguments.json`
+   proves of it, `any` where nothing is proven; 5 functions are not known.
+5. **CHECKED outside the game.** The Lua code of the GOG exe itself was mapped into a program of its own and run there with all its registrations: a text's results and its errors with file and line, every function of the definitions there but
+   for those of 7 classes whose C++ objects such a program does not have, every definition file loaded, `sow/lua.hpp` and the example DLL as they are. That program holds the game's code, so it is not in the repository; the tests here use a made-up Lua at each build's addresses.
+   PREMISE, for the game to show: the thread of the game's window is the one that runs its scripts.
+6. **Left.** The user's log from the game. What 5 functions take, whose handlers name no arguments and whose effect on the stack is not known. Which records a category has is in the game's files, so the definitions cannot list their names.
+
+### 3.23 The game's managers (MEASURED 2026-12-24; TODO)
+
+One function of the game (Steam `0x17ACD74`, GOG `0x17D79C0`, the one item 3.22 finds the Lua state's keeper in) makes 43 objects at every start and keeps each in the game object (0x6DD8 bytes, global Steam `0x26FFAA8`,
+GOG `0x26FF1C0`): `FactionMgr` at +0x6C68, `QuestMgr` at +0x6C60, `GameDataVars` at +0x6C58, the Lua's keeper at +0x6CE8, and 39 more that the SDK does not declare. Each one's place, exact size, constructor and tables are read
+from that function, and the places and the sizes are the same on both builds.
+
+- Tried on Steam: the 43 given to item 3.16's reader (`savedwork.worked`) as objects with a way in. It finds some 2,000 places in them, and none past the exact size of the object it lies in.
+
+1. **A reader** (`sdkgen/managers.py`) that finds that function, reads the 43 objects on both builds and gives them to `savedwork.py`; their structs beside the saved objects', each with a `Get...()`. CONTROL: no place past a size.
+2. **Their methods.** The 47 script functions that call theirs on an object a global leads to (item 3.10, step 2), named after the script function and called on that object. An object no text of the exe names keeps its place as its name.
+   `Create` and `Serialize` (item 3.10, step 3) find an object by its name in the loaded worlds: a `FindObject("name")` for mods.
+3. **What they make in turn**, the other globals that hold one new object, and the game object itself as a struct.
+
 ## Milestone 4: using it (1.0.0)
 
 ### 4.1 Loader story (TODO, needs the user's decision)
 
 The SDK does not load mods. Decide with the user which loader(s) to document, then write an
 integration guide: how a DLL gets in, which thread it starts on, and when the world exists.
+Built towards it: `examples/common/game_thread.hpp` moves a mod's work onto the game's own thread, and the examples wait for the
+world; a mod so built was loaded into the running game on 2026-12-24 ([docs/in-game.md](docs/in-game.md)).
 
-### 4.2 Example mod (BUILT 2026-12-22; to be run in the game by the user)
+### 4.2 Example mod (BUILT 2026-12-22, changed 2026-12-24; to be run in the game by the user)
 
-A minimal DLL that reads a character's position and health through the SDK. Built in CI; run in the game by the user
-(IN-GAME CONFIRMED on Steam and GOG).
+A minimal DLL that reads a character's position and health through the SDK, built in CI. The item closes when the user has run it in
+the game on Steam and on GOG: on neither yet.
 
-- `examples/first_mod`: one source file, a `CMakeLists.txt` (Visual Studio opens the folder as it is) and a guide. A thread
-  logs the build, what the database holds, the player's movement records, and the player's position and health; where a file
-  says a number, it sets the player's `BaseSpeedMultiplier`. Since item 3.16 it also logs every captain with their level, their tribe and whom they serve.
+- `examples/first_mod`: one source file, a `CMakeLists.txt` (Visual Studio opens the folder as it is) and a guide. It
+  logs the build, what the database holds, the player's movement records, and the player's position and health. Since item 3.16 it also logs every captain with their level, their tribe and whom they serve.
+- CHANGED 2026-12-24: it set the player's `BaseSpeedMultiplier` where a file said a number, and no code of either exe was found that reads the copy the player keeps of it, so nothing would have been seen. Now the number is how many
+  meters the player is thrown up, by `TeleportToPoint`, which was seen to work in the game that day. All it does now happens on the game's own thread (`examples/common/game_thread.hpp`).
 - CHECKED without the game: `tests/stand_in_game.cpp` is a program whose PE header says it is a known build, with a database
   made up byte by byte at the real global's address, a function at `System::GetPlayer`'s and an object with a class record. The
   mod, built by CMake, is loaded into it, for Steam and for GOG: it waits for the database and for the player, says what lies
-  there, sets the one number and changes nothing else; it leaves an object that is no player alone, and does nothing in a
+  there, throws the player up once and changes nothing else; it leaves an object that is no player alone, and does nothing in a
   program that is no known build.
 - It needed one thing the SDK did not have: to ask what an object is. `sow::Cast<T>`, `IsA<T>`, `ClassName`
   (`sdkgen/emit_cast.py`, `include/sow/cast.hpp`) walk the object's class record as the game's own casts do, but go from the 7
   classes whose C++ base is not their record's parent to that base: the records alone would call a `CinematicFireStream`, whose
   C++ base is another, a `CinematicObject`. Every class of BaseClass's line is asked of an object of every class.
-- 23 mutants. **Left:** the user's log from the game, on each build.
+- RUN in the game on Steam on 2026-12-24 ([docs/in-game.md](docs/in-game.md)): not this example but a mod built from the same headers, with what it uses of them but the database: `Init`, `GetPlayer`, `Cast`, the position, the health, the captains and `TeleportToPoint`.
+- 29 mutants. **Left:** the user's log of this one from the game, on each build.
 
 ### 4.3 Class reference site (TODO)
 
@@ -1322,6 +1360,11 @@ No game bytes.
 
 Signatures for the named slots; the address library on both builds; the example mod IN-GAME
 CONFIRMED on Steam and GOG; CI green; documentation complete.
+
+### 4.5 Mods without code (after the SDK is complete; the user's idea of 2026-12-24)
+
+What the SDK does, for people who write no code. First a menu in the game with a button for each thing that was seen to work (size, throw, hide); then an editor of the loaded database: of its 25,061 settings 3,528 are switches, 4,272 numbers and 1,223
+choices from a list, and each says its own name; then a change saved as a small file that others load. The user decides whether it is a download of its own or part of their menu.
 
 ---
 
