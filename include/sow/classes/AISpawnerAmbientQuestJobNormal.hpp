@@ -29,7 +29,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
     SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AISpawnerAmbientBase
-    SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, void* pArg5, void* pArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
     uint64 m_nJob;                               // +0x1C0  derived
     //     Lua AISpawnerAmbientQuestJobNormal:GetJob, AISpawnerAmbientQuestJobNormal:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default).

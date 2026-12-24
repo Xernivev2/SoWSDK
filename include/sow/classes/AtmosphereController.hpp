@@ -27,7 +27,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 2 implementations; parameters not known; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_025(uint64 nArg1);  // slot 0x25, 3 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_026();  // slot 0x26, 3 implementations; takes at least rdx (void*)
-    SOW_UNKNOWN_SLOT virtual void Unk_027();  // slot 0x27, 3 implementations; takes at least xmm1 (type not proven), r8 (void*), r9 (void*), s5 (type not proven)
+    SOW_UNKNOWN_SLOT virtual void Unk_027();  // slot 0x27, 3 implementations; takes at least xmm1 (type not proven), r8 (void*), r9 (void*), s5 (float)
     SOW_UNNAMED_SLOT virtual bool Unk_028();  // slot 0x28, 2 implementations; returns bool: every implementation (2) returns 0 or 1, in al
     SOW_UNNAMED_RESULT virtual void Unk_029(uint64 nArg1);  // slot 0x29, 2 implementations
 

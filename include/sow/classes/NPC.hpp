@@ -25,7 +25,6 @@ struct AI_Talk;
 struct AI_TargetSelectSets;
 struct AI_Template;
 struct AudioHook_Key;
-struct Character_Alignments;
 struct Combat_TargetInfighting;
 struct Combat_TranslationScaling;
 struct Inventory_Item;
@@ -2471,13 +2470,13 @@ public:
     uint8 _pad_2E94[0x4];
     Reference<CCharacterCombatView> m_refUnk2E98; // +0x2E98  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: kind not proven: compared, Steam 0x2fb978, GOG 0x13cfe0
     void* m_pUnk2EC0;                            // +0x2EC0  an address is stored in it, Steam 0x18bf16, GOG 0x1f8436
-    db::Character_Alignments* m_pDespawnOffscreenAlignment; // +0x2EC8  the setting AI.CharacterTypes.DespawnOffscreenAlignment fills it, a record of type Character.Alignments, Steam 0x1a8bbcb, GOG 0x1aad327; an address is stored in it, Steam 0x1a8bbcb, GOG 0x1aad327
+    void* m_pUnk2EC8;                            // +0x2EC8  an address is stored in it, Steam 0x1a8bbcb, GOG 0x1aad327
     // +0x2EC8 w:i64: Lua NPC:DespawnOffscreen
     // +0x2EE0 w:i64: Lua NPC:DeactivateBrand
     uint8 _pad_2ED0[0x18];
-    db::Character_Alignments* m_pBrandedAlignment; // +0x2EE8  the setting AI.CharacterTypes.BrandedAlignment fills it, a record of type Character.Alignments, Steam 0x1a8bd4c, GOG 0x1aad4a8; an address is stored in it, Steam 0x1a8bd4c, GOG 0x1aad4a8
+    void* m_pUnk2EE8;                            // +0x2EE8  an address is stored in it, Steam 0x1a8bd4c, GOG 0x1aad4a8
     // +0x2EE8 w:i64: Lua NPC:DeactivateBrand
-    db::Character_Alignments* m_pAlignment;      // +0x2EF0  the setting AI.Template.Alignment fills it, a record of type Character.Alignments, Steam 0x76d73b, GOG 0x54e57b; an address is stored in it, Steam 0x76d73b, GOG 0x54e57b
+    void* m_pUnk2EF0;                            // +0x2EF0  an address is stored in it, Steam 0x76d73b, GOG 0x54e57b
     uint8 _pad_2EF8[0x4];
     uint32 m_Unk2EFC;                            // +0x2EFC  only moved: written, Steam 0x1a8bbd9, GOG 0x1aad335
     // +0x2EFC w:i32: Lua NPC:DespawnOffscreen
@@ -2610,9 +2609,9 @@ static_assert(offsetof(NPC, m_Unk2E92) == 0x2E92, "NPC::m_Unk2E92");
 static_assert(offsetof(NPC, m_Unk2E93) == 0x2E93, "NPC::m_Unk2E93");
 static_assert(offsetof(NPC, m_refUnk2E98) == 0x2E98, "NPC::m_refUnk2E98");
 static_assert(offsetof(NPC, m_pUnk2EC0) == 0x2EC0, "NPC::m_pUnk2EC0");
-static_assert(offsetof(NPC, m_pDespawnOffscreenAlignment) == 0x2EC8, "NPC::m_pDespawnOffscreenAlignment");
-static_assert(offsetof(NPC, m_pBrandedAlignment) == 0x2EE8, "NPC::m_pBrandedAlignment");
-static_assert(offsetof(NPC, m_pAlignment) == 0x2EF0, "NPC::m_pAlignment");
+static_assert(offsetof(NPC, m_pUnk2EC8) == 0x2EC8, "NPC::m_pUnk2EC8");
+static_assert(offsetof(NPC, m_pUnk2EE8) == 0x2EE8, "NPC::m_pUnk2EE8");
+static_assert(offsetof(NPC, m_pUnk2EF0) == 0x2EF0, "NPC::m_pUnk2EF0");
 static_assert(offsetof(NPC, m_Unk2EFC) == 0x2EFC, "NPC::m_Unk2EFC");
 static_assert(offsetof(NPC, m_Unk2F0C) == 0x2F0C, "NPC::m_Unk2F0C");
 static_assert(offsetof(NPC, m_Unk2F10) == 0x2F10, "NPC::m_Unk2F10");

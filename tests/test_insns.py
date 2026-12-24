@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: MIT
 """The compact instructions (sdkgen/insns.py) against capstone's own: every field the generator reads, over
-chosen encodings, random bytes and code of both exes."""
+chosen encodings, random bytes and code of both exes; and what each does to a first operand that is memory, which capstone
+has wrong for many."""
 
 import random
 import types
 
 import pytest
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs, CsError
+from capstone.x86 import X86_OP_MEM
 
 from sdkgen import insns
 from sdkgen.globalobj import PlacesByTarget
@@ -17,14 +19,15 @@ MD.detail = True
 
 
 def fields(i):
-    """What the generator reads of an instruction, of either kind."""
+    """What the generator reads of an instruction, of either kind; but what it does to a first operand that is memory (see
+    test_what_an_instruction_does_to_memory)."""
     try:
         access = tuple(tuple(x) for x in i.regs_access())
     except CsError as e:
         access = e.errno
     return (i.address, i.size, i.mnemonic, i.op_str, tuple(i.prefix), i.disp_offset, access,
-            tuple((o.type, o.size, o.access, o.reg, o.imm, o.mem.segment, o.mem.base, o.mem.index, o.mem.scale, o.mem.disp)
-                  for o in i.operands))
+            tuple((o.type, o.size, o.access if k or o.type != X86_OP_MEM else None, o.reg, o.imm, o.mem.segment, o.mem.base, o.mem.index,
+                   o.mem.scale, o.mem.disp) for k, o in enumerate(i.operands)))
 
 
 def differ(code, at, d):
@@ -43,6 +46,39 @@ def test_the_fields_are_capstones():
                     ("f3900f0b", 2), ("cc" * 5, 5), ("488b", 0), ("90064889c3", 1), ("", 0)):
         assert differ(bytes.fromhex(code), 0x140001000, d) == n
         assert differ(bytes.fromhex(code), 0x140001000, d) == n          # and decoded before
+
+
+def encodings():
+    """One of each instruction with a memory operand, [rsp + 20h]: every opcode of every map, with each prefix that chooses one."""
+    modrm = [f"{0x44 | r << 3:02x}2420" for r in range(8)]
+    for prefix in ("", "66", "f2", "f3", "48", "6648", "f048"):
+        for escape in ("", "0f", "0f38", "0f3a"):
+            for op in range(256):
+                yield from (f"{prefix}{escape}{op:02x}{rm}" for rm in modrm)
+    for m in (1, 2, 3):
+        for v in (*range(0x78, 0x80), *range(0xF8, 0x100)):
+            yield from (f"c4{0xE0 | m:02x}{v:02x}{op:02x}{modrm[0]}" for op in range(256))
+
+
+def test_what_an_instruction_does_to_memory():
+    """Every instruction there is that has its first operand in memory: 1: it reads it, 2: writes it, 3: both. Those not listed only write it."""
+    d, got = Decoder(), {}
+    for code in encodings():
+        for i in d.disasm(bytes.fromhex(code) + bytes(12), 0, 1):
+            if i.operands and i.operands[0].type == X86_OP_MEM:
+                got.setdefault(i.mnemonic.rpartition(" ")[2], set()).add(i.operands[0].access)
+    changes = {n for n, does in got.items() if does == {3}}
+    assert changes == set("adc add and btc btr bts cmpxchg cmpxchg16b cmpxchg8b dec inc neg not or rcl rcr rol ror sal sar sbb shl shld shr shrd sub "
+                          "xadd xchg xor".split())
+    reads = {n for n, does in got.items() if does == {1}}
+    assert reads == set("bt call clflush clflushopt clwb cmp cmpsb cmpsd cmpsq cmpsw div fadd fbld fcom fcomp fdiv fdivr fiadd ficom ficomp fidiv "
+                        "fidivr fild fimul fisub fisubr fld fldcw fldenv fmul fsub fsubr fxrstor fxrstor64 idiv imul invlpg jmp ldmxcsr lgdt lidt lldt "
+                        "lmsw ltr mul prefetch prefetchnta prefetcht0 prefetcht1 prefetcht2 prefetchw ptwrite push test verr verw vmclear vmptrld vmxon "
+                        "xrstor xrstor64 xrstors xrstors64".split())
+    rest = {n for n, does in got.items() if does - {1, 2, 3} or len(does) > 1}
+    assert rest == set("cldemote clrssbsy insb insd insw lcall ljmp nop prefetchwt1 rstorssp wrssd wrssq wrussd wrussq".split()), "none a program has"
+    writes = set(got) - changes - reads - rest
+    assert len(writes) == 118 and {"mov", "movups", "movq", "movd", "movhps", "movss", "setb", "sete", "stosq", "pextrd", "fstp", "fnstcw"} <= writes
 
 
 def test_a_place_changes_only_what_depends_on_it():

@@ -182,6 +182,18 @@ class PEImage:
     def function_of(self, rva: int) -> Optional[tuple]:
         """(begin, end) of the function holding `rva`, following chained unwind
         info back to the primary entry. None for a leaf with no entry."""
+        row = self._row_of(rva)
+        return row[:2] if row is not None else None
+
+    def has_handler(self, rva: int) -> bool:
+        """Whether the function holding `rva` has a handler the unwinder calls (UNW_FLAG_EHANDLER, UNW_FLAG_UHANDLER): for C++ exceptions it
+        runs cleanup code that lies in functions of its own and reads this one's frame."""
+        row = self._row_of(rva)
+        hdr = self.read(row[2] & ~1, 1) if row is not None else b""
+        return bool(hdr) and bool((hdr[0] >> 3) & 0x3)
+
+    def _row_of(self, rva: int) -> Optional[tuple]:
+        """function_of's, and the primary entry's unwind info."""
         self._load_functions()
         i = bisect.bisect_right(self._fn_begin, rva) - 1
         if i < 0 or rva >= self._fn_end[i]:
@@ -197,7 +209,7 @@ class PEImage:
             if len(row) < 12:
                 break
             begin, _end, unwind = struct.unpack("<III", row)
-        return begin, end
+        return begin, end, unwind
 
     # -- address conversion ---------------------------------------------
     def va_to_rva(self, va: Optional[int]) -> Optional[int]:

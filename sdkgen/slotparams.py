@@ -82,6 +82,10 @@ of C's table: what (C, f) reads is f's own reads and those of the slot functions
 C's table, each register passed on where it still holds its entry value: the least fixpoint over
 every class and function in its table. A slot C's table does not have leaves the call a pointer's.
 
+THE STACK POSITIONS' TYPES (`stack`: {position: [its C type or null, the widest read of it]}). Each instruction
+that surely reads one is a load whose value's uses prove its type as a register's do (callsites.CallSites.loaded),
+a tail jump's callee's loads of it among them; a position's width is the widest load's.
+
 MEASURED (2026-12-21, both builds alike, 2,001 functions of 433 tables, about 45 s and 0.5 GB each):
 of the 346 unnamed slots 191 have a complete list (155 of them `()`), 84 a lower bound, 71 nothing proven,
 182 positions in all. On the 56 slots named by their bindings, which pass their parameters, the
@@ -95,10 +99,10 @@ from typing import Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Set, T
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
-from . import imports
+from . import imports, returns
 from .flowgraph import MAX_BLOCKS, null_store
 from .registers import clobbers
-from .vtables import _norm, mnemonic, own_blocks
+from .vtables import _norm, mnemonic, own_blocks, rewritten
 
 INT_PARAMS = ("rdx", "r8", "r9")
 FLOAT_PARAMS = ("xmm1", "xmm2", "xmm3")
@@ -219,17 +223,19 @@ def _meet(a: Tuple, b: Tuple) -> Tuple:
 def could_take(given: Iterable[str], unset: Optional[int]) -> FrozenSet[str]:
     """The registers a function can take a parameter in, called with `given` written for it alone and position
     `unset` left as an earlier call left it: those of the positions before that one, and of a position given in
-    one register not the other."""
+    one register not the other; and the positions on the stack before it, where one is unset."""
     by = {POSITION[r]: r for r in given if r in POSITION}
-    return frozenset(r for r in PARAMS if (unset is None or POSITION[r] < unset) and by.get(POSITION[r], r) == r)
+    return frozenset(r for r in PARAMS if (unset is None or POSITION[r] < unset) and by.get(POSITION[r], r) == r) | \
+        frozenset(f"s{p}" for p in range(5, unset or 0))
 
 
 class Walk:
     """One function's walk: what it reads of its parameters."""
-    __slots__ = ("definite", "possible", "this_calls", "object_calls", "pointer", "truncated", "cut")
+    __slots__ = ("definite", "possible", "this_calls", "object_calls", "pointer", "truncated", "cut", "loads")
 
     def __init__(self):
         self.definite: Dict[str, Tuple[int, Optional[int], bool]] = {}   # name -> (at, via, kept)
+        self.loads: Dict[str, Set[Tuple[int, Optional[int]]]] = {}       # a stack position -> its every sure read: (at, via)
         self.possible: Optional[Set[str]] = set()
         self.this_calls: Dict[int, Dict] = {}
         self.object_calls: Dict[int, Dict] = {}         # its own and its callees', on objects of a known class
@@ -278,6 +284,8 @@ class _Block:
 
     def definite(self, name: str, at: int, via: Optional[int] = None, kept: bool = False):
         self.rec.definite[name] = _evidence(self.rec.definite.get(name), (at, via, kept))
+        if name not in PARAMS:
+            self.rec.loads.setdefault(name, set()).add((at, via))
 
     def drop(self, regs):
         """Registers written: they no longer hold `this`, its table, a slot or a frame address."""
@@ -442,6 +450,8 @@ class SlotParams:
         joins = self.joins(fn, prim)
         if joins is None:
             return _cut(out, f"more than {MAX_BLOCKS} blocks")
+        if rewritten(self._block(fn)):
+            return _cut(out, "not as a compiler wrote it")
         n = 0
         while work:
             key, st = work.pop()
@@ -464,6 +474,8 @@ class SlotParams:
         for rec in records.values():
             for name, ev in rec.definite.items():
                 out.definite[name] = _evidence(out.definite.get(name), ev)
+            for name, those in rec.loads.items():
+                out.loads.setdefault(name, set()).update(those)
             out.possible |= rec.possible
             out.pointer |= rec.pointer
             out.truncated = out.truncated or rec.truncated
@@ -659,10 +671,11 @@ class SlotParams:
             ks = sorted(k for x, k in b.slotp if x == reg_name(insn, ops[0].reg))
             slot = ks[0] if len(ks) == 1 else None
         known = imports.documented(self.pe, insn, at) if t is None and slot is None else None
-        if t is None and known is None and entry_m:     # what this call itself shows it does not take
+        if t is None and known is None and (entry_m or stack):      # what this call itself shows it does not take
             given, unset = self.passes(b.fn).get(at, ({}, None))
             can = could_take(given, unset)
             entry_d, entry_m = entry_d & can, entry_m & can
+            stack = stack and (unset is None or unset > 5)      # its list ends before that position
         wu, wi = {x for x in b.wu if x.startswith("s")} | ({ANY_STACK} if b.rsp is None else set()), \
             {x for x in b.wi if x.startswith("s")}      # the stack positions written before it
         here = {"definite": set(entry_d), "possible": set(entry_m), "kept": entry_d & b.kept,
@@ -727,12 +740,35 @@ class SlotParams:
         b.drop(changed)
 
     # -- the record ------------------------------------------------------------------------------
-    def record(self, fn: int) -> Dict:
-        """fn's walk as arguments.json's slot_params holds it."""
+    def record(self, fn: int, loaded=None) -> Dict:
+        """fn's walk as arguments.json's slot_params holds it; loaded(at): the uses of what the instruction there loads
+        (CallSites.loaded), for the types of the stack positions."""
         w = self.walk(fn)
         if w is None:
             w = _cut(Walk(), "no code")
-        return to_json(w)
+        out = to_json(w)
+        if w.loads and loaded is not None:
+            out["stack"] = {name: stack_type([loaded(at) for at in sorted(self.reads_of(fn, name))]) for name in order(w.loads)}
+        return out
+
+    def reads_of(self, fn: int, name: str) -> Set[int]:
+        """The instructions that surely load a stack position of fn's: its own, and those of the functions it jumps to at the end."""
+        out, todo, seen = set(), [fn], set()
+        while todo:
+            f = todo.pop()
+            if f not in seen:
+                seen.add(f)
+                w = self.walk(f)
+                out |= {at for at, via in (w.loads if w is not None else {}).get(name, ()) if via is None}
+                todo += [via for _at, via in (w.loads if w is not None else {}).get(name, ()) if via is not None]
+        return out
+
+
+def stack_type(loads: List[Tuple[str, List[Tuple], int]]) -> List:
+    """[the C type the loads of one stack position prove together, or None; the widest]: each (what it is loaded into, "xmm" or "mem"; the
+    uses of the value; how wide). A float moved by an integer register shows none, so the others say what it is."""
+    found = {returns.c_type(kind, [u for k, ev, _w in loads if k == kind for u in ev]) for kind in {k for k, _ev, _w in loads}} - {None}
+    return [found.pop() if len(found) == 1 else None, max((w for _k, _ev, w in loads), default=8)]
 
 
 def _returns(_t: int) -> bool:
@@ -794,11 +830,12 @@ def table_functions(classes: List[Dict]) -> List[int]:
                    for f in c["vtable"]["slots"]})
 
 
-def read(reader, fg, classes: List[Dict], known: Iterable[int] = (), passes=lambda _fn: {}) -> Dict:
+def read(reader, fg, classes: List[Dict], known: Iterable[int] = (), passes=lambda _fn: {}, loaded=None) -> Dict:
     """arguments.json's slot_params: every function of every resolved class table, walked DEPTH
-    calls down through a block cache of its own (known: slot_calls' sites; passes: SlotCalls.passes)."""
+    calls down through a block cache of its own (known: slot_calls' sites; passes: SlotCalls.passes; loaded:
+    CallSites.loaded)."""
     sp = SlotParams(reader, fg, own_blocks(reader), known, passes)
-    return {"depth": DEPTH, "functions": {f"{f:#x}": sp.record(f) for f in table_functions(classes)}}
+    return {"depth": DEPTH, "functions": {f"{f:#x}": sp.record(f, loaded) for f in table_functions(classes)}}
 
 
 Entry = Tuple[str, int]             # (class, slot): an entry of a class's table
@@ -896,8 +933,9 @@ def resolve(functions: Dict[str, Dict], classes: List[Dict],
 
 
 def within(names: Iterable[str], may: FrozenSet[str]) -> Set[str]:
-    """Those of the names a slot can take: one on the stack where it can take any there."""
-    return {n for n in names if n in may or n not in PARAMS and ANY_STACK in may}
+    """Those of the names a slot can take: one on the stack where it can take any there; for any on the stack, each it can take."""
+    names = set(names)
+    return {n for n in names if n in may or n not in PARAMS and ANY_STACK in may} | {n for n in may if n not in PARAMS and ANY_STACK in names}
 
 
 def compare(a: Dict, a_classes: List[Dict], b: Dict, b_classes: List[Dict]) -> List[str]:

@@ -12,18 +12,17 @@ import collections
 import types
 
 import pytest
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen import returns
 from sdkgen.argflow import ArgFlow, Res
 from sdkgen.argvalues import SELF, VOLATILE, converted, narrow, reg_size
 from sdkgen.bindings import L_STATE, BindingReader
 from sdkgen.derive import thin_virtuals
+from sdkgen.insns import Decoder
 
 BASE = 0x140000000
 H = bytes.fromhex
-MD = Cs(CS_ARCH_X86, CS_MODE_64)
-MD.detail = True
+MD = Decoder()
 RET = ("ret", ("call", "0x10"), "rax", (), 8)          # what a call at 0x10 returned in rax
 
 
@@ -524,14 +523,31 @@ def test_a_thunk_and_a_wrapper_inherit_a_helper():
     ("rax", 1, ["zext"], ["compared"], [], "uint8"),             # movzx eax, al; cmp eax, 0xff; je
     ("rax", 2, ["sext"], ["compared unsigned"], [], "int16"),    # movsx eax, ax; cmp eax, ecx; jb
     ("rax", 1, ["zext"], ["condition"], [], "bool"),             # movzx eax, al; test eax, eax: a truth value
+    ("rax", 4, ["sext"], ["passed"], [], "int32"),               # movsxd rdx, eax; call f
+    ("rax", 1, ["sext"], ["stored"], [], "int8"),
+    ("rax", 8, ["sext"], ["stored"], [], None),
+    ("rax", 4, ["zext"], ["stored"], [], None),                  # with zeros: as any move of its half is
+    ("rax", 4, ["sext"], ["compared unsigned"], [], "int32"),    # movsxd rcx, eax; cmp rcx, 5; ja: a range check
+    ("rax", 4, ["zext", "i2f"], [], [], "uint32"),               # mov eax, eax; cvtsi2ss xmm0, rax
     ("rax", 8, [], ["dereferenced"], [], "void*"),               # mov ecx, [rax + 0x10]
     ("rax", 4, [], ["dereferenced"], [], None),
+    ("rax", 8, [], ["compared unsigned", "dereferenced"], [], "void*"),     # cmp rdi, rax; jb: two addresses
+    ("rax", 8, [], ["compared signed", "dereferenced"], [], None),          # a sign: no address, no number
 ])
 def test_c_types(reg, width, conv, uses, pushes, want):
     evidence = [(u, width, tuple(conv), None) for u in uses] + \
         [({"pushed": p.get("lua_type")}, width, tuple(conv), p) for p in pushes]
     evidence = evidence or [("stored", width, tuple(conv), None)]
     assert returns.c_type(reg, evidence) == want
+
+
+def test_a_sign_a_use_shows():
+    """Widened by its sign it is signed, whatever a range check beside it asks, unless it is widened with zeros too; and converted both ways it is neither."""
+    signed, plain, zeros = ("computed", 4, ("sext",), None), ("compared unsigned", 4, (), None), ("computed", 4, ("zext",), None)
+    assert returns.c_type("rax", [signed, plain]) == "int32" and returns.c_type("rax", [plain]) == "uint32"
+    assert returns.c_type("rax", [signed, zeros]) is None and returns.c_type("rax", [signed, zeros, plain]) == "uint32"
+    whole, half = ("converted", 4, ("i2f",), None), ("converted", 4, ("zext", "i2f"), None)
+    assert returns.c_type("rax", [whole]) == "int32" and returns.c_type("rax", [half]) == "uint32" and returns.c_type("rax", [whole, half]) is None
 
 
 def test_each_use_proves_its_own():

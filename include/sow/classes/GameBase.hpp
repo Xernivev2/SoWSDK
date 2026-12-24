@@ -35,7 +35,7 @@ public:
     // slots 0x20..0x22: first declared on this class
     virtual void SetHidden(bool bHidden);  // slot 0x20, Lua GameBase:SetHidden
     virtual bool GetHidden();  // slot 0x21, Lua GameBase:GetHidden
-    SOW_UNKNOWN_SLOT virtual void Unk_022();  // slot 0x22, 7 implementations; takes at least rdx (void*), r8 (type not proven), r9 (type not proven)
+    SOW_UNNAMED_RESULT virtual void Unk_022(void* pArg1, uint64 nArg2, uint64 nArg3);  // slot 0x22, 7 implementations
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

@@ -11,7 +11,6 @@ import collections
 import types
 
 import pytest
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen import luastack
 from sdkgen.argflow import ArgFlow
@@ -21,6 +20,7 @@ from sdkgen.bindings import BindingReader
 from sdkgen.derive import thin_virtuals
 from sdkgen.flowgraph import FlowGraph, null_store
 from sdkgen.globalobj import GlobalObjects
+from sdkgen.insns import Decoder
 from sdkgen.vtables import BLOCK_CAP
 
 BASE = 0x140000000
@@ -275,8 +275,7 @@ class _PE:
 def synthetic():
     funcs = _functions()
     pe = _PE(funcs)
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
 
     def text(at, n):
         return [f"{i.address - BASE:#x} {i.mnemonic} {i.op_str}".strip() for i in md.disasm(pe.read(at, n), BASE + at)]
@@ -410,6 +409,15 @@ def test_what_a_global_cannot_be_said_to_hold(synthetic, g, reason):
     assert (got["status"], got["reason"]) == ("unresolved", reason)
 
 
+def test_the_function_an_instruction_is_part_of(synthetic):
+    """The one .pdata says, a chained part's too; for a leaf's (no row), the start whose control flow reaches it: after padding, where cold code
+    is jumped into, at a stored pointer, packed after another's end; no function's where no decoding reaches it."""
+    of = GlobalObjects(synthetic).holder
+    assert [of(at) for at in (TEARDOWN + 7, PART, PTRFN, PTRFN + 7, COLD, LEAF2, PACK, PACK + 7)] == \
+        [TEARDOWN, JUMPS, PTRFN, PTRFN, JMPR, LEAF2, PACK, PACK]
+    assert of(PTRFN + 3) is None and of(UD3 + 2) is None and of(TEARDOWN + 8) == TEARDOWN, "a row's, whatever its flow reaches"
+
+
 def test_a_global_that_caches_a_record(synthetic):
     """A store of what a call returned, given in rdx the key a call made from a constant string, is
     the record that string names (Steam: 0x45A0E0(db, 0x115B52C(buf, "Quest/Quests")) into
@@ -471,6 +479,18 @@ def test_what_a_callee_only_hands_on(synthetic):
     assert af.forwarded(FWD) == frozenset(every - {"rcx"})              # rcx: read by the load
     assert af.param_reads(HANDS) == frozenset(every - {"rdx"})          # rdx: written first
     assert af.forwarded(HANDS) == frozenset(every - {"rcx", "rdx"})
+
+
+def test_a_register_loaded_with_a_constant_in_place(synthetic):
+    """`or r8d, -1` and `and r8d, 0` load a constant, as `xor r8d, r8d` does: none of what the register held is read. Another mask reads it."""
+    def reads(code):
+        af = ArgFlow.__new__(ArgFlow)
+        af.r = types.SimpleNamespace(pe=synthetic.pe, _block=lambda at: list(Decoder().disasm(H(code), BASE + at)) if at == LEAF else None)
+        af.base, af.fg, af._reads, af._fwd = BASE, FlowGraph(synthetic), {}, {}
+        return af.param_reads(LEAF)
+    assert reads("4183c8ff c3") == reads("4183e000 c3") == reads("4533c0 c3") == reads("4983c8ff c3") == frozenset()
+    assert reads("4183c801 c3") == reads("4183e001 c3") == reads("4183f0ff c3") == reads("4533c1 c3") - {"r9"} == {"r8"}, "or 1, and 1, xor -1, xor r8d, r9d"
+    assert reads("6683caff c3") == frozenset() and reads("81ca ffff0000 c3") == {"rdx"}, "or dx, -1; or edx, 0xffff"
 
 
 def test_where_a_function_starts(synthetic):
@@ -572,8 +592,7 @@ def test_a_call_given_the_lua_state():
     from sdkgen.argflow import Res
     from sdkgen.argvalues import SELF, VT
     from sdkgen.bindings import L_STATE
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     insn = next(md.disasm(H("ff5020"), BASE + 0x1000))
     assert f"{insn.mnemonic} {insn.op_str}" == "call qword ptr [rax + 0x20]"
     a = _af()
@@ -615,8 +634,7 @@ def test_a_store_ends_what_a_call_left():
     handler stores something of its own there."""
     from sdkgen.argflow import Res
     from sdkgen.vtables import mnemonic
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     read = next(md.disasm(H("8b442450"), BASE + 0x1000))
     store = next(md.disasm(H("894c2450"), BASE + 0x1004))
     assert (f"{read.mnemonic} {read.op_str}", f"{store.mnemonic} {store.op_str}") == \
@@ -637,8 +655,7 @@ def test_a_push_helper_with_a_tag_is_its_own_push():
     lua_pushlstring was one until its value register was read.)"""
     from sdkgen.argflow import Res
     from sdkgen.bindings import L_STATE
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     insn = next(md.disasm(rel(H("e8"), 0x1000, 0x5000), BASE + 0x1000))
     assert f"{insn.mnemonic} {insn.op_str}" == f"call {BASE + 0x5000:#x}"
     a = _af()

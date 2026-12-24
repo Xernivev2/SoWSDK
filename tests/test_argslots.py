@@ -9,11 +9,11 @@ copy routine.
 import types
 
 import pytest
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.argflow import ArgFlow, Res
 from sdkgen.argvalues import Values
 from sdkgen.bindings import L_STATE
+from sdkgen.insns import Decoder
 
 BASE = 0x140000000
 H = bytes.fromhex
@@ -43,8 +43,7 @@ class _PE:
 
 
 def _md():
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     return md
 
 

@@ -401,6 +401,20 @@ virtual function is a breaking change.
   `Unk1F60Entry`). Three places of `CCharacter` that only an inlined `memcmp` read as numbers say so no more: `m_nUnk1E34` is `m_Unk1E34`, `m_nUnk1F58`
   is `m_Unk1F58`, and `m_Unk1F50` is a comment.
   116 new mutants: 2,982 in all.
+- Item 3.19: the engine's interfaces, `include/sow/engine/` and `data/<build>/engine.json`. The object the game calls its engine through and the 21 it leads to,
+  each with its exact size, tables and functions: 1,063 functions, 838 of the 1,031 that are no destructor with their parameters proven, 259 of them with the return
+  type too. `sow::engine::Engine::Get()` is the way in, after `sow::Init` (`Global:Engine` is its address ID). The exe's own texts name three of the interfaces
+  (`IEngineInput`, `IEngineAnimation`, `IEnginePhysics`) and seven functions; the rest are named by their place. BUILT, NOT RUN in the game.
+- The readers put right (item 3.19, step 4): what an instruction does to its memory where capstone says it wrongly, a register a test has found to be zero, what a call hands on the
+  stack, how wide each register's own reads are, which conversions and compares show a type, registers a callee leaves, leaf functions, and code the Steam exe's protection wrote.
+  Of the classes' 327 unnamed functions 116 are proven whole now, two more than before (`CCharacter`'s slot 0x2F takes a float, `WorldUIInteractable`'s 0x3A returns a `uint8`),
+  `GameBase`'s slot 0x22 can be called, and 13 more say their parameters more exactly (a `void*` or a `uint8` where a `uint64` stood). `CCharacter`'s slot 0x26, still open, takes a
+  `uint32`, not the `uint16` it said; `WorldMapNavMarker`'s 0x23, still open, says no type where it said `bool`: a function its argument is handed to lies deeper than the reader follows.
+  `CombatProjectile` (+0x2A0) and `QuestTrigger` (+0x1C8) hold a `Reference<CombatProp>` each. A function one build's code leaves unproven, for nothing but what a call may read
+  there, is unproven on both.
+  BREAKING: three names of `NPC`'s members were wrong and are withdrawn: `m_pBrandedAlignment` (+0x2EE8) and `m_pAlignment` (+0x2EF0) are `m_pUnk2EE8` and `m_pUnk2EF0` again, `m_pDespawnOffscreenAlignment`
+  (+0x2EC8) `m_pUnk2EC8`: they are places in an array one function fills by number.
+  300 new mutants: 3,281 in all.
 
 ## 0.2.0 (2026-12-18)
 

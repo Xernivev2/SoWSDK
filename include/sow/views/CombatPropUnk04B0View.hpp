@@ -8,42 +8,218 @@
 namespace sow {
 
 namespace db {
+struct Client_ClientFXSequence;
 struct Combat_Trap;
+struct Combat_TrapLimitGroup;
 }  // namespace db
 
+class BaseClass;
+class CCharacter;
+class CombatProp;
+struct CCharacterCombatView;
 // What 4 members point to (roadmap 3.14):
 //   CPlayerObj::m_refUnk38B8, CPlayerObj::m_refUnk38E0, CombatProp::m_refUnk0490, CombatTrapPlacement::m_refUnk0130
 struct CombatPropUnk04B0View : ObjectView {
-    uint8 _pad_0000[0x438];
-    void* m_pUnk0438;                        // +0x438  memory is reached through it, Steam 0x1a7d54e, GOG 0x1a9f056
-    uint8 _pad_0440[0x28];
-    void* m_pUnk0468;                        // +0x468  memory is reached through it, Steam 0x182110, GOG 0x1ee640
-    uint8 _pad_0470[0x20];
-    uint64 m_Unk0490;                        // +0x490  kind not proven: compared with zero, Steam 0x11282b5, GOG 0x10f6c93
-    uint8 _pad_0498[0x28];
+    // 0x748 bytes, as built by Steam 0x1a7ae88, GOG 0x1a9c990
+    void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a7aea7, GOG 0x1a9c9af
+    void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1c7eb3, GOG 0x31fec7
+    void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1c7ebe, GOG 0x31fed2
+    void* m_pUnk0018;                        // +0x18  an address is stored in it, Steam 0x1a7aed4, GOG 0x1a9c9dc
+    void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x24816c, GOG 0x10439c
+    uint8 _pad_0028[0x4];
+    struct Unk002CEntry {
+        uint8 _pad_0000[0x10];                 // nothing shows what lies in it
+    };
+    Unk002CEntry m_aUnk002C[6];              // +0x2C  6 of them: the code has them indexed or built, as at Steam 0x3f45be, GOG 0x37e03e
+    uint8 _pad_008C[0x4];
+    DynArray<Bytes<0x14>> m_aUnk0090;        // +0x90  a list that grows: what adds to one or frees it is handed this, Steam 0x1158c7c, GOG 0x118e7c8
+    uint8 _pad_00A8[0x70];
+    uint32 m_Unk0118;                        // +0x118  only moved: written, Steam 0x300c0e, GOG 0x201d5e
+    uint32 m_Unk011C;                        // +0x11C  only moved: written, Steam 0x300c19, GOG 0x201d69
+    uint32 m_Unk0120;                        // +0x120  only moved: written, Steam 0x300c22, GOG 0x201d72
+    uint32 m_Unk0124;                        // +0x124  only moved: written, Steam 0x300c29, GOG 0x201d79
+    uint8 _pad_0128[0xA8];
+    Reference<CCharacter> m_refUnk01D0;      // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020
+    uint8 _pad_01F8[0x84];
+    uint8 m_Unk027C;                         // +0x27C  only moved: set to 0, Steam 0x3f4669, GOG 0x37e0e9
+    uint8 _pad_027D[0x33];
+    Reference<BaseClass> m_refUnk02B0;       // +0x2B0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
+    uint8 _pad_02D8[0x18];
+    Reference<CCharacterCombatView> m_refUnk02F0; // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x18d310, GOG 0x1f98c4
+    uint8 _pad_0318[0x4];
+    uint8 m_Unk031C;                         // +0x31C  kind not proven: set to 1, Steam 0x3f46e2, GOG 0x37e162
+    uint8 _pad_031D[0x1B];
+    struct Unk0338Entry {
+        uint8 _pad_0000[0x18];
+        uint8 m_Unk0018;                         // +0x18  only moved: set to 0, Steam 0x3f4a0a, GOG 0x37e48a
+        uint8 _pad_0019[0x3];
+    };
+    Unk0338Entry m_aUnk0338[3];              // +0x338  3 of them: the code has them indexed or built, as at Steam 0x3f49d5, GOG 0x37e455
+    uint8 _pad_038C[0x53];
+    uint8 m_Unk03DF;                         // +0x3DF  only moved: set to 0, Steam 0x3f4744, GOG 0x37e1c4
+    uint8 _pad_03E0[0x40];
+    DynArray<Bytes<0x28>> m_aUnk0420;        // +0x420  a list that grows: what adds to one or frees it is handed this, Steam 0x1840160, GOG 0x18682d4
+    void* m_pUnk0438;                        // +0x438  memory is reached through it, Steam 0x3da5a9, GOG 0x53c62d
+    void* m_pUnk0440;                        // +0x440  memory is reached through it, Steam 0x248179, GOG 0x1043a9
+    Reference<CombatProp> m_refUnk0448;      // +0x448  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at its +0x20: memory is reached through it, Steam 0x1139a8, GOG 0x10d5f8
+    Reference<CCharacterCombatView> m_refUnk0470; // +0x470  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf2693a, GOG 0xf3bfca
+    Reference<CCharacterCombatView> m_refUnk0498; // +0x498  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     db::Combat_Trap* m_pUnk04C0;             // +0x4C0  it leads to a Combat.Trap record: a getter of its settings is handed it, Steam 0x1a7ba6c, GOG 0x1a9d574; memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    uint8 _pad_04C8[0x18];
-    float m_fUnk04E0;                        // +0x4E0  a float instruction uses it, Steam 0x1a7d515, GOG 0x1a9f01d
-    float m_fUnk04E4;                        // +0x4E4  a float instruction uses it, Steam 0x1a7d52d, GOG 0x1a9f035
-    float m_fUnk04E8;                        // +0x4E8  a float instruction uses it, Steam 0x1a7d524, GOG 0x1a9f02c
-    uint32 m_Unk04EC;                        // +0x4EC  only moved: read, Steam 0x24f140, GOG 0x10afa0
-    uint32 m_Unk04F0;                        // +0x4F0  only moved: read, Steam 0x24f146, GOG 0x10afa6
-    uint32 m_Unk04F4;                        // +0x4F4  only moved: read, Steam 0x24f14c, GOG 0x10afac
-    uint32 m_Unk04F8;                        // +0x4F8  only moved: read, Steam 0x24f152, GOG 0x10afb2
-    uint8 _pad_04FC[0x3];
+    db::Combat_TrapLimitGroup* m_pLimitGroup; // +0x4C8  the setting Combat.Trap.LimitGroup fills it, a record of type Combat.TrapLimitGroup, Steam 0x1a7ce75, GOG 0x1a9e97d; an address is stored in it, Steam 0x1a7ce75, GOG 0x1a9e97d
+    uint32 m_Unk04D0;                        // +0x4D0  only moved: written, Steam 0x1a7ce81, GOG 0x1a9e989
+    uint8 _pad_04D4[0x4];
+    void* m_pUnk04D8;                        // +0x4D8  memory is reached through it, Steam 0x18bf16, GOG 0x1f8436
+    float m_fUnk04E0;                        // +0x4E0  a float instruction uses it, Steam 0x183acc, GOG 0x10afcd
+    float m_fUnk04E4;                        // +0x4E4  a float instruction uses it, Steam 0x183adb, GOG 0x10afd1
+    float m_fUnk04E8;                        // +0x4E8  a float instruction uses it, Steam 0x183ae9, GOG 0x10afc0
+    float m_fUnk04EC;                        // +0x4EC  a float instruction uses it, Steam 0x183a80, GOG 0x1effb0
+    float m_fUnk04F0;                        // +0x4F0  a float instruction uses it, Steam 0x183a8f, GOG 0x1effbf
+    float m_fUnk04F4;                        // +0x4F4  a float instruction uses it, Steam 0x183a9d, GOG 0x1effcd
+    float m_fUnk04F8;                        // +0x4F8  a float instruction uses it, Steam 0x183aab, GOG 0x1effdb
+    uint8 m_Unk04FC;                         // +0x4FC  only moved: set to 0, Steam 0x1a7cfbb, GOG 0x1a9eac3
+    uint8 _pad_04FD[0x2];
     uint8 m_Unk04FF;                         // +0x4FF  kind not proven: set to 1, Steam 0x1a7d45a, GOG 0x1a9ef62
+    uint8 m_Unk0500;                         // +0x500  only moved: set to 0, Steam 0x1a7af72, GOG 0x1a9ca7a
+    uint8 _pad_0501[0x3];
+    uint32 m_Unk0504;                        // +0x504  only moved: written, Steam 0x11cab1, GOG 0x3312f9
+    uint8 _pad_0508[0x8];
+    void* m_pUnk0510;                        // +0x510  memory is reached through it, Steam 0x1a7d21c, GOG 0x1a9ed24
+    uint32 m_Unk0518;                        // +0x518  only moved: written, Steam 0x4edf99, GOG 0x18e1c9
+    uint32 m_Unk051C;                        // +0x51C  only moved: written, Steam 0x4edf9c, GOG 0x18e1cc
+    // +0x520: 8 bytes moved at once, one field or several: written, Steam 0x15add9, GOG 0x5f7409
+    uint8 _pad_0520[0x8];
+    void* m_pUnk0528;                        // +0x528  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    void* m_pUnk0530;                        // +0x530  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0538;                        // +0x538  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0540;                        // +0x540  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    Reference<BaseClass> m_refUnk0548;       // +0x548  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
+    Reference<BaseClass> m_refUnk0570;       // +0x570  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
+    uint32 m_Unk0598;                        // +0x598  only moved: written, Steam 0x182112, GOG 0x1ee642
+    uint32 m_Unk059C;                        // +0x59C  only moved: written, Steam 0x182117, GOG 0x1ee647
+    uint32 m_Unk05A0;                        // +0x5A0  only moved: written, Steam 0x182122, GOG 0x1ee652
+    uint32 m_Unk05A4;                        // +0x5A4  only moved: written, Steam 0x311aab, GOG 0x465adb
+    uint8 _pad_05A8[0x10];
+    Reference<void> m_refUnk05B8;            // +0x5B8  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at its +0x20: kind not proven: compared, Steam 0x15ae22, GOG 0x5f7452
+    db::Client_ClientFXSequence* m_pTrapFXSequence; // +0x5E0  the setting Combat.Trap.TrapFXSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
+    uint8 _pad_05E8[0x18];
+    uint32 m_Unk0600;                        // +0x600  kind not proven: compared with zero, Steam 0x4eddf8, GOG 0x18e064
+    uint8 _pad_0604[0xA];
+    uint8 m_nUnk060E;                        // +0x60E  masked, Steam 0x2afe9e, GOG 0x490a7a
+    uint8 _pad_060F[0x5];
+    uint8 m_Unk0614;                         // +0x614  only moved: set to 0, Steam 0x4ee050, GOG 0x18e280
+    uint8 _pad_0615[0x3];
+    void* m_pUnk0618;                        // +0x618  memory is reached through it, Steam 0x159021, GOG 0x18e45d
+    void* m_pUnk0620;                        // +0x620  memory is reached through it, Steam 0x159021, GOG 0x18e45d
+    void* m_pUnk0628;                        // +0x628  an address is stored in it, Steam 0x4eddb0, GOG 0x18e01c
+    uint32 m_Unk0630;                        // +0x630  only moved: written, Steam 0x4edf99, GOG 0x18e1c9
+    uint32 m_Unk0634;                        // +0x634  only moved: written, Steam 0x4edf9c, GOG 0x18e1cc
+    // +0x638: 8 bytes moved at once, one field or several: written, Steam 0x15add9, GOG 0x5f7409
+    uint8 _pad_0638[0x8];
+    void* m_pUnk0640;                        // +0x640  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    void* m_pUnk0648;                        // +0x648  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0650;                        // +0x650  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0658;                        // +0x658  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    Reference<BaseClass> m_refUnk0660;       // +0x660  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared, Steam 0x18d892, GOG 0x1f9f26
+    Reference<BaseClass> m_refUnk0688;       // +0x688  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
+    uint32 m_Unk06B0;                        // +0x6B0  only moved: written, Steam 0x182112, GOG 0x1ee642
+    uint32 m_Unk06B4;                        // +0x6B4  only moved: written, Steam 0x182117, GOG 0x1ee647
+    uint32 m_Unk06B8;                        // +0x6B8  only moved: written, Steam 0x182122, GOG 0x1ee652
+    uint8 _pad_06BC[0x14];
+    Reference<void> m_refUnk06D0;            // +0x6D0  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at its +0x20: kind not proven: compared, Steam 0x15ae22, GOG 0x5f7452
+    db::Client_ClientFXSequence* m_pPropFXSequence; // +0x6F8  the setting Combat.Trap.PropFXSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
+    uint8 _pad_0700[0x18];
+    uint32 m_Unk0718;                        // +0x718  kind not proven: compared with zero, Steam 0x4eddf8, GOG 0x18e064
+    uint8 _pad_071C[0xA];
+    uint8 m_nUnk0726;                        // +0x726  masked, Steam 0x2afe9e, GOG 0x490a7a
+    uint8 _pad_0727[0x5];
+    uint8 m_Unk072C;                         // +0x72C  only moved: set to 0, Steam 0x4ee050, GOG 0x18e280
+    uint8 _pad_072D[0x3];
+    void* m_pUnk0730;                        // +0x730  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    uint8 _pad_0738[0xE];
+    uint8 m_Unk0746;                         // +0x746  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 _pad_0747[0x1];
 };
+static_assert(sizeof(CombatPropUnk04B0View) == 0x748, "CombatPropUnk04B0View size");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0000) == 0x0, "CombatPropUnk04B0View::m_pUnk0000");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0008) == 0x8, "CombatPropUnk04B0View::m_pUnk0008");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0010) == 0x10, "CombatPropUnk04B0View::m_pUnk0010");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0018) == 0x18, "CombatPropUnk04B0View::m_pUnk0018");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0020) == 0x20, "CombatPropUnk04B0View::m_pUnk0020");
+static_assert(offsetof(CombatPropUnk04B0View, m_aUnk002C) == 0x2C, "CombatPropUnk04B0View::m_aUnk002C");
+static_assert(offsetof(CombatPropUnk04B0View, m_aUnk0090) == 0x90, "CombatPropUnk04B0View::m_aUnk0090");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0118) == 0x118, "CombatPropUnk04B0View::m_Unk0118");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk011C) == 0x11C, "CombatPropUnk04B0View::m_Unk011C");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0120) == 0x120, "CombatPropUnk04B0View::m_Unk0120");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0124) == 0x124, "CombatPropUnk04B0View::m_Unk0124");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk01D0) == 0x1D0, "CombatPropUnk04B0View::m_refUnk01D0");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk027C) == 0x27C, "CombatPropUnk04B0View::m_Unk027C");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk02B0) == 0x2B0, "CombatPropUnk04B0View::m_refUnk02B0");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk02F0) == 0x2F0, "CombatPropUnk04B0View::m_refUnk02F0");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk031C) == 0x31C, "CombatPropUnk04B0View::m_Unk031C");
+static_assert(offsetof(CombatPropUnk04B0View, m_aUnk0338) == 0x338, "CombatPropUnk04B0View::m_aUnk0338");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk03DF) == 0x3DF, "CombatPropUnk04B0View::m_Unk03DF");
+static_assert(offsetof(CombatPropUnk04B0View, m_aUnk0420) == 0x420, "CombatPropUnk04B0View::m_aUnk0420");
 static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0438) == 0x438, "CombatPropUnk04B0View::m_pUnk0438");
-static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0468) == 0x468, "CombatPropUnk04B0View::m_pUnk0468");
-static_assert(offsetof(CombatPropUnk04B0View, m_Unk0490) == 0x490, "CombatPropUnk04B0View::m_Unk0490");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0440) == 0x440, "CombatPropUnk04B0View::m_pUnk0440");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk0448) == 0x448, "CombatPropUnk04B0View::m_refUnk0448");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk0470) == 0x470, "CombatPropUnk04B0View::m_refUnk0470");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk0498) == 0x498, "CombatPropUnk04B0View::m_refUnk0498");
 static_assert(offsetof(CombatPropUnk04B0View, m_pUnk04C0) == 0x4C0, "CombatPropUnk04B0View::m_pUnk04C0");
+static_assert(offsetof(CombatPropUnk04B0View, m_pLimitGroup) == 0x4C8, "CombatPropUnk04B0View::m_pLimitGroup");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk04D0) == 0x4D0, "CombatPropUnk04B0View::m_Unk04D0");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk04D8) == 0x4D8, "CombatPropUnk04B0View::m_pUnk04D8");
 static_assert(offsetof(CombatPropUnk04B0View, m_fUnk04E0) == 0x4E0, "CombatPropUnk04B0View::m_fUnk04E0");
 static_assert(offsetof(CombatPropUnk04B0View, m_fUnk04E4) == 0x4E4, "CombatPropUnk04B0View::m_fUnk04E4");
 static_assert(offsetof(CombatPropUnk04B0View, m_fUnk04E8) == 0x4E8, "CombatPropUnk04B0View::m_fUnk04E8");
-static_assert(offsetof(CombatPropUnk04B0View, m_Unk04EC) == 0x4EC, "CombatPropUnk04B0View::m_Unk04EC");
-static_assert(offsetof(CombatPropUnk04B0View, m_Unk04F0) == 0x4F0, "CombatPropUnk04B0View::m_Unk04F0");
-static_assert(offsetof(CombatPropUnk04B0View, m_Unk04F4) == 0x4F4, "CombatPropUnk04B0View::m_Unk04F4");
-static_assert(offsetof(CombatPropUnk04B0View, m_Unk04F8) == 0x4F8, "CombatPropUnk04B0View::m_Unk04F8");
+static_assert(offsetof(CombatPropUnk04B0View, m_fUnk04EC) == 0x4EC, "CombatPropUnk04B0View::m_fUnk04EC");
+static_assert(offsetof(CombatPropUnk04B0View, m_fUnk04F0) == 0x4F0, "CombatPropUnk04B0View::m_fUnk04F0");
+static_assert(offsetof(CombatPropUnk04B0View, m_fUnk04F4) == 0x4F4, "CombatPropUnk04B0View::m_fUnk04F4");
+static_assert(offsetof(CombatPropUnk04B0View, m_fUnk04F8) == 0x4F8, "CombatPropUnk04B0View::m_fUnk04F8");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk04FC) == 0x4FC, "CombatPropUnk04B0View::m_Unk04FC");
 static_assert(offsetof(CombatPropUnk04B0View, m_Unk04FF) == 0x4FF, "CombatPropUnk04B0View::m_Unk04FF");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0500) == 0x500, "CombatPropUnk04B0View::m_Unk0500");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0504) == 0x504, "CombatPropUnk04B0View::m_Unk0504");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0510) == 0x510, "CombatPropUnk04B0View::m_pUnk0510");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0518) == 0x518, "CombatPropUnk04B0View::m_Unk0518");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk051C) == 0x51C, "CombatPropUnk04B0View::m_Unk051C");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0528) == 0x528, "CombatPropUnk04B0View::m_pUnk0528");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0530) == 0x530, "CombatPropUnk04B0View::m_pUnk0530");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0538) == 0x538, "CombatPropUnk04B0View::m_pUnk0538");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0540) == 0x540, "CombatPropUnk04B0View::m_pUnk0540");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk0548) == 0x548, "CombatPropUnk04B0View::m_refUnk0548");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk0570) == 0x570, "CombatPropUnk04B0View::m_refUnk0570");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0598) == 0x598, "CombatPropUnk04B0View::m_Unk0598");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk059C) == 0x59C, "CombatPropUnk04B0View::m_Unk059C");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk05A0) == 0x5A0, "CombatPropUnk04B0View::m_Unk05A0");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk05A4) == 0x5A4, "CombatPropUnk04B0View::m_Unk05A4");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk05B8) == 0x5B8, "CombatPropUnk04B0View::m_refUnk05B8");
+static_assert(offsetof(CombatPropUnk04B0View, m_pTrapFXSequence) == 0x5E0, "CombatPropUnk04B0View::m_pTrapFXSequence");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0600) == 0x600, "CombatPropUnk04B0View::m_Unk0600");
+static_assert(offsetof(CombatPropUnk04B0View, m_nUnk060E) == 0x60E, "CombatPropUnk04B0View::m_nUnk060E");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0614) == 0x614, "CombatPropUnk04B0View::m_Unk0614");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0618) == 0x618, "CombatPropUnk04B0View::m_pUnk0618");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0620) == 0x620, "CombatPropUnk04B0View::m_pUnk0620");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0628) == 0x628, "CombatPropUnk04B0View::m_pUnk0628");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0630) == 0x630, "CombatPropUnk04B0View::m_Unk0630");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0634) == 0x634, "CombatPropUnk04B0View::m_Unk0634");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0640) == 0x640, "CombatPropUnk04B0View::m_pUnk0640");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0648) == 0x648, "CombatPropUnk04B0View::m_pUnk0648");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0650) == 0x650, "CombatPropUnk04B0View::m_pUnk0650");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0658) == 0x658, "CombatPropUnk04B0View::m_pUnk0658");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk0660) == 0x660, "CombatPropUnk04B0View::m_refUnk0660");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk0688) == 0x688, "CombatPropUnk04B0View::m_refUnk0688");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk06B0) == 0x6B0, "CombatPropUnk04B0View::m_Unk06B0");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk06B4) == 0x6B4, "CombatPropUnk04B0View::m_Unk06B4");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk06B8) == 0x6B8, "CombatPropUnk04B0View::m_Unk06B8");
+static_assert(offsetof(CombatPropUnk04B0View, m_refUnk06D0) == 0x6D0, "CombatPropUnk04B0View::m_refUnk06D0");
+static_assert(offsetof(CombatPropUnk04B0View, m_pPropFXSequence) == 0x6F8, "CombatPropUnk04B0View::m_pPropFXSequence");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0718) == 0x718, "CombatPropUnk04B0View::m_Unk0718");
+static_assert(offsetof(CombatPropUnk04B0View, m_nUnk0726) == 0x726, "CombatPropUnk04B0View::m_nUnk0726");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk072C) == 0x72C, "CombatPropUnk04B0View::m_Unk072C");
+static_assert(offsetof(CombatPropUnk04B0View, m_pUnk0730) == 0x730, "CombatPropUnk04B0View::m_pUnk0730");
+static_assert(offsetof(CombatPropUnk04B0View, m_Unk0746) == 0x746, "CombatPropUnk04B0View::m_Unk0746");
+static_assert(sizeof(CombatPropUnk04B0View::Unk002CEntry) == 0x10, "CombatPropUnk04B0View::Unk002CEntry size");
+static_assert(sizeof(CombatPropUnk04B0View::Unk0338Entry) == 0x1C, "CombatPropUnk04B0View::Unk0338Entry size");
+static_assert(offsetof(CombatPropUnk04B0View::Unk0338Entry, m_Unk0018) == 0x18, "CombatPropUnk04B0View::Unk0338Entry::m_Unk0018");
 
 }  // namespace sow

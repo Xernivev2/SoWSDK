@@ -12,6 +12,6 @@
 namespace sow::script::QuestSystem {
 
 // not declared: a signature not proven, or an address not every build has:
-//   void MarkQuestComplete(uint64 nArg1, uint64 nArg2, uint64 nArg3); (unproven)  Lua QuestSystem:MarkQuestComplete; Steam 0x103ef50, Gog 0x10762d0
+//   void MarkQuestComplete(uint64 nArg1, uint64 nArg2); (unproven)  Lua QuestSystem:MarkQuestComplete; Steam 0x103ef50, Gog 0x10762d0
 
 }  // namespace sow::script::QuestSystem

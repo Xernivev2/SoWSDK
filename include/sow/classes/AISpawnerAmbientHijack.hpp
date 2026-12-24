@@ -24,7 +24,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
     SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
-    SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, void* pArg5, void* pArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
     uint32 m_Unk01C0;                            // +0x1C0  kind not proven: compared, Steam 0x1ac2f8c, GOG 0x1ae3ea4
     float m_fUnk01C4;                            // +0x1C4  a float instruction uses it, Steam 0x1ac300b, GOG 0x1ae3f23

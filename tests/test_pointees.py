@@ -306,7 +306,7 @@ def test_the_headers_declare_the_views():
     assert "    using CombatView = CCharacterCombatView;\n" in character and '#include "sow/views/CCharacterCombatView.hpp"\n' in character
     assert "    CCharacterCombatView* m_pCombat;             // +0x26A8  MEASURED" in character
     assert 'static_assert(offsetof(CCharacterCombatView, m_fHealth) == 0x42C, "CCharacterCombatView::m_fHealth");' in combat
-    assert "// What 62 members point to (roadmap 3.14):\n" in combat and "SpiderObject::m_refUnk08C0" in combat and "CCharacter::m_pCombat" in combat
+    assert "// What 65 members point to (roadmap 3.14):\n" in combat and "SpiderObject::m_refUnk08C0" in combat and "CCharacter::m_pCombat" in combat
     assert "    Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived" in npc
     assert ": a pointer they read and reach the fields of its view through." in \
         npc[npc.index("Unk2CE8View* m_pUnk2CE8;"):].split("\n", 2)[1]

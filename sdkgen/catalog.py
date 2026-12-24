@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, arrays, births, database, fields, getters, pointed, references, saved, savedwork, schemas, startup
+from . import __version__, arrays, births, database, enginedoc, fields, getters, pointed, references, saved, savedwork, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -168,6 +168,8 @@ def scan_build(build: str, exe: str) -> Dict:
     pointers, also = pointed.read(got, uses_of, references.tables_in(works["references"]))
     found = fields.read(got, classes, also)
     arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
+    # roadmap 3.19: the objects of the engine's interfaces, and what is proven of their tables' functions
+    interfaces = enginedoc.read(reader, FlowGraph(reader), got["inner"].reach.walks)
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -219,6 +221,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "database": held,
         "saved": keeps,
         "savedwork": works,
+        "engine": interfaces,
     }
 
 
@@ -258,7 +261,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database", "saved", "savedwork")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database", "saved", "savedwork", "engine")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -295,6 +298,9 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     if "savedwork" in cat:
         with open(checked_output(os.path.join(folder, "savedwork.json")), "w", encoding="utf-8", newline="\n") as f:
             f.write(savedwork.dump(cat["savedwork"], {"generator": cat["generator"], "build": cat["build"]}))
+    if "engine" in cat:
+        with open(checked_output(os.path.join(folder, "engine.json")), "w", encoding="utf-8", newline="\n") as f:
+            f.write(enginedoc.dump(cat["engine"], {"generator": cat["generator"], "build": cat["build"]}))
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -388,6 +394,8 @@ def report_md(cat: Dict) -> str:
         lines += saved.report_lines(cat["saved"])
     if cat.get("savedwork"):
         lines += savedwork.report_lines(cat["savedwork"])
+    if cat.get("engine"):
+        lines += enginedoc.report_lines(cat["engine"])
     lines.append("")
     return "\n".join(lines)
 
@@ -549,6 +557,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "savedwork" in a and "savedwork" in b:
         out["savedwork"] = savedwork.compare(a["savedwork"], b["savedwork"])
         out["agree"] = out["agree"] and not out["savedwork"]["differ"]
+    if "engine" in a and "engine" in b:
+        out["engine"] = enginedoc.compare(a["engine"], b["engine"])
+        out["agree"] = out["agree"] and not out["engine"]["differ"]
     return out
 
 
@@ -633,6 +644,8 @@ def compare_md(r: Dict) -> str:
         lines.append(r["saved"])
     if r.get("savedwork"):
         lines.append(savedwork.compare_line(r["savedwork"]))
+    if r.get("engine"):
+        lines.append(enginedoc.compare_line(r["engine"]))
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

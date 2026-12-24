@@ -7,7 +7,7 @@ import json
 import os
 import re
 
-from sdkgen.functions import functions_json, proposal, signature, unused_type
+from sdkgen.functions import functions_json, held_back, proposal, signature, unused_type
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -343,16 +343,39 @@ def test_a_script_header_no_class_needs_is_removed(tmp_path):
         assert '#include "sow/script/Math.hpp"' in fh.read()
 
 
+def test_what_another_build_holds_back():
+    """A signature is as proven as every build's code leaves it: the reasons are those of the build that holds it back."""
+    from sdkgen.__main__ import functions_by_class, functions_of
+    may = "its code reads r9, which its call site may set and the walk does not follow"
+
+    def fn(name, status, *reasons):
+        return {"name": f"Math::{name}", "class": "Math", "method": name, "function": "0x10", "status": status, "reasons": list(reasons)}
+    mine = [fn("A", "result", "nothing uses it"), fn("B", "proven"), fn("C", "proven"), fn("D", "unproven", "mine")]
+    theirs = [fn("A", "unproven", may), fn("B", "unproven", may, "argument 2 has no C type"), fn("C", "result", may), fn("D", "unproven", may)]
+    want = [("A", "unproven", [may]), ("B", "proven", []), ("C", "proven", []), ("D", "unproven", ["mine"])]
+    show = [(f["method"], f["status"], f["reasons"]) for f in held_back(mine, theirs)]
+    assert show == want and mine[0]["status"] == "result", "the build's own data stays"
+    assert held_back(mine, []) == mine
+    cats = {b: {"arguments": {"functions": {"functions": [], "statics": fs, "refused": ["x"]}}} for b, fs in (("steam-1.21", mine), ("gog-1.21", theirs))}
+    assert [(f["method"], f["status"], f["reasons"]) for f in functions_by_class(cats, "steam-1.21", "statics")["Math"]] == want
+    doc = functions_of(cats, "steam-1.21")
+    assert ([(f["method"], f["status"], f["reasons"]) for f in doc["statics"]], doc["functions"], doc["refused"]) == (want, [], ["x"]) and functions_of({}, "steam-1.21") == {}
+
+
 def test_the_builds_agree_on_the_static_functions():
     """The build comparison (sdkgen compare) holds the free functions to agree too: by name,
     signature and status, never by address."""
     from sdkgen.arguments import compare_arguments
 
-    def cat(status, at):
+    def cat(status, at, reasons=("argument 2 has no C type",)):
         return {"arguments": {"bindings": [], "globals": [], "functions": {"functions": [], "statics": [
-            {"name": "System::GetPlayer", "function": at, "ret": "BaseClass*", "params": [], "status": status}]}}}
+            {"name": "System::GetPlayer", "function": at, "ret": "BaseClass*", "params": [], "status": status, "reasons": list(reasons)}]}}}
     assert compare_arguments(cat("proven", "0x10"), cat("proven", "0x20"))["functions_agree"]
     assert not compare_arguments(cat("proven", "0x10"), cat("unproven", "0x10"))["functions_agree"]
+    # one the other build's code may read more of (a log call this build lacks) is unproven on both; any other reason is a disagreement
+    may = ("its code reads r9, which its call site may set and the walk does not follow",)
+    assert all(compare_arguments(x, y)["functions_agree"] for x, y in ((cat("result", "0x10"), cat("unproven", "0x10", may)), (cat("unproven", "0x10", may), cat("result", "0x10"))))
+    assert not compare_arguments(cat("result", "0x10"), cat("unproven", "0x10", may + ("argument 2 has no C type",)))["functions_agree"]
     # a method on one build, a free function on the other: no agreement
     method = cat("proven", "0x10")
     fs = method["arguments"]["functions"]
@@ -658,10 +681,13 @@ def test_the_data_names_the_free_functions():
     Create and Serialize: 47 call their function on an object a global leads to (a method of its
     class: step 2), 8 shaped as a method, 48 call no engine function, 8 another too, and 3
     functions are reached by two script functions each. Steam and GOG refuse the same, at their
-    own addresses. Where a function is unproven its reason names the registers its code reads,
-    which may differ: Faction::ForceRepickBundles's reads rdx on Steam and r9, rdx, xmm1-3 on GOG,
-    whose code calls a variadic logger once more with two arguments (both unproven alike)."""
+    own addresses. Faction::ForceRepickBundles takes nothing on Steam; GOG's code calls a variadic logger
+    once more with two arguments, which may read r9 and xmm1-3, so it is held back on both."""
     steam, gog = _data_functions("steam-1.21"), _data_functions("gog-1.21")
+    assert [f["reasons"] for d in (steam, gog) for f in d["statics"] if f["name"] == "Faction::ForceRepickBundles"] == [
+        ["nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"],
+        ["its code reads r9, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"]]
+    steam, gog = ({**x, "statics": held_back(x["statics"], y["statics"])} for x, y in ((steam, gog), (gog, steam)))
     for got in (steam, gog):
         st = collections.Counter(f["status"] for f in got["statics"])
         assert (len(got["statics"]), st["proven"], st["result"], st["unproven"], len(got["statics_refused"])) == \
@@ -687,9 +713,6 @@ def test_the_data_names_the_free_functions():
     by = {b: {f["name"]: f for f in got["statics"]} for b, got in (("steam", steam), ("gog", gog))}
     assert by["steam"]["System::GetPlayer"]["function"] == "0x2f9f90"
     assert by["steam"]["System::GetPlayer"]["function"] != by["gog"]["System::GetPlayer"]["function"]
-    assert [by[b]["Faction::ForceRepickBundles"]["reasons"] for b in ("steam", "gog")] == [
-        ["its code reads rdx, which its call site may set and the walk does not follow"],
-        ["its code reads r9, rdx, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"]]
 
 
 # -- against the Steam exe ---------------------------------------------------------------------
@@ -789,7 +812,7 @@ def test_static_functions_of_the_steam_exe(steam_flow, steam_table, steam_vtable
     in xmm1: float GetRandomFloat(float, float), proven (a fetch's value is as wide as the register
     it returns in, all of xmm0). QuestSystem:MarkQuestComplete hands 0x103EF50 the record a search
     finds by its ID: unproven (argument 2 has no C type, a search's result standing for it, and the
-    call site leaves rdx and r9 written, which the function reads). Faction:SetAreaPlayerOwned calls 0x1B5ECA8 on the
+    call site leaves r9 written, which the function may read; `or edx, -1` reads none of rdx). Faction:SetAreaPlayerOwned calls 0x1B5ECA8 on the
     object at [global 0x26FFAA8] + 0x6C68, and Faction:SetAllCurrentWorldAreasPlayerOwned calls it
     so with its bool for each entry of a list 0x1A03E88 fills and 0x169CC0 frees: a method of that
     object's class. Faction:AddFactionSimEventPicker hands its picker to 0x1C1B200 called on what
@@ -805,11 +828,11 @@ def test_static_functions_of_the_steam_exe(steam_flow, steam_table, steam_vtable
         ("Math::GetRandomFloat", "0x114a314", "float", [("float", "fArg1"), ("float", "fArg2")], "proven"),
         ("Math::GetRandomInt", "0x164918", "int32", [("int32", "nArg1"), ("int32", "nArg2")], "proven"),
         ("QuestSystem::MarkQuestComplete", "0x103ef50", None,
-         [("uint64", "nArg1"), ("uint64", "nArg2"), ("uint64", "nArg3")], "unproven"),
+         [("uint64", "nArg1"), ("uint64", "nArg2")], "unproven"),
         ("System::GetPlayer", "0x2f9f90", "BaseClass*", [], "proven")]
     (quest,) = [f for f in got["statics"] if f["method"] == "MarkQuestComplete"]
     assert quest["reasons"] == ["argument 2 has no C type", "the call also passes a value (field) in r9, which its "
-                                "code reads", "the call also passes a value (topv) in rdx, which its code reads",
+                                "code reads",
                                 "the parameters it is passed leave a position out"]
     method = "it calls 0x1b5eca8 on an object the global 0x26ffaa8 leads to: a method of that object's class, " \
              "not a free function"

@@ -11,8 +11,8 @@ import os
 import types
 
 import pytest
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
+from sdkgen.insns import Decoder
 from sdkgen.luahelpers import HelperReader
 from sdkgen.luastack import DEPTH, handler_control
 
@@ -170,8 +170,7 @@ class _PE:
 @pytest.fixture(scope="module")
 def synthetic():
     funcs = _functions()
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     pe = _PE(funcs, chained={PART: PRIMARY})
     # the encodings say what the tests think they say
     assert [i.mnemonic for i in md.disasm(funcs[PUSH], BASE + PUSH)] == ["mov", "add", "mov", "ret"]

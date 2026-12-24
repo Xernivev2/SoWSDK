@@ -9,11 +9,11 @@ import os
 import re
 import types
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen import derive
 from sdkgen.facts import Layout, check
 from sdkgen.flowgraph import FlowGraph
+from sdkgen.insns import Decoder
 from sdkgen.propnames import Machinery, PropertyPaths, create_functions, neutral, proof_index, read_properties
 
 BASE = 0x140000000
@@ -103,8 +103,7 @@ DATA = {LIT_GAMMA: b"Gamma\0"}
 
 
 def _image(create=frozenset({CREATE})):
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     mem = bytearray(0x3000)
     spans = sorted((at, at + len(body)) for at, body in FUNCS.items())
     assert all(a[1] <= b[0] for a, b in zip(spans, spans[1:])), "two hand-assembled functions overlap"
@@ -271,8 +270,7 @@ HASHES = {H_OK: LOOP, H_UNCALLED: LOOP,
 
 def _machinery():
     """A Machinery over the hash candidates and one function calling all but H_UNCALLED."""
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     caller = asm(H_CALLER, "4883ec28", ("e8", H_OK), ("e8", H_MEM), ("e8", H_RDX), ("e8", H_TWO), "4883c428" "c3")
     mem = bytearray(0x200)
     for at, body in list({k: bytes.fromhex(v) for k, v in HASHES.items()}.items()) + [(H_CALLER, caller)]:
@@ -437,7 +435,7 @@ def test_the_properties_of_the_steam_exe(steam_flow):
 # -- the engine's creation routine (what the rule takes as the object's record) ----------------------
 def _creation(build, start):
     """The creation routine's instructions, as text, straight from its start."""
-    from capstone import CS_ARCH_X86, CS_MODE_64, Cs
+    from sdkgen.insns import Decoder
     from sdkgen.builds import find_exe
     from sdkgen.pe import PEImage
     import pytest
@@ -445,7 +443,7 @@ def _creation(build, start):
     if path is None:
         pytest.skip(why)
     pe = PEImage(path)
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md = Decoder()
     return [f"{i.mnemonic} {i.op_str}" for i in md.disasm(pe.read(start, 0x1C0), start)]
 
 

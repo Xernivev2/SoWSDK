@@ -37,6 +37,7 @@ from .vtables import _norm, mnemonic
 POSITION = {"rdx": 2, "xmm1": 2, "r8": 3, "xmm2": 3, "r9": 4, "xmm3": 4}   # rcx (and xmm0) is this
 STATIC_POSITION = {"rcx": 1, "xmm0": 1, **POSITION}                      # a free function's: no this
 LUA_REGS = tuple(POSITION)               # the registers a Lua argument is handed to a method in
+MAY_READ = "which its call site may set and the walk does not follow"      # a read that may be a parameter, or what a log call left out
 LEAF_BLOCKS = 64                       # blocks a leaf's code is read in at most (the 250 have 1 to 6)
 
 
@@ -228,8 +229,7 @@ def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optiona
             unseen = [x for x in reads if STATIC_POSITION.get(x, x) not in filled
                       and (p.get("live") is None or STATIC_POSITION.get(x, x) == 1)]
             if unseen:
-                reasons.append(f"its code reads {', '.join(str(x) for x in unseen)}, which its call site may set "
-                               f"and the walk does not follow")
+                reasons.append(f"its code reads {', '.join(str(x) for x in unseen)}, {MAY_READ}")
     by_pos: Dict[int, set] = collections.defaultdict(set)
     extra: set = set()                                  # positions no Lua argument fills
     for ps in p["params"].values():
@@ -288,6 +288,14 @@ def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optiona
     names = [f"{prefix(t)}Arg{i + 1}" for i, t in enumerate(types)] if extra else param_names(p["method"], types)
     return {"ret": ret, "params": list(zip(types, names)), "status": status,
             "reasons": reasons, "ret_proof": ret_proof, "proofs": proofs}
+
+
+def held_back(rows: List[Dict], others: List[Dict]) -> List[Dict]:
+    """A build's functions as the builds prove them together: one of which another build's code may read more than it is seen to be passed (MAY_READ, and
+    nothing else is against it) is unproven, for that build's reasons, whatever this build's code shows. A log call the one build has and the other's
+    compiler left out reads what it is handed: the build that lacks it is no proof that nothing is."""
+    may = {f["name"]: f for f in others if f["status"] == "unproven" and all(w.endswith(MAY_READ) for w in f["reasons"])}
+    return [dict(f, status="unproven", reasons=may[f["name"]]["reasons"]) if f["status"] != "unproven" and f["name"] in may else f for f in rows]
 
 
 def unused_type(regs: set, read: Callable[[str], Tuple[Optional[str], Optional[str]]]) -> Tuple[Optional[str], Optional[str]]:

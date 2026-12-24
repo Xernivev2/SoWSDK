@@ -126,7 +126,7 @@ def test_virtual_slot_lands_where_the_table_says(have_headers):
     """
     src = ('#include "sow/sow.hpp"\n#pragma warning(disable: 4996)\n'
            'extern "C" void call_23(sow::NPC* p) { p->Unk_023(); }\n'
-           'extern "C" void call_22(sow::NPC* p) { p->Unk_022(); }\n'
+           'extern "C" void call_22(sow::NPC* p) { p->Unk_022(nullptr, 0, 0); }\n'
            'extern "C" void call_18(sow::GameBase* p) { p->SetVisible(true); }\n'
            'extern "C" void call_89(sow::CPlayerObj* p) { p->Unk_089(); }\n')
     ok, asm = compile_asm(INCLUDE, src)
@@ -383,7 +383,7 @@ def test_each_unnamed_slot_is_called_as_its_code_reads(have_headers):
     reads its own table entry and leaves each argument in the very place the slot's implementations
     read it from (slot_params: rdx, r8, r9, xmm1-3, or s5 on: [rsp+0x20] at the call)."""
     got = _unnamed()
-    assert len(got) == 228
+    assert len(got) == 230
     src, want = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"], {}
     for (c, s), g in sorted(got.items()):
         call, values = _call(f"Unk_{s:03X}", g)

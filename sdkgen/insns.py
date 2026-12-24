@@ -7,6 +7,10 @@ memory and their fields most of its time. An `Insn` here has the fields the gene
 capstone gives (tests/test_insns.py compares the two over random bytes and over both exes), as plain Python
 values: about 100 bytes, its text and operands shared with every instruction of the same bytes.
 
+One field is put right: of many stores capstone says that they read their memory (`movups [rcx], xmm0`, `setb [rcx]`,
+`rol [rcx], 8`), and of `test [rcx], 1` that it does nothing to it. So what those do to a first operand that is memory is
+taken from their names (READ, WRITE, CHANGE).
+
 `Decoder` stands in for `capstone.Cs`. An x86 instruction's length is settled by its own bytes, so no
 instruction's bytes begin another's: the bytes at a place that an instruction already decoded has are that
 instruction, wherever they lie. Two kinds have a number that hardly ever comes back, or whose meaning
@@ -20,10 +24,15 @@ from __future__ import annotations
 import sys
 from typing import Dict, Iterator, List, Optional, Tuple
 
-from capstone import CS_ARCH_X86, CS_ERR_OK, CS_MODE_64, Cs, CsError
+from capstone import CS_AC_READ, CS_AC_WRITE, CS_ARCH_X86, CS_ERR_OK, CS_MODE_64, Cs, CsError
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_REG_ENDING, X86_REG_RIP, X86_GRP_BRANCH_RELATIVE
 
 _LENGTHS = (3, 4, 5, 2, 7, 8, 1, 6, 9, 10, 11, 12, 13, 14, 15)      # the common ones first
+# instructions, by how their names begin, that only read a first operand that is memory, only write it, or change what it holds
+READ = ("test", "cmps")
+WRITE = ("mov", "vmov", "kmov", "vmaskmov", "vpmaskmov", "set", "pextr", "vpextr", "extractps", "vextract", "stmxcsr", "vstmxcsr", "fnstcw", "fst",
+         "fist", "vcvtps2ph")
+CHANGE = ("cmpxchg", "rol", "ror", "rcl", "rcr")
 
 
 class Mem:
@@ -75,14 +84,25 @@ _OPS: Dict[Tuple, Op] = {}
 _ACCESS: Dict[Tuple, Tuple] = {}
 
 
-def _op(o) -> Op:
+def _op(o, access: int) -> Op:
     v = o.value
     m = v.mem
-    key = (o.type, o.size, o.access, m.segment, m.base, m.index, m.scale, m.disp)
+    key = (o.type, o.size, access, m.segment, m.base, m.index, m.scale, m.disp)
     got = _OPS.get(key)
     if got is None:
-        got = _OPS[key] = Op(o.type, o.size, o.access, v.reg, v.imm, Mem(m.segment, m.base, m.index, m.scale, m.disp))
+        got = _OPS[key] = Op(o.type, o.size, access, v.reg, v.imm, Mem(m.segment, m.base, m.index, m.scale, m.disp))
     return got
+
+
+def _access(mnem: str, k: int, o) -> int:
+    """What an instruction does to its k-th operand."""
+    if k or o.type != X86_OP_MEM:
+        return o.access
+    name = mnem.rpartition(" ")[2]                       # without a prefix ("lock cmpxchg")
+    for names, does in ((READ, CS_AC_READ), (WRITE, CS_AC_WRITE), (CHANGE, CS_AC_READ | CS_AC_WRITE)):
+        if name.startswith(names):
+            return does
+    return o.access
 
 
 def _number(n: int) -> str:
@@ -160,7 +180,7 @@ def _form(i) -> Tuple:
         access = _ACCESS.setdefault(access, access)
     except CsError as e:
         access = e.errno if e.errno != CS_ERR_OK else -1
-    return i.size, sys.intern(i.mnemonic), i.op_str, tuple(_op(o) for o in i.operands), tuple(i.prefix), i.disp_offset, access
+    return i.size, sys.intern(i.mnemonic), i.op_str, tuple(_op(o, _access(i.mnemonic, k, o)) for k, o in enumerate(i.operands)), tuple(i.prefix), i.disp_offset, access
 
 
 class Decoder:

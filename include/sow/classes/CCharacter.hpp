@@ -81,24 +81,24 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_023();  // slot 0x23, 2 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 2 implementations; takes at least rdx (void*)
     SOW_UNNAMED_RESULT virtual void Unk_025();  // slot 0x25, 2 implementations
-    SOW_UNKNOWN_SLOT virtual void Unk_026();  // slot 0x26, 2 implementations; takes at least rdx (uint16), r8 (bool); returns void: 1 of 2 implementations returns nothing, none a value
-    SOW_UNNAMED_RESULT virtual void Unk_027(void* pArg1, uint64 nArg2, uint64 nArg3, uint64 nArg4);  // slot 0x27, 2 implementations
-    SOW_UNKNOWN_SLOT virtual void Unk_028();  // slot 0x28, 2 implementations; takes at least rdx (type not proven), r8 (bool); returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_026();  // slot 0x26, 2 implementations; takes at least rdx (uint32), r8 (bool); returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_027(void* pArg1, uint64 nArg2, uint64 nArg3, uint8 nArg4);  // slot 0x27, 2 implementations
+    SOW_UNKNOWN_SLOT virtual void Unk_028();  // slot 0x28, 2 implementations; takes at least rdx (void*), r8 (bool); returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void Unk_029();  // slot 0x29, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void Unk_02A();  // slot 0x2A, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void Unk_02B();  // slot 0x2B, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void Unk_02C();  // slot 0x2C, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void Unk_02D();  // slot 0x2D, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void Unk_02E();  // slot 0x2E, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
-    SOW_UNKNOWN_SLOT virtual void Unk_02F();  // slot 0x2F, 2 implementations; takes at least xmm1 (type not proven); returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_02F(float fArg1);  // slot 0x2F, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void Unk_030();  // slot 0x30, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_031();  // slot 0x31, 2 implementations; parameters not known; returns void: 1 of 2 implementations returns nothing, none a value
-    SOW_UNNAMED_SLOT virtual void Unk_032(uint64 nArg1);  // slot 0x32, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_032(uint32 nArg1);  // slot 0x32, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_033();  // slot 0x33, 2 implementations; takes at least rdx (type not proven), r8 (type not proven); returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_034();  // slot 0x34, 2 implementations; parameters not known; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void Unk_035();  // slot 0x35, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_036();  // slot 0x36, 2 implementations; takes at least rdx (void*), r8 (type not proven), r9 (uint32), s5 (type not proven)
-    SOW_UNNAMED_SLOT virtual void Unk_037(void* pArg1, void* pArg2, void* pArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6);  // slot 0x37, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_037(void* pArg1, void* pArg2, void* pArg3, uint8 nArg4, uint8 nArg5, uint32 nArg6);  // slot 0x37, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_038();  // slot 0x38, 2 implementations; takes at least rdx (type not proven); returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_039();  // slot 0x39, 2 implementations; takes at least rdx (void*); returns void: 1 of 2 implementations returns nothing, none a value
     virtual bool IsAI();  // slot 0x3A, Lua CCharacter:IsAI
@@ -126,11 +126,11 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_050();  // slot 0x50, 2 implementations; takes at least rdx (void*)
     virtual void AddBrand();  // slot 0x51, Lua CCharacter:AddBrand
     virtual void RemoveBrand();  // slot 0x52, Lua CCharacter:RemoveBrand
-    SOW_UNKNOWN_SLOT virtual void Unk_053();  // slot 0x53, 2 implementations; takes at least r8 (type not proven); returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_053();  // slot 0x53, 2 implementations; takes at least r8 (void*); returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_054();  // slot 0x54, 2 implementations
     SOW_UNNAMED_SLOT virtual float Unk_055();  // slot 0x55, 2 implementations; returns float: an implementation returns a float in xmm0
     SOW_UNNAMED_RESULT virtual void Unk_056(uint64 nArg1, void* pArg2, void* pArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6, uint64 nArg7);  // slot 0x56, 2 implementations
-    SOW_UNNAMED_RESULT virtual void Unk_057(uint64 nArg1, void* pArg2, uint64 nArg3, uint64 nArg4);  // slot 0x57, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_057(uint64 nArg1, void* pArg2, uint64 nArg3, void* pArg4);  // slot 0x57, 2 implementations
     virtual void ApplyCommandSet(const char* pszCommandSet);  // slot 0x58, Lua CCharacter:ApplyCommandSet
     virtual void ReleaseCommandSet(const char* pszCommandSet);  // slot 0x59, Lua CCharacter:ReleaseCommandSet
     virtual void ShowHUD(bool bHUD);  // slot 0x5A, Lua CCharacter:ShowHUD
@@ -154,7 +154,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_06C();  // slot 0x6C, 2 implementations; parameters not known
     SOW_UNPROVEN_RESULT virtual void TeleportToObject(GameBase* pArg1);  // slot 0x6D, Lua CCharacter:TeleportToObject
     SOW_UNPROVEN_RESULT virtual void TeleportToPoint(float fArg1, float fArg2, float fArg3);  // slot 0x6E, Lua CCharacter:TeleportToPoint
-    SOW_UNNAMED_RESULT virtual void Unk_06F(void* pArg1, void* pArg2, bool bArg3, uint64 nArg4, uint64 nArg5);  // slot 0x6F, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_06F(void* pArg1, void* pArg2, bool bArg3, uint8 nArg4, bool bArg5);  // slot 0x6F, 2 implementations
     SOW_UNNAMED_SLOT virtual bool Unk_070(int32 nArg1);  // slot 0x70, 2 implementations; returns bool: 6 callers' uses
     SOW_UNNAMED_SLOT virtual bool Unk_071(uint32 nArg1);  // slot 0x71, 2 implementations; returns bool: every implementation (2) returns 0 or 1, in al
     SOW_UNNAMED_RESULT virtual void Unk_072();  // slot 0x72, 2 implementations
@@ -179,7 +179,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_085();  // slot 0x85, 2 implementations; takes at least rdx (void*), r8 (void*)
     SOW_UNNAMED_RESULT virtual void Unk_086();  // slot 0x86, 2 implementations
     SOW_UNNAMED_RESULT virtual void Unk_087();  // slot 0x87, 2 implementations
-    SOW_UNNAMED_RESULT virtual void Unk_088(uint64 nArg1);  // slot 0x88, 2 implementations  // called by Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
+    SOW_UNNAMED_RESULT virtual void Unk_088(void* pArg1);  // slot 0x88, 2 implementations  // called by Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

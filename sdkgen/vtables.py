@@ -35,7 +35,7 @@ import struct
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
+from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_EFLAGS, X86_REG_RIP
 
 from .classdefs import ClassTable
 from .insns import Decoder
@@ -105,6 +105,12 @@ def _norm(name: Optional[str]) -> Optional[str]:
     return _ALIAS.get(name, name) if name else None
 
 
+def rewritten(insns) -> bool:
+    """Whether a function that begins with these instructions is no compiler's code: it saves the flags (`pushfq`), as the Steam exe's protection
+    does where it wrote a function anew. What such code does with a register says nothing of the function's parameters."""
+    return any(mnemonic(i) == "pushfq" for i in insns or ())
+
+
 def mnemonic(insn) -> str:
     """The mnemonic without a branch prefix, so `bnd jne` is a `jne` and `bnd ret` a `ret`.
 
@@ -117,6 +123,14 @@ def mnemonic(insn) -> str:
         if m.startswith(p):
             m = m[len(p):]
     return m
+
+
+def writes_flags(insn) -> bool:
+    """Whether the instruction changes the flags a conditional branch reads."""
+    try:
+        return X86_REG_EFLAGS in insn.regs_access()[1]
+    except Exception:  # noqa: BLE001 - capstone raises on some encodings
+        return True
 
 
 @dataclass
@@ -290,6 +304,14 @@ class VTableReader:
                 return slots, "next_destructor"
             slots.append(tgt)
         return slots, "cap"
+
+    def whole(self, vt_rva: int, stops: Iterable[int]) -> List[int]:
+        """The slots of a table whose class may declare its destructor anywhere: where slot 0 holds none, one further on is the
+        table's own (the engine's interfaces: roadmap 3.19), and only a second begins another."""
+        slots, end = self.walk(vt_rva, stops)
+        if end == "next_destructor" and not self._deleting(slots[0]):
+            slots = slots + self.walk(vt_rva + 8 * len(slots), stops)[0]
+        return slots
 
     def _deleting(self, fn: int) -> bool:
         """fn is a scalar deleting destructor (destructor.DestructorReader's shape)."""

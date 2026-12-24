@@ -41,7 +41,8 @@ value. A member's width is the one it is read from memory at.
   names, then keep only their argument). The script class the push names is only a use: the push
   checks the class itself and pushes the class's None on a mismatch;
 - const char*: pushed as a string; void*: pushed as a record or a list, or read through (8 bytes
-  used as an address);
+  used as an address, which an order against another address compares as unsigned: a string's
+  assignment written out in place asks whether the text lies in its own buffer);
 - int8 .. int64 (uint8 .. uint64): tested or compared at 1 .. 8 bytes and branched on as signed
   (`jl`, `js` ...) or unsigned (`jb`, `ja` ...), or widened with `movsx` (`movzx`) and then
   compared as a number (the branch then reads the promoted int), every such use agreeing.
@@ -306,8 +307,9 @@ def c_type(reg: str, evidence: List[Tuple], read: Optional[int] = None) -> Optio
             return "float"
         return None
     if "i2f" in conv:
-        if width in (4, 8):
-            return f"int{width * 8}"
+        if width in (4, 8):                         # 4 bytes widened with zeros to be converted as 8: a uint32 (callsites._converted)
+            zeros = {"zext" in cv for _u, _w, cv, _p in proving if "i2f" in cv}
+            return None if width == 4 and len(zeros) > 1 else f"{'u' * (width == 4 and True in zeros)}int{width * 8}"
         ext = {"zext", "sext"} & conv
         if width in (1, 2) and len(ext) == 1:
             return ("uint" if ext == {"zext"} else "int") + str(width * 8)
@@ -335,10 +337,14 @@ def c_type(reg: str, evidence: List[Tuple], read: Optional[int] = None) -> Optio
         return "void*"
     if "format" in forms or any(p.get("lua_type") == "string" for p in pushes):
         return "const char*"
+    if width == 8 and "dereferenced" in uses:       # read through: an address, ordered as unsigned
+        return "void*" if signs <= {"unsigned"} else None
+    # widened by its sign (movsx, movsxd), and nowhere with zeros: signed, whatever a range check asks (`cmp eax, 5; ja`)
+    first = {next((c for c in cv if c in ("zext", "sext")), None) for _u, _w, cv, _p in proving}
+    if width in (1, 2, 4) and "sext" in first and "zext" not in first:
+        return f"int{width * 8}"
     if width in (1, 2, 4, 8) and len(signs) == 1:   # compared, then branched on as signed or not
         return ("int" if signs == {"signed"} else "uint") + str(width * 8)
-    if width == 8 and "dereferenced" in uses:       # read through: an address
-        return "void*"
     return None
 
 

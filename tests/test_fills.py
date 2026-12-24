@@ -10,10 +10,10 @@ import json
 import os
 import re
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.fills import (annotate, base_of_classes, constructors, fill_of, fill_note, fills_json, members_doc,
                           neutral, on_builds, own_part, read_fills, with_leads)
+from sdkgen.insns import Decoder
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 0x140000000
@@ -23,8 +23,7 @@ NEW = ("ret", K, ("ret", A, ("imm", 0xFF8), None), None)   # what K returned, ca
 
 
 def _code(hexbytes):
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     out = {}
     for i in md.disasm(bytes.fromhex(hexbytes), BASE + F):
         out[i.address - BASE] = i

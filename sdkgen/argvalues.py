@@ -27,7 +27,7 @@ from typing import Dict, List, Optional
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
 from .bindings import L_STATE
-from .vtables import _norm, mnemonic
+from .vtables import _norm, mnemonic, writes_flags
 
 SELF, VT, TMP = ("self",), ("vt",), "t"
 INT = ["rcx", "rdx", "r8", "r9"]
@@ -105,6 +105,17 @@ def flags_read(after) -> Optional[str]:
     return None
 
 
+def same_whatever_held(m: str, ops) -> bool:
+    """`xor r, r`, `or r, -1`, `and r, 0`: what the register becomes does not depend on what it held, so none of that is read (MSVC loads -1 with
+    the second)."""
+    if len(ops) != 2 or ops[0].type != X86_OP_REG:
+        return False
+    if ops[1].type == X86_OP_REG:
+        return m in ZEROING and ops[0].reg == ops[1].reg
+    ones = (1 << 8 * ops[0].size) - 1
+    return ops[1].type == X86_OP_IMM and (m, ops[1].imm & ones) in (("or", ones), ("and", 0))
+
+
 def compare_use(insn, m: str, ops, held, after) -> str:
     """How a compare or a test (COMPARE) reads a value held in the registers `held` (returns.py's
     rules take it):
@@ -131,6 +142,17 @@ def compare_use(insn, m: str, ops, held, after) -> str:
         how = "compared"
     sign = flags_read(after)
     return f"{how} {sign}" if sign else how
+
+
+def tested_next(after) -> bool:
+    """Whether the first of the instructions `after` that reads or sets the flags reads them: a branch, setcc or cmov."""
+    for nxt in list(after or ())[:SIGN_LOOK]:
+        n = mnemonic(nxt)
+        if n.startswith(("j", "set", "cmov")):
+            return n != "jmp"
+        if n in ("call", "ret") or writes_flags(nxt):
+            return False
+    return False
 
 
 def is_arg(v):

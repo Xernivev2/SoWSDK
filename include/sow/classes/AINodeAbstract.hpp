@@ -35,7 +35,7 @@ public:
     virtual void SetSelectionPriority(int32 nSelectionPriority);  // slot 0x29, Lua AINodeAbstract:SetSelectionPriority
     virtual void ClearSelectionPriority();  // slot 0x2A, Lua AINodeAbstract:ClearSelectionPriority
     SOW_UNNAMED_SLOT virtual void Unk_02B();  // slot 0x2B, 1 implementation; returns void: 1 of 1 implementations returns nothing, none a value
-    SOW_UNNAMED_SLOT virtual float Unk_02C();  // slot 0x2C, 3 implementations; returns float: an implementation returns a float in xmm0
+    SOW_UNNAMED_SLOT virtual float Unk_02C();  // slot 0x2C, 3 implementations; returns float: an implementation returns a float in xmm0; a caller's use
     SOW_UNNAMED_RESULT virtual void Unk_02D();  // slot 0x2D, 4 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_02E();  // slot 0x2E, 4 implementations; parameters not known
     virtual bool IsAvailable();  // slot 0x2F, Lua AINodeAbstract:IsAvailable

@@ -19,32 +19,43 @@ the argument walk records a handler's, for returns.py's rules to say what it pro
   "signed" or "unsigned" by the branch after it (`jl`, `js` ... / `jb`, `ja` ...);
 - an address read or written through ("dereferenced", argvalues.address_use: the base of a memory
   operand; an index is "computed", and `lea` reaches no memory);
-- a conversion (`cvtsi2ss` "i2f" from 4 or 8 bytes, `movzx` "zext", `movsx` "sext"), a store
+- a constant taken away where a branch reads what is left (`sub edx, 1; je`: how MSVC tells a switch's cases apart), or one past 1: "compared";
+- a conversion (`cvtsi2ss` "i2f" from 4 or 8 bytes, `movzx` "zext", `movsx` "sext"; a value of 4 bytes converted as one of 8 was widened with
+  zeros: "zext" too), a store
   ("stored"), a later call's parameter ("passed"), the caller's own result ("returned"), anything
   else ("computed").
-A register a call may change stops holding it (the ABI's volatile registers).
+What reads an xmm register reads the float or the double in it where that is all it works on (`movss`, `mulsd`: LANE).
+A register stops holding it at a call seen to change it (registers.clobbers: whole-program optimization lets a caller go on using what the
+callee leaves, `mov r11, rdx; call f; mov [r11 + 8], rdi`), any volatile one at a call through a pointer, which is handed none that only came
+across an earlier call. On the side of a `je` or `jne` where a test of it found it zero,
+what reads no more bytes than the test did reads a zero the compiler had at hand, not the value (measured 2026-12-23: `test rdi, rdi; jne`,
+then `mov byte ptr [rsp + 0x40], dil` to end a text: no byte is passed there).
 """
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Set, Tuple
+import re
+import types
+from typing import Dict, FrozenSet, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
-from .argvalues import COMPARE, address_use, compare_use
+from .argvalues import COMPARE, address_use, compare_use, flags_read, same_whatever_held, tested_next
+from .registers import clobbers
 from .returns import WIDE, proves
-from .vtables import _norm, mnemonic
+from .vtables import _norm, mnemonic, writes_flags
 
 HAND_DEPTH = 3                      # calls a parameter is followed down that hand it on
 MAX_INSNS = 400                     # instructions followed after one call, over its paths
 REACH_BLOCKS = 4000                 # blocks of a caller's control flow walked to find a site
 VOLATILE = frozenset({"rax", "rcx", "rdx", "r8", "r9", "r10", "r11",
                       "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5"})
+RESULTS = frozenset({"rax", "xmm0"})
 PARAMS = ("rcx", "rdx", "r8", "r9", "xmm0", "xmm1", "xmm2", "xmm3")
 HANDED_ON = ("returned", "passed")  # uses that hand the whole register on: they read none of its width
 CONVS = {"cvtsi2ss": "i2f", "cvtsi2sd": "i2f", "cvtdq2ps": "i2f", "cvtss2sd": "f2d", "cvtsd2ss": "d2f",
          "cvttss2si": "f2i", "cvtss2si": "f2i", "cvttsd2si": "d2i"}
-ZEROING = ("xor", "sub", "xorps", "xorpd", "pxor")
+LANE = re.compile(r"(?!cvt)\w+(?:(ss)|(sd))$|(movd)$|(movq)$")       # what an instruction reads of an xmm register: a float, a double, a part
 CONV_READS = {"cvtdq2ps": 4, "cvttss2si": 4, "cvtss2si": 4, "cvtss2sd": 4, "cvtsd2ss": 8, "cvttsd2si": 8}
 
 
@@ -61,6 +72,12 @@ class CallSites:
         self._confirmed: Dict[int, bool] = {}
         self._params: Dict[Tuple[int, str], Tuple[List[Tuple], List[Tuple]]] = {}
         self._evidence: Dict[Tuple[int, str, int], Tuple[List[Tuple], bool]] = {}
+        self._written: Dict[Tuple[int, int], FrozenSet[str]] = {}
+        self._decoder = types.SimpleNamespace(_block=self._block)
+
+    def _changes(self, t: Optional[int]) -> FrozenSet[str]:
+        """The registers a call changes: those its callee is seen to write and its result's; every volatile one through a pointer."""
+        return VOLATILE if t is None else clobbers(self._decoder, self.base, self.fg, lambda _t: False, self._written, t) | RESULTS
 
     def sites(self, f: int) -> List[int]:
         """The confirmed `call f` sites."""
@@ -141,29 +158,65 @@ class CallSites:
         whether that is all: not when it goes through a pointer, or further down."""
         key = (fn, reg, depth)
         if key not in self._evidence:
-            out = dict.fromkeys(e for e in self.param_uses(fn, reg) if e[0] not in HANDED_ON)
-            whole = True
-            for t, r, width, conv in self.param_hands(fn, reg):
-                if t is None or depth <= 0:
-                    whole = False
-                    continue
-                below, all_of_it = self.param_evidence(t, r, depth - 1)
-                out.update(dict.fromkeys((u, w if w is None else min(w, width), conv + tuple(c), p)
-                                         for u, w, c, p in below))
-                whole = whole and all_of_it
-            self._evidence[key] = (list(out), whole)
+            self._evidence[key] = self._with_hands(self.param_uses(fn, reg), self.param_hands(fn, reg), depth)
         return self._evidence[key]
 
-    def _follow(self, start: int, reg: str, hands: Optional[List] = None) -> List[Tuple]:
+    def _with_hands(self, uses: List[Tuple], hands: List[Tuple], depth: int) -> Tuple[List[Tuple], bool]:
+        out = dict.fromkeys(e for e in uses if e[0] not in HANDED_ON)
+        whole = True
+        for t, r, width, conv in hands:
+            if t is None or depth <= 0:
+                whole = False
+                continue
+            below, all_of_it = self.param_evidence(t, r, depth - 1)
+            out.update(dict.fromkeys((u, w if w is None else min(w, width), conv + tuple(c), p)
+                                     for u, w, c, p in below))
+            whole = whole and all_of_it
+        return list(out), whole
+
+    def loaded(self, at: int) -> Tuple[str, List[Tuple], int]:
+        """What is done with the value the instruction at `at` reads from memory: ("xmm" or "mem": what it is loaded into; the uses, those of
+        the functions it is handed on to among them, the load itself first; how many bytes are read)."""
+        insn = (self._block(at) or [None])[0]
+        ops = insn.operands if insn is not None else []
+        mem = next((o for o in ops if o.type == X86_OP_MEM), None)
+        if mem is None:
+            return "mem", [], 8
+        m, width, reg = mnemonic(insn), min(mem.size, 8), ops[0].type == X86_OP_REG
+        kind = "xmm" if any(o.type == X86_OP_REG and _norm(insn.reg_name(o.reg)).startswith("xmm") for o in ops) else "mem"
+        if m in CONVS:
+            return "mem" if CONVS[m] == "i2f" else kind, [("converted", CONV_READS.get(m, width), (CONVS[m],), None)], width
+        if m in COMPARE:
+            zero = m == "cmp" and ops[1].type == X86_OP_IMM and not ops[1].imm
+            sign = flags_read(self._block(at + insn.size) or ())
+            return kind, [(("condition" if zero else "compared") + (f" {sign}" if sign else ""), width, (), None)], width
+        if not reg or not m.startswith("mov"):
+            return kind, [("computed", width, (), None)], width
+        conv = {"movzx": ("zext",), "movsx": ("sext",), "movsxd": ("sext",)}.get(m, ())
+        hands: List[Tuple] = []
+        uses = self._follow(at + insn.size, _norm(insn.reg_name(ops[0].reg)), hands, width, conv)
+        return kind, [("loaded", width, conv, None), *self._with_hands(uses, sorted(set(hands), key=str), HAND_DEPTH - 1)[0]], width
+
+    def param_width(self, fn: int, reg: str, depth: int = HAND_DEPTH) -> int:
+        """How many bytes of a parameter fn, and what it hands it to, may read: 0 where they read none. What goes through a pointer, or further
+        down than `depth` calls, may be read as wide as it is handed on."""
+        own = [w or 8 for u, w, _c, _p in self.param_uses(fn, reg) if u not in HANDED_ON]
+        return max([*own, *(width if t is None or depth <= 0 else min(width, self.param_width(t, r, depth - 1))
+                            for t, r, width, _c in self.param_hands(fn, reg))], default=0)
+
+    def _follow(self, start: int, reg: str, hands: Optional[List] = None, wide: Optional[int] = None, conv: Tuple = ()) -> List[Tuple]:
+        """What is done with the value in `reg` from `start` on: `wide` bytes of it (all), converted so far as `conv` says."""
         out: List[Tuple] = []
-        work = [(start, frozenset({reg}), 16 if reg.startswith("xmm") else 8, ())]
+        work = [(start, frozenset({reg}), wide or (16 if reg.startswith("xmm") else 8), conv, 0, frozenset(), 0)]
         seen: Set = set()
         n = 0
         while work and n < MAX_INSNS:
-            pos, held_in, width, conv = work.pop()
-            if (pos, held_in, width, conv) in seen:
+            # zero: how many of its low bytes are known to be 0; over: the registers that kept it across a call; tested: how many the flags,
+            # as they are now, compare with 0
+            state = pos, held_in, width, conv, zero, over, tested = work.pop()
+            if state in seen:
                 continue
-            seen.add((pos, held_in, width, conv))
+            seen.add(state)
             held = set(held_in)
             blk = self._block(pos) or []
             for insn in blk:
@@ -176,35 +229,51 @@ class CallSites:
                         out.append(("returned", width, conv, None))
                     break
                 got = self._use(insn, m, ops, held, width, conv)
-                if got is not None:
+                tested = self._zero_test(insn, m, ops, held) if writes_flags(insn) else tested
+                if got is not None and got[1] > zero:
                     kind, w = got
-                    out.append((kind, w, conv + ((CONVS[m],) if kind == "converted" else ()), None))
+                    out.append((kind, w, _converted(m, ops, width, conv) if kind == "converted" else conv, None))
                 if m in ("call", "jmp") or m.startswith("j"):
-                    if hands is not None and m in ("call", "jmp"):
-                        to = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
-                        if m == "call" or to is None or not self.fg.local(to, self.fg.primary(start)):
-                            hands += [(to, p, width, conv) for p in PARAMS if p in held]
-                    if m == "call":
-                        held -= VOLATILE
-                        if insn is blk[-1]:             # a block that ends at the call goes on after it
-                            work.append((insn.address - self.base + insn.size, frozenset(held), width, conv))
-                        continue
                     t = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
+                    over &= held
+                    if hands is not None and m in ("call", "jmp") and width > zero:
+                        if m == "call" or t is None or not self.fg.local(t, self.fg.primary(start)):
+                            hands += [(t, p, width, conv) for p in PARAMS if p in held and (t is not None or p not in over)]
+                    if m == "call":
+                        held -= self._changes(t)
+                        over = frozenset(held & VOLATILE)
+                        if insn is blk[-1]:             # a block that ends at the call goes on after it
+                            work.append((insn.address - self.base + insn.size, frozenset(held), width, conv, zero, over, 0))
+                        continue
                     if m != "jmp" and t is not None:
-                        work.append((t, frozenset(held), width, conv))
+                        work.append((t, frozenset(held), width, conv, max(zero, tested) if m == "je" else zero, over, tested))
                     if m == "jmp":
                         if t is not None and self.fg.local(t, self.fg.primary(start)):
-                            work.append((t, frozenset(held), width, conv))
+                            work.append((t, frozenset(held), width, conv, zero, over, tested))
                         break
-                    work.append((insn.address - self.base + insn.size, frozenset(held), width, conv))
+                    work.append((insn.address - self.base + insn.size, frozenset(held), width, conv, max(zero, tested) if m == "jne" else zero, over, tested))
                     break
-                held, width, conv = self._carry(insn, m, ops, held, width, conv)
+                to = {_norm(insn.reg_name(o.reg)) for o in ops[:1] if o.type == X86_OP_REG}
+                over -= to
+                held, *copy = self._carry(insn, m, ops, held, width, conv)
+                if copy != [width, conv]:               # part of it, or converted, in one register: what the others hold is as it was
+                    if held - to:
+                        work.append((insn.address - self.base + insn.size, frozenset(held - to), width, conv, zero, over, tested))
+                    held, width, conv = held & to, *copy
         return out
+
+    @staticmethod
+    def _zero_test(insn, m, ops, held) -> int:
+        """How many low bytes of the value the instruction compares with 0 (`test r, r`, `cmp r, 0`), 0 for any other."""
+        if len(ops) != 2 or ops[0].type != X86_OP_REG or _norm(insn.reg_name(ops[0].reg)) not in held:
+            return 0
+        same = m == "test" and ops[1].type == X86_OP_REG and ops[0].reg == ops[1].reg
+        return ops[0].size if same or m == "cmp" and ops[1].type == X86_OP_IMM and ops[1].imm == 0 else 0
 
     def _use(self, insn, m, ops, held, width, conv) -> Optional[Tuple[str, int]]:
         """The use one instruction (not a `ret`: _follow) makes of the result, and the width it
         reads, or None."""
-        if m in ZEROING and len(ops) == 2 and ops[0].type == ops[1].type == X86_OP_REG and ops[0].reg == ops[1].reg:
+        if same_whatever_held(m, ops):
             return None                                 # xor eax, eax: a new value, nothing read
         if m == "call" and any(p in held for p in PARAMS):
             return "passed", width                      # in a parameter register: the callee may read it
@@ -215,10 +284,11 @@ class CallSites:
         reads = {_norm(insn.reg_name(r)) for r in rd} & held
         if not reads:
             return None
-        size = max((o.size for o in ops if o.type == X86_OP_REG and _norm(insn.reg_name(o.reg)) in held),
+        size = max((_lane(m, o) for o in ops if o.type == X86_OP_REG and _norm(insn.reg_name(o.reg)) in held),
                    default=width)
         w = min(width, size)
-        if m in COMPARE:
+        if m in COMPARE or _tells_apart(m, ops) and _norm(insn.reg_name(ops[0].reg)) in held and (
+                ops[1].imm > 1 or tested_next(self._block(insn.address - self.base + insn.size))):
             kind = compare_use(insn, m, ops, held, self._block(insn.address - self.base + insn.size))
             return kind, (8 if kind == "dereferenced" else w)
         addr = address_use(insn, m, ops, held)
@@ -248,12 +318,11 @@ class CallSites:
                 and _norm(insn.reg_name(ops[1].reg)) in held:
             d = _norm(insn.reg_name(ops[0].reg))
             if m in ("mov", "movaps", "movss", "movsd", "movd", "movq"):
-                return (held - written) | {d}, min(width, ops[1].size), conv
+                return (held - written) | {d}, min(width, _lane(m, ops[1])), conv
             if m in ("movzx", "movsx", "movsxd"):
                 return (held - written) | {d}, min(width, ops[1].size), conv + ({"movzx": "zext"}.get(m, "sext"),)
             if m in CONVS:
-                return (held - written) | {d}, min(width, ops[1].size if m.startswith("cvtsi") else width), \
-                    conv + (CONVS[m],)
+                return (held - written) | {d}, min(width, ops[1].size if m.startswith("cvtsi") else width), _converted(m, ops, width, conv)
         return held - written, width, conv
 
     def evidence(self, f: int, reg: str = "rax", limit: int = 200) -> Tuple[List[Tuple], int, Optional[int]]:
@@ -271,3 +340,21 @@ class CallSites:
             if reads:
                 widest = max(widest or 0, min(reads))
         return out, len(sites), widest
+
+
+def _lane(m: str, op) -> int:
+    """How many bytes of a register an instruction reads: of an xmm register what it works on, where that is a part of it."""
+    part = LANE.match(m) if op.size == 16 else None
+    return op.size if part is None else 4 if part[1] or part[3] else 8
+
+
+def _tells_apart(m: str, ops) -> bool:
+    """`sub r, n`: what is left says whether the value was n."""
+    return m == "sub" and len(ops) == 2 and ops[0].type == X86_OP_REG and ops[1].type == X86_OP_IMM and ops[1].imm > 0
+
+
+def _converted(m: str, ops, width: int, conv: Tuple) -> Tuple:
+    """The conversions of a value once `m` converts it: one of 4 bytes read as an integer of 8 was widened with zeros by the write of its half
+    (`mov eax, eax; cvtsi2ss xmm0, rax`: how MSVC converts a uint32)."""
+    widened = m.startswith("cvtsi") and len(ops) == 2 and ops[1].size == 8 and width == 4 and not {"zext", "sext"} & set(conv)
+    return conv + (("zext",) if widened else ()) + (CONVS[m],)

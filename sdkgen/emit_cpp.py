@@ -88,16 +88,17 @@ struct LTRotation {{
 }};
 static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 
-// A virtual whose NAME a Lua binding proves (the binding calls exactly this
-// slot) but whose parameters and return type are not proven yet. Calling one
-// compiles with a warning on purpose.
-#define SOW_UNPROVEN_SIGNATURE [[deprecated("sow: slot and name proven by a Lua binding; signature not yet proven")]]
+// A virtual whose NAME is proven, by a Lua binding (which calls exactly this
+// slot) or by a text the function itself reports, but whose parameters and
+// return type are not proven yet. Calling one compiles with a warning on
+// purpose.
+#define SOW_UNPROVEN_SIGNATURE [[deprecated("sow: slot and name proven; signature not yet proven")]]
 
-// A virtual whose name and parameters a Lua binding proves, but whose return
-// type it does not (no binding uses the result): declared void, which a caller
-// may use safely for a result returned in rax or xmm0. Calling one compiles
-// with a warning on purpose.
-#define SOW_UNPROVEN_RESULT [[deprecated("sow: name and parameters proven by a Lua binding; return type not proven (declared void)")]]
+// A virtual whose name and parameters are proven, but whose return type is not
+// (nothing known uses the result): declared void, which a caller may use safely
+// for a result returned in rax or xmm0. Calling one compiles with a warning on
+// purpose.
+#define SOW_UNPROVEN_RESULT [[deprecated("sow: name and parameters proven; return type not proven (declared void)")]]
 
 // A virtual whose slot is the engine table's and whose NAME people confirmed
 // in game (facts/slots.json, each with its proof); its signature is not proven.
@@ -718,7 +719,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          views: Optional[Dict[str, Dict[int, Dict]]] = None,
          statics: Optional[Dict[str, List[Dict]]] = None,
          unnamed: Optional[Dict[Tuple[str, int], Dict]] = None,
-         moved: Optional[Dict[str, Dict[int, str]]] = None, shared: Optional[List[Dict]] = None) -> Dict[str, int]:
+         moved: Optional[Dict[str, Dict[int, str]]] = None, shared: Optional[List[Dict]] = None, engine: bool = False) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
     sow/address.hpp, the classes the exe's texts name, sow/named_classes.hpp, the enums, sow/enums.hpp, and
     sow/cast.hpp and sow/saved.hpp when `address`: the caller writes them, emit_ids.py, emit_named.py, emit_enums.py,
@@ -728,7 +729,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     the free functions static script functions name (roadmap 3.10), per script class, each written
     to sow/script/<class>.hpp. `unnamed`: what the code proves of the slots without a name (3.11).
     `moved`: per class, a comment for each place that is only moved (3.13). `shared`: the views several members
-    point to, each in a header of its own, sow/views/<name>.hpp (3.14)."""
+    point to, each in a header of its own, sow/views/<name>.hpp (3.14). `engine`: sow/engine/ is written (3.19: emit_engine.py)."""
     shared = shared or []
     views = views or {}
     moved = moved or {}
@@ -794,6 +795,8 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     if address:
         umbrella.append('#include "sow/cast.hpp"             // what class an object is (roadmap 4.2)')
         umbrella.append('#include "sow/saved.hpp"            // the objects the game saves (roadmap 3.16)')
+    if engine:
+        umbrella.append('#include "sow/engine/all.hpp"       // the engine\'s interfaces (roadmap 3.19)')
     # a stale header would declare what is no longer proven: a class none of whose static functions names a free
     # function any more, a view several members no longer share
     script_dir, view_dir = os.path.join(sow_dir, "script"), os.path.join(sow_dir, "views")

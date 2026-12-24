@@ -7,7 +7,8 @@ The game holds a record by an address that says no type. Two things in its code 
 - READ: the value a field holds is handed to a getter (getters.py). Each getter reads the records of one type (or
   of one that derives from it): fields.json says `record Combat.Hit/Hit` of the place.
 - FILLED: a setting is stored there (`set Path.Setting`) that declares which type of record it leads to, and nothing else
-  is: another store (`set`, or a setting that declares none) may put a record of any type there.
+  is, over any of its bytes: another store (`set`, or a setting that declares none, or a copy of several fields at once) may
+  put a record of any type there.
 
 A third says that it leads to one, of no type: the game's own SEARCH for a setting in a record (propnames.py's `lookup`)
 reads the settings' count, the byte a record begins with, of what the pointer leads to.
@@ -80,6 +81,11 @@ def shown(uses: Iterable[List], settings: Dict[str, Dict], types: Types) -> Tupl
     return read, filled, other
 
 
+def across(rows: Iterable[Dict]) -> List[Tuple[int, int]]:
+    """[(first byte, end)] of what is stored in an object that is no constant and longer than a pointer: a copy of several fields at once."""
+    return [(int(r["offset"], 16), int(r["offset"], 16) + w) for r in rows for u, w, _f, _at in r["uses"] if u.startswith(SET) and w > 8]
+
+
 def searched(rows: Iterable[Dict], search: str) -> bool:
     """Does the game's search for a setting read the settings' count of the object whose places these are?"""
     return any(int(r["offset"], 16) == RECORD["settings"] and w == 1 and f == search for r in rows for _u, w, f, _at in r["uses"])
@@ -96,11 +102,13 @@ def mark(rows: Dict[str, Dict[int, Dict]], docs: Dict[str, Dict[str, List[Dict]]
     Returns (the pointers so marked, what was refused and why, how many are both read and filled)."""
     group = {at: (name, tuple(ps)) for name, ps in objects.items() for at in ps}
     uses = {b: {(k, int(r["offset"], 16)): r["uses"] for k, rs in d.items() for r in rs} for b, d in docs.items()}
+    wide = {b: {k: across(rs) for k, rs in d.items()} for b, d in docs.items()}
     out, refused, both = {}, [], 0
     for at in sorted((k, off) for k, fs in rows.items() for off, r in fs.items() if r["kind"] == "pointer"):
         name, those = group.get(at, (None, (at,)))
         found = {b: shown([u for a in those for u in by.get(a, ())], settings, types) for b, by in uses.items()}
-        mixed = any(other for _read, _filled, other in found.values())
+        mixed = any(other for _read, _filled, other in found.values()) \
+            or any(lo < off + 8 and off < hi for by in wide.values() for k, off in those for lo, hi in by.get(k, ()))
         each = {b: (read, {} if mixed else filled) for b, (read, filled, _other) in found.items()}
         typed = all(read or filled for read, filled in each.values())
         if not typed and not all(searched(d.get(name, ()), search[b]) for b, d in docs.items()):

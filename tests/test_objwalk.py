@@ -5,10 +5,10 @@ objclass.py, roadmap 3.13): each rule on hand-assembled functions, checked again
 import types
 
 import pytest
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen import fields, objwalk
 from sdkgen.flowgraph import FlowGraph
+from sdkgen.insns import Decoder
 from sdkgen.objclass import ObjectClasses
 from sdkgen.objwalk import BESIDE, HOLDS, IS, PARAMS, SAYS, ObjWalks, Reach
 
@@ -341,8 +341,7 @@ CODE = {
 
 def _reader():
     """The functions as an image: a BindingReader's pe and block reader."""
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     code = bytearray(len(CODE) * 0x100)
     ends = {}
     for at, body in CODE.items():
@@ -391,7 +390,7 @@ def _uses(walk, guarded=False):
 
 def test_the_hand_assembled_code():
     """Each function's bytes are the instructions its table names."""
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md = Decoder()
     for at, body in CODE.items():
         if at != TABLE:
             got = [f"{i.mnemonic} {i.op_str}".strip() for i in md.disasm(bytes.fromhex("".join(h for h, _t in body)), at)]

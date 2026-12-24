@@ -52,7 +52,7 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_037();  // slot 0x37, 2 implementations
     SOW_UNNAMED_SLOT virtual void* Unk_038();  // slot 0x38, 2 implementations; returns void*: an implementation returns the address of a place in the image
     SOW_UNNAMED_RESULT virtual void Unk_039();  // slot 0x39, 2 implementations
-    SOW_UNNAMED_RESULT virtual void Unk_03A();  // slot 0x3A, 2 implementations
+    SOW_UNNAMED_SLOT virtual uint8 Unk_03A();  // slot 0x3A, 2 implementations; returns uint8: a caller's use
     SOW_UNNAMED_RESULT virtual void Unk_03B();  // slot 0x3B, 2 implementations
     SOW_UNNAMED_SLOT virtual void* Unk_03C();  // slot 0x3C, 2 implementations; returns void*: an implementation returns the address of a place in the image
     SOW_UNNAMED_RESULT virtual void Unk_03D();  // slot 0x3D, 2 implementations

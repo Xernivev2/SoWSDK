@@ -252,14 +252,14 @@ def _committed(build):
 
 def test_the_fields_of_both_builds():
     """Measured 2026-12-23: 7,036 fields in 237 classes, none decided two ways and none on one build alone: 7,033 alike on
-    each, and three of which one build shows more. The controls of the whole reading: of some 21,300 functions,
+    each, and three of which one build shows more. The controls of the whole reading: of some 21,600 functions,
     24 calls deep, 6 reach outside their class's exact size (which the walk does not know), the same six on both builds: three
     of the allocator's, handed an object to free, read the block's header before it, and three ask a GameBase for its class in
     a way not read; and what the 1,065 objects in place show of themselves (inner.py) lies within their class's size, all of it."""
     steam, gog = _committed("steam-1.21"), _committed("gog-1.21")
     r = fields.compare(steam, gog)
     assert (r["alike"], r["fuller"], r["differ"], r["one"]) == (7033, ["AINodePatrol+0x2d8", "CPlayerObj+0x2d08", "CPlayerObj+0x2d0c"], [], [])
-    assert (steam["functions"], gog["functions"]) == (21290, 21264) and steam["cut"] == gog["cut"] == []
+    assert (steam["functions"], gog["functions"]) == (21649, 21624) and steam["cut"] == gog["cut"] == []
     assert (steam["in_place"], steam["spilled"]) == (gog["in_place"], gog["spilled"]) == (1065, [])
     header = {"offsets": ["-0x10", "-0x8"], "classes": 433}
     past = [header, {"offsets": ["0x12b"], "classes": 1}, header, header, {"offsets": ["0x12a", "0x138"], "classes": 1},
@@ -268,7 +268,7 @@ def test_the_fields_of_both_builds():
     docs = {"steam-1.21": steam, "gog-1.21": gog}
     got = fields.agreed(docs)
     assert (len(got), collections.Counter(x["kind"] for fs in got.values() for x in fs.values())) == \
-        (237, {"pointer": 3454, None: 2145, "float": 857, "integer": 408, "flag": 147, "double": 25})
+        (237, {"pointer": 3455, None: 2144, "float": 857, "integer": 408, "flag": 147, "double": 25})
     assert sum(len(v) for v in fields.leads(docs).values()) == 137
 
 
@@ -373,15 +373,15 @@ def test_the_fields_in_the_headers():
             text = f.read()
         n += len(rx.findall(text))
         moved += len(re.findall(r"^    // \+0x[0-9A-F]+  [48] bytes moved at once, one field or several: ", text, re.M))
-    assert (n, moved) == (4202, 112)
+    assert (n, moved) == (4205, 112)
 
 
 @pytest.mark.parametrize("build, table", [("steam-1.21", "steam_table"), ("gog-1.21", "gog_table")])
 def test_the_fields_of_an_exe(build, table, request):
     """The committed fields, what the pointers among them lead to (pointers.json, roadmap 3.14) and the calls through the
     tables of the objects they reach (arguments.json's slot_calls and slot_params, 3.11) are what the generator reads from
-    the exe."""
-    from sdkgen import births, getters, pointed, references
+    the exe; so are the engine's interfaces (engine.json, 3.19), which the same walks reach."""
+    from sdkgen import births, enginedoc, getters, pointed, references
     from sdkgen.arguments import classdef_tables, read_slots
     from sdkgen.bindings import BindingReader
     from sdkgen.census import Census
@@ -403,6 +403,10 @@ def test_the_fields_of_an_exe(build, table, request):
     slots = json.loads(json.dumps(read_slots(r, classes, got["through"], pointed.leads_of(pointers, got["known"].owner))))
     assert slots["slot_calls"] == data["arguments"]["slot_calls"]
     assert slots["slot_params"] == data["arguments"]["slot_params"]
+    with open(os.path.join(ROOT, "data", build, "engine.json"), encoding="utf-8") as f:
+        whole = json.load(f)
+    doc = json.loads(json.dumps(enginedoc.read(r, FlowGraph(r), got["inner"].reach.walks)))
+    assert doc == {k: v for k, v in whole.items() if k in doc} and {"root", "objects", "globals", "control"} <= set(doc)
     got, want = fields.read(got, classes, also), _committed(build)
     rest = ("functions", "cut", "past", "in_place", "spilled")
     assert {k: got[k] for k in rest} == {k: want[k] for k in rest}

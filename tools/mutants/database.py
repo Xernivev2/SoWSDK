@@ -168,7 +168,7 @@ _all("record.hpp", ED, "test_emit_db", [
 _LINE, _USES, _LOWEST, _NONE, _SHARE = "types_and_their_lines", "what_a_places_uses_show", "takes_the_lowest_type", "what_shows_no_type", "share_what_is_shown"
 _DECLARED, _TAKES, _HEADER = "a_field_is_declared_so", "another_rule_names_takes_the_type", "header_declares_the_records"
 _ALONE = "where_nothing_else_is_stored"
-_SEVERAL, _SEARCH, _BEHIND = "place_of_several_types", "games_search_shows", "an_accessor_names_behind"
+_SEVERAL, _SEARCH, _BEHIND, _COPY = "place_of_several_types", "games_search_shows", "an_accessor_names_behind", "a_copy_of_several_fields"
 _all("record pointers", RT, "test_recordtypes", [
     ("a type has no parents", "return [k] + (self.line(self.parent[k]) if self.parent[k] else [])", "return [k]", _LINE),
     ("types on two lines have a lowest", "return low if low is not None and set(keys) <= set(self.line(low)) else None", "return low", _LINE),
@@ -179,6 +179,11 @@ _all("record pointers", RT, "test_recordtypes", [
     ("a text's link is a record's", "if s.get(\"type\") == \"record\" else None", "if s else None", _USES),
     ("a link's case counts", "types.of_path.get(s.get(\"to\", \"\").lower())", "types.of_path.get(s.get(\"to\", \"\"))", _USES),
     ("another store says nothing", "other = other or not to", "pass", _USES),
+    ("a copy of several fields stores nothing", "if u.startswith(SET) and w > 8]", "if u.startswith(SET) and w > 64]", _COPY),
+    ("a move that reads several fields stores in them", "if u.startswith(SET) and w > 8]", "if w > 8]", _COPY),
+    ("a copy that begins past the pointer's start says nothing", "lo < off + 8 and off < hi", "lo <= off < hi", _COPY),
+    ("a copy that ends where the pointer begins reaches it", "lo < off + 8 and off < hi", "lo < off + 8 and off <= hi", _COPY),
+    ("a copy that begins where the pointer ends reaches it", "lo < off + 8 and off < hi", "lo <= off + 8 and off < hi", _COPY),
     ("only a setting's store is another", "        elif how == SET:\n", "        elif how == SET and what:\n", _USES),
     ("a type of a setting's counts whatever else is stored", "each = {b: (read, {} if mixed else filled)", "each = {b: (read, filled)", _ALONE),
     ("another store counts on its own build", "each = {b: (read, {} if mixed else filled) for b, (read, filled, _other)", "each = {b: (read, {} if _other else filled) for b, (read, filled, _other)", _ALONE),

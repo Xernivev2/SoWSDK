@@ -109,10 +109,9 @@ def test_a_leaf_method_that_only_touches_one_field():
     """leaf_access (roadmap 3.6): a method that reads one field of this into its result, or returns
     a flag byte's truth, or stores its argument into one field, and does nothing else."""
     import types
-    from capstone import CS_ARCH_X86, CS_MODE_64, Cs
+    from sdkgen.insns import Decoder
     r = BindingReader.__new__(BindingReader)
-    r.md = Cs(CS_ARCH_X86, CS_MODE_64)
-    r.md.detail = True
+    r.md = Decoder()
     r.pe = types.SimpleNamespace(image_base=0x140000000, read=lambda a, n: bytes.fromhex(LEAVES[a])[:n])
     assert {a: r.leaf_access(a) for a in LEAVES} == {
         0x10: "r:0x16c", 0x30: "r:0x140", 0x40: "w:0x1c0",
@@ -149,10 +148,9 @@ def test_what_constants_a_write_stores():
     with its constants only where every write of it stores one."""
     import types
     from collections import defaultdict
-    from capstone import CS_ARCH_X86, CS_MODE_64, Cs
+    from sdkgen.insns import Decoder
     from sdkgen.bindings import SELF, Binding
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     r = BindingReader.__new__(BindingReader)
     r.pe = types.SimpleNamespace(image_base=0x140000000)
     for a, (code, want) in STORES.items():

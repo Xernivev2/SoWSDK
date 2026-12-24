@@ -127,6 +127,47 @@ def test_a_function_that_makes_one(code):
     assert {n for n in sym if sym[n] in w.makers} == {"factory", "again", "null", "apart", *left} and w.makers[sym["again"]][0] == 0x40
 
 
+HAND = ["488BD9", *BUILT, "488903", "488BC3"]                           # *rcx = ctor(new(0x40)); it returns rcx
+LEFT = {**CODE,
+        "hand": ["53", "4883EC20", *HAND, *OUT],
+        "hand_rdx": ["53", "4883EC20", "488BDA", *BUILT, "488903", "33C0", "FFC0", *OUT],        # *rdx, and it returns 1
+        "hand_both": ["53", "4883EC20", "488BD9", *BUILT, "488903", *OUT],                      # rax is the object's still
+        "hand_other": ["53", "4883EC20", "488BD9", *BUILT, "488903", *ask(8), *OUT],            # it returns another
+        "hand_on": ["53", "4883EC20", ("E8", "hand"), *OUT],                                    # *rcx, by the one it calls
+        # *rcx = 0 first, or 0 by a register, an `and`, where there is no memory
+        "clear": ["53", "4883EC20", "48C70100000000", "4883210033C0488901", *HAND, *OUT],
+        "clear_4": ["53", "4883EC20", "832100", *HAND, *OUT],                                   # 0 in its low half alone
+        "table": ["53", "4883EC20", ("488D05", CONST), "488901", *HAND, *OUT],                  # an object of its own there first
+        "lose": ["53", "4883EC20", "488911", *HAND, *OUT], "one": ["53", "4883EC20", "48C70101000000", *HAND, *OUT],     # *rcx = rdx; *rcx = 1
+        "both": ["53", "4883EC20", *HAND, *ask(8), "488903", "33C0", *OUT],                     # one, then another; it returns 0
+        "keep": ["53", "4883EC20", "488911", *ask(8), "33C0", *OUT],                            # *rcx = rdx, its caller's, and it makes one for itself
+        "pair": ["53", "4883EC20", "488BD9", "488BF2", *BUILT, "488903", *ask(8), "488906", *OUT],                      # *rcx and *rdx
+        "at_8": ["53", "4883EC20", "488BD9", *BUILT, "48894308", *OUT],
+        "given": ["488911", "488BC1", RET],                                                     # *rcx = rdx, its caller's
+        # callers: p = [rsp + 0x30], `hand(&p)`, and [this + 0x20] = p, read in the frame or through what it returns
+        **{f"from_{n}": ["53", "4883EC40", "488BD9", *a, ("E8", n), *b, KEEP, "4883C440", "5B", RET] for n, a, b in (
+            ("hand", ["488D4C2430"], ["488B442430"]), ("hand_both", ["488D4C2430"], ["488B442430"]), ("hand_other", ["488D4C2430"], ["488B442430"]),
+            ("hand_on", ["488D4C2430"], ["488B00"]), ("hand_rdx", ["33C9", "488D542430"], ["488B442430"]),
+            ("clear", ["488D4C2430"], ["488B442430"]), ("lose", ["488D4C2430"], ["488B442430"]), ("at_8", ["488D4C2430"], ["488B442438"]))},
+        "from_member": [*IN, "488D4B18", ("E8", "hand"), *OUT]}                                 # hand(&this->m18)
+
+
+def test_a_function_that_leaves_one_where_a_parameter_points():
+    """`make(&p)` makes one too, by whichever parameter, or by handing the address on; not where something else but 0 is ever stored there, nor
+    one of two."""
+    w, sym = walked(LEFT)
+    into = {n: w.makers[sym[n]][2:] for n in sym if sym[n] in w.makers and w.makers[sym[n]].into is not None}
+    assert into == {"hand": (0, False), "hand_on": (0, False), "clear": (0, False), "hand_rdx": (1, False), "hand_both": (0, True)}
+    assert w.makers[sym["hand"]].size == w.makers[sym["hand_on"]].size == 0x40
+    one = {(0x20,): {(0x40, "ctor")}}
+    assert kinds((w, sym), "from_hand") == kinds((w, sym), "from_hand_on") == kinds((w, sym), "from_clear") == one
+    assert kinds((w, sym), "from_hand_rdx") == kinds((w, sym), "from_hand_both") == one
+    assert kinds((w, sym), "from_lose") == kinds((w, sym), "from_at_8") == kinds((w, sym), "from_hand_other") == {}
+    assert kinds((w, sym), "from_member") == {(0x18,): {(0x40, "ctor")}}, "in a member, the object is stored where it is made"
+    assert w.walk(sym["from_hand"]).news[0][2] == (sym["hand"], w.makers[sym["hand"]].at)
+    assert w.itself(sym["hand"]) and w.itself(sym["hand_on"]) and w.itself(sym["table"], 0) and not w.itself(sym["hand"], 1)
+
+
 def test_a_setter_stores_what_it_is_handed(code):
     """The object's address, whole, not a place in it, nor its low half; and only where it is new."""
     assert kinds(code, "sets") == {(0x20,): {(0x18, None)}} and kinds(code, "wrong") == kinds(code, "within") == kinds(code, "setter") == {}
@@ -281,4 +322,4 @@ def test_control_no_field_lies_past_an_objects_end(build):
     doc = committed(build, "pointers")
     sizes = {n: int(o["size"], 16) for n, o in doc["objects"].items() if "size" in o}
     ends = {n: max(int(r["offset"], 16) + r.get("width", 1) for r in doc["classes"][n]) for n in sizes}
-    assert len(sizes) == 38 and all(ends[n] <= sizes[n] for n in sizes)
+    assert len(sizes) == 40 and all(ends[n] <= sizes[n] for n in sizes)

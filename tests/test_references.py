@@ -344,13 +344,13 @@ def _of(doc):
 
 def test_the_classes_references(data):
     refs = references.agreed({b: d["references"] for b, d in data.items()})
-    assert references.differ({b: d["references"] for b, d in data.items()}) == [] and len(refs) == 630
+    assert references.differ({b: d["references"] for b, d in data.items()}) == [] and len(refs) == 642
     for b, d in data.items():
         kinds = collections.Counter(r["type"] for r in d["references"])
         assert len(kinds) == 111 and [r["at"] for r in d["references"] if r["type"] is None] == ["CBehaviorVisualization+0x878", "LookAtTrigger+0x150"]
-        assert sorted(kinds.values())[-3:] == [60, 60, 112]
+        assert sorted(kinds.values())[-3:] == [60, 63, 117]
         deep = [r for r in d["references"] if r["at"].count("+") > 1]
-        assert (len(deep), len({r["at"].rpartition("+")[0] for r in deep}), sum("leads" in r for r in deep)) == (325, 82, 137), "those behind pointers"
+        assert (len(deep), len({r["at"].rpartition("+")[0] for r in deep}), sum("leads" in r for r in deep)) == (337, 83, 144), "those behind pointers"
 
 
 def test_each_lies_in_one_class_s_part(data):
@@ -396,7 +396,7 @@ def test_control_the_saved_objects_references_lead_where_theirs_do():
             at = f"{cls}+{int(off, 16) + references.TARGET:#x}"
             if r["type"] in saved:
                 got[r["at"]] = (saved[r["type"]], held.get(at) or (of.get(at) or {}).get("is") or r.get("leads"))
-        assert collections.Counter(a for a, _b in got.values()) == {"CCharacter": 28, "Quest": 8, "FactionMember": 3, "SimEvent": 1}
+        assert collections.Counter(a for a, _b in got.values()) == {"CCharacter": 29, "Quest": 8, "FactionMember": 3, "SimEvent": 1}
         assert got["FactionMemberProp+0x380"] == ("FactionMember",) * 2 and got["Quest+0x1f0"] == ("SimEvent",) * 2 and got["CCharacter+0x2558"] == ("CCharacter",) * 2
         assert {k: v for k, v in got.items() if v[0] != v[1] and v[1] is not None} == {} and sum(b is None for _a, b in got.values()) == 10, "what no code reads"
 
@@ -439,7 +439,7 @@ def test_the_headers_say_so():
     assert re.search(r"^    DynArray<Reference<NPC>> m_aUnk0210; .* as those of its type", saved, re.M) and "class StreamingStamp;" in saved
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         derived = f.read()
-    assert "## References to objects that may go (627, of 110 types)" in derived and "- CCharacter.m_pCombat +0x26A8: CCharacterCombatView*, in a reference\n" in derived and "- Quest.m_refUnk01F0 +0x1F0: Reference<saved::SimEvent>\n" in derived
+    assert "## References to objects that may go (639, of 110 types)" in derived and "- CCharacter.m_pCombat +0x26A8: CCharacterCombatView*, in a reference\n" in derived and "- Quest.m_refUnk01F0 +0x1F0: Reference<saved::SimEvent>\n" in derived
     assert "- CharacterSeverModel::Unk0140View.m_refUnk0050 +0x50: Reference<saved::FactionMember>\n" in derived, "in what a pointer leads to"
     assert "- NPC::Unk2CE8View.m_refUnk0540 +0x540: Reference<AINodePatrol>\n" in derived, "no class's own is of this type"
     assert "    DynArray<Reference<WorldUIFactionHierarchyUnk01E8View>> m_aUnk01F8; " in header("classes/WorldMap.hpp"), "what an element leads to as well"

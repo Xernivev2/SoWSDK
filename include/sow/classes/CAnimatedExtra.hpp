@@ -48,7 +48,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
+    SOW_UNNAMED_RESULT void Unk_022(void* pArg1, uint64 nArg2, uint64 nArg3) override;  // slot 0x22, declared on GameBase
 
     Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0xd43c15, GOG 0xd23175; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     Reference<CAnimatedExtraUnk0168View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0xd45260, GOG 0xd247c0; what it leads to, at its +0x20: memory is reached through it, Steam 0xd4568b, GOG 0xd24beb

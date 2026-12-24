@@ -27397,7 +27397,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x13443c: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x137f00": {
    "kind": "value",
@@ -27501,7 +27514,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x13cf94": {
    "kind": "unknown",
@@ -27541,21 +27567,60 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x162800": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x162ef4: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x162894": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x166010": {
    "kind": "unknown",
@@ -27656,7 +27721,19 @@
    "values": [],
    "complete": false,
    "why": "its call 0x18a31c: its call 0x762134: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18a03c": {
    "kind": "unknown",
@@ -27685,7 +27762,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x18a86c: its call 0x1182a84: its call 0x68f5c0: its call 0x10d754: its tail call 0x10db18: 0x10db18 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18d3f0": {
    "kind": "unknown",
@@ -27735,10 +27821,20 @@
    "complete": false,
    "why": "its call 0x18f1c4: its tail call 0x18f8fc: its tail call 0x18f9b4: its tail call 0x18fb98: its tail call 0x31feb4: 0x31feb4 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 8,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x18f860": {
@@ -27787,7 +27883,7 @@
    "complete": false,
    "why": "its tail call 0x1aafb10: the last write to rax is read before the return",
    "params": {
-    "rdx": null,
+    "rdx": "void*",
     "r8": null,
     "r9": "uint32",
     "xmm1": null,
@@ -27795,7 +27891,6 @@
     "xmm3": null
    },
    "widths": {
-    "rdx": 8,
     "r8": 4,
     "xmm1": 16,
     "xmm2": 16,
@@ -27809,10 +27904,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x196cd0": {
@@ -27822,7 +27925,17 @@
    "why": "its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: a call through a pointer writes it",
    "params": {
     "rdx": "void*",
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1975f0": {
@@ -27838,10 +27951,20 @@
    "complete": false,
    "why": "its tail call 0x1981e8: its call 0x198204: its call 0x325bfc: its tail call 0x325cd8: its call 0x374d00: 0x374d00 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 8,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1981e8": {
@@ -27850,10 +27973,18 @@
    "complete": false,
    "why": "its call 0x198204: its call 0x325bfc: its tail call 0x325cd8: its call 0x374d00: its tail call 0x1ea170: 0x1ea170 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19da50": {
@@ -27880,7 +28011,17 @@
    "values": [],
    "complete": false,
    "why": "its call 0x22039c: its tail call 0x2203fc: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x19e3a0": {
    "kind": "unknown",
@@ -27941,10 +28082,16 @@
    "why": "its call 0x1a914c: its call 0x358020: its call 0x3597cc: its call 0x359800: its call 0x3598c0: 0x3598c0 is not read",
    "params": {
     "rdx": "void*",
-    "r8": null
+    "r8": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "r8": 8
+    "r8": 4,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a914c": {
@@ -28054,7 +28201,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1be838: its call 0x1184118: its tail call 0x71666c: its call 0x71669c: its tail call 0x16ac98: 0x16ac98 is not read",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1bef48": {
    "kind": "unknown",
@@ -28236,28 +28396,75 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1e2828: its tail call 0x1e2840: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1e1c78": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its tail call 0x1e32bc: its call 0x4feb50: its call 0x4feb64: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x21f6b0": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x21fd5c: its tail call 0x2204a4: its call 0x3717e0: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x222b10": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its tail call 0x2235d4: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "rdx": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x2297d0": {
    "kind": "value",
@@ -28315,6 +28522,28 @@
    "complete": false,
    "why": "its call 0x268e0c: the last write to rax is read before the return",
    "params": {
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "rdx": 8,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
+  },
+  "0x27e49c": {
+   "kind": "unknown",
+   "values": [],
+   "complete": false,
+   "why": "its tail call 0x27e4cc: its tail call 0x17bdf8: its tail call 0x17b740: its call 0x1182a84: its call 0x68f5c0: 0x68f5c0 is not read",
+   "params": {
     "r8": null,
     "r9": null,
     "xmm1": null,
@@ -28328,13 +28557,6 @@
     "xmm2": 16,
     "xmm3": 16
    }
-  },
-  "0x27e49c": {
-   "kind": "unknown",
-   "values": [],
-   "complete": false,
-   "why": "its tail call 0x27e4cc: its tail call 0x17bdf8: its tail call 0x17b740: its call 0x1182a84: its call 0x68f5c0: 0x68f5c0 is not read",
-   "params": {}
   },
   "0x27e524": {
    "kind": "unknown",
@@ -28452,7 +28674,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x2855bc: its call 0x7ae448: its call slot 0x23 of this: slot 0x23 of this has no function read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x287048": {
    "kind": "value",
@@ -28472,14 +28703,27 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1e16dc: its call 0x1e2828: its tail call 0x1e2840: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x2c66fc": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "r8": "void*"
+   }
   },
   "0x2c6738": {
    "kind": "unknown",
@@ -28489,11 +28733,13 @@
    "params": {
     "rdx": "void*",
     "r8": "void*",
+    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -28542,21 +28788,52 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x2cc8b0: its call 0xf409e0: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x2cca38": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x1a4fe0: its call 0x1e340c: its tail call 0x1e3414: its call 0x1b6e430: its tail call 0x194dfc: 0x194dfc is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x2ccb40": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x514c18: its call 0x76270c: its call 0x42ab58: its call 0x2f6874: its call 0x4fec88: 0x4fec88 is not read",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x2d8fe4": {
    "kind": "unknown",
@@ -28583,7 +28860,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x2e5300: its call 0x7d0938: its call 0x28214c: its tail call 0xceb5e0: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x2eef4c": {
    "kind": "value",
@@ -28648,7 +28934,15 @@
    "complete": false,
    "why": "its call 0x2f6874: its call 0x4fec88: its call 0x4fec9c: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x34f3a0": {
@@ -28676,14 +28970,32 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1e1180: its call 0x8c257c: its tail call 0x8c2644: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x37efa0": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call slot 0x83 of this: slot 0x83 of this: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x37f198": {
    "kind": "unknown",
@@ -28874,7 +29186,15 @@
    "why": "its call 0x13b150: its call 0x13b1d4: its call 0x1182a84: its call 0x68f5c0: its call 0x10d754: 0x10d754 is not read",
    "params": {
     "rdx": "void*",
-    "r8": "bool"
+    "r8": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x4168b4": {
@@ -29049,7 +29369,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x332a88: its call 0x2b5670: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x418c08": {
    "kind": "unknown",
@@ -29139,7 +29468,12 @@
    "values": [],
    "complete": false,
    "why": "its call 0x420288: its tail call 0x174b68: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "rdx": null
+   },
+   "widths": {
+    "rdx": 8
+   }
   },
   "0x421500": {
    "kind": "value",
@@ -29172,7 +29506,12 @@
    "values": [],
    "complete": false,
    "why": "its call 0x421998: its tail call 0x174b68: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "rdx": null
+   },
+   "widths": {
+    "rdx": 8
+   }
   },
   "0x421a50": {
    "kind": "void",
@@ -29218,7 +29557,15 @@
    "params": {
     "rdx": "void*",
     "r8": "void*",
-    "r9": "bool"
+    "r9": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x42636c": {
@@ -29247,7 +29594,17 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x426a64: its call 0x7468a0: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x427660": {
    "kind": "unknown",
@@ -29270,7 +29627,22 @@
    "values": [],
    "complete": false,
    "why": "its call 0x2f6940: its call 0x1e340c: its tail call 0x1e3414: its call 0x1b6e430: its tail call 0x194dfc: 0x194dfc is not read",
-   "params": {}
+   "params": {
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "rdx": 8,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x429a28": {
    "kind": "unknown",
@@ -29278,7 +29650,15 @@
    "complete": false,
    "why": "its call 0x1bfd3d8: its tail call 0x5c0ea0: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x42e154": {
@@ -29347,7 +29727,15 @@
    "complete": false,
    "why": "its call 0x42f8ec: its call 0x1fdbec: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x43a828": {
@@ -29355,7 +29743,17 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1701cc: its call 0x1702c0: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x43a8dc": {
    "kind": "unknown",
@@ -29363,10 +29761,16 @@
    "complete": false,
    "why": "its tail call 0x43bfb4: its tail call 0x19deb0: its call 0x22039c: its tail call 0x2203fc: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x43a8e8": {
@@ -29375,7 +29779,15 @@
    "complete": false,
    "why": "its tail call 0x43bfb4: its tail call 0x19deb0: its call 0x22039c: its tail call 0x2203fc: a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x43a910": {
@@ -29424,7 +29836,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x43bfb4: its tail call 0x19deb0: its call 0x22039c: its tail call 0x2203fc: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x44d8b0": {
    "kind": "unknown",
@@ -29449,7 +29870,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x450788: its call 0x2e2d98: its tail call 0x490a6c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x450d64": {
    "kind": "unknown",
@@ -29645,14 +30077,13 @@
     "rdx": null,
     "r8": "void*",
     "r9": null,
-    "xmm1": null,
+    "xmm1": "float",
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
     "rdx": 8,
     "r9": 8,
-    "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
    }
@@ -29674,7 +30105,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x118a9a4: its call 0x364e50: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x49864c": {
    "kind": "value",
@@ -29706,7 +30148,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x27beb4: its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x49ed54": {
    "kind": "unknown",
@@ -29731,10 +30186,18 @@
    "why": "its call 0xf26300: 0xf26300 is longer than 4000 instructions",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x4a72e8": {
@@ -29908,7 +30371,15 @@
    "complete": false,
    "why": "a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x4aceac": {
@@ -30025,7 +30496,7 @@
     "xmm3": null
    },
    "widths": {
-    "rdx": 8,
+    "rdx": 1,
     "r9": 8,
     "xmm2": 16,
     "xmm3": 16
@@ -30043,7 +30514,7 @@
     "xmm3": null
    },
    "widths": {
-    "rdx": 8,
+    "rdx": 1,
     "r9": 8,
     "xmm2": 16,
     "xmm3": 16
@@ -30291,21 +30762,48 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x4d86fc: its tail call 0x1e1378: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x4d979c": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x197d0c: its call 0x1182a84: its call 0x68f5c0: its call 0x10d754: its tail call 0x10db18: 0x10db18 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x4da388": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x2d6c34: its call 0x2d6cd0: its call 0x1aadde0: its call 0x118a33c: its call 0x10d754: 0x10d754 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x4da61c": {
    "kind": "unknown",
@@ -30356,7 +30854,15 @@
    "complete": false,
    "why": "its tail call 0x4f42ec: its call 0x133d7c: a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x4f4578": {
@@ -30524,7 +31030,15 @@
    "complete": false,
    "why": "its call 0x118abc8: its call 0x44c59c: the last write to rax is read before the return",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x528cd8": {
@@ -30600,7 +31114,15 @@
    "complete": false,
    "why": "its call 0x21f6b0: its call 0x21fd5c: its tail call 0x2204a4: its call 0x3717e0: a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x53c4bc": {
@@ -30743,7 +31265,15 @@
    "complete": false,
    "why": "its call 0x4184d0: its call 0x418688: a call through a pointer writes it",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x545218": {
@@ -30752,7 +31282,15 @@
    "complete": false,
    "why": "its call 0x1af6470: its tail call 0x1ac1f8c: its call 0x1ac2530: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x545358": {
@@ -30761,7 +31299,15 @@
    "complete": false,
    "why": "its call 0x1ae9a58: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x549e60": {
@@ -30841,7 +31387,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x48fc04: its call 0x1aefcf8: its call 0x70f0fc: its tail call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x54b648": {
    "kind": "unknown",
@@ -30868,7 +31423,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x54b8cc: its call 0x418688: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x54b798": {
    "kind": "unknown",
@@ -30876,7 +31440,15 @@
    "complete": false,
    "why": "the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x54b8a0": {
@@ -30885,10 +31457,15 @@
    "complete": false,
    "why": "its tail call 0x54b8cc: its call 0x418688: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x54c050": {
@@ -30918,7 +31495,15 @@
    "complete": false,
    "why": "its call 0x1198308: its tail call 0x7546c4: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x54cf90": {
@@ -30940,7 +31525,15 @@
    "complete": false,
    "why": "its call 0x54db68: its call 0x4fe108: its tail call 0x646620: its call 0x8c2c48: its tail call 0x16a818: 0x16a818 is not read",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x54e258": {
@@ -30949,10 +31542,15 @@
    "complete": false,
    "why": "its call 0x1f842c: no path writes a value only for the return: a void function that ends in a call, or uses rax, reads the same",
    "params": {
-    "rdx": null
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x54f110": {
@@ -31096,7 +31694,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x588d08": {
    "kind": "unknown",
@@ -31181,7 +31792,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x37f198: its call 0x37f2b8: its tail call 0x1e2840: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x58daac": {
    "kind": "unknown",
@@ -31251,10 +31871,16 @@
    "complete": false,
    "why": "its call 0x5a5318: its call 0x5a5388: the last write to rax is read before the return",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x5a5bb8": {
@@ -31265,16 +31891,13 @@
    "params": {
     "r8": null,
     "r9": null,
-    "xmm1": null,
-    "xmm2": null,
-    "xmm3": null
+    "xmm1": "float",
+    "xmm2": "float",
+    "xmm3": "float"
    },
    "widths": {
     "r8": 8,
-    "r9": 8,
-    "xmm1": 16,
-    "xmm2": 16,
-    "xmm3": 16
+    "r9": 8
    }
   },
   "0x5a5c28": {
@@ -31283,14 +31906,9 @@
    "complete": false,
    "why": "its call 0x5a5c58: the last write to rax is read before the return",
    "params": {
-    "xmm1": null,
-    "xmm2": null,
-    "xmm3": null
-   },
-   "widths": {
-    "xmm1": 16,
-    "xmm2": 16,
-    "xmm3": 16
+    "xmm1": "float",
+    "xmm2": "float",
+    "xmm3": "float"
    }
   },
   "0x5a6300": {
@@ -31519,10 +32137,16 @@
    "complete": false,
    "why": "its call 0x1fe22c: its call 0x1fd5bc: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x5b2f34": {
@@ -31542,7 +32166,20 @@
    "values": [],
    "complete": false,
    "why": "the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x5b7780": {
    "kind": "value",
@@ -31591,7 +32228,7 @@
     "xmm3": null
    },
    "widths": {
-    "rdx": 8,
+    "rdx": 1,
     "r8": 8,
     "r9": 8,
     "xmm1": 16,
@@ -31684,7 +32321,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x5d105c: its tail call 0x1193f2c: its call 0x119780c: its call 0x16f9608: its call 0x5cbed4: 0x5cbed4 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x5e1608": {
    "kind": "unknown",
@@ -31735,7 +32381,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x18d3f0: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x5e242c": {
    "kind": "unknown",
@@ -31962,7 +32621,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x18d3f0: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x616bc0": {
    "kind": "unknown",
@@ -32025,12 +32695,14 @@
    "complete": false,
    "why": "its call 0x640a48: its call 0x69f2a4: its tail call 0x69f2d0: the last write to xmm0 is read before the return",
    "params": {
+    "r8": null,
     "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "r8": 8,
     "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
@@ -32082,7 +32754,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x67b14c": {
    "kind": "unknown",
@@ -32090,10 +32773,18 @@
    "complete": false,
    "why": "its call 0x67b178: its tail call 0x18f8fc: its tail call 0x18f9b4: its tail call 0x18fb98: its tail call 0x31feb4: 0x31feb4 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x67b31c": {
@@ -32122,7 +32813,19 @@
    "complete": false,
    "why": "its tail call 0x1981e8: its call 0x198204: its call 0x325bfc: its tail call 0x325cd8: its call 0x374d00: 0x374d00 is not read",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x68dd90": {
@@ -32184,7 +32887,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x6bcf44": {
    "kind": "unknown",
@@ -32373,7 +33089,16 @@
    "values": [],
    "complete": false,
    "why": "the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x6e3b38": {
    "kind": "unknown",
@@ -32388,7 +33113,15 @@
    "complete": false,
    "why": "its call 0x6e8058: its call 0x6e81fc: its call 0x178c6c: the last write to xmm0 is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x6e9818": {
@@ -32450,7 +33183,22 @@
    "values": [],
    "complete": false,
    "why": "its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "rdx": 8,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x702b90": {
    "kind": "unknown",
@@ -32549,21 +33297,48 @@
    "values": [],
    "complete": false,
    "why": "its call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x70fd20": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its tail call 0x70fd60: its call 0x1182a84: its call 0x68f5c0: its call 0x10d754: its tail call 0x10db18: 0x10db18 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x712840": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x712874: its call 0x1182a84: its call 0x68f5c0: its call 0x10d754: its tail call 0x10db18: 0x10db18 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x7156d0": {
    "kind": "unknown",
@@ -32629,7 +33404,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1fd500: its call 0x698708: its call 0x1182a84: its call 0x68f5c0: its call 0x10d754: 0x10d754 is not read",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x71dc4c": {
    "kind": "unknown",
@@ -32711,7 +33497,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x732ddc": {
    "kind": "unknown",
@@ -32967,7 +33766,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x2ecb90: its call 0x2ecbf8: its tail call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: 0x16a880 is not read",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x74c144": {
    "kind": "unknown",
@@ -33038,7 +33850,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x7500e8": {
    "kind": "unknown",
@@ -33200,7 +34025,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x498e04: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "rdx": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "rdx": 4,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x75bf10": {
    "kind": "void",
@@ -33440,12 +34278,14 @@
    "complete": false,
    "why": "its call 0x773d14: a call through a pointer writes it",
    "params": {
+    "r8": null,
     "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "r8": 8,
     "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
@@ -33498,10 +34338,16 @@
    "complete": false,
    "why": "its call 0x11a5fa0: its tail call 0x722ce4: its call 0x1189adc: its tail call 0x4fcb70: its call 0x16f9660: 0x16f9660 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x778608": {
@@ -33579,10 +34425,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x77c198": {
@@ -33764,11 +34616,10 @@
    "why": "its call 0x4a4340: its call 0x4a4438: its tail call 0x174b68: the last write to rax is read before the return",
    "params": {
     "rdx": null,
-    "r8": null
+    "r8": "void*"
    },
    "widths": {
-    "rdx": 8,
-    "r8": 8
+    "rdx": 8
    }
   },
   "0x788ba0": {
@@ -33955,7 +34806,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x79af20": {
    "kind": "unknown",
@@ -34157,7 +35021,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x517144: no path writes a value only for the return: a void function that ends in a call, or uses rax, reads the same",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x7a1c7c": {
    "kind": "unknown",
@@ -34186,7 +35059,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1bbf34: its call 0x118415c: its call 0x19eac24: its tail call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x7a407c": {
    "kind": "unknown",
@@ -34208,12 +35090,14 @@
    "complete": false,
    "why": "its call 0x18a074: its tail call 0x18a1d4: its tail call 0x18a220: its call 0x1893c0: the last write to rax is read before the return",
    "params": {
+    "r8": null,
     "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "r8": 8,
     "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
@@ -34255,7 +35139,15 @@
    "complete": false,
    "why": "its call 0x21f6b0: its call 0x21fd5c: its tail call 0x2204a4: its call 0x3717e0: a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x7acc54": {
@@ -34299,7 +35191,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1194630: its tail call 0x1bf5a4: its tail call 0x1bf5ac: its call 0x1795f18: its tail call 0x1c3458: 0x1c3458 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x7b0028": {
    "kind": "value",
@@ -34434,10 +35335,17 @@
    "complete": false,
    "why": "its call 0x18aea20: a call through a pointer writes it",
    "params": {
-    "r8": null
+    "rdx": "void*",
+    "r8": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "r8": 8
+    "r8": 4,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x7b70b4": {
@@ -34658,10 +35566,16 @@
    "complete": false,
    "why": "its call 0x4184d0: its call 0x418688: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x7c2834": {
@@ -34855,11 +35769,13 @@
    "why": "its call 0x589890: its call 0x4a97cc: its call 0x4ab054: the last write to rax is read before the return",
    "params": {
     "r9": null,
+    "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
     "r9": 8,
+    "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
    }
@@ -35210,7 +36126,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x7da8e8": {
    "kind": "unknown",
@@ -35318,7 +36247,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x332f14: its call slot 0x70 of this: slot 0x70 of this has no function read",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x7db530": {
    "kind": "value",
@@ -35435,7 +36377,17 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1701cc: its call 0x1702c0: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x7dc52c": {
    "kind": "unknown",
@@ -36314,10 +37266,7 @@
    "complete": false,
    "why": "the last write to rax is read before the return",
    "params": {
-    "xmm1": null
-   },
-   "widths": {
-    "xmm1": 16
+    "xmm1": "float"
    }
   },
   "0x7f0ea0": {
@@ -38512,7 +39461,15 @@
    "complete": false,
    "why": "its call 0x6b1480: its call 0x6b150c: its call 0x118a33c: its call 0x10d754: its tail call 0x10db18: 0x10db18 is not read",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0xd26de0": {
@@ -38682,7 +39639,16 @@
    "values": [],
    "complete": false,
    "why": "a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0xf3eec0": {
    "kind": "unknown",
@@ -38853,13 +39819,11 @@
    "complete": false,
    "why": "its call 0x17d4334: its tail call 0x185e348: its call 0x7a7184: its tail call 0x325bfc: its tail call 0x325cd8: 0x325cd8 is not read",
    "params": {
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
-    "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -38951,13 +39915,11 @@
    "complete": false,
    "why": "its call 0x5b1df8: its call 0x5b1e44: the last write to rax is read before the return",
    "params": {
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
-    "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -39156,7 +40118,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x184a430": {
    "kind": "unknown",
@@ -39249,7 +40224,18 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x17f338: its call 0x17f3c0: its call 0x1182a84: its call 0x68f5c0: its call 0x10d754: 0x10d754 is not read",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x184b6b8": {
    "kind": "unknown",
@@ -39257,7 +40243,17 @@
    "complete": false,
    "why": "its call 0x282a04: its call 0x2840cc: the last write to rax is read before the return",
    "params": {
-    "r8": "bool"
+    "r8": "bool",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x184b7fc": {
@@ -39265,7 +40261,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x187eb9c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x184b97c": {
    "kind": "unknown",
@@ -39337,7 +40344,17 @@
    "complete": false,
    "why": "its call 0x282a04: its call 0x2840cc: the last write to rax is read before the return",
    "params": {
-    "r8": "bool"
+    "r8": "bool",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x184bbc4": {
@@ -39345,7 +40362,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x187eb9c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x184bc58": {
    "kind": "unknown",
@@ -39374,10 +40402,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x184d488": {
@@ -39550,7 +40584,14 @@
    "values": [],
    "complete": false,
    "why": "its call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm3": 16
+   }
   },
   "0x1856bf4": {
    "kind": "unknown",
@@ -39558,10 +40599,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1857000": {
@@ -39713,14 +40760,12 @@
    "complete": false,
    "why": "its call 0x358f44: its call 0x3598c0: its call 0x359c00: its call 0x169f4c: its call 0x169f70: 0x169f70 is not read",
    "params": {
-    "r8": null,
     "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
-    "r8": 4,
     "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
@@ -39732,7 +40777,18 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x17f4f24: its call 0x17f4070: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1878fd4": {
    "kind": "unknown",
@@ -39746,7 +40802,20 @@
    "values": [],
    "complete": false,
    "why": "the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x187906c": {
    "kind": "unknown",
@@ -39833,10 +40902,18 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x18884f0": {
@@ -39864,7 +40941,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x118194c: its tail call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1888c10": {
    "kind": "unknown",
@@ -39893,7 +40979,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1888fc0: its call 0x109dd8: its tail call 0x10a9d4: its call 0x1f5e08: its call 0x1f5e40: 0x1f5e40 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18892f0": {
    "kind": "unknown",
@@ -39921,10 +41016,15 @@
    "complete": false,
    "why": "its call 0x21f6b0: its call 0x21fd5c: its tail call 0x2204a4: its call 0x3717e0: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1890be0": {
@@ -40135,10 +41235,15 @@
    "complete": false,
    "why": "its call 0x22039c: its tail call 0x2203fc: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x18a459c": {
@@ -40168,7 +41273,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x282a04: its call 0x2840cc: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18a4ea8": {
    "kind": "unknown",
@@ -40219,7 +41335,20 @@
    "values": [],
    "complete": false,
    "why": "the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18a5074": {
    "kind": "unknown",
@@ -40235,7 +41364,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x282a04: its call 0x2840cc: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18a5134": {
    "kind": "unknown",
@@ -40263,10 +41401,16 @@
    "complete": false,
    "why": "its tail call 0x1701cc: its call 0x1702c0: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x18a53b8": {
@@ -40296,7 +41440,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x282a04: its call 0x2840cc: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18a59ac": {
    "kind": "unknown",
@@ -40347,7 +41502,20 @@
    "values": [],
    "complete": false,
    "why": "the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18a5b78": {
    "kind": "unknown",
@@ -40363,7 +41531,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x282a04: its call 0x2840cc: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18a5c38": {
    "kind": "unknown",
@@ -40391,10 +41568,16 @@
    "complete": false,
    "why": "its tail call 0x1701cc: its call 0x1702c0: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x18abedc": {
@@ -40446,7 +41629,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18acda0": {
    "kind": "value",
@@ -40491,10 +41687,16 @@
    "complete": false,
    "why": "its tail call 0x1701cc: its call 0x1702c0: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x18adcd0": {
@@ -40546,7 +41748,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x18ae6b4": {
    "kind": "value",
@@ -40594,10 +41809,16 @@
    "complete": false,
    "why": "its call 0x1e7320: its call 0x1e7334: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19dab24": {
@@ -40688,7 +41909,15 @@
    "complete": false,
    "why": "its call 0x4afa5c: its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19df0e0": {
@@ -40697,7 +41926,15 @@
    "complete": false,
    "why": "its tail call 0x5e6250: its call 0x119be5c: its tail call 0x5e6108: its call 0x5e6220: its tail call 0x3563c4: 0x3563c4 is not read",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19df3a0": {
@@ -40725,14 +41962,31 @@
    "values": [],
    "complete": false,
    "why": "its call 0x19ddf04: its tail call 0x174b68: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x19e0bc8": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x18a6754: its call 0x2b5670: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": "float",
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x19e0c1c": {
    "kind": "value",
@@ -40794,7 +42048,15 @@
    "complete": false,
    "why": "a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e145c": {
@@ -40842,7 +42104,14 @@
    "values": [],
    "complete": false,
    "why": "its call 0xff554: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x19e15c4": {
    "kind": "unknown",
@@ -40850,8 +42119,18 @@
    "complete": false,
    "why": "its tail call 0x2bce54: its call 0x2bceec: its tail call 0x2bcf04: its tail call 0x1e340c: its tail call 0x1e3414: 0x1e3414 is not read",
    "params": {
-    "rdx": "uint16",
-    "r8": "bool"
+    "rdx": "uint32",
+    "r8": "bool",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e1d14": {
@@ -40986,7 +42265,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x18b5230: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x19e2928": {
    "kind": "unknown",
@@ -40994,7 +42282,16 @@
    "complete": false,
    "why": "its tail call 0x4afa5c: its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
    "params": {
-    "r8": "bool"
+    "rdx": "void*",
+    "r8": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e2a00": {
@@ -41004,10 +42301,18 @@
    "why": "its call 0x11a5580: its tail call 0x6ae908: its call 0x6ae9d0: its call 0x19b95c: its call 0x66b38c: 0x66b38c is not read",
    "params": {
     "rdx": "void*",
-    "r8": null
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "r8": 8
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e2c70": {
@@ -41018,10 +42323,16 @@
    "params": {
     "rdx": null,
     "r8": "void*",
-    "r9": "void*"
+    "r9": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e2c9c": {
@@ -41029,7 +42340,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x17dd614: its call 0x2f6874: its call 0x4fec88: its call 0x4fec9c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x19e2ce8": {
    "kind": "unknown",
@@ -41046,10 +42370,18 @@
    "complete": false,
    "why": "its call 0x532350: its tail call 0x53240c: its call 0x532bb0: its call 0x532be8: the last write to rax is read before the return",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e2d70": {
@@ -41058,10 +42390,16 @@
    "complete": false,
    "why": "its call 0x18448d4: its call 0x18448fc: its call 0x1844acc: its call 0x19ebac4: its call 0x18a00d4: 0x18a00d4 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e2d9c": {
@@ -41122,10 +42460,12 @@
    "complete": false,
    "why": "its call 0x17ddfc8: no path writes a value only for the return: a void function that ends in a call, or uses rax, reads the same",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r8": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r8": 1
    }
   },
   "0x19e3560": {
@@ -41136,11 +42476,10 @@
    "params": {
     "r8": null,
     "xmm1": "float",
-    "xmm3": null
+    "xmm3": "float"
    },
    "widths": {
-    "r8": 1,
-    "xmm3": 16
+    "r8": 1
    }
   },
   "0x19e35c8": {
@@ -41149,7 +42488,16 @@
    "complete": false,
    "why": "its call 0x19e4264: its call 0x5fe1c8: its call 0xc9c040: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "r8": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e36ac": {
@@ -41158,7 +42506,15 @@
    "complete": false,
    "why": "its call 0x1a47d44: its call 0x11a00ac: its tail call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e3780": {
@@ -41181,7 +42537,13 @@
    "complete": false,
    "why": "its tail call 0x182bc0c: its call 0x17ff560: the last write to rax is read before the return",
    "params": {
-    "xmm1": "float"
+    "xmm1": "float",
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e3d3c": {
@@ -41286,7 +42648,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x17ea074: its call 0x19e2480: its call 0x174b68: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x19e475c": {
    "kind": "unknown",
@@ -41294,10 +42665,15 @@
    "complete": false,
    "why": "its tail call 0x17eac70: its call 0x18ba678: its tail call 0x193029c: its call 0x31e90c: its tail call 0x31e9c8: 0x31e9c8 is not read",
    "params": {
-    "rdx": null
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x19e4908": {
@@ -41347,7 +42723,14 @@
    "values": [],
    "complete": false,
    "why": "its call 0x456ce0: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x19e7544": {
    "kind": "unknown",
@@ -42374,11 +43757,17 @@
    "why": "its call 0x680bc4: the last write to rax is read before the return",
    "params": {
     "r8": null,
-    "r9": null
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
     "r8": 8,
-    "r9": 8
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a1256c": {
@@ -42518,7 +43907,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1a221cc: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a28574": {
    "kind": "unknown",
@@ -42526,10 +43924,20 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a29588": {
@@ -42896,7 +44304,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x118194c: its tail call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a42f58": {
    "kind": "unknown",
@@ -43044,10 +44461,18 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a45cd0": {
@@ -43077,14 +44502,40 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1bf87c: its call 0x11841b4: its tail call 0x1bf5a4: its tail call 0x1bf5ac: its call 0x1795f18: 0x1795f18 is not read",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a47114": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a475a0": {
    "kind": "unknown",
@@ -43173,7 +44624,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1a9efe8: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a49f60": {
    "kind": "unknown",
@@ -43181,10 +44645,20 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 8,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a4b0a4": {
@@ -43230,7 +44704,14 @@
    "values": [],
    "complete": false,
    "why": "its call 0x490780: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a4c8a4": {
    "kind": "unknown",
@@ -43259,10 +44740,18 @@
    "complete": false,
    "why": "the last write to rax is read before the return",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r8": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r8": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a4ccb8": {
@@ -43283,7 +44772,16 @@
    "values": [],
    "complete": false,
    "why": "its call slot 0x23 of this: slot 0x23 of this: its call slot 0x23 of this: slot 0x23 of this: its call slot 0x23 of this: slot 0x23 of this: its call slot 0x23 of this: slot 0x23 of this: its call 0x36e4c0: 0x36e4c0 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a4cd28": {
    "kind": "unknown",
@@ -43311,7 +44809,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x10cc18: its call 0x1f25c0: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a4da0c": {
    "kind": "unknown",
@@ -43597,7 +45104,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1a50538: its call 0x1a50efc: its call 0x1189adc: its tail call 0x4fcb70: its call 0x16f9660: 0x16f9660 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a505fc": {
    "kind": "unknown",
@@ -43625,11 +45141,13 @@
    "complete": false,
    "why": "its call 0x1a3d850: its call 0x1a39048: its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: 0x16a880 is not read",
    "params": {
+    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -43662,7 +45180,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1a52480: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a522e0": {
    "kind": "unknown",
@@ -43755,10 +45282,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a560c0": {
@@ -44116,7 +45649,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a5d334": {
    "kind": "value",
@@ -44206,13 +45752,11 @@
    "complete": false,
    "why": "its call 0x19eb94c: its call 0x19eb030: the last write to rax is read before the return",
    "params": {
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
-    "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -45955,7 +47499,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1a20e40: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a68bfc": {
    "kind": "unknown",
@@ -46569,10 +48122,20 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a6c820": {
@@ -46670,7 +48233,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1a04c18: its call 0x1a02b54: its call 0x1a03b64: its call 0x8c2c48: its tail call 0x16a818: 0x16a818 is not read",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a6ea84": {
    "kind": "unknown",
@@ -47876,13 +49450,11 @@
    "complete": false,
    "why": "its call 0x1a778b8: its tail call 0x1a73808: its tail call 0x1bbb58: the last write to rax is read before the return",
    "params": {
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
-    "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -48014,7 +49586,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a789a4": {
    "kind": "unknown",
@@ -48042,7 +49627,16 @@
    "values": [],
    "complete": false,
    "why": "a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a78acc": {
    "kind": "unknown",
@@ -48308,7 +49902,19 @@
    "complete": false,
    "why": "its call 0x1a7b070: its tail call 0x1193ef4: its call 0x118f5f8: its call 0x17980c0: its call 0x5cbed4: 0x5cbed4 is not read",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a7c5a0": {
@@ -48526,7 +50132,17 @@
    "complete": false,
    "why": "its call 0x1c5abc8: its call 0x1e7334: a call through a pointer writes it",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a7f12c": {
@@ -48726,12 +50342,8 @@
    "complete": false,
    "why": "its call 0x113960: the last write to xmm0 is read before the return",
    "params": {
-    "rdx": null,
-    "r8": null
-   },
-   "widths": {
-    "rdx": 8,
-    "r8": 8
+    "rdx": "void*",
+    "r8": "void*"
    }
   },
   "0x1a80730": {
@@ -48888,12 +50500,8 @@
    "complete": false,
    "why": "its call 0x113960: the last write to xmm0 is read before the return",
    "params": {
-    "rdx": null,
-    "r8": null
-   },
-   "widths": {
-    "rdx": 8,
-    "r8": 8
+    "rdx": "void*",
+    "r8": "void*"
    }
   },
   "0x1a81550": {
@@ -48966,12 +50574,8 @@
    "complete": false,
    "why": "its call 0x113960: the last write to xmm0 is read before the return",
    "params": {
-    "rdx": null,
-    "r8": null
-   },
-   "widths": {
-    "rdx": 8,
-    "r8": 8
+    "rdx": "void*",
+    "r8": "void*"
    }
   },
   "0x1a81ad4": {
@@ -49044,12 +50648,8 @@
    "complete": false,
    "why": "its call 0x11371c: its call 0x11373c: its call 0x113960: the last write to xmm0 is read before the return",
    "params": {
-    "rdx": null,
-    "r8": null
-   },
-   "widths": {
-    "rdx": 8,
-    "r8": 8
+    "rdx": "void*",
+    "r8": "void*"
    }
   },
   "0x1a81cb0": {
@@ -49122,12 +50722,8 @@
    "complete": false,
    "why": "the last write to xmm0 is read before the return",
    "params": {
-    "rdx": null,
-    "r8": null
-   },
-   "widths": {
-    "rdx": 8,
-    "r8": 8
+    "rdx": "void*",
+    "r8": "void*"
    }
   },
   "0x1a823bc": {
@@ -49200,12 +50796,8 @@
    "complete": false,
    "why": "the last write to xmm0 is read before the return",
    "params": {
-    "rdx": null,
-    "r8": null
-   },
-   "widths": {
-    "rdx": 8,
-    "r8": 8
+    "rdx": "void*",
+    "r8": "void*"
    }
   },
   "0x1a828bc": {
@@ -49434,7 +51026,16 @@
    "values": [],
    "complete": false,
    "why": "its call 0x17b1fa8: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a83918": {
    "kind": "unknown",
@@ -49497,14 +51098,32 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1a2006c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a83d00": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x1a200bc: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a83f24": {
    "kind": "unknown",
@@ -49533,7 +51152,16 @@
    "values": [],
    "complete": false,
    "why": "a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1a846ec": {
    "kind": "unknown",
@@ -49874,7 +51502,15 @@
    "complete": false,
    "why": "its call 0x21f6b0: its call 0x21fd5c: its tail call 0x2204a4: its call 0x3717e0: a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a86538": {
@@ -49883,10 +51519,15 @@
    "complete": false,
    "why": "its call 0x19deb0: its call 0x22039c: its tail call 0x2203fc: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1a86558": {
@@ -49894,14 +51535,36 @@
    "values": [],
    "complete": false,
    "why": "its call 0x4acc44: its call 0x205998: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aac114": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x7abf98: its tail call 0x7abfe4: its call 0x6e1884: its call 0x1aacd9c: its call 0xf5d440: 0xf5d440 is not read",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aacb04": {
    "kind": "unknown",
@@ -49942,12 +51605,18 @@
    "params": {
     "rdx": null,
     "r8": null,
-    "r9": null
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
     "rdx": 8,
     "r8": 8,
-    "r9": 8
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1aaef4c": {
@@ -49955,7 +51624,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1aad764: its call 0x2d6c34: its call 0x2d6cd0: its call 0x1aadde0: its call 0x2aee84: 0x2aee84 is not read",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aafcc4": {
    "kind": "unknown",
@@ -49983,10 +51665,20 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ad62b0": {
@@ -50282,7 +51974,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ad85ac": {
    "kind": "unknown",
@@ -50329,7 +52030,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ad898c": {
    "kind": "unknown",
@@ -50465,7 +52175,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ad9070": {
    "kind": "unknown",
@@ -50481,7 +52200,7 @@
     "xmm3": null
    },
    "widths": {
-    "r8": 4,
+    "r8": 8,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -50514,7 +52233,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ad9598": {
    "kind": "unknown",
@@ -50645,7 +52373,16 @@
    "values": [],
    "complete": false,
    "why": "a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ae089c": {
    "kind": "unknown",
@@ -50696,10 +52433,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae23bc": {
@@ -50802,10 +52547,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae26d4": {
@@ -50937,10 +52690,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae29bc": {
@@ -51047,10 +52808,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae2d38": {
@@ -51169,10 +52938,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae3044": {
@@ -51223,10 +53000,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae3360": {
@@ -51301,10 +53086,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae35b4": {
@@ -51314,10 +53105,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae3748": {
@@ -51325,14 +53124,36 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1ae3684: its call 0x1a17344: its tail call 0x1f9fd0: its call 0x1fa498: its call 0x1f5e08: 0x1f5e08 is not read",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ae3750": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x1a17344: its tail call 0x1f9fd0: its call 0x1fa498: its call 0x1f5e08: its call 0x1f5e40: 0x1f5e40 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ae3964": {
    "kind": "unknown",
@@ -51342,11 +53163,17 @@
    "params": {
     "rdx": null,
     "r8": null,
-    "r9": "void*"
+    "r9": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
     "rdx": 8,
-    "r8": 8
+    "r8": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae3a6c": {
@@ -51414,10 +53241,16 @@
    "why": "its call 0x54f39c: its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
    "params": {
     "r8": "void*",
-    "r9": null
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "r9": 8
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae3ce0": {
@@ -51426,7 +53259,19 @@
    "complete": false,
    "why": "its tail call 0x54f278: its call 0x54f39c: its call 0x11899d8: its call 0x10fff0: the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae3e50": {
@@ -51458,10 +53303,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae4108": {
@@ -51518,10 +53371,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae448c": {
@@ -51531,10 +53390,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae46dc": {
@@ -51631,10 +53498,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae4b2c": {
@@ -51685,11 +53560,17 @@
    "params": {
     "rdx": null,
     "r8": null,
-    "r9": "void*"
+    "r9": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
     "rdx": 8,
-    "r8": 8
+    "r8": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae4ce8": {
@@ -51825,10 +53706,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae53cc": {
@@ -51933,10 +53822,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae5b38": {
@@ -51945,13 +53842,18 @@
    "complete": false,
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
-    "rdx": null,
+    "rdx": "void*",
     "r8": null,
-    "r9": "void*"
+    "r9": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8,
-    "r8": 8
+    "r8": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae5c30": {
@@ -52059,10 +53961,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae6008": {
@@ -52094,10 +54002,18 @@
    "why": "its call 0x196cd0: its call 0x197974: its call 0x1979d0: its call 0x197a1c: its call 0x197a34: 0x197a34 is not read",
    "params": {
     "rdx": null,
-    "r8": "void*"
+    "r8": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae63b0": {
@@ -52108,11 +54024,17 @@
    "params": {
     "rdx": null,
     "r8": null,
-    "r9": "void*"
+    "r9": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
     "rdx": 8,
-    "r8": 8
+    "r8": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ae64a8": {
@@ -52359,7 +54281,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ae8774": {
    "kind": "unknown",
@@ -52387,7 +54318,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1ad41a8: its call 0x1ad59b4: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ae887c": {
    "kind": "unknown",
@@ -52397,15 +54337,13 @@
    "params": {
     "rdx": null,
     "r8": null,
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
     "rdx": 8,
-    "r8": 8,
-    "r9": 8,
+    "r8": 4,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -52419,7 +54357,13 @@
    "params": {
     "rdx": "void*",
     "r8": "void*",
-    "r9": "bool"
+    "r9": "bool",
+    "xmm1": null,
+    "xmm2": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16
    }
   },
   "0x1ae8b74": {
@@ -52467,7 +54411,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ae8d54": {
    "kind": "unknown",
@@ -52521,14 +54474,12 @@
    "params": {
     "rdx": "void*",
     "r8": null,
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
-    "r8": 8,
-    "r9": 8,
+    "r8": 4,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -52563,7 +54514,13 @@
    "params": {
     "rdx": "void*",
     "r8": "void*",
-    "r9": "bool"
+    "r9": "bool",
+    "xmm1": null,
+    "xmm2": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16
    }
   },
   "0x1ae97f0": {
@@ -52640,7 +54597,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ae99a8": {
    "kind": "unknown",
@@ -52787,14 +54753,28 @@
    "values": [],
    "complete": false,
    "why": "its call 0x118c6f8: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "rdx": null
+   },
+   "widths": {
+    "rdx": 8
+   }
   },
   "0x1aea134": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aea154": {
    "kind": "unknown",
@@ -52882,7 +54862,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aea4bc": {
    "kind": "unknown",
@@ -52942,12 +54931,14 @@
    "complete": false,
    "why": "its tail call 0x1ad30bc: a call through a pointer writes it",
    "params": {
+    "r8": null,
     "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "r8": 8,
     "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
@@ -52959,7 +54950,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aea80c": {
    "kind": "unknown",
@@ -53019,12 +55019,14 @@
    "complete": false,
    "why": "its call 0x1ad304c: a call through a pointer writes it",
    "params": {
+    "r8": null,
     "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "r8": 8,
     "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
@@ -53036,7 +55038,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aeadd4": {
    "kind": "unknown",
@@ -53105,7 +55116,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aeae6c": {
    "kind": "unknown",
@@ -53113,7 +55133,15 @@
    "complete": false,
    "why": "its call 0x543208: its call 0x4184d0: its call 0x418688: a call through a pointer writes it",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1aeb030": {
@@ -53201,7 +55229,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aeb4ac": {
    "kind": "unknown",
@@ -53254,7 +55291,13 @@
    "params": {
     "rdx": "void*",
     "r8": "void*",
-    "r9": "bool"
+    "r9": "bool",
+    "xmm1": null,
+    "xmm2": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16
    }
   },
   "0x1aeb61c": {
@@ -53262,7 +55305,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aeb9dc": {
    "kind": "unknown",
@@ -53291,7 +55343,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x54b680: its tail call 0x54b8cc: its call 0x418688: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aebba4": {
    "kind": "value",
@@ -53362,7 +55423,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aec254": {
    "kind": "unknown",
@@ -53391,7 +55461,15 @@
    "complete": false,
    "why": "the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1aec470": {
@@ -53422,15 +55500,13 @@
    "params": {
     "rdx": null,
     "r8": null,
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
     "rdx": 8,
-    "r8": 8,
-    "r9": 8,
+    "r8": 4,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -53470,7 +55546,7 @@
     "xmm3": null
    },
    "widths": {
-    "rdx": 8,
+    "rdx": 4,
     "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
@@ -53550,7 +55626,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aede14": {
    "kind": "unknown",
@@ -53601,7 +55686,15 @@
    "complete": false,
    "why": "its tail call 0x549f54: a call through a pointer writes it",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1aee288": {
@@ -53629,10 +55722,16 @@
    "complete": false,
    "why": "its tail call 0x420208: its call 0x420288: its tail call 0x174b68: the last write to rax is read before the return",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1aee494": {
@@ -53641,10 +55740,18 @@
    "complete": false,
    "why": "its tail call 0x421918: its call 0x421998: its tail call 0x174b68: the last write to rax is read before the return",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 8
+    "rdx": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1aee4f4": {
@@ -53652,7 +55759,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aee6b4": {
    "kind": "unknown",
@@ -53681,7 +55797,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x54b680: its tail call 0x54b8cc: its call 0x418688: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aee9b4": {
    "kind": "unknown",
@@ -53725,7 +55850,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aeebcc": {
    "kind": "unknown",
@@ -53754,7 +55888,15 @@
    "complete": false,
    "why": "the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1aef214": {
@@ -53784,7 +55926,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x54b680: its tail call 0x54b8cc: its call 0x418688: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aef3dc": {
    "kind": "value",
@@ -53855,7 +56006,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1aec6b8: its tail call 0x1af03a4: its tail call 0x1af032c: its call 0x6dcaac: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1aefa08": {
    "kind": "unknown",
@@ -53906,7 +56066,15 @@
    "complete": false,
    "why": "the last write to rax is read before the return",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1af01f0": {
@@ -53917,15 +56085,13 @@
    "params": {
     "rdx": null,
     "r8": null,
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
     "rdx": 8,
-    "r8": 8,
-    "r9": 8,
+    "r8": 4,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -54011,7 +56177,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1af0804: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1af14f0": {
    "kind": "unknown",
@@ -54176,7 +56353,15 @@
    "complete": false,
    "why": "its call 0x21f6b0: its call 0x21fd5c: its tail call 0x2204a4: its call 0x3717e0: a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1b3ec6c": {
@@ -54185,10 +56370,15 @@
    "complete": false,
    "why": "its call 0x19deb0: its call 0x22039c: its tail call 0x2203fc: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1b3efb4": {
@@ -54232,7 +56422,15 @@
    "complete": false,
    "why": "its call 0x21f6b0: its call 0x21fd5c: its tail call 0x2204a4: its call 0x3717e0: a call through a pointer writes it",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1b3f5a0": {
@@ -54241,10 +56439,15 @@
    "complete": false,
    "why": "its call 0x19deb0: its call 0x22039c: its tail call 0x2203fc: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1b3f5c0": {
@@ -54253,7 +56456,15 @@
    "complete": false,
    "why": "its tail call 0x17fcabc: its call 0x532b4c: the last write to rax is read before the return",
    "params": {
-    "rdx": "bool"
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1b6e4d0": {
@@ -54928,28 +57139,64 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1199668: its tail call 0x371860: its call 0x1e2828: its tail call 0x1e2840: its call 0x1e2868: 0x1e2868 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1c4664c": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its tail call 0x698cd8: its call 0x287254: its call 0x1185a0c: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1c466c0": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x1199668: its tail call 0x371860: its call 0x1e2828: its tail call 0x1e2840: its call 0x1e2868: 0x1e2868 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1c46750": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x1199668: its tail call 0x371860: its call 0x1e2828: its tail call 0x1e2840: its call 0x1e2868: 0x1e2868 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1c467a4": {
    "kind": "unknown",
@@ -56068,7 +58315,14 @@
    "values": [],
    "complete": false,
    "why": "its call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1c511cc": {
    "kind": "unknown",
@@ -57433,7 +59687,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1a6538: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ca1f08": {
    "kind": "unknown",
@@ -57483,7 +59746,16 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x71c610: its call 0x71c62c: its call 0x2037c8: its call 0x2037e8: its call 0x203808: 0x203808 is not read",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ca2214": {
    "kind": "unknown",
@@ -57510,7 +59782,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ca22e0": {
    "kind": "unknown",
@@ -57555,10 +59840,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1ca2b04": {
@@ -57567,11 +59858,13 @@
    "complete": false,
    "why": "a call through a pointer writes it",
    "params": {
+    "rdx": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "rdx": 4,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -57583,11 +59876,13 @@
    "complete": false,
    "why": "a call through a pointer writes it",
    "params": {
+    "rdx": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
+    "rdx": 4,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -57618,7 +59913,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1ca2f08": {
    "kind": "unknown",
@@ -57750,7 +60058,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x118194c: its tail call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d7ae88": {
    "kind": "unknown",
@@ -57839,7 +60158,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1e2828: its tail call 0x1e2840: a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d7c754": {
    "kind": "unknown",
@@ -57914,14 +60246,36 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1d82174: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d814d0": {
    "kind": "unknown",
    "values": [],
    "complete": false,
    "why": "its call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d814ec": {
    "kind": "unknown",
@@ -58010,10 +60364,15 @@
    "complete": false,
    "why": "its call 0x21fde0: its call 0x42cf70: the last write to rax is read before the return",
    "params": {
-    "rdx": null
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1d82498": {
@@ -58792,10 +61151,15 @@
    "complete": false,
    "why": "its call 0x133d7c: a call through a pointer writes it",
    "params": {
-    "rdx": null
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1d85b28": {
@@ -59076,10 +61440,15 @@
    "complete": false,
    "why": "its call 0x42cf70: the last write to rax is read before the return",
    "params": {
-    "rdx": null
+    "rdx": "bool",
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1d86568": {
@@ -59107,7 +61476,22 @@
    "values": [],
    "complete": false,
    "why": "a call through a pointer writes it",
-   "params": {}
+   "params": {
+    "rdx": null,
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "rdx": 8,
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d86a4c": {
    "kind": "unknown",
@@ -59160,13 +61544,11 @@
    "complete": false,
    "why": "its call 0x1d875f8: its call 0x1e2828: its tail call 0x1e2840: a call through a pointer writes it",
    "params": {
-    "r9": null,
     "xmm1": null,
     "xmm2": null,
     "xmm3": null
    },
    "widths": {
-    "r9": 8,
     "xmm1": 16,
     "xmm2": 16,
     "xmm3": 16
@@ -59222,10 +61604,16 @@
    "complete": false,
    "why": "its call 0x8c2c48: its tail call 0x16a818: its call 0x16a880: its call 0x16ac98: its tail call 0x814e84: 0x814e84 is not read",
    "params": {
-    "rdx": null
+    "rdx": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
    },
    "widths": {
-    "rdx": 1
+    "rdx": 1,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1d87e90": {
@@ -59274,7 +61662,17 @@
    "complete": false,
    "why": "its call 0x1c5abc8: its call 0x1e7334: a call through a pointer writes it",
    "params": {
-    "rdx": "void*"
+    "rdx": "void*",
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
    }
   },
   "0x1d87fd4": {
@@ -59344,7 +61742,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d882e8": {
    "kind": "unknown",
@@ -59498,7 +61909,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d8a634": {
    "kind": "unknown",
@@ -59565,7 +61989,18 @@
    "values": [],
    "complete": false,
    "why": "its call 0x1d9f684: its call 0x1d9f41c: its call 0x17a7654: its tail call 0x17a7660: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d8dc18": {
    "kind": "unknown",
@@ -59854,7 +62289,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d9148c": {
    "kind": "unknown",
@@ -59916,7 +62364,20 @@
    "values": [],
    "complete": false,
    "why": "its call 0x268e0c: the last write to rax is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d92160": {
    "kind": "unknown",
@@ -59945,7 +62406,20 @@
    "values": [],
    "complete": false,
    "why": "its tail call 0x1628a0: its tail call 0x1628ac: its tail call 0x2ec634: its call 0x2ec680: the last write to xmm0 is read before the return",
-   "params": {}
+   "params": {
+    "r8": null,
+    "r9": null,
+    "xmm1": null,
+    "xmm2": null,
+    "xmm3": null
+   },
+   "widths": {
+    "r8": 8,
+    "r9": 8,
+    "xmm1": 16,
+    "xmm2": 16,
+    "xmm3": 16
+   }
   },
   "0x1d921c8": {
    "kind": "unknown",
@@ -76873,7 +79347,7 @@
     "params": [],
     "status": "unproven",
     "reasons": [
-     "its code reads r9, rdx, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"
+     "its code reads r9, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"
     ],
     "ret_proof": null,
     "proofs": [],
@@ -77017,17 +79491,12 @@
      [
       "uint64",
       "nArg2"
-     ],
-     [
-      "uint64",
-      "nArg3"
      ]
     ],
     "status": "unproven",
     "reasons": [
      "argument 2 has no C type",
      "the call also passes a value (field) in r9, which its code reads",
-     "the call also passes a value (topv) in rdx, which its code reads",
      "the parameters it is passed leave a position out"
     ],
     "ret_proof": null,
@@ -146386,7 +148855,8 @@
        "position": 2
       }
      ],
-     "c_type": null
+     "c_type": "void*",
+     "proof": "its uses here, and what 0x59b7d8's parameter 2 is used as"
     },
     {
      "call": {
@@ -236893,6 +239363,9 @@
    "CombatListener": [
     "0x1a83101"
    ],
+   "CombatProp": [
+    "0x18d3e7"
+   ],
    "CombatTeleportBrush": [
     "0x1a66901"
    ],
@@ -238697,9 +241170,6 @@
     "0x32056a",
     "0x6e3b71"
    ],
-   "CombatProjectile+0x2c0": [
-    "0x18d3e7"
-   ],
    "CombatProjectile+0x2f0": [
     "0x42f871",
     "0x42f8db",
@@ -239186,7 +241656,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x11024f": {
     "slot": 1,
@@ -239205,7 +241676,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x13362a": {
     "slot": 119,
@@ -239247,7 +241719,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x133852": {
     "slot": 6,
@@ -239314,7 +241787,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 6
    },
    "0x133e27": {
     "slot": 4,
@@ -239325,7 +241799,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1344c8": {
     "slot": 38,
@@ -239382,7 +241857,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x134e01": {
     "slot": 35,
@@ -239416,7 +241892,7 @@
       []
      ],
      [
-      "computed",
+      "compared",
       4,
       []
      ]
@@ -239432,7 +241908,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x13b8f7": {
     "slot": 33,
@@ -239450,7 +241927,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x13bdf2": {
     "slot": 2,
@@ -239472,7 +241950,8 @@
     "passes": {
      "r8": 4,
      "r9": 8
-    }
+    },
+    "stale": 5
    },
    "0x16120b": {
     "slot": 54,
@@ -239538,7 +242017,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 7
    },
    "0x16c91f": {
     "slot": 5,
@@ -239557,7 +242037,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1703f1": {
     "slot": 0,
@@ -239571,7 +242052,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x170839": {
     "slot": 2,
@@ -239582,7 +242064,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x17a04b": {
     "slot": 66,
@@ -239600,7 +242083,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x17cc69": {
     "slot": 39,
@@ -239666,7 +242150,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x18a167": {
     "slot": 126,
@@ -239769,7 +242254,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19ca57": {
     "slot": 46,
@@ -239802,7 +242288,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19e0a8": {
     "slot": 47,
@@ -239947,7 +242434,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1b4320": {
     "slot": 1,
@@ -239970,7 +242458,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1b436b": {
     "slot": 1,
@@ -240345,7 +242834,8 @@
       1,
       []
      ]
-    ]
+    ],
+    "stale": 7
    },
    "0x1e18ce": {
     "slot": 120,
@@ -240368,7 +242858,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 7
    },
    "0x1e1d49": {
     "slot": 112,
@@ -240389,7 +242880,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1e2863": {
     "slot": 1,
@@ -240411,7 +242903,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1f4f88": {
     "slot": 1,
@@ -240571,7 +243064,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x220415": {
     "slot": 3,
@@ -240609,7 +243103,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x220447": {
     "slot": 11,
@@ -240649,7 +243144,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x27e600": {
     "slot": 63,
@@ -240672,7 +243168,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x2810c6": {
     "slot": 25,
@@ -240683,7 +243180,8 @@
       1,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x282e2d": {
     "slot": 0,
@@ -240697,7 +243195,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x283632": {
     "slot": 0,
@@ -240790,6 +243289,11 @@
     "tail": false,
     "rax": [
      [
+      "compared",
+      8,
+      []
+     ],
+     [
       "passed",
       8,
       []
@@ -240801,7 +243305,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x2b2c42": {
     "slot": 63,
@@ -240836,6 +243341,13 @@
     "slot": 58,
     "tail": false,
     "rax": [
+     [
+      "compared unsigned",
+      1,
+      [
+       "zext"
+      ]
+     ],
      [
       "passed",
       1,
@@ -240987,7 +243499,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x2e1f9b": {
     "slot": 1,
@@ -240998,7 +243511,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x2e5490": {
     "slot": 25,
@@ -241021,7 +243535,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x2e5523": {
     "slot": 112,
@@ -241059,7 +243574,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x2ed8b6": {
     "slot": 0,
@@ -241081,7 +243597,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x2f1a8f": {
     "slot": 2,
@@ -241092,7 +243609,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x2f28da": {
     "slot": 2,
@@ -241142,7 +243660,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x3245f2": {
     "slot": 3,
@@ -241156,7 +243675,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x324acc": {
     "slot": 3,
@@ -241167,7 +243687,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x332b1c": {
     "slot": 1,
@@ -241209,7 +243730,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x332f25": {
     "slot": 112,
@@ -241235,7 +243757,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x33e327": {
     "slot": 2,
@@ -241250,7 +243773,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x343fb2": {
     "slot": 2,
@@ -241268,7 +243792,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x34561b": {
     "slot": 11,
@@ -241291,7 +243816,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x34566d": {
     "slot": 35,
@@ -241345,11 +243871,13 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x364e6f": {
     "slot": 0,
-    "tail": false
+    "tail": false,
+    "stale": 5
    },
    "0x364e94": {
     "slot": 1,
@@ -241367,7 +243895,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x3717ec": {
     "slot": 3,
@@ -241405,7 +243934,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x37181d": {
     "slot": 9,
@@ -241434,7 +243964,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x372297": {
     "slot": 2,
@@ -241449,7 +243980,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x37702f": {
     "slot": 2,
@@ -241464,7 +243996,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x37ea3b": {
     "slot": 130,
@@ -241485,7 +244018,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 6
    },
    "0x37ebc8": {
     "slot": 6,
@@ -241503,7 +244037,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 6
    },
    "0x37ec9b": {
     "slot": 58,
@@ -241521,7 +244056,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x37ee03": {
     "slot": 84,
@@ -241603,7 +244139,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x37f3a2": {
     "slot": 62,
@@ -241713,7 +244250,8 @@
     "passes": {
      "r8": 4,
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x3af8df": {
     "slot": 2,
@@ -241735,7 +244273,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x40ee51": {
     "slot": 136,
@@ -241825,7 +244364,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 8
    },
    "0x417847": {
     "slot": 71,
@@ -241871,10 +244411,11 @@
     "xmm0": [
      [
       "stored",
-      16,
+      4,
       []
      ]
-    ]
+    ],
+    "stale": 6
    },
    "0x41869e": {
     "slot": 56,
@@ -241886,7 +244427,7 @@
       []
      ],
      [
-      "computed",
+      "compared",
       4,
       []
      ]
@@ -241902,7 +244443,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x418a8e": {
     "slot": 56,
@@ -241914,7 +244456,7 @@
       []
      ],
      [
-      "computed",
+      "compared",
       4,
       []
      ]
@@ -241930,7 +244472,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4214ca": {
     "slot": 3,
@@ -241996,7 +244539,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 7
    },
    "0x425208": {
     "slot": 33,
@@ -242113,7 +244657,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4272f3": {
     "slot": 29,
@@ -242131,7 +244676,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4278b5": {
     "slot": 13,
@@ -242166,7 +244712,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x42f43e": {
     "slot": 112,
@@ -242207,7 +244754,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x42f8db": {
     "slot": 0,
@@ -242240,18 +244788,12 @@
     "tail": false,
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x443d21": {
     "slot": 0,
     "tail": false,
-    "rax": [
-     [
-      "computed",
-      4,
-      []
-     ]
-    ],
     "xmm0": [
      [
       "passed",
@@ -242261,7 +244803,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x44409f": {
     "slot": 0,
@@ -242282,7 +244825,8 @@
     ],
     "passes": {
      "rdx": 1
-    }
+    },
+    "stale": 5
    },
    "0x450944": {
     "slot": 58,
@@ -242382,7 +244926,8 @@
     ],
     "passes": {
      "rdx": 1
-    }
+    },
+    "stale": 5
    },
    "0x452ec1": {
     "slot": 70,
@@ -242401,6 +244946,11 @@
     "tail": false,
     "rax": [
      [
+      "computed",
+      8,
+      []
+     ],
+     [
       "passed",
       8,
       []
@@ -242412,7 +244962,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x45b241": {
     "slot": 35,
@@ -242423,7 +244974,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x48fcee": {
     "slot": 2,
@@ -242461,7 +245013,8 @@
      "rdx": 8,
      "xmm2": 4,
      "xmm3": 16
-    }
+    },
+    "stale": 8
    },
    "0x49735c": {
     "slot": 39,
@@ -242489,7 +245042,8 @@
      "r8": 8,
      "r9": 1,
      "rdx": 8
-    }
+    },
+    "stale": 8
    },
    "0x4a07fc": {
     "slot": 25,
@@ -242507,7 +245061,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4a9764": {
     "slot": 6,
@@ -242521,7 +245076,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 6
    },
    "0x4acdbe": {
     "slot": 6,
@@ -242558,7 +245114,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4af43f": {
     "slot": 6,
@@ -242614,7 +245171,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 7
    },
    "0x4b933e": {
     "slot": 2,
@@ -242648,7 +245206,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4cbfb5": {
     "slot": 36,
@@ -242674,7 +245233,8 @@
     ],
     "passes": {
      "rdx": 1
-    }
+    },
+    "stale": 6
    },
    "0x4cbfcc": {
     "slot": 55,
@@ -242770,7 +245330,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4cc0bd": {
     "slot": 45,
@@ -242786,7 +245347,7 @@
       []
      ],
      [
-      "computed",
+      "compared",
       4,
       []
      ]
@@ -242802,7 +245363,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4d835a": {
     "slot": 58,
@@ -242844,7 +245406,8 @@
       1,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4d9d0d": {
     "slot": 115,
@@ -242855,7 +245418,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4da0fd": {
     "slot": 125,
@@ -242903,7 +245467,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x4f2b3e": {
     "slot": 5,
@@ -242921,7 +245486,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4f4304": {
     "slot": 42,
@@ -242942,7 +245508,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x4f43dd": {
     "slot": 42,
@@ -242963,7 +245530,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x4f4425": {
     "slot": 42,
@@ -242984,7 +245552,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x4f44cf": {
     "slot": 40,
@@ -243006,7 +245575,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4f45bc": {
     "slot": 42,
@@ -243024,7 +245594,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4f4fc3": {
     "slot": 5,
@@ -243046,7 +245617,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x4fd646": {
     "slot": 34,
@@ -243062,7 +245634,8 @@
      "r8": 8,
      "r9": 4,
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x51734c": {
     "slot": 123,
@@ -243138,8 +245711,10 @@
     "passes": {
      "r8": 8,
      "r9": 4,
-     "rdx": 4
-    }
+     "rdx": 4,
+     "s5": 8
+    },
+    "stale": 6
    },
    "0x51ddb5": {
     "slot": 0,
@@ -243167,7 +245742,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x5238ea": {
     "slot": 24,
@@ -243235,7 +245811,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x525dbd": {
     "slot": 0,
@@ -243249,7 +245826,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x52955d": {
     "slot": 10,
@@ -243277,7 +245855,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x529ed2": {
     "slot": 10,
@@ -243310,7 +245889,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x539a70": {
     "slot": 42,
@@ -243325,8 +245905,10 @@
     "passes": {
      "r8": 8,
      "r9": 8,
-     "rdx": 8
-    }
+     "rdx": 8,
+     "s5": 8
+    },
+    "stale": 6
    },
    "0x53cbda": {
     "slot": 15,
@@ -243433,7 +246015,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x53cdd5": {
     "slot": 37,
@@ -243496,7 +246079,7 @@
       []
      ],
      [
-      "computed",
+      "compared",
       4,
       []
      ]
@@ -243512,7 +246095,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x54f446": {
     "slot": 41,
@@ -243569,7 +246153,8 @@
      "r8": 8,
      "r9": 8,
      "rdx": 8
-    }
+    },
+    "stale": 10
    },
    "0x551909": {
     "slot": 0,
@@ -243590,7 +246175,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x551e43": {
     "slot": 0,
@@ -243645,7 +246231,8 @@
     ],
     "passes": {
      "rdx": 1
-    }
+    },
+    "stale": 5
    },
    "0x58cedc": {
     "slot": 71,
@@ -243689,7 +246276,8 @@
     ],
     "passes": {
      "rdx": 1
-    }
+    },
+    "stale": 5
    },
    "0x58cfe1": {
     "slot": 58,
@@ -243847,7 +246435,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x5b26ef": {
     "slot": 24,
@@ -243876,7 +246465,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x5b52b2": {
     "slot": 0,
@@ -243890,7 +246480,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x5b74a9": {
     "slot": 45,
@@ -243932,7 +246523,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x5c5028": {
     "slot": 36,
@@ -244002,7 +246594,8 @@
     "passes": {
      "r8": 8,
      "r9": 8
-    }
+    },
+    "stale": 8
    },
    "0x5e1612": {
     "slot": 26,
@@ -244036,11 +246629,6 @@
     "tail": false,
     "rax": [
      [
-      "computed",
-      4,
-      []
-     ],
-     [
       "condition",
       1,
       []
@@ -244057,7 +246645,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x5f56f3": {
     "slot": 1,
@@ -244089,7 +246678,8 @@
     "passes": {
      "r8": 4,
      "r9": 8
-    }
+    },
+    "stale": 5
    },
    "0x5f646a": {
     "slot": 2,
@@ -244117,7 +246707,8 @@
      "r8": 4,
      "r9": 8,
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x5f647b": {
     "slot": 3,
@@ -244156,8 +246747,10 @@
     "passes": {
      "r8": 8,
      "r9": 4,
-     "rdx": 8
-    }
+     "rdx": 8,
+     "s5": 4
+    },
+    "stale": 6
    },
    "0x5f64b5": {
     "slot": 2,
@@ -244177,7 +246770,8 @@
     "passes": {
      "r8": 4,
      "r9": 8
-    }
+    },
+    "stale": 6
    },
    "0x5f64d4": {
     "slot": 2,
@@ -244193,7 +246787,8 @@
      "r8": 4,
      "r9": 8,
      "rdx": 4
-    }
+    },
+    "stale": 6
    },
    "0x5fced5": {
     "slot": 11,
@@ -244251,7 +246846,7 @@
       []
      ],
      [
-      "computed",
+      "compared",
       4,
       []
      ]
@@ -244267,7 +246862,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x640ad6": {
     "slot": 43,
@@ -244329,7 +246925,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x68dec1": {
     "slot": 3,
@@ -244358,7 +246955,8 @@
     ],
     "passes": {
      "xmm2": 4
-    }
+    },
+    "stale": 5
    },
    "0x68e074": {
     "slot": 125,
@@ -244434,7 +247032,8 @@
     "passes": {
      "r8": 8,
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x6bd584": {
     "slot": 1,
@@ -244495,7 +247094,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x6e3b71": {
     "slot": 15,
@@ -244516,7 +247116,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 6
    },
    "0x6fc5b8": {
     "slot": 4,
@@ -244537,7 +247138,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x72eaf4": {
     "slot": 112,
@@ -244642,7 +247244,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x7500fb": {
     "slot": 3,
@@ -244680,7 +247283,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x750122": {
     "slot": 24,
@@ -244741,7 +247345,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x75021e": {
     "slot": 23,
@@ -244884,7 +247489,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x78f053": {
     "slot": 2,
@@ -245035,7 +247641,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x7b45c1": {
     "slot": 0,
@@ -245137,7 +247744,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x7d8e05": {
     "slot": 0,
@@ -245235,7 +247843,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0xd22da2": {
     "slot": 2,
@@ -245458,7 +248067,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0xd3dc22": {
     "slot": 22,
@@ -245564,7 +248174,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0xe6bd35": {
     "slot": 25,
@@ -245587,7 +248198,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0xe6be0b": {
     "slot": 3,
@@ -245707,7 +248319,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0xebc963": {
     "slot": 9,
@@ -245884,7 +248497,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 6
    },
    "0xeff6ec": {
     "slot": 9,
@@ -245911,8 +248525,11 @@
     "passes": {
      "r8": 8,
      "r9": 8,
-     "rdx": 8
-    }
+     "rdx": 8,
+     "s5": 8,
+     "s6": 8
+    },
+    "stale": 9
    },
    "0xf06fd8": {
     "slot": 63,
@@ -245945,7 +248562,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 6
    },
    "0xf074e5": {
     "slot": 73,
@@ -246068,7 +248686,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0xf3eef8": {
     "slot": 65,
@@ -246144,7 +248763,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x10f1ac6": {
     "slot": 5,
@@ -246253,7 +248873,8 @@
     "passes": {
      "r9": 4,
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x10fbad5": {
     "slot": 14,
@@ -246268,14 +248889,16 @@
     "passes": {
      "r9": 4,
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1112f1e": {
     "slot": 24,
     "tail": false,
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1113b74": {
     "slot": 43,
@@ -246310,7 +248933,8 @@
      "r8": 8,
      "r9": 1,
      "rdx": 8
-    }
+    },
+    "stale": 6
    },
    "0x1114862": {
     "slot": 136,
@@ -246340,7 +248964,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1116030": {
     "slot": 0,
@@ -246402,7 +249027,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x112de8d": {
     "slot": 29,
@@ -246435,14 +249061,16 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x113ff2b": {
     "slot": 0,
     "tail": false,
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x113ff76": {
     "slot": 0,
@@ -246516,7 +249144,8 @@
     ],
     "passes": {
      "r8": 8
-    }
+    },
+    "stale": 7
    },
    "0x1155c58": {
     "slot": 7,
@@ -246553,7 +249182,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1170d7c": {
     "slot": 6,
@@ -246571,7 +249201,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1172f06": {
     "slot": 0,
@@ -246634,7 +249265,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x118aea1": {
     "slot": 0,
@@ -246648,7 +249280,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x118af09": {
     "slot": 0,
@@ -246662,7 +249295,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x118af79": {
     "slot": 0,
@@ -246676,7 +249310,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1192036": {
     "slot": 0,
@@ -246832,7 +249467,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x120fbdc": {
     "slot": 2,
@@ -246843,7 +249479,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x17b92cd": {
     "slot": 0,
@@ -246864,7 +249501,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x17b975b": {
     "slot": 3,
@@ -246902,7 +249540,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x17b978a": {
     "slot": 24,
@@ -246946,7 +249585,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1801fa9": {
     "slot": 0,
@@ -247008,7 +249648,8 @@
     "passes": {
      "r8": 4,
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x184b864": {
     "slot": 38,
@@ -247019,7 +249660,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184b890": {
     "slot": 63,
@@ -247091,7 +249733,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184b9f8": {
     "slot": 63,
@@ -247124,7 +249767,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184bbed": {
     "slot": 63,
@@ -247142,7 +249786,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184c256": {
     "slot": 70,
@@ -247171,7 +249816,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184d4d5": {
     "slot": 0,
@@ -247196,7 +249842,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184df67": {
     "slot": 36,
@@ -247214,7 +249861,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184df83": {
     "slot": 6,
@@ -247237,7 +249885,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184df9e": {
     "slot": 6,
@@ -247284,7 +249933,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x184dfe6": {
     "slot": 6,
@@ -247341,7 +249991,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x185e0b3": {
     "slot": 0,
@@ -247377,7 +250028,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x185e44c": {
     "slot": 0,
@@ -247391,7 +250043,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1877f00": {
     "slot": 0,
@@ -247412,7 +250065,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x187800d": {
     "slot": 0,
@@ -247426,7 +250080,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1878070": {
     "slot": 0,
@@ -247440,7 +250095,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1887198": {
     "slot": 0,
@@ -247461,7 +250117,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1887304": {
     "slot": 0,
@@ -247475,7 +250132,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1887869": {
     "slot": 0,
@@ -247565,7 +250223,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x189ebaf": {
     "slot": 6,
@@ -247588,7 +250247,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x189ebca": {
     "slot": 6,
@@ -247662,7 +250322,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19d7737": {
     "slot": 3,
@@ -247680,7 +250341,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19d805d": {
     "slot": 112,
@@ -247726,7 +250388,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19db207": {
     "slot": 136,
@@ -247753,7 +250416,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19dd8f4": {
     "slot": 0,
@@ -247774,7 +250438,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19dd95c": {
     "slot": 0,
@@ -247795,7 +250460,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19dd994": {
     "slot": 0,
@@ -247816,7 +250482,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19dd9cc": {
     "slot": 0,
@@ -247837,7 +250504,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19de2ec": {
     "slot": 0,
@@ -247851,7 +250519,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19de3b4": {
     "slot": 0,
@@ -247865,7 +250534,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19de41c": {
     "slot": 0,
@@ -247879,7 +250549,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19de484": {
     "slot": 0,
@@ -247893,7 +250564,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19df1b6": {
     "slot": 136,
@@ -247904,7 +250576,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19df313": {
     "slot": 0,
@@ -247930,7 +250603,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19df4cc": {
     "slot": 0,
@@ -247956,7 +250630,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19e143e": {
     "slot": 59,
@@ -247967,7 +250642,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19e290a": {
     "slot": 60,
@@ -248060,7 +250736,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19e5510": {
     "slot": 0,
@@ -248081,7 +250758,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x19e5552": {
     "slot": 26,
@@ -248092,7 +250770,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x19e5584": {
     "slot": 26,
@@ -248427,7 +251106,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1a35425": {
     "slot": 0,
@@ -248554,7 +251234,8 @@
     ],
     "passes": {
      "rdx": 1
-    }
+    },
+    "stale": 5
    },
    "0x1a38cc3": {
     "slot": 26,
@@ -248565,7 +251246,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a39785": {
     "slot": 0,
@@ -248587,8 +251269,11 @@
     "passes": {
      "r8": 8,
      "r9": 8,
-     "rdx": 8
-    }
+     "rdx": 8,
+     "s5": 8,
+     "s6": 8
+    },
+    "stale": 7
    },
    "0x1a4112a": {
     "slot": 7,
@@ -248642,7 +251327,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a44381": {
     "slot": 0,
@@ -248770,7 +251456,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a4c91e": {
     "slot": 35,
@@ -248885,7 +251572,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a52586": {
     "slot": 33,
@@ -248908,7 +251596,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a55681": {
     "slot": 0,
@@ -249021,7 +251710,8 @@
    },
    "0x1a5dfb1": {
     "slot": 65,
-    "tail": false
+    "tail": false,
+    "stale": 5
    },
    "0x1a5dfe3": {
     "slot": 56,
@@ -249055,7 +251745,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a62789": {
     "slot": 13,
@@ -249073,7 +251764,7 @@
      ],
      [
       "returned",
-      4,
+      8,
       []
      ]
     ],
@@ -249111,7 +251802,8 @@
     "passes": {
      "r8": 4,
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1a62830": {
     "slot": 13,
@@ -249129,7 +251821,7 @@
      ],
      [
       "returned",
-      4,
+      8,
       []
      ]
     ],
@@ -249167,7 +251859,8 @@
     "passes": {
      "r8": 4,
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1a62c35": {
     "slot": 0,
@@ -249716,7 +252409,8 @@
     "passes": {
      "r8": 8,
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1a67cd7": {
     "slot": 6,
@@ -250082,7 +252776,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1a6c6ad": {
     "slot": 0,
@@ -250278,7 +252973,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a74303": {
     "slot": 13,
@@ -250355,7 +253051,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a74801": {
     "slot": 0,
@@ -250400,7 +253097,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a760ab": {
     "slot": 9,
@@ -250631,7 +253329,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a82a9e": {
     "slot": 37,
@@ -250682,7 +253381,8 @@
     "passes": {
      "r8": 8,
      "rdx": 8
-    }
+    },
+    "stale": 6
    },
    "0x1a82de9": {
     "slot": 36,
@@ -250718,7 +253418,8 @@
     "tail": false,
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1a835e7": {
     "slot": 2,
@@ -250739,7 +253440,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1a838d5": {
     "slot": 0,
@@ -250785,7 +253487,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a84b2f": {
     "slot": 63,
@@ -251015,7 +253718,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a85f0a": {
     "slot": 35,
@@ -251140,7 +253844,8 @@
      "r8": 8,
      "rdx": 1,
      "xmm3": 16
-    }
+    },
+    "stale": 8
    },
    "0x1a8627d": {
     "slot": 55,
@@ -251207,7 +253912,8 @@
      "r8": 8,
      "rdx": 1,
      "xmm3": 16
-    }
+    },
+    "stale": 9
    },
    "0x1a8652c": {
     "slot": 58,
@@ -251225,7 +253931,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1a9fb23": {
     "slot": 6,
@@ -251243,7 +253950,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1aaf382": {
     "slot": 64,
@@ -251257,7 +253965,8 @@
     ],
     "passes": {
      "rdx": 1
-    }
+    },
+    "stale": 5
    },
    "0x1aafbcc": {
     "slot": 43,
@@ -251271,8 +253980,11 @@
     ],
     "passes": {
      "rdx": 8,
+     "s5": 8,
+     "s6": 1,
      "xmm3": 16
-    }
+    },
+    "stale": 11
    },
    "0x1acef7e": {
     "slot": 56,
@@ -251284,7 +253996,7 @@
       []
      ],
      [
-      "computed",
+      "compared",
       4,
       []
      ]
@@ -251300,7 +254012,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1ad2f0a": {
     "slot": 43,
@@ -251539,7 +254252,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1ad85f9": {
     "slot": 0,
@@ -251576,7 +254290,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1ad9229": {
     "slot": 0,
@@ -251646,7 +254361,8 @@
     "passes": {
      "r8": 8,
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1ae4671": {
     "slot": 45,
@@ -251679,7 +254395,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1ae62c6": {
     "slot": 45,
@@ -251713,7 +254430,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1ae7ba1": {
     "slot": 38,
@@ -251744,7 +254462,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1ae7ebd": {
     "slot": 0,
@@ -251919,7 +254638,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1aec5df": {
     "slot": 47,
@@ -251937,7 +254657,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1aecc77": {
     "slot": 62,
@@ -252003,7 +254724,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1aefe4a": {
     "slot": 57,
@@ -252025,7 +254747,8 @@
     "passes": {
      "r8": 4,
      "rdx": 8
-    }
+    },
+    "stale": 7
    },
    "0x1aefeac": {
     "slot": 62,
@@ -252046,7 +254769,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 7
    },
    "0x1aeff48": {
     "slot": 62,
@@ -252082,7 +254806,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 8
    },
    "0x1af01cc": {
     "slot": 53,
@@ -252110,7 +254835,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1af01dd": {
     "slot": 53,
@@ -252159,7 +254885,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1af0434": {
     "slot": 55,
@@ -252192,7 +254919,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1af0583": {
     "slot": 6,
@@ -252291,7 +255019,7 @@
      ],
      [
       "stored",
-      16,
+      4,
       []
      ]
     ],
@@ -252311,7 +255039,7 @@
      ],
      [
       "stored",
-      16,
+      4,
       []
      ]
     ],
@@ -252346,7 +255074,7 @@
      ],
      [
       "stored",
-      16,
+      4,
       []
      ]
     ],
@@ -252366,7 +255094,7 @@
      ],
      [
       "stored",
-      16,
+      4,
       []
      ]
     ],
@@ -252431,7 +255159,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c09ba9": {
     "slot": 42,
@@ -252452,7 +255181,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 7
    },
    "0x1c09d0e": {
     "slot": 42,
@@ -252495,7 +255225,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c09e08": {
     "slot": 42,
@@ -252516,7 +255247,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c09f7c": {
     "slot": 25,
@@ -252638,7 +255370,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c0a295": {
     "slot": 42,
@@ -252681,7 +255414,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c0a3b0": {
     "slot": 42,
@@ -252702,7 +255436,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c0a46e": {
     "slot": 42,
@@ -252761,7 +255496,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c0a5ea": {
     "slot": 24,
@@ -252821,7 +255557,8 @@
    },
    "0x1c0a7a8": {
     "slot": 37,
-    "tail": false
+    "tail": false,
+    "stale": 5
    },
    "0x1c0f1b2": {
     "slot": 35,
@@ -252861,7 +255598,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1c47d5d": {
     "slot": 0,
@@ -252934,7 +255672,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1c4896a": {
     "slot": 37,
@@ -253006,7 +255745,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1c4a6e5": {
     "slot": 41,
@@ -253155,7 +255895,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c4ed1d": {
     "slot": 0,
@@ -253346,7 +256087,8 @@
      "r8": 4,
      "r9": 4,
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1c51d50": {
     "slot": 28,
@@ -253454,7 +256196,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1c529c0": {
     "slot": 53,
@@ -253525,7 +256268,8 @@
      "r8": 4,
      "r9": 4,
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1c52bb0": {
     "slot": 28,
@@ -253969,7 +256713,8 @@
      "r8": 4,
      "r9": 4,
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1c545b6": {
     "slot": 28,
@@ -254214,7 +256959,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1c55607": {
     "slot": 49,
@@ -254228,7 +256974,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 8
    },
    "0x1c55637": {
     "slot": 50,
@@ -254303,7 +257050,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 8
    },
    "0x1c55869": {
     "slot": 50,
@@ -254419,7 +257167,8 @@
      "r8": 4,
      "r9": 4,
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1c561c2": {
     "slot": 28,
@@ -254520,7 +257269,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1c56761": {
     "slot": 0,
@@ -254541,7 +257291,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1c88847": {
     "slot": 7,
@@ -254567,7 +257318,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1c9c8c9": {
     "slot": 0,
@@ -254900,7 +257652,8 @@
     "passes": {
      "r8": 8,
      "rdx": 8
-    }
+    },
+    "stale": 8
    },
    "0x1ca1e75": {
     "slot": 0,
@@ -255038,7 +257791,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1d8248e": {
     "slot": 0,
@@ -255059,7 +257813,8 @@
     ],
     "passes": {
      "rdx": 4
-    }
+    },
+    "stale": 5
    },
    "0x1d82511": {
     "slot": 0,
@@ -255084,7 +257839,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d82537": {
     "slot": 6,
@@ -255107,7 +257863,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d82552": {
     "slot": 6,
@@ -255156,7 +257913,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d82737": {
     "slot": 6,
@@ -255179,7 +257937,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d82752": {
     "slot": 6,
@@ -255736,7 +258495,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 7
    },
    "0x1d8505e": {
     "slot": 50,
@@ -255853,7 +258613,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d8515f": {
     "slot": 36,
@@ -255871,7 +258632,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d85173": {
     "slot": 36,
@@ -255889,7 +258651,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d85187": {
     "slot": 36,
@@ -255907,7 +258670,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d851a3": {
     "slot": 6,
@@ -255930,7 +258694,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d851be": {
     "slot": 6,
@@ -255977,7 +258742,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d85206": {
     "slot": 6,
@@ -256024,7 +258790,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d8524e": {
     "slot": 6,
@@ -256071,7 +258838,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d85296": {
     "slot": 6,
@@ -256116,7 +258884,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1d85659": {
     "slot": 50,
@@ -256137,7 +258906,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 6
    },
    "0x1d8568e": {
     "slot": 50,
@@ -256180,7 +258950,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 9
    },
    "0x1d85710": {
     "slot": 40,
@@ -256201,7 +258972,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 7
    },
    "0x1d8574d": {
     "slot": 40,
@@ -256222,7 +258994,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1d8578c": {
     "slot": 40,
@@ -256243,7 +259016,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 7
    },
    "0x1d857c9": {
     "slot": 40,
@@ -256264,7 +259038,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1d85809": {
     "slot": 40,
@@ -256285,7 +259060,8 @@
     ],
     "passes": {
      "rdx": 8
-    }
+    },
+    "stale": 5
    },
    "0x1d8585a": {
     "slot": 40,
@@ -256468,7 +259244,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d86107": {
     "slot": 36,
@@ -256486,7 +259263,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d86123": {
     "slot": 6,
@@ -256509,7 +259287,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d8613e": {
     "slot": 6,
@@ -256556,7 +259335,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d86186": {
     "slot": 6,
@@ -256718,7 +259498,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d8726f": {
     "slot": 6,
@@ -256741,7 +259522,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d8728a": {
     "slot": 6,
@@ -256863,7 +259645,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d8dd1b": {
     "slot": 28,
@@ -256898,7 +259681,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d9008b": {
     "slot": 30,
@@ -256942,7 +259726,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d90a0f": {
     "slot": 6,
@@ -256965,7 +259750,8 @@
       16,
       []
      ]
-    ]
+    ],
+    "stale": 5
    },
    "0x1d90a2a": {
     "slot": 6,
@@ -257728,7 +260514,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      1
+     ],
+     "s6": [
+      null,
+      1
+     ],
+     "s7": [
+      null,
+      4
+     ]
+    }
    },
    "0x195ac4": {
     "definite": {
@@ -257754,7 +260554,13 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      1
+     ]
+    }
    },
    "0x196c88": {
     "definite": {
@@ -258824,9 +261630,7 @@
       "tail": true,
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -259295,7 +262099,17 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      "void*",
+      8
+     ]
+    }
    },
    "0x416874": {
     "definite": {
@@ -259731,7 +262545,17 @@
      }
     ],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      1
+     ],
+     "s6": [
+      "bool",
+      1
+     ]
+    }
    },
    "0x42636c": {
     "definite": {
@@ -260311,7 +263135,13 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      "float",
+      4
+     ]
+    }
    },
    "0x49242c": {
     "definite": {
@@ -260405,7 +263235,13 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      "void*",
+      8
+     ]
+    }
    },
    "0x4a72e8": {
     "definite": {},
@@ -261947,7 +264783,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      "void*",
+      8
+     ]
+    }
    },
    "0x551084": {
     "definite": {
@@ -262325,9 +265175,7 @@
       "at": "0x58dc31",
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -263135,7 +265983,17 @@
      "r8",
      "r9"
     ],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      1
+     ],
+     "s6": [
+      "bool",
+      1
+     ]
+    }
    },
    "0x60fb08": {
     "definite": {},
@@ -263814,7 +266672,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      "void*",
+      8
+     ]
+    }
    },
    "0x6ebea0": {
     "definite": {},
@@ -263931,16 +266803,6 @@
     "definite": {},
     "possible": [],
     "this_calls": [],
-    "object_calls": [
-     {
-      "at": "0x2c8200",
-      "definite": [],
-      "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
-     }
-    ],
     "pointer": [],
     "truncated": false
    },
@@ -263948,16 +266810,6 @@
     "definite": {},
     "possible": [],
     "this_calls": [],
-    "object_calls": [
-     {
-      "at": "0x2c8200",
-      "definite": [],
-      "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
-     }
-    ],
     "pointer": [],
     "truncated": false
    },
@@ -264045,9 +266897,7 @@
    },
    "0x71a024": {
     "definite": {},
-    "possible": [
-     "s*"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -265278,7 +268128,13 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": true,
+    "stack": {
+     "s5": [
+      "void*",
+      8
+     ]
+    }
    },
    "0x788ba0": {
     "definite": {},
@@ -265466,7 +268322,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      null,
+      8
+     ]
+    }
    },
    "0x797d60": {
     "definite": {},
@@ -272658,7 +275528,13 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      1
+     ]
+    }
    },
    "0x19e2c70": {
     "definite": {
@@ -272749,7 +275625,13 @@
      }
     ],
     "pointer": [],
-    "truncated": true
+    "truncated": true,
+    "stack": {
+     "s8": [
+      null,
+      8
+     ]
+    }
    },
    "0x19e2c9c": {
     "definite": {},
@@ -272970,7 +275852,29 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      "float",
+      4
+     ],
+     "s6": [
+      "float",
+      4
+     ],
+     "s7": [
+      "float",
+      4
+     ],
+     "s8": [
+      "float",
+      4
+     ],
+     "s9": [
+      "float",
+      4
+     ]
+    }
    },
    "0x19e35c8": {
     "definite": {
@@ -275316,14 +278220,6 @@
        "xmm3"
       ],
       "kept": []
-     },
-     {
-      "at": "0x1b436b",
-      "definite": [],
-      "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
      }
     ],
     "pointer": [
@@ -282642,9 +285538,7 @@
       "tail": true,
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -284829,9 +287723,7 @@
       "at": "0x1a85f0a",
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -285154,7 +288046,13 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      1
+     ]
+    }
    },
    "0x1aaed68": {
     "definite": {
@@ -285179,7 +288077,13 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s8": [
+      null,
+      8
+     ]
+    }
    },
    "0x1aaef4c": {
     "definite": {},
@@ -286356,22 +289260,26 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      "void*",
+      8
+     ]
+    }
    },
    "0x1ae2748": {
     "definite": {},
     "possible": [],
     "this_calls": [],
-    "object_calls": [
-     {
-      "at": "0x2c8200",
-      "definite": [],
-      "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
-     }
-    ],
     "pointer": [],
     "truncated": false
    },
@@ -286967,7 +289875,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      null,
+      8
+     ]
+    }
    },
    "0x1ae3b34": {
     "definite": {},
@@ -287113,7 +290035,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      null,
+      8
+     ]
+    }
    },
    "0x1ae42e4": {
     "definite": {
@@ -287588,7 +290524,21 @@
      }
     ],
     "pointer": [],
-    "truncated": true
+    "truncated": true,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      null,
+      8
+     ]
+    }
    },
    "0x1ae5458": {
     "definite": {},
@@ -287731,7 +290681,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      null,
+      8
+     ]
+    }
    },
    "0x1ae5cd4": {
     "definite": {},
@@ -287918,7 +290882,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      null,
+      8
+     ],
+     "s6": [
+      null,
+      8
+     ],
+     "s7": [
+      "void*",
+      8
+     ]
+    }
    },
    "0x1ae6560": {
     "definite": {},
@@ -293405,14 +296383,6 @@
     "this_calls": [],
     "object_calls": [
      {
-      "at": "0x1c51aa0",
-      "definite": [],
-      "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
-     },
-     {
       "at": "0x1c51b74",
       "definite": [],
       "possible": [],
@@ -293653,14 +296623,6 @@
     "possible": [],
     "this_calls": [],
     "object_calls": [
-     {
-      "at": "0x1c529c0",
-      "definite": [],
-      "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
-     },
      {
       "at": "0x1c52a0c",
       "definite": [],
@@ -294036,9 +296998,7 @@
       "at": "0x1c543c7",
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -294415,9 +297375,7 @@
       "at": "0x1c5571f",
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -294617,9 +297575,7 @@
       "at": "0x1c56077",
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -295063,7 +298019,13 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": false
+    "truncated": false,
+    "stack": {
+     "s5": [
+      "void*",
+      8
+     ]
+    }
    },
    "0x1c9c8cc": {
     "definite": {},
@@ -296696,9 +299658,7 @@
       "at": "0x1d84d23",
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -296757,9 +299717,7 @@
       "at": "0x1d84f91",
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],
@@ -296816,9 +299774,7 @@
       "at": "0x1d8513f",
       "definite": [],
       "possible": [],
-      "kept": [],
-      "stack_written": [],
-      "stack_written_every": []
+      "kept": []
      }
     ],
     "pointer": [],

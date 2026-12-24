@@ -23,7 +23,7 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, arrays, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, growing, \
+from . import __version__, addresses, arrays, database, derive, diagnostics, emit_cast, emit_db, emit_engine, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, growing, \
     inheritance, lists, pointed, pointees, propnames, recordtypes, references, savedptrs, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
@@ -33,6 +33,7 @@ from .cppcheck import check_umbrella
 from .emit_cpp import BANNER, _users, _w, emit, plan_slots
 from .facts import (COMMENT_ONLY, Layout, Member, add_method_reach, add_slot_reach, binding_index, check as check_facts,
                     check_slots, load as load_facts)
+from .functions import held_back
 from .guard import checked_output
 
 DATA = os.path.join(REPO_ROOT, "data")
@@ -82,6 +83,10 @@ def _catalogs() -> Dict[str, Dict]:
         if os.path.isfile(wp):
             with open(wp, encoding="utf-8") as f:
                 cat["savedwork"] = json.load(f)
+        ep = os.path.join(os.path.dirname(p), "engine.json")
+        if os.path.isfile(ep):
+            with open(ep, encoding="utf-8") as f:
+                cat["engine"] = json.load(f)
         out[cat["build"]["name"]] = cat
     return out
 
@@ -396,13 +401,21 @@ def unnamed_differ(cats: Dict[str, Dict], a: str, b: str) -> Dict:
     return {"compared": len(keys), "differ": [f"{c} slot 0x{s:X}" for c, s in keys if sa.get((c, s)) != sb.get((c, s))]}
 
 
+def functions_of(cats: Dict[str, Dict], build: str) -> Dict:
+    """What a build's scan says of the functions Lua reaches, with those another build's code holds back (functions.held_back) unproven."""
+    def of(b: str) -> Dict:
+        return ((cats.get(b) or {}).get("arguments") or {}).get("functions") or {}
+    others = [of(b) for b in cats if b != build]
+    return {**of(build), **{k: held_back(of(build)[k], [f for o in others for f in o.get(k, [])]) for k in ("functions", "statics") if k in of(build)}}
+
+
 def functions_by_class(cats: Dict[str, Dict], primary: str, key: str = "functions") -> Dict[str, List[Dict]]:
     """The primary build's non-virtual methods Lua reaches (roadmap 1.7), or with `key` "statics"
     the free functions static script functions name (roadmap 3.10), by class, each with its
     address on every build that names it alike (`at`: [(build, rva)]) and whether every build does
     (`everywhere`: only such a function is declared callable, roadmap 2.4)."""
     def of(build: str) -> List[Dict]:
-        return (((cats.get(build) or {}).get("arguments") or {}).get("functions") or {}).get(key, [])
+        return functions_of(cats, build).get(key, [])
     where: Dict[str, List[Tuple[str, str]]] = collections.defaultdict(list)
     for build in sorted(cats, key=lambda b: (b != primary, b)):
         for f in of(build):
@@ -567,12 +580,15 @@ def cmd_headers(args) -> int:
             print("  " + e)
         return 1
     notes = {k: v for k, v in confirmed.items() if v["status"] in COMMENT_ONLY}
+    engine_hpp = emit_engine.headers(cats, args.primary, BANNER.format(ver=__version__))      # roadmap 3.19
     named = dict(slot_names, **{k: v for k, v in confirmed.items()
                                 if v["status"] not in COMMENT_ONLY and k not in slot_names})
     stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
                  functions_by_class(cats, args.primary), address=True, views=views,
                  statics=functions_by_class(cats, args.primary, "statics"), unnamed=unnamed,
-                 moved=only_moved, shared=shared)
+                 moved=only_moved, shared=shared, engine=bool(engine_hpp))
+    emit_engine.write(INCLUDE, engine_hpp, _w)
+    stats["engine_classes"] = emit_engine.classes(engine_hpp)
     for build, cat in sorted(cats.items()):              # roadmap 2.1: every build's IDs
         with open(checked_output(os.path.join(DATA, build, "addresses.json")), "w", encoding="utf-8",
                   newline="\n") as f:
@@ -608,7 +624,7 @@ def cmd_headers(args) -> int:
                              if c["vtable"].get("status") == "recovered"},
                             {n: (c["classdef_parent"], c["parent"]) for n, c in classes.items()
                              if c.get("cpp_base")},
-                            (cats[args.primary].get("arguments") or {}).get("functions"), named_views,
+                            functions_of(cats, args.primary) or None, named_views,
                             filled.get(args.primary, []),
                             (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts,
                             found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)

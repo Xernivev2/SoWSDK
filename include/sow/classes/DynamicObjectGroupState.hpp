@@ -10,6 +10,7 @@
 namespace sow {
 
 class AISpawnerAmbientSet;
+class CombatProp;
 class DynamicObjectGroup;
 class DynamicOffMeshLink;
 class LightBase;
@@ -55,7 +56,7 @@ public:
     DynArray<Reference<CombatExplosionUnk0168View>> m_aUnk02D8; // +0x2D8  a list that grows: what adds to one or frees it is handed this, Steam 0x696a90, GOG 0x5d1464
     DynArray<Reference<void>> m_aUnk02F0;        // +0x2F0  a list that grows: what adds to one or frees it is handed this, Steam 0x697264, GOG 0x5d1c38
     DynArray<Reference<void>> m_aUnk0308;        // +0x308  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47820, GOG 0x1a691fc
-    DynArray<Reference<void>> m_aUnk0320;        // +0x320  a list that grows: what adds to one or frees it is handed this, Steam 0x6dd5d0, GOG 0x5a3ffc
+    DynArray<Reference<CombatProp>> m_aUnk0320;  // +0x320  a list that grows: what adds to one or frees it is handed this, Steam 0x6dd5d0, GOG 0x5a3ffc
     DynArray<Reference<NavMarker>> m_aUnk0338;   // +0x338  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47dac, GOG 0x1a69788
     DynArray<Reference<DynamicOffMeshLink>> m_aUnk0350; // +0x350  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47a54, GOG 0x1a69430
     DynArray<Reference<void>> m_aUnk0368;        // +0x368  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47930, GOG 0x1a6930c

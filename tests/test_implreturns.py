@@ -6,13 +6,12 @@ Without an exe: each rule on hand-assembled functions, checked against capstone 
 
 import types
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.implreturns import Returns
+from sdkgen.insns import Decoder
 
 BASE = 0x140000000
-MD = Cs(CS_ARCH_X86, CS_MODE_64)
-MD.detail = True
+MD = Decoder()
 H = bytes.fromhex
 (SETTER, SETNE, LOAD, FLOAT, TAIL, CALL_CONST, KEPT, PASSED, USED, BRANCHES, CRASH, TWO, VTAIL, VCALL, ZREAD,
  CALLED, XZERO, AH, NOTHING, ORNEG, VLOOP, LOOP, PASSF, INSIDE, COPIED, IMAGE, ITSELF, ARITH, FRAME, GONE,

@@ -49,13 +49,13 @@ import re
 import struct
 from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
 
-from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_EFLAGS, X86_REG_RIP
+from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .destructor import DestructorReader
 from .flowgraph import MAX_BLOCKS
 from .hierarchy import view
 from .methods import Methods
-from .vtables import VTableReader, _norm, mnemonic
+from .vtables import VTableReader, _norm, mnemonic, writes_flags
 
 CONSTRUCTOR = re.compile(rb"(?<=\0)(?:\w+::)*(\w+)::\1(?=\0)")
 METHOD = re.compile(rb"(?<=\0)(?:\w+::)*\w+::~?\w+(?=\0)")
@@ -93,14 +93,6 @@ def loads(pe, wanted: Iterable[int]) -> Dict[int, List[int]]:
             if t in want:
                 out[t].append(sec.rva + p)
     return dict(out)
-
-
-def writes_flags(insn) -> bool:
-    """Whether the instruction changes the flags a conditional branch reads."""
-    try:
-        return X86_REG_EFLAGS in insn.regs_access()[1]
-    except Exception:  # noqa: BLE001 - capstone raises on some encodings
-        return True
 
 
 class Diagnostics:

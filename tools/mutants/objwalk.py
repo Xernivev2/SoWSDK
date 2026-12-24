@@ -43,8 +43,7 @@ m("a setcc's register is a value", "            return (TRUTH, NONE), (), 0, 1, 
 m("a setcc is a store", '        if m.startswith("set"):\n            return "truth"\n', "", _S)
 m("an indexed access is a field's", '"array" if op.mem.index or row else', '"array" if row else', _S)
 m("a string instruction reaches one field", '"array" if op.mem.index or row else', '"array" if op.mem.index else', _S)
-m("an xmm store of 16 bytes is a value's", 'if name.startswith(("xmm", "ymm")) and op.size >= 8 and m not in STORES:', "if False:", _S)
-m("pextrd reads its memory", "or m in STORES\n", "\n", _S)
+m("an xmm store of 16 bytes is a value's", 'if name.startswith(("xmm", "ymm")) and op.size >= 8:', "if False:", _S)
 m("a byte flipped is a number", 'size == 1 and (m == "not" or m in', "size == 1 and (m in", _S)
 m("a byte xor 1 is a number", '(imm is None or m == "xor" and imm == 1)', "imm is None", _S)
 m("a byte combined with a value is a number", '(imm is None or m == "xor" and imm == 1)', '(m == "xor" and imm == 1)', _S)
@@ -92,7 +91,7 @@ m("sub moves an address forward", '-by if m in ("dec", "sub") else by, dst.size)
 m("an address inside is not followed", "return self._moved(vals.get(self._reg(insn, src.mem.base)) if src.mem.base and not src.mem.index else None, src.mem.disp, dst.size)",
   "return None", _T)
 m("a tail jump hands nothing on", 'elif not (m == "jmp" and self.fg.local(t, prim)):', 'elif m == "call":', _T)
-m("a call changes no register", 'elif k in gone or k in ("rax", "xmm0", "rflags"):', 'elif k in ("rax", "xmm0", "rflags"):', _T)
+m("a call changes no register", 'elif k in gone or k in ("rax", "xmm0", "rflags", "carry"):', 'elif k in ("rax", "xmm0", "rflags", "carry"):', _T)
 m("a call changes every volatile register", "gone = VOLATILE if t is None else clobbers(self._decoder, self.base, self.fg, self.ends, self._clobbers, t)",
   "gone = VOLATILE", _T)
 m("code after a call that never returns runs", "if t is not None and self.ends(t):", "if False:", _T)

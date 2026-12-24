@@ -66,7 +66,7 @@ SETTINGS = declared({"steam-1.21": SCHEMA, "gog-1.21": SCHEMA})
 
 
 def place(off, *uses):
-    return {"offset": f"{off:#x}", "uses": [[u, 8, "0x1", at] for u, at in uses]}
+    return {"offset": f"{off:#x}", "uses": [[u, *(w or [8]), "0x1", at] for u, at, *w in uses]}
 
 
 SEARCH = {"steam-1.21": "0x25", "gog-1.21": "0x10"}
@@ -139,6 +139,18 @@ def test_a_setting_shows_a_type_where_nothing_else_is_stored():
     ways = {b: {"C+0x8": [POINTER, count(0, f)]} for b, f in SEARCH.items()}                     # a record all the same: the search is handed it
     got, refused, _both = marked({("C", 8): more}, {("C", 8): more}, {"C+0x8": [("C", 8)]}, behind=ways)
     assert (got["C", 8]["type"], refused) == (None, [])
+
+
+def test_a_copy_of_several_fields_is_another_store():
+    """16 bytes stored at once hold a value of each place they reach, wherever they begin and on whichever build; a move that reads them stores none."""
+    at = {("C", 0x18): [(FILL, "0x7")]}
+    for begins, over in ((0x8, False), (0x9, True), (0x10, True), (0x1f, True), (0x20, False)):
+        kinds = (None, "pointer") if begins < 0x18 else ("pointer", None)
+        for use in ("set", "set copy 0x30", "block"):
+            copy = {**at, ("C", begins): [(use, "0x9", 16)]}
+            for steam, gog in ((copy, at), (at, copy)):
+                got, refused, _both = marked(steam, gog, kinds=kinds)
+                assert (got == {}, len(refused)) == ((True, 1) if over and use != "block" else (False, 0)), (begins, use)
 
 
 def test_a_place_of_several_types_takes_the_one_they_derive_from():
@@ -298,15 +310,15 @@ def test_the_builds_show_the_same_types(found):
     for b in BUILDS:
         got = {(k, r["offset"]): shown(r["uses"], settings, types) for k, rs in docs[b].items() for r in rs}
         each.append({at: (sorted(read), sorted((t, s) for t, (s, _at) in filled.items()), other) for at, (read, filled, other) in got.items() if read or filled})
-    assert each[0] == each[1] and len(each[0]) == 412
+    assert each[0] == each[1] and len(each[0]) == 415
 
 
 def test_the_pointers_to_records(found):
-    """410; four that settings fill hold something else too; CONTROL: at 80 a getter and a setting both show a type, and
+    """410; seven that settings fill hold something else too; CONTROL: at 80 a getter and a setting both show a type, and
     their types share a line."""
     _objects, _docs, types, _settings, (got, refused, both) = found
     assert (len(got), both) == (410, 80)
-    assert [r.partition(": a setting leads to a record, but")[0] for r in refused] == ["AnimatedCameraAnchor+0x1f0+0x8", "NPC+0x2EC0", "NPC+0x2d18+0x6E8", "Quest+0x318"]
+    assert [r.partition(": a setting leads to a record, but")[0] for r in refused] == ["AnimatedCameraAnchor+0x1f0+0x8", "NPC+0x2EC0", "NPC+0x2EC8", "NPC+0x2EE8", "NPC+0x2EF0", "NPC+0x2d18+0x6E8", "Quest+0x318"]
     kinds = collections.Counter(r["how"].split(" ", 1)[0] if r["how"].startswith("records") else r["how"].partition(" setting")[0] for r in got.values())
     assert kinds == {"a getter of its": 260, "the": 129, "the game's search for a": 20, "records": 1}
     several = [at for at, r in got.items() if r["how"].startswith("records")]

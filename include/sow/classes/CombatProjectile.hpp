@@ -24,6 +24,7 @@ struct Record;
 
 class BaseClass;
 class CCharacter;
+class CombatProp;
 
 // CombatProjectile
 //   size 0x3D8 (984 bytes), concrete, ClassDef flags 0x1
@@ -222,7 +223,7 @@ public:
     Reference<CCharacter> m_refUnk0228;          // +0x228  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020
     Reference<CCharacterCombatView> m_refUnk0250; // +0x250  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0x1e6e82, GOG 0x42fe36
     Reference<BaseClass> m_refUnk0278;           // +0x278  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    Reference<void> m_refUnk02A0;                // +0x2A0  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at its +0x20: memory is reached through it, Steam 0x4dc9d0, GOG 0x18d3e4
+    Reference<CombatProp> m_refUnk02A0;          // +0x2A0  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at its +0x20: memory is reached through it, Steam 0x4dc9d0, GOG 0x18d3e4; a CombatProp: its method is called on it, Steam 0x56ddec, GOG 0x4a7cf8
     Reference<void> m_refUnk02C8;                // +0x2C8  a reference: the table of one lies in it, its type's function Steam 0xe91330, GOG 0xe80e10
     struct Unk02F0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10fea9, GOG 0x10d5adc

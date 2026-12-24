@@ -29,16 +29,17 @@ struct LTRotation {
 };
 static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 
-// A virtual whose NAME a Lua binding proves (the binding calls exactly this
-// slot) but whose parameters and return type are not proven yet. Calling one
-// compiles with a warning on purpose.
-#define SOW_UNPROVEN_SIGNATURE [[deprecated("sow: slot and name proven by a Lua binding; signature not yet proven")]]
+// A virtual whose NAME is proven, by a Lua binding (which calls exactly this
+// slot) or by a text the function itself reports, but whose parameters and
+// return type are not proven yet. Calling one compiles with a warning on
+// purpose.
+#define SOW_UNPROVEN_SIGNATURE [[deprecated("sow: slot and name proven; signature not yet proven")]]
 
-// A virtual whose name and parameters a Lua binding proves, but whose return
-// type it does not (no binding uses the result): declared void, which a caller
-// may use safely for a result returned in rax or xmm0. Calling one compiles
-// with a warning on purpose.
-#define SOW_UNPROVEN_RESULT [[deprecated("sow: name and parameters proven by a Lua binding; return type not proven (declared void)")]]
+// A virtual whose name and parameters are proven, but whose return type is not
+// (nothing known uses the result): declared void, which a caller may use safely
+// for a result returned in rax or xmm0. Calling one compiles with a warning on
+// purpose.
+#define SOW_UNPROVEN_RESULT [[deprecated("sow: name and parameters proven; return type not proven (declared void)")]]
 
 // A virtual whose slot is the engine table's and whose NAME people confirmed
 // in game (facts/slots.json, each with its proof); its signature is not proven.

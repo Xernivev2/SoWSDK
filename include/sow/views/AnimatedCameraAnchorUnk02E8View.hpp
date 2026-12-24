@@ -13,9 +13,11 @@ namespace sow {
 //   CWorldUICollectible::m_pUnk03E8, CombatProp::m_pUnk0318, FactionMemberProp::m_pUnk02F0, InventoryItemUI::m_pUnk0300,
 //   InventoryModelProjectile::m_pUnk02E8, Prop::m_pUnk0338, SpiderObject::m_pUnk0700, WorldPerspectivePuzzle::m_pUnk0320
 struct AnimatedCameraAnchorUnk02E8View : ObjectView {
+    // 0x148 bytes, as built by Steam 0x6e8404, GOG 0x6eb064
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x199ea8, GOG 0x16213e
     uint8 _pad_0008[0x28];
     void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x182110, GOG 0x1ee640
+    // +0x38: 8 bytes moved at once, one field or several: written, Steam 0x6e83a6, GOG 0x6eb006
     uint8 _pad_0038[0xC];
     uint8 m_bUnk0044;                        // +0x44  set to 1, Steam 0x663299, GOG 0x6577f9
     uint8 _pad_0045[0x1];
@@ -32,7 +34,8 @@ struct AnimatedCameraAnchorUnk02E8View : ObjectView {
     uint32 m_Unk005C;                        // +0x5C  kind not proven: compared, Steam 0x3ebeea, GOG 0x220144
     uint8 m_bUnk0060;                        // +0x60  set to 1, Steam 0x6631e0, GOG 0x657740
     uint8 m_Unk0061;                         // +0x61  kind not proven: compared, Steam 0x2a0cbf, GOG 0x372367
-    uint8 _pad_0062[0x16];
+    uint8 m_Unk0062;                         // +0x62  only moved: set to 0, Steam 0x6e8448, GOG 0x6eb0a8
+    uint8 _pad_0063[0x15];
     void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x3edd68, GOG 0x425d8c
     uint32 m_nUnk0080;                       // +0x80  used as an unsigned number, Steam 0x1c997d, GOG 0x32198d
     uint8 _pad_0084[0x4];
@@ -61,7 +64,10 @@ struct AnimatedCameraAnchorUnk02E8View : ObjectView {
     uint32 m_Unk0100;                        // +0x100  only moved: written, Steam 0x199f3c, GOG 0x21da04
     uint8 _pad_0104[0x4];
     uint32 m_Unk0108;                        // +0x108  only moved: read, Steam 0x2a0ca7, GOG 0x37234f
+    uint8 m_Unk010C;                         // +0x10C  only moved: set to 0, Steam 0x6e84ce, GOG 0x6eb12e
+    uint8 _pad_010D[0x3B];
 };
+static_assert(sizeof(AnimatedCameraAnchorUnk02E8View) == 0x148, "AnimatedCameraAnchorUnk02E8View size");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_pUnk0000) == 0x0, "AnimatedCameraAnchorUnk02E8View::m_pUnk0000");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_pUnk0030) == 0x30, "AnimatedCameraAnchorUnk02E8View::m_pUnk0030");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_bUnk0044) == 0x44, "AnimatedCameraAnchorUnk02E8View::m_bUnk0044");
@@ -75,6 +81,7 @@ static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_Unk0058) == 0x58, "Ani
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_Unk005C) == 0x5C, "AnimatedCameraAnchorUnk02E8View::m_Unk005C");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_bUnk0060) == 0x60, "AnimatedCameraAnchorUnk02E8View::m_bUnk0060");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_Unk0061) == 0x61, "AnimatedCameraAnchorUnk02E8View::m_Unk0061");
+static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_Unk0062) == 0x62, "AnimatedCameraAnchorUnk02E8View::m_Unk0062");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_pUnk0078) == 0x78, "AnimatedCameraAnchorUnk02E8View::m_pUnk0078");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_nUnk0080) == 0x80, "AnimatedCameraAnchorUnk02E8View::m_nUnk0080");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_pUnk0088) == 0x88, "AnimatedCameraAnchorUnk02E8View::m_pUnk0088");
@@ -92,5 +99,6 @@ static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_nUnk00F0) == 0xF0, "An
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_pUnk00F8) == 0xF8, "AnimatedCameraAnchorUnk02E8View::m_pUnk00F8");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_Unk0100) == 0x100, "AnimatedCameraAnchorUnk02E8View::m_Unk0100");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_Unk0108) == 0x108, "AnimatedCameraAnchorUnk02E8View::m_Unk0108");
+static_assert(offsetof(AnimatedCameraAnchorUnk02E8View, m_Unk010C) == 0x10C, "AnimatedCameraAnchorUnk02E8View::m_Unk010C");
 
 }  // namespace sow

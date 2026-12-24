@@ -11,6 +11,7 @@ namespace db {
 struct Quest_CannotTriggerReason;
 }  // namespace db
 
+class CombatProp;
 class DynamicObjectGroup;
 class Quest;
 
@@ -68,7 +69,7 @@ public:
     Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x4b0233, GOG 0x588467
     db::Quest_CannotTriggerReason* m_pUnk01B8;   // +0x1B8  it leads to a Quest.CannotTriggerReason record: a getter of its settings is handed it, Steam 0xca40a0, GOG 0xc76c40; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk01C0;                            // +0x1C0  kind not proven: compared with zero, Steam 0x4afcf3, GOG 0x587f27
-    Reference<void> m_refUnk01C8;                // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at its +0x20: memory is reached through it, Steam 0x56de95, GOG 0x4a7da1
+    Reference<CombatProp> m_refUnk01C8;          // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at its +0x20: memory is reached through it, Steam 0x56de95, GOG 0x4a7da1; a CombatProp: its method is called on it, Steam 0x56ddec, GOG 0x4a7cf8
     Reference<DynamicObjectGroup> m_refUnk01F0;  // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
     uint64 m_Unk0218;                            // +0x218  kind not proven: compared, Steam 0x5aeaf7, GOG 0x589f6f
     uint64 m_Unk0220;                            // +0x220  kind not proven: compared with zero, Steam 0x5bbe74, GOG 0x5af884

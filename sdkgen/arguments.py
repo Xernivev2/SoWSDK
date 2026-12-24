@@ -26,7 +26,7 @@ from .fills import base_of_classes, constructors, fill_of, fills_json, read_fill
 from .fills import neutral as fills_neutral
 from . import diagnostics, propnames
 from . import slotaccess, slotcalls, slotparams
-from .functions import functions_json, starts_function, unused_type
+from .functions import functions_json, held_back, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
 from .storepaths import StorePaths
 from .writepaths import WritePaths, one_field
@@ -39,7 +39,7 @@ from .flowgraph import MAX_BLOCKS, FlowGraph
 from .callsites import HANDED_ON, CallSites
 from .derive import thin_virtuals
 from .hierarchy import view
-from .vtables import own_blocks
+from .vtables import own_blocks, rewritten
 from .implreturns import Returns
 
 
@@ -239,7 +239,7 @@ def read_slots(reader, classes: List[Dict], through: Dict, leads) -> Dict:
     sc = slotcalls.SlotCalls(reader, fg, CallSites(reader, fg, own_blocks(reader)), own_blocks(reader))
     calls = slotcalls.read(sc, through, leads)
     return {"slot_calls": calls,
-            "slot_params": slotparams.read(reader, fg, classes, [int(at, 16) for at in calls["sites"]], sc.passes)}
+            "slot_params": slotparams.read(reader, fg, classes, [int(at, 16) for at in calls["sites"]], sc.passes, sc.calls.loaded)}
 
 
 class MethodPaths:
@@ -389,11 +389,12 @@ def returned_path(rp: "ReturnPaths", f: int, regs: Set[str], read: Set[str]) -> 
 def own_param_types(extra: "CallerAndCallee", f: int) -> Tuple[Dict[str, Optional[str]], Dict[str, int]]:
     """The C type function f uses each parameter register as (callsites.py, returns.c_type): its own
     uses, or, where they prove none, those of the functions it hands it on to as well (None: these
-    prove none either); and, for one no use types, the widest read of it (8 where it goes where the
-    walk does not follow). A register it only hands on, to code that does not use it, is not listed."""
+    prove none either); and, for one no use types, the widest read of it (as wide as it is handed on
+    where it goes where the walk does not follow: CallSites.param_width). A register it only hands on, to code that does not use it, is not listed; nor is any where the
+    function is not as a compiler wrote it (vtables.rewritten)."""
     params: Dict[str, Optional[str]] = {}
     widths: Dict[str, int] = {}
-    for reg in SLOT_PARAMS:
+    for reg in SLOT_PARAMS if not rewritten(extra.calls._block(f)) else ():
         kind = "xmm" if reg.startswith("xmm") else "mem"
         own = [u for u in extra.calls.param_uses(f, reg) if u[0] not in HANDED_ON]
         t = returns.c_type(kind, own)
@@ -402,7 +403,7 @@ def own_param_types(extra: "CallerAndCallee", f: int) -> Tuple[Dict[str, Optiona
             continue
         params[reg] = t if t is not None else returns.c_type(kind, ev)
         if params[reg] is None:
-            widths[reg] = max((w or 8 for _u, w, _c, _p in ev), default=8) if whole else 8 if kind == "mem" else 16
+            widths[reg] = extra.calls.param_width(f, reg) or 8
     return params, widths
 
 
@@ -775,16 +776,16 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
                          for r in m.get("built_in_place", [])]
                       + [("filled",) + x for x in fills_neutral(m.get("filled", []))], key=repr)
 
-    def functions_of(x: Dict) -> Optional[List[Tuple]]:
+    def functions_of(x: Dict, other: Dict) -> Optional[List[Tuple]]:
         """Each function named, by name, with its signature and status, and the fields of its object it
         returns, stores an argument in or writes (no addresses): the methods and the free functions
-        static script functions name (roadmap 3.10)."""
-        fs = x["arguments"].get("functions")
+        static script functions name (roadmap 3.10). One the other build holds back is unproven on both."""
+        fs, theirs = (y["arguments"].get("functions") for y in (x, other))
         if fs is None:
             return None
         return sorted((f["name"], kind, f["ret"] or "", tuple(t for t, _n in f["params"]), f["status"],
                        repr([f.get(k) for k in ("path", "stored", "written")]))
-                      for kind, key in (("method", "functions"), ("free", "statics")) for f in fs.get(key, []))
+                      for kind, key in (("method", "functions"), ("free", "statics")) for f in held_back(fs.get(key, []), (theirs or {}).get(key, [])))
 
     def properties_of(x: Dict) -> Optional[List[Tuple]]:
         """The fields properties name (roadmap 3.6), with no addresses."""
@@ -811,7 +812,7 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
 
     params_differ = slot_params_differ()
     return {"bindings": len(both), "differ": differ,
-            "functions_agree": functions_of(a) == functions_of(b),
+            "functions_agree": functions_of(a, b) == functions_of(b, a),
             "properties_agree": properties_of(a) == properties_of(b),
             "accessors_agree": accessors_of(a) == accessors_of(b),
             "diagnostics_agree": diagnostics_of(a) == diagnostics_of(b),

@@ -241,7 +241,7 @@ def test_a_method_on_every_build():
     from sdkgen.__main__ import functions_by_class
     def cat(names):
         return {"arguments": {"functions": {"functions": [
-            {"name": f"A::{n}", "class": "A", "method": n, "function": f"0x{k + 1:x}0"} for k, n in enumerate(names)]}}}
+            {"name": f"A::{n}", "class": "A", "method": n, "function": f"0x{k + 1:x}0", "status": "proven"} for k, n in enumerate(names)]}}}
     got = functions_by_class({"steam-1.21": cat(["Show", "Hide"]), "gog-1.21": cat(["Show"])}, "steam-1.21")
     assert [(f["method"], f["at"], f["everywhere"]) for f in got["A"]] == [
         ("Hide", [("Steam", "0x20")], False), ("Show", [("Steam", "0x10"), ("Gog", "0x10")], True)]

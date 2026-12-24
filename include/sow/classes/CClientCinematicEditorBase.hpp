@@ -18,7 +18,12 @@ protected:
     ~CClientCinematicEditorBase() override;
 
 public:
-    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    struct Table0120View : ObjectView {
+        uint8 _pad_0000[0x10];
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1d61c6e, GOG 0x1d7b7ee
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x1d61c5d, GOG 0x1d7b7dd
+    };
+    Table0120View* m_pTable0120;                 // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CClientCinematicCamera, CClientCinematicCrowd, CClientCinematicDirLight and 12 more store 0x1f74238 (second, 7 slots), 0x1f743a8 (second, 7 slots), 0x1f79a18 (second, 7 slots), 0x1f79a50 (second, 7 slots), 0x200b748 (second, 7 slots), 0x200bab8 (second, 7 slots), 0x200bc48 (second, 7 slots), 0x200bdd0 (second, 7 slots), 0x200c108 (second, 7 slots), 0x200c288 (second, 7 slots), 0x200c408 (second, 7 slots), 0x200c588 (second, 7 slots), 0x200c618 (second, 7 slots), 0x200c7a0 (second, 7 slots), 0x200cad8 (second, 7 slots), 0x200d5a8 (second, 7 slots) here.
     uint8 m_Unk0128;                             // +0x128  kind not proven: set to a test's result, Steam 0x1824cd1, GOG 0x184d3b9
     uint8 m_Unk0129;                             // +0x129  kind not proven: compared with zero, Steam 0x187792c, GOG 0x189ecec
@@ -40,5 +45,7 @@ static_assert(offsetof(CClientCinematicEditorBase, m_Unk012C) == 0x12C, "CClient
 static_assert(offsetof(CClientCinematicEditorBase, m_Unk0130) == 0x130, "CClientCinematicEditorBase::m_Unk0130");
 static_assert(offsetof(CClientCinematicEditorBase, m_Unk0134) == 0x134, "CClientCinematicEditorBase::m_Unk0134");
 static_assert(offsetof(CClientCinematicEditorBase, m_Unk0138) == 0x138, "CClientCinematicEditorBase::m_Unk0138");
+static_assert(offsetof(CClientCinematicEditorBase::Table0120View, m_pUnk0010) == 0x10, "CClientCinematicEditorBase::Table0120View::m_pUnk0010");
+static_assert(offsetof(CClientCinematicEditorBase::Table0120View, m_pUnk0018) == 0x18, "CClientCinematicEditorBase::Table0120View::m_pUnk0018");
 
 }  // namespace sow

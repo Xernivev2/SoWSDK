@@ -4,7 +4,7 @@ data/<build>/ alone. A slot's name stays unknown (`Unk_03A`); what is proven is 
 
 THE PARAMETERS, from what the slot's implementations read (arguments.json's slot_params, resolved in
 each holder class's table: slotparams.resolve) and what the calls through an object's own table pass
-(slot_calls' `passes` and `stale`: slotcalls.py). A position some implementation surely reads, or some
+(slot_calls' `passes` and `stale`: slotcalls.py), on the stack too. A position some implementation surely reads, or some
 call passes, is a parameter. No other is one where a call leaves it unset (`stale`: a caller sets
 every parameter), nor one after it, nor in the other kind of register of a position already taken. The
 list is whole when no implementation may read any that is left. No earlier position in a register may
@@ -19,7 +19,7 @@ byte or a word of it proves, else the widest read of it (one only handed on: `ui
 any type the engine passes there); a float register the type a call writes there. A position in xmm
 needs its type proven, since the C type decides which kind of register a caller puts it in: without one
 the list is not declared. One on the stack lies there whatever its type is: without one, an integer
-as wide as the widest read of it.
+as wide as the widest read of it, or as the narrowest store a call makes there.
 
 THE RETURN, from what the implementations return (slot_returns: implreturns.py) and what the callers
 do with the result (slot_calls: slotcalls.py). The overrides of a slot share its return type, so
@@ -38,13 +38,13 @@ a result in rax or xmm0, which a caller may ignore; `partial` otherwise, with wh
 
 from __future__ import annotations
 
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Collection, Dict, Iterable, List, Optional, Tuple
 
 from . import returns
 from .callsites import HANDED_ON
 from .returns import WIDE, proves
 from .signatures import UNSIGNED, param_names
-from .slotparams import ANY_STACK, EVERY, POSITION, Entry, Takes, could_take, resolve
+from .slotparams import ANY_STACK, EVERY, POSITION, Entry, Takes, could_take, resolve, within
 
 FLOATS = {"float": "float", "double": "double"}
 SIZES = {"bool": 1, "float": 4, "int8": 1, "int16": 2, "int32": 4, "uint8": 1, "uint16": 2, "uint32": 4}
@@ -78,13 +78,14 @@ def reads(resolved: Dict[Tuple[str, int], Dict], held: List[Tuple[str, str]], sl
         for n, kept in resolved[(c, slot)]["definite"].items():
             names[n] = names.get(n, True) and kept
     shown = taken(sites, names)
-    may = set()
+    may, last = set(), max(map(position, shown.sure), default=1)
     for c, _f in held:
         p = resolved[(c, slot)]["possible"]
-        may |= {ANY_STACK if n.startswith("s") and n not in shown.sure else n for n in (EVERY if p is None else p)}
+        may |= within(EVERY if p is None else p, shown.may)
     unset = passed(sites)[1]
-    fits = unset is None or unset > max(map(position, shown.sure), default=1)
-    return names, Takes(shown.sure, shown.may, bool(held) and fits and may & shown.may <= shown.sure)
+    fits = unset is None or unset > last                # a position on the stack before the last there is one, read or not
+    return names, Takes(shown.sure, shown.may, bool(held) and fits and
+                        {n for n in may if n in POSITION or n == ANY_STACK or position(n) > last} <= shown.sure)
 
 
 def shared(classes: Dict[str, Dict], keys: List[Tuple[str, int]]) -> Dict[Tuple[str, int], List[Tuple[str, int]]]:
@@ -131,10 +132,11 @@ def taken(sites: List[Dict], read: Iterable[str] = ()) -> Takes:
 
 
 def param_list(names: Dict[str, bool], whole: bool, own: Dict[str, Dict], held: List[Tuple[str, str]],
-               calls: Tuple[Dict[str, List[int]], Optional[int]] = ({}, None),
+               calls: Tuple[Dict[str, List[int]], Optional[int]] = ({}, None), floats: Collection[str] = (),
                ) -> Tuple[List[Tuple[str, Optional[str], int]], List[str]]:
     """([(name, C type or None, the widest read)] in order, why the list cannot be declared), from what
-    the implementations read and what the calls pass (`passed`)."""
+    the implementations read and what the calls pass (`passed`; `floats`: the stack positions one stores from an xmm
+    register)."""
     why, out = [], []
     regs, unset = calls
     names = {**{r: False for r in regs}, **names}
@@ -151,7 +153,7 @@ def param_list(names: Dict[str, bool], whole: bool, own: Dict[str, Dict], held: 
     for n in sorted(names, key=lambda n: (position(n), n)):
         t, width = _use_of(n, [own.get(f) or {} for f in sorted({f for _c, f in held})])
         if t is None and n in regs:
-            t, width = _passed_as(n, regs[n], width)
+            t, width = _passed_as(n, regs[n], width, n in floats)
         if t is None and n.startswith("xmm"):
             why.append(f"position {position(n)} ({n}) has no proven type")
         out.append((n, t, width))
@@ -177,9 +179,23 @@ def _use_of(name: str, mine: List[Dict]) -> Tuple[Optional[str], int]:
     return None, 8 if types else width
 
 
-def _passed_as(name: str, writes: List[int], width: int) -> Tuple[Optional[str], int]:
+def with_stack(own: Dict[str, Dict], functions: Dict[str, Dict]) -> Dict[str, Dict]:
+    """function -> the types and the widths it uses its parameters as: the registers' (slot_returns) and the stack positions' (slot_params)."""
+    out = {}
+    for f in {*own, *functions}:
+        mine, stack = own.get(f) or {}, (functions.get(f) or {}).get("stack") or {}
+        out[f] = {"params": {**(mine.get("params") or {}), **{n: t for n, (t, _w) in stack.items()}},
+                  "widths": {**(mine.get("widths") or {}), **{n: w for n, (_t, w) in stack.items()}}}
+    return out
+
+
+def _passed_as(name: str, writes: List[int], width: int, xmm: bool = False) -> Tuple[Optional[str], int]:
     """(the C type the calls' writes of an untyped parameter prove, its width): a float or a double in
-    xmm where every call writes one; a byte or a word written alone is the whole parameter."""
+    xmm where every call writes one; a byte or a word written alone is the whole parameter. On the stack each is stored as
+    wide as it is, one that comes from an xmm register (`xmm`) a float or a double."""
+    if name not in POSITION:
+        kind = {4: "float", 8: "double"}.get(min(writes)) if xmm else None
+        return kind, min(*writes, width)
     if name.startswith("xmm"):
         kind = {4: "float", 8: "double"}.get(writes[0]) if len(set(writes)) == 1 else None
         return kind, width
@@ -188,12 +204,15 @@ def _passed_as(name: str, writes: List[int], width: int) -> Tuple[Optional[str],
 
 def callers(classes: Dict[str, Dict], plan: Dict[str, range], arguments: Dict) -> Dict[Tuple[str, int], List[Dict]]:
     """(declaring class, slot) -> its calls (slot_calls' sites, each once): a site belongs to the slot
-    its object's class declares, where every class the object may be of agrees on it."""
+    its object's class declares, where every class the object may be of agrees on it, or theirs are one function
+    (`shared`: the first's then; a function that several tables hold calls another of them on its `this`)."""
     sites = (arguments.get("slot_calls") or {}).get("sites", {})
+    of = shared(classes, [(n, i) for n, slots in plan.items() for i in slots])
     out: Dict[Tuple[str, int], List[Dict]] = {}
     for at, on in declared(classes, plan, arguments).items():
-        if len(on) == 1:
-            out.setdefault((next(iter(on)), sites[at]["slot"]), []).append(sites[at])
+        slot = sites[at]["slot"]
+        if len({of[n, slot][0] for n in on}) == 1:
+            out.setdefault((min(on), slot), []).append(sites[at])
     return out
 
 
@@ -323,6 +342,7 @@ def signatures(classes: Dict[str, Dict], plan: Dict[str, range], named, argument
     own = arguments.get("slot_returns") or {}
     calls = callers(classes, plan, arguments)
     resolved = settled(classes, plan, arguments, calls)
+    used_as = with_stack(own, arguments["slot_params"]["functions"])
     keys = [(n, i) for n, slots in plan.items() for i in slots
             if (n, i) not in named and not (i == 0 and classes[n]["parent"] is None
                                             and (classes[n].get("vtable") or {}).get("destructor"))]
@@ -335,7 +355,7 @@ def signatures(classes: Dict[str, Dict], plan: Dict[str, range], named, argument
         given = passed(sites)
         names, shown = reads(resolved, held, i, sites)
         alone = reads(resolved, held, i, [{"passes": s.get("passes", {})} for s in sites])[1]
-        params, why = param_list(names, shown.whole, own, held, given)
+        params, why = param_list(names, shown.whole, used_as, held, given, {n for s in sites for n in s.get("floats", ())})
         ret, proof = return_type([own.get(f) for f in sorted({f for _c, f in held})], caller_uses(sites))
         for n, i in one:
             types = [t or UNSIGNED.get(w, "uint64") for _n, t, w in params]

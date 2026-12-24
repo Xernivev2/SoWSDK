@@ -33,7 +33,7 @@ protected:
 public:
     // overrides: CharacterSeverModel's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
+    SOW_UNNAMED_RESULT void Unk_022(void* pArg1, uint64 nArg2, uint64 nArg3) override;  // slot 0x22, declared on GameBase
 
     struct Unk0120View : ObjectView {
         uint8 _pad_0000[0x8];

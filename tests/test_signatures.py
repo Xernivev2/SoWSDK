@@ -12,17 +12,16 @@ import json
 import os
 import types
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen import signatures
 from sdkgen.argflow import ArgFlow, Res
 from sdkgen.argvalues import SELF, VT
 from sdkgen.destructor import DestructorReader
+from sdkgen.insns import Decoder
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 0x140000000
-MD = Cs(CS_ARCH_X86, CS_MODE_64)
-MD.detail = True
+MD = Decoder()
 
 
 def _code(at, parts):

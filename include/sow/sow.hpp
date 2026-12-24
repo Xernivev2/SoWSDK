@@ -452,6 +452,7 @@
 #include "sow/classes/WorldUIZoneMapFortPoint.hpp"
 #include "sow/cast.hpp"             // what class an object is (roadmap 4.2)
 #include "sow/saved.hpp"            // the objects the game saves (roadmap 3.16)
+#include "sow/engine/all.hpp"       // the engine's interfaces (roadmap 3.19)
 #include "sow/script/CombatManager.hpp"
 #include "sow/script/DifficultyMgr.hpp"
 #include "sow/script/Engine.hpp"

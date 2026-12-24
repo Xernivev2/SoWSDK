@@ -4,9 +4,9 @@ hand-assembled functions checked against capstone first (no exe needed)."""
 
 import types
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.flowgraph import FlowGraph
+from sdkgen.insns import Decoder
 from sdkgen.retpaths import ReturnPaths, path_of
 
 BASE = 0x140000000
@@ -139,8 +139,7 @@ FUNCS = {
 
 
 def _image():
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     code = bytearray(0x3000 - 0x1000)
     for at, body in FUNCS.items():
         code[at - 0x1000:at - 0x1000 + len(body)] = body

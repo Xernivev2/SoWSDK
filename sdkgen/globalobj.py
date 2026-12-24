@@ -45,7 +45,7 @@ import array
 import bisect
 import re
 import struct
-from typing import Callable, Dict, Iterable, List, Optional, Tuple
+from typing import Callable, Dict, Iterable, Iterator, List, Optional, Tuple
 
 from capstone import CS_AC_WRITE
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
@@ -145,7 +145,25 @@ class GlobalObjects:
 
     def _decoded_at(self, disp_at: int):
         """The instruction whose disp32 starts at `disp_at`: found by following the control flow
-        from the nearest entries before it (the exe pads code with bytes a linear sweep misreads)."""
+        from where a function that holds it may start (_starts)."""
+        for entries in self._starts(disp_at):
+            got = self._held_by(disp_at, entries)
+            if got is not False:
+                return got
+        return None
+
+    def holder(self, at: int) -> Optional[int]:
+        """The function the instruction at `at` is part of: the one .pdata says, or, for a leaf's (it has no row), the start whose
+        control flow reaches it; None where none is seen to."""
+        f = self.fg.primary(at)
+        if f is not None:
+            return f
+        return next((e for entries in self._starts(at) for e in entries if at in self._descent(e)), None)
+
+    def _starts(self, disp_at: int) -> Iterator[List[int]]:
+        """Where a function that holds a place may start, the likeliest first: the nearest entries before
+        it (the exe pads code with bytes a linear sweep misreads), then, each found only when asked for,
+        what jumps to it, what points at it and what ends before it."""
         if self._entries is None:
             self._entries = sorted(self.fg.entries)
         i = bisect.bisect_right(self._entries, disp_at) - 1
@@ -155,31 +173,23 @@ class GlobalObjects:
             # the function .pdata says holds the place decodes it first (cold code split off its
             # function too): a call's target inside one of its instructions is no entry to trust
             tried = [fn[0]] + [e for e in tried if e != fn[0]]
-        got = self._held_by(disp_at, tried)
-        if got is not False:
-            return got
+        yield tried
         # code with no .pdata row: reached only from the functions that jump into it
         sources = self._jump_sources(disp_at - JUMP_WINDOW, disp_at)
         more = [self.fg.primary(src) or self._entries[max(0, bisect.bisect_right(self._entries, src) - 1)]
                 for src in sources]
-        got = self._held_by(disp_at, [e for e in more if e not in tried])
-        if got is not False:
-            return got
+        yield [e for e in more if e not in tried]
         # a function reached only through a pointer (a table's slot): no call or jump names it, but
         # MSVC pads between functions with int3, so it starts right after the padding before it
         start = self._after_padding(disp_at)
-        got = self._held_by(disp_at, [start]) if start is not None and start not in tried else False
-        if got is not False:
-            return got
+        yield [start] if start is not None and start not in tried else []
         # or, with no padding before it (a leaf function has no .pdata row either), where a pointer
         # stored in data points: the nearest such addresses before the place
         ptrs = self.pointed()
         j = bisect.bisect_right(ptrs, disp_at) - 1
         near = [ptrs[k] for k in range(j, max(-1, j - TRIED_ENTRIES), -1)
                 if disp_at - ptrs[k] < REACH and ptrs[k] not in tried and ptrs[k] != start]
-        got = self._held_by(disp_at, near) if near else False
-        if got is not False:
-            return got
+        yield near
         # or packed right after the end (a ret or a jmp) of a function decoded before the place: a
         # leaf needs neither a .pdata row nor padding, and nothing may point at it in the image
         after = set()
@@ -189,8 +199,7 @@ class GlobalObjects:
                 end = a + insn.size
                 if mnemonic(insn) in ("ret", "jmp") and end <= disp_at < end + REACH and end not in insns:
                     after.add(end)
-        got = self._held_by(disp_at, sorted(after, reverse=True)[:TRIED_ENTRIES]) if after else False
-        return None if got is False else got
+        yield sorted(after, reverse=True)[:TRIED_ENTRIES]
 
     def pointed(self) -> List[int]:
         """Every code address stored as an aligned 8-byte value in a section that is no code (a

@@ -141,18 +141,18 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 614 of 730 |
 | Handlers whose results the walk cannot read (a stack lost) | 0 |
 | Pushes by Lua type | argument 126, boolean 324, nil 1, number 113, string 2, table or struct 24, table 89, userdata 787 |
-| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, float 9, int32 326, not proven 44, uint32 4, void* 101 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, float 9, int32 326, not proven 43, uint32 4, void* 102 |
 | Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1, void* 2 |
 
 ## Fields the classes' own functions use
 
 | What | Count |
 | --- | --- |
-| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 21264 |
+| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 21624 |
 | CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4fcbc0 (433 classes, at -0x10, -0x8); 0x7efd10 (1 class, at 0x12b); 0x815dec (433 classes, at -0x10, -0x8); 0x816294 (433 classes, at -0x10, -0x8); 0x189e9c0 (1 class, at 0x12a, 0x138); 0x189ecec (1 class, at 0x128, 0x129) |
 | Functions cut (longer than the walk reads) | 0 |
 | Places touched | 8149 in 238 classes |
-| ... whose width is proven | 7036: 3454 pointers, 857 floats, 25 doubles, 147 flags, 408 integers, 2145 of a kind not proven |
+| ... whose width is proven | 7036: 3455 pointers, 857 floats, 25 doubles, 147 flags, 408 integers, 2144 of a kind not proven |
 | ... undecided: only set to constants, or copied with what lies beside it | 911 |
 | ... undecided: 8 bytes moved at once: one field or several | 134 |
 | ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 51 |
@@ -166,12 +166,12 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Pointers followed | 2402, to 1347 kinds of object |
-| ... to an object of a ClassDef class | 133 |
-| References to objects that may go (roadmap 3.18) | 630, of 110 types |
-| Lists that grow (roadmap 3.18) | 502, of 209 types |
-| Places used of what they lead to | 13084 |
-| ... whose width is proven | 11131 |
+| Pointers followed | 2404, to 1348 kinds of object |
+| ... to an object of a ClassDef class | 134 |
+| References to objects that may go (roadmap 3.18) | 642, of 110 types |
+| Lists that grow (roadmap 3.18) | 504, of 210 types |
+| Places used of what they lead to | 13337 |
+| ... whose width is proven | 11247 |
 | Proofs of a class that do not agree | 0 |
 
 ## The game database (schemas.json)
@@ -311,3 +311,18 @@ The game's database lies at `[0x2a89688]` once loaded. 6 modules list the record
 - FactionMgr: 0x5e25d0 answers warchief_slots_unlocked (number)
 - FactionMgr: 0x5e25f8 answers warchief_slots_occupied (number)
 - SimEvent: 0x556600 answers turns_remaining (number)
+
+## The engine's interfaces (engine.json)
+
+The engine is the object the global 0x26fe6e8 holds: the one most called through its table right where it is loaded, of those whose constructor makes others with tables of their own.
+
+| What | Count |
+| --- | --- |
+| Objects, tables, functions | 22, 35, 1063 |
+| Globals that lead to them | 18 |
+| Calls through their tables | 3777 |
+| Signatures | destructor 32, partial 191, proven 261, result 579 |
+| Interfaces the exe's texts name | Engine/0x8 IEnginePhysics; Engine+0x38 IEngineAnimation; Engine+0x48 IEngineInput |
+| Functions they name | Engine/0x8 slot 0x5 RegisterThread; Engine/0x8 slot 0x6 UnregisterThread; Engine+0x18 slot 0x32 BeginRenderTarget; Engine+0x18 slot 0x37 BeginPerspectiveViewport; Engine+0x38 slot 0xe CreateTracker; Engine+0x48 slot 0xb SetControllerPort; Engine+0x48 slot 0xf SetControllerThumbstickDeadzones |
+| CONTROL: calls past a table's end | 0 |
+| CONTROL: calls that leave unset a stack parameter that is read | 0 |

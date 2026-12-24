@@ -6,14 +6,13 @@ Without an exe: each rule on hand-assembled callers of one function, checked aga
 
 import types
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.callsites import CallSites
 from sdkgen.flowgraph import FlowGraph
+from sdkgen.insns import Decoder
 
 BASE = 0x140000000
-MD = Cs(CS_ARCH_X86, CS_MODE_64)
-MD.detail = True
+MD = Decoder()
 H = bytes.fromhex
 F, G = 0x1000, 0x1080                               # the functions called
 SIGNED, ZEXT, STORED, DEREF, MOVED, RETURNED, KILLED, MIDDLE, PARAM = (0x1100, 0x1200, 0x1300, 0x1400, 0x1500,
@@ -21,6 +20,7 @@ SIGNED, ZEXT, STORED, DEREF, MOVED, RETURNED, KILLED, MIDDLE, PARAM = (0x1100, 0
 VALUE, AT, AGAIN, SIGN, ZERO, UNS, LEA, INDEX = 0x1A00, 0x1B00, 0x1C00, 0x1D00, 0x1E00, 0x1F00, 0x2000, 0x2100
 G1, G2, G3 = 0x2200, 0x2300, 0x2400                 # G's callers
 COLDER = 0x2500                                     # its call to F in a part a jump reaches past junk
+NOUGHT, NOUGHT4, STALE, OTHERS = 0x2F00, 0x3000, 0x3100, 0x3200
 HANDS, TAILS, DEEP1, DEEP2, DEEP3, DEEP4, POINTS, HALF, DEREF8 = (0x2600, 0x2700, 0x2800, 0x2900, 0x2A00, 0x2B00,
                                                                   0x2C00, 0x2D00, 0x2E00)
 COLD = COLDER + 0xB
@@ -84,10 +84,56 @@ FUNCS = {
     POINTS: H("4584c0" "ff5108" "c3"),                # test r8b, r8b; call [rcx + 8]; ret: handed to a pointer
     HALF: H("450fb6c0") + call(HALF + 4, DEREF8) + H("c3"),   # movzx r8d, r8b; call DEREF8; ret
     DEREF8: H("418b00" "c3"),                         # mov eax, [r8]; ret
+    # mov rdi, rdx; test rdi, rdi; jne +0xE; mov [rsp + 0x40], dil; mov r8, rdi; call PARAM; ret; mov [rcx], rdi; ret
+    NOUGHT: H("488bfa" "4885ff" "750e" "40887c2440" "4c8bc7") + call(NOUGHT + 0x10, PARAM) + H("c3" "488939" "c3"),
+    # cmp edx, 0; je +4; mov [rcx], edx; nop; ret; mov [rcx + 8], dl; mov [rcx + 0x10], rdx; mov r8, rdx; call PARAM; ret
+    NOUGHT4: H("83fa00" "7404" "8911" "90" "c3" "885108" "48895110" "4c8bc2") + call(NOUGHT4 + 0x13, PARAM) + H("c3"),
+    # test edx, edx; add rax, 1; je +1; ret; mov [rcx], dl; ret: the branch reads the sum's flags
+    STALE: H("85d2" "4883c001" "7401" "c3" "8811" "c3"),
+    # test edx, r8d (cmp edx, 1; test r9d, r9d); je +1; ret; mov [rcx], dl; ret, and test edx, edx; jle +1; ...: none says it is 0
+    OTHERS: H("4485c2" "7401" "c3" "8811" "c3"), OTHERS + 0x10: H("83fa01" "7401" "c3" "8811" "c3"),
+    OTHERS + 0x20: H("4585c9" "7401" "c3" "8811" "c3"), OTHERS + 0x30: H("85d2" "7e01" "c3" "8811" "c3"),
 }
 ENDS = {F: 1, G: 1, G1: 0xB, G2: 6, G3: 0xE, SIGNED: 0xA, ZEXT: 0x12, STORED: 0xB, DEREF: 0xB, MOVED: 0x10, RETURNED: 6, KILLED: 8, MIDDLE: 6,
         PARAM: 7, VALUE: 0xB, AT: 0xD, AGAIN: 0xE, SIGN: 0xB, ZERO: 0xC, UNS: 0xC, LEA: 0xB, INDEX: 0xB,
-        COLDER: 0x11, HANDS: 0xF, TAILS: 5, DEEP1: 6, DEEP2: 6, DEEP3: 6, DEEP4: 6, POINTS: 7, HALF: 0xA, DEREF8: 4}
+        COLDER: 0x11, HANDS: 0xF, TAILS: 5, DEEP1: 6, DEEP2: 6, DEEP3: 6, DEEP4: 6, POINTS: 7, HALF: 0xA, DEREF8: 4, NOUGHT: 0x1A, NOUGHT4: 0x19, STALE: 0xC,
+        OTHERS: 9, OTHERS + 0x10: 9, OTHERS + 0x20: 9, OTHERS + 0x30: 8}
+
+
+def _code(**functions):
+    """(CallSites over a few functions, {name: where}): each a list of hex and, for a call of one, its name; 0x40 bytes apart."""
+    at = {n: 0x1000 + 0x40 * i for i, n in enumerate(functions)}
+    funcs = {}
+    for n, body in functions.items():
+        code = b""
+        for x in body.split():
+            code += call(at[n] + len(code), at[x]) if x in at else H(x)
+        assert len(code) <= 0x40, n
+        funcs[at[n]] = code
+    image = bytearray(b"\xcc" * (0x1000 + 0x40 * len(at)))
+    for a, code in funcs.items():
+        image[a:a + len(code)] = code
+
+    def block(start):
+        out = []
+        for i in MD.disasm(bytes(image[start:start + 0x40]), BASE + start):
+            out.append(i)
+            if i.mnemonic in ("ret", "int3") or i.mnemonic.startswith("j"):
+                break
+        return out
+
+    def function_of(rva):
+        f = 0x1000 + (rva - 0x1000) // 0x40 * 0x40
+        return f, f + 0x40
+    pe = types.SimpleNamespace(image_base=BASE, function_of=function_of, read=lambda a, n: bytes(image[a:a + n]), is_exec=lambda a: a >= 0x1000)
+    reader = types.SimpleNamespace(_block=block, pe=pe, sites={0: []}, md=MD, entries=set(at.values()))
+    return CallSites(reader, FlowGraph(reader)), at
+
+
+def _uses(body, reg="rdx", **more):
+    """[(use, width, conversions)] a function makes of a parameter."""
+    cs, at = _code(main=body, **more)
+    return [x[:3] for x in cs.param_uses(at["main"], reg)]
 
 
 def _sites():
@@ -210,6 +256,8 @@ def test_the_types_of_a_functions_parameters():
     assert of(HALF) == ({"r8": None}, {"r8": 1})                 # a byte of it read as an address: no type
     typed, widths = of(POINTS)
     assert (typed["r8"], typed["rdx"], widths["rdx"], widths["xmm1"]) == ("bool", None, 8, 16) and "r8" not in widths
+    cs, at = _code(main="8b02 c3", saves="9c 8b02 9d c3")                       # mov eax, [rdx]; the same between pushfq and popfq
+    assert of(at["main"]) == ({"rdx": "void*"}, {}) and of(at["saves"]) == ({}, {}), "the code of the exe's protection"
 
 
 def test_what_a_parameter_is_handed_on_to():
@@ -219,11 +267,11 @@ def test_what_a_parameter_is_handed_on_to():
     cs, ins = _sites()
     assert f"{ins[HANDS].mnemonic} {ins[HANDS].op_str}" == "mov r8d, edx"
     test8 = ("condition", 1, (), None)
-    assert cs.param_hands(HANDS, "rdx") == [(PARAM, "r8", 4, ()), (PARAM, "rdx", 4, ())]
-    assert cs.param_uses(HANDS, "rdx") == [("condition", 4, (), None), ("passed", 4, (), None)]
-    assert cs.param_evidence(HANDS, "rdx") == ([("condition", 4, (), None), test8], True)
+    assert cs.param_hands(HANDS, "rdx") == [(PARAM, "r8", 4, ()), (PARAM, "rdx", 8, ())], "a copy of its half, and all of it"
+    assert cs.param_uses(HANDS, "rdx") == [("passed", 4, (), None), ("condition", 8, (), None), ("passed", 8, (), None)]
+    assert cs.param_evidence(HANDS, "rdx") == ([("condition", 8, (), None), test8], True)
     assert cs.param_hands(TAILS, "rdx") == [(HANDS, "rdx", 8, ())]
-    assert cs.param_evidence(TAILS, "rdx") == ([("condition", 4, (), None), test8], True)
+    assert cs.param_evidence(TAILS, "rdx") == ([("condition", 8, (), None), test8], True)
     assert cs.param_evidence(DEEP3, "r8") == ([test8], True)
     assert cs.param_evidence(DEEP4, "r8") == ([], False)
     assert cs.param_hands(POINTS, "r8") == [(None, "r8", 8, ())]
@@ -237,3 +285,111 @@ def test_what_a_function_does_with_a_parameter():
     assert f"{ins[PARAM].mnemonic} {ins[PARAM].op_str}" == "test r8b, r8b"
     assert cs.param_uses(PARAM, "r8") == [("condition", 1, (), None)]
     assert cs.param_uses(PARAM, "r9") == []
+
+
+def test_a_register_found_zero_is_no_value():
+    """Where a test found it zero, what reads no more than was tested reads a 0 at hand: a byte stored there says nothing of its width, nor is
+    it handed on; a wider read is one, and so is any where another instruction set the flags or the test asked something else."""
+    cs, _ins = _sites()
+    assert cs.param_uses(NOUGHT, "rdx") == [("condition", 8, (), None), ("stored", 8, (), None)] and cs.param_hands(NOUGHT, "rdx") == []
+    assert cs.param_uses(NOUGHT4, "rdx") == [("condition", 4, (), None), ("stored", 4, (), None), ("stored", 8, (), None), ("passed", 8, (), None)]
+    assert cs.param_hands(NOUGHT4, "rdx") == [(PARAM, "r8", 8, ()), (PARAM, "rdx", 8, ())]
+    assert ("stored", 1, (), None) in cs.param_uses(STALE, "rdx")
+    assert all(("stored", 1, (), None) in cs.param_uses(OTHERS + k, "rdx") for k in (0, 0x10, 0x20, 0x30))
+
+
+def test_what_is_read_of_an_xmm_register():
+    """The float or the double in it, by an instruction that works on that alone; all of it by any other."""
+    assert _uses("f30f114908 c3", "xmm1") == [("stored", 4, ())] and _uses("f20f114908 c3", "xmm1") == [("stored", 8, ())], "movss, movsd [rcx + 8]"
+    assert _uses("0f2fc1 7601 c3 c3", "xmm1") == [("compared unsigned", 4, ())], "comiss xmm0, xmm1; jbe"
+    assert _uses("660f2fc1 7601 c3 c3", "xmm1") == [("compared unsigned", 8, ())], "comisd"
+    assert _uses("f30f59d1 c3", "xmm1") == [("computed", 4, ())] and _uses("0f59d1 c3", "xmm1") == [("computed", 16, ())], "mulss, mulps xmm2, xmm1"
+    assert _uses("0f28d1 f30f1111 c3", "xmm1") == [("stored", 4, ())], "movaps xmm2, xmm1; movss [rcx], xmm2"
+    assert _uses("f30f10d1 0f2911 c3", "xmm1") == [("stored", 4, ())], "movss xmm2, xmm1; movaps [rcx], xmm2"
+    assert _uses("660f7ec9 890a c3", "xmm1") == [("stored", 4, ())] and _uses("66480f7ec9 48890a c3", "xmm1") == [("stored", 8, ())], "movd ecx, movq rcx, xmm1"
+    assert _uses("660f7ec9 48890a c3", "xmm1") == [("stored", 4, ())], "movd ecx, xmm1; mov [rdx], rcx: its high half is no part of it"
+    assert _uses("f30f5ad1 c3", "xmm1") == [("converted", 4, ("f2d",))] and _uses("f20f5ad1 c3", "xmm1") == [("converted", 8, ("d2f",))]
+
+
+def test_an_integer_widened_to_be_converted():
+    """A uint32 is converted as 8 bytes, its high half 0 by the write of the low one; an int32 as 4, or widened by its sign."""
+    assert _uses("8bca f3480f2ac9 c3") == [("converted", 4, ("zext", "i2f"))], "mov ecx, edx; cvtsi2ss xmm1, rcx"
+    assert _uses("f30f2aca c3") == [("converted", 4, ("i2f",))] and _uses("f3480f2aca c3") == [("converted", 8, ("i2f",))]
+    assert _uses("4863ca f3480f2ac9 c3") == [("converted", 4, ("sext", "i2f"))] and _uses("0fb6ca f3480f2ac9 c3") == [("converted", 1, ("zext", "i2f"))]
+
+
+def test_a_register_loaded_with_a_constant_in_place():
+    """`or edx, -1` reads nothing of what edx held, and leaves nothing of it."""
+    assert _uses("83caff 8911 c3") == [] == _uses("83e200 8911 c3") and _uses("83ca01 c3") == [("computed", 4, ())] == _uses("83e201 c3")
+
+
+def test_which_instruction_reads_the_flags():
+    """The first after that reads or sets them: a branch, setcc or cmov does the one, a jump and a call neither."""
+    from sdkgen.argvalues import tested_next
+    from sdkgen.insns import Decoder
+
+    def after(text):
+        return tested_next(list(Decoder().disasm(bytes.fromhex(text), 0)))
+    assert after("7401") and after("0f94c0") and after("0f44c1") and after("8bc1 7401"), "je; sete; cmove; mov, je"
+    assert not any(map(after, ("eb00", "85c9 7401", "ffd0 7401", "c3", "", "8bc1"))), "jmp; test, je; call, je; ret"
+    assert not after("8bc1" * 40 + "7401"), "too far on"
+
+
+def test_a_register_the_callee_leaves():
+    """It holds the value after the call; no result's, none its callee writes or a call through a pointer may, and no pointer's function is handed
+    one that only lies where it lay."""
+    keeps = "4c8bda f 49895b08 c3"                                                                  # mov r11, rdx; call f; mov [r11 + 8], rbx
+    assert ("dereferenced", 8, ()) in _uses(keeps, f="33c0 c3") and ("dereferenced", 8, ()) not in _uses(keeps, f="4533db c3")
+    assert ("dereferenced", 8, ()) not in _uses("4c8bda ff5008 49895b08 c3"), "call [rax + 8]"
+    assert ("dereferenced", 8, ()) not in _uses("488bc2 f 48895808 c3", f="c3"), "mov rax, rdx; call f; mov [rax + 8], rbx"
+    cs, at = _code(main="f ff5008 c3", f="c3", moved="f 488bd2 ff5008 c3", two="f f c3")
+    assert cs.param_hands(at["main"], "rdx") == [(at["f"], "rdx", 8, ())], "f, not the pointer's"
+    assert (None, "rdx", 8, ()) in cs.param_hands(at["moved"], "rdx"), "mov rdx, rdx"
+    assert cs.param_hands(at["two"], "rdx") == [(at["f"], "rdx", 8, ())]
+
+
+def test_a_constant_taken_away_tells_a_value_apart():
+    """MSVC's switch over a few cases: `sub edx, 1; je`; and one past 1 is no use of a bool, whatever becomes of what is left."""
+    assert _uses("83ea01 7401 c3 c3") == [("compared", 4, ())] and _uses("80ea02 f6da 1bc0 c3") == [("compared", 1, ())], "sub dl, 2; neg dl; sbb eax, eax"
+    assert _uses("83ea01 8911 c3") == [("computed", 4, ())], "sub edx, 1; mov [rcx], edx"
+    assert _uses("83ea01 85c9 7401 c3 c3") == [("computed", 4, ())] and _uses("83ea01 ffd0 7401 c3 c3")[0] == ("computed", 4, ()), "the flags are another's"
+    assert _uses("2bd1 7401 c3 c3") == [("computed", 4, ())] == _uses("83c201 7401 c3 c3"), "sub edx, ecx; add edx, 1"
+    assert _uses("83ea01 0f94c0 c3") == [("compared", 4, ())] == _uses("83ea01 0f44c1 c3"), "sete al; cmove eax, ecx"
+    assert _uses("83ea01 eb00 c3") == [("computed", 4, ())], "sub edx, 1; jmp"
+
+
+def test_how_much_of_a_parameter_is_read():
+    """By the function and by those it hands it on to, each as wide as it is handed it; through a pointer, or further down, as wide as that."""
+    cs, at = _code(main="448bc2 ff5008 c3", byte="8811 c3", hands="byte c3", low="0fb6d2 word c3", word="668911 c3", none="c3", d1="hands c3", d2="d1 c3", d3="d2 c3")
+    assert [cs.param_width(at[n], "rdx") for n in ("byte", "hands", "word", "low", "none", "d2", "d3")] == [1, 1, 2, 1, 0, 1, 8]
+    assert cs.param_width(at["main"], "rdx") == 8, "rdx itself is handed on too"
+    cs, at = _code(main="448bc2 33d2 ff5008 c3")
+    assert cs.param_width(at["main"], "rdx") == 4, "mov r8d, edx; xor edx, edx; call [rax + 8]"
+
+
+def test_what_a_load_reads():
+    """The value an instruction reads from memory: what it is loaded into, the uses of it, how wide it is."""
+    def loaded(body, **more):
+        cs, at = _code(main=body, **more)
+        kind, uses, width = cs.loaded(at["main"])
+        return kind, [x[:3] for x in uses], width
+    assert loaded("8b442428 85c0 7e01 c3 c3") == ("mem", [("loaded", 4, ()), ("condition signed", 4, ())], 4), "mov eax, [rsp + 28h]; test eax, eax; jle"
+    assert loaded("f30f10442428 c3") == ("xmm", [("loaded", 4, ())], 4) and loaded("f20f10442428 c3") == ("xmm", [("loaded", 8, ())], 8)
+    assert loaded("0fb6442428 84c0 7401 c3 c3") == ("mem", [("loaded", 1, ("zext",)), ("condition", 1, ("zext",))], 1)
+    assert loaded("4863442428 c3")[1:] == ([("loaded", 4, ("sext",))], 4)
+    assert loaded("f30f2a442428 c3") == ("mem", [("converted", 4, ("i2f",))], 4) and loaded("f30f5a442428 c3") == ("xmm", [("converted", 4, ("f2d",))], 4)
+    assert loaded("807c242800 7401 c3 c3") == ("mem", [("condition", 1, ())], 1) and loaded("837c242805 7c01 c3 c3") == ("mem", [("compared signed", 4, ())], 4)
+    assert loaded("0f2f442428 7601 c3 c3") == ("xmm", [("compared unsigned", 4, ())], 4), "comiss xmm0, [rsp + 28h]; jbe"
+    assert loaded("03442428 c3") == ("mem", [("computed", 4, ())], 4) and loaded("f30f58442428 c3") == ("xmm", [("computed", 4, ())], 4), "add, addss"
+    assert loaded("8b542428 f c3", f="85d2 7e01 c3 c3") == ("mem", [("loaded", 4, ()), ("condition signed", 4, ())], 4), "handed on"
+    assert loaded("0f10442428 c3") == ("xmm", [("loaded", 8, ())], 8), "movups: more than the place"
+    assert loaded("33c0 c3") == ("mem", [], 8), "it reads no memory"
+
+
+def test_a_part_copied_leaves_the_whole_as_it_was():
+    """What a register that holds part of a value, or the value converted, is used as says that of the part; the other registers' uses are the
+    value's own. What the flags say of it holds for both."""
+    assert _uses("8bca 890b 48895308 c3") == [("stored", 4, ()), ("stored", 8, ())], "mov ecx, edx; mov [rbx], ecx; mov [rbx + 8], rdx"
+    assert _uses("0fb6ca 890b 895308 c3") == [("stored", 1, ("zext",)), ("stored", 4, ())], "movzx ecx, dl"
+    assert _uses("0fb6d2 8913 c3") == [("stored", 1, ("zext",))] and _uses("488bca 890b 48895308 c3") == [("stored", 4, ()), ("stored", 8, ())]
+    assert _uses("85d2 8bca 7401 c3 890b 895308 c3") == [("condition", 4, ())], "test edx, edx; mov ecx, edx; je: both are 0 there"

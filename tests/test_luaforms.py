@@ -11,11 +11,11 @@ import copy
 import types
 
 import pytest
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen import luaforms as lf
 from sdkgen import luahelpers as lh
 from sdkgen.emulate import Emu, EmuError
+from sdkgen.insns import Decoder
 
 BASE = 0x140000000
 H = bytes.fromhex
@@ -93,8 +93,7 @@ class _PE:
 @pytest.fixture(scope="module")
 def synthetic():
     funcs = _functions()
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
 
     def text(at, n=None):
         out = [f"{i.mnemonic} {i.op_str}".strip() for i in md.disasm(funcs[at], BASE + at)]

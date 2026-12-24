@@ -5,10 +5,10 @@ needed), the resolution per holder class and the build comparison on data, and t
 
 import types
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.flowgraph import FlowGraph
-from sdkgen.slotparams import ANY_STACK, PARAMS, SlotParams, Takes, compare, could_take, resolve, to_json
+from sdkgen.insns import Decoder
+from sdkgen.slotparams import ANY_STACK, PARAMS, SlotParams, Takes, compare, could_take, resolve, stack_type, to_json, within
 from sdkgen.slotproof import callers, holders, reads, settled
 
 BASE = 0x140000000
@@ -165,8 +165,7 @@ CASES = (SWITCH + 0x19, SWITCH + 0x1C)
 
 
 def _image():
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     mem = bytearray(b"\xcc" * 0x2000)
     for at, body in CODE.items():
         assert len(body) <= 0x40, f"{at:#x} is {len(body)} bytes"
@@ -349,6 +348,35 @@ def test_stack_positions_through_rsp_and_a_tail_jump():
     assert _rec(sp, SPLIT_TAIL)["definite"] == {"s5": _at(STACK_R)}
 
 
+def test_the_types_of_the_stack_positions():
+    """The uses of what each sure read loads, its own and those of a function it jumps to at the end; a position's width is its widest load's."""
+    sp = _params()
+    asked = []
+
+    def loaded(at):
+        asked.append(at)
+        return "xmm", [("computed", 4, (), None)], 4
+    assert sp.record(TAIL_S, loaded)["stack"] == sp.record(STACK_R, loaded)["stack"] == {"s5": ["float", 4]} and set(asked) == {STACK_R}
+    assert list(sp.record(STACK_OPS, loaded)["stack"]) == ["s5", "s6"] and set(asked[2:]) == {STACK_OPS, STACK_OPS + 5}
+    assert "stack" not in sp.record(LEAF, loaded) and "stack" not in sp.record(STACK_R), "none it reads; no one to ask"
+    code = dict(CODE)
+    try:
+        CODE[STACK_R] = asm(STACK_R, "8b442428" "8b4c2428" "8902" "c3")        # eax = [rsp+0x28]; ecx = [rsp+0x28]; [rdx] = eax
+        twice = _params()
+        assert twice.reads_of(TAIL_S, "s5") == {STACK_R, STACK_R + 4} and twice.reads_of(TAIL_S, "s6") == set() and list(twice.record(STACK_R, loaded)["stack"]) == ["s5"]
+    finally:
+        CODE.clear()
+        CODE.update(code)
+
+
+def test_the_type_loads_prove_together():
+    """Loads into xmm registers and into others are uses of their own: a float copied as an integer shows no other type."""
+    f, i, p = ("computed", 4, (), None), ("compared signed", 4, (), None), ("dereferenced", 8, (), None)
+    assert stack_type([("xmm", [f], 4)]) == ["float", 4] and stack_type([("mem", [i], 4)]) == ["int32", 4] and stack_type([("mem", [p], 8)]) == ["void*", 8]
+    assert stack_type([("mem", [("stored", 4, (), None)], 4), ("xmm", [f], 4)]) == ["float", 4], "one copies it, one computes with it"
+    assert stack_type([("mem", [i], 4), ("xmm", [f], 4)]) == [None, 4] and stack_type([("mem", [("stored", 1, (), None)], 1), ("mem", [("stored", 4, (), None)], 4)]) == [None, 4]
+
+
 def test_how_memory_operands_are_read():
     """A compare reads its memory operand (position 5), arithmetic reads and writes it (6), a move
     only writes it (7, so the load after it reads no parameter), and an instruction of no known kind
@@ -452,11 +480,30 @@ def test_what_a_call_shows_it_does_not_take():
     assert could_take({"rdx": 8}, None) == PARAMS - {"xmm1"}
     assert could_take({"xmm2": 4}, 4) == {"rdx", "xmm1", "xmm2"}
     assert could_take({}, 2) == frozenset()
+    assert could_take({}, 5) == PARAMS and could_take({}, 7) == PARAMS | {"s5", "s6"}, "the stack's, up to the one it leaves unset"
     given = {ON_OTHER: {ON_AT: ({"r8": 8}, 4)}}
     r = _rec(_params((), lambda fn: given.get(fn, {})), ON_OTHER)
     assert (r["possible"], r["pointer"]) == (["rdx", "r8", "xmm1"], ["rdx", "r8", "xmm1"])
     r = _rec(_params({ON_AT}, lambda fn: given.get(fn, {})), ON_OTHER)
     assert r["object_calls"] == [_site(ON_AT, ["rdx", "r8", "xmm1"], ["rdx", "r8", "xmm1"])]
+
+
+def test_a_jump_that_leaves_a_register_unset_takes_no_stack():
+    """The list of the function it goes on to ends before that position, and the stack's lie after it; one that leaves none unset may take all."""
+    def jump(unset):
+        return _rec(_params((), lambda fn: {JUMP_AT: ({}, unset)} if fn == JUMPS_OTHER else {}), JUMPS_OTHER)["possible"]
+    assert jump(4) == ["rdx", "r8", "xmm1", "xmm2"] and jump(2) == [] and jump(None) == ALL + ["s*"]
+    assert jump(5) == ALL and jump(7) == ALL + ["s*"], "the fifth unset: none there; the seventh: the fifth and the sixth may be"
+    code = dict(CODE)
+    try:                                                                        # edx, r8d, r9d, xmm1, xmm2, xmm3 = 0 first
+        CODE[JUMPS_OTHER] = asm(JUMPS_OTHER, "33d2" "4533c0" "4533c9" "0f57c9" "0f57d2" "0f57db" "488b4908" "488b01" "ff6010")
+
+        def after(unset):
+            return _rec(_params((), lambda fn: {JUMPS_OTHER + 24: ({}, unset)} if fn == JUMPS_OTHER else {}), JUMPS_OTHER)["possible"]
+        assert after(None) == ["s*"] and after(5) == [], "its registers are its own, the stack is its caller's"
+    finally:
+        CODE.clear()
+        CODE.update(code)
 
 
 def test_rsp_through_a_frame_and_a_probe():
@@ -520,6 +567,20 @@ def test_the_order_of_the_walks_changes_nothing():
     c, d = _params(), _params()
     _rec(c, DEEP1)
     assert _reads(c, KEPT_DEEP9) == _reads(d, KEPT_DEEP9) == ({}, ["r9"])
+
+
+def test_code_no_compiler_wrote():
+    """A function that saves the flags first is the exe's protection's: what it saves of the registers is no read of a parameter."""
+    code = dict(CODE)
+    try:
+        CODE[STACK_R] = asm(STACK_R, "9c" "8b442430" "9d" "c3")                # pushfq; mov eax, [rsp+0x30]; popfq; ret
+        r = _rec(_params(), STACK_R)
+        assert (r["definite"], r["possible"], r["truncated"]) == ({}, None, False) and _rec(_params(), TAIL_S)["definite"] == {}
+        CODE[STACK_R] = asm(STACK_R, "8b442428" "9c" "9d" "c3")
+        assert _rec(_params(), STACK_R)["definite"] == {}, "wherever in its first block"
+    finally:
+        CODE.clear()
+        CODE.update(code)
 
 
 def test_a_walk_cut_short(monkeypatch):
@@ -658,6 +719,13 @@ def test_a_jump_on_another_object_passes_the_stack():
     assert resolve(fns, classes, any_of)[("A", 0)]["possible"] == {"rdx", ANY_STACK}
     none = {"0x11": ([("A", 2)], Takes(frozenset(), PARAMS))}       # the calls of the slot leave a position unset
     assert resolve(fns, classes, none)[("A", 0)]["possible"] == set()
+
+
+def test_the_names_a_slot_can_take():
+    """Any on the stack stands for each one a slot can take there."""
+    assert within(["rdx", "xmm1", "s5", "s7"], frozenset({"rdx", "s5", "s6"})) == {"rdx", "s5"}
+    assert within(["r8", "s5"], frozenset({"rdx", "s*"})) == {"s5"} and within(["s*"], frozenset({"rdx", "s5", "s6"})) == {"s5", "s6"}
+    assert within(["s*"], frozenset({"rdx"})) == set() and within(["s*"], frozenset({"s*"})) == {"s*"}
 
 
 def test_what_the_builds_must_agree_on():
@@ -838,5 +906,5 @@ def test_the_committed_slot_params():
     assert compare(steam_params, steam_classes, gog_params, gog_classes) == []
     assert steam == gog and len(steam) == 327
     whole = [names for names, w in steam.values() if w]
-    assert (len(whole), sum(1 for n in whole if not n)) == (252, 184)
+    assert (len(whole), sum(1 for n in whole if not n)) == (253, 184)
     assert sum(len({POSITION.get(n) or int(n[1:]) for n in names}) for names, _w in steam.values()) == 173

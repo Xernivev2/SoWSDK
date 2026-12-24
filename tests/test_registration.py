@@ -6,8 +6,8 @@ exe, the list and the 8 records nothing refers to."""
 import struct
 import types
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
+from sdkgen.insns import Decoder
 from sdkgen.registration import class_list
 
 BASE = 0x140000000
@@ -59,8 +59,7 @@ class _PE:
 
 def test_the_hand_assembled_code():
     """Each lea and mov reaches the record or slot it was built for (rip-relative)."""
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     got = []
     for i in md.disasm(_PE().code, BASE + CODE):
         ops = i.operands

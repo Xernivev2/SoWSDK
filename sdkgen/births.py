@@ -6,7 +6,8 @@ leads to: how long the object is, to the byte, and through its constructor and t
 nothing else ever touches too.
 
 - A NEW OBJECT is what `operator new` returns (objwalk.Walk.news), followed as a parameter is: through the constructor, which hands
-  back the `this` it was given, through a function of its own that makes and returns one, and into a setter that stores it.
+  back the `this` it was given, through a function of its own that makes one and returns it, or leaves its address where a parameter
+  points (`make(&p)`), and into a setter that stores it.
 - A MEMBER LEADS TO IT where its address is stored there whole. Where several functions store new objects in one member, all
   of one length and one constructor say what it leads to; others (a base's pointer to objects of several classes) say nothing.
 - ONE TYPE: members whose objects one constructor builds, to the end of each (its last 8 bytes: more is asked for than the last field
@@ -25,7 +26,7 @@ from typing import Callable, Dict, FrozenSet, Iterable, List, Mapping, NamedTupl
 from capstone.x86 import X86_OP_IMM
 
 from .inner import ANY, Inner, unknown
-from .objwalk import PARAMS, ObjWalks, Reach, Walk
+from .objwalk import PARAMS, Maker, ObjWalks, Reach, Walk
 from .vtables import mnemonic
 
 KINDS = ("handed", "given", "images", "asked")
@@ -52,10 +53,10 @@ def allocators(filled: Iterable[Dict], pe, block) -> FrozenSet[int]:
     return frozenset(those)
 
 
-def makers(news: Iterable[int], callers: Callable[[int], Iterable[int]], walks: Callable[[Mapping], ObjWalks]) -> Dict[int, Tuple[Optional[int], int]]:
-    """{a function that makes an object and returns it: (its length, the address where it asks for the memory)}: those that call `operator new`,
+def makers(news: Iterable[int], callers: Callable[[int], Iterable[int]], walks: Callable[[Mapping], ObjWalks]) -> Dict[int, Maker]:
+    """{a function that makes an object and returns it, or leaves its address where a parameter points}: those that call `operator new`,
     those that call one of these, and so on. callers(function): the functions with a call of it."""
-    found: Dict[int, Tuple[Optional[int], int]] = {}
+    found: Dict[int, Maker] = {}
     new = set(news)
     while new:
         walk = walks(MappingProxyType(dict(found)))

@@ -51,10 +51,13 @@ from .lists import MUTANTS as _lists
 from .births import MUTANTS as _births
 from .picks import MUTANTS as _picks
 from .rooms import MUTANTS as _rooms
+from .engine import MUTANTS as _engine
+from .enginedoc import MUTANTS as _enginedoc
+from .passing import MUTANTS as _passing
 
 MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
            + _limits + _second + _names + _naming + _functions + _addresses + _registration + _pointees + _fills + _registers
            + _propnames + _slotparams + _slotproof
            + _accessors + _diagnostics + _insns + _imports + _objwalk + _fields + _pointed + _schemas + _setnames + _database + _example
            + _saved + _savedwork + _picks + _inplace + _telemetry + _rooms + _savedptrs + _references + _arrays
-           + _growing + _lists + _births)
+           + _growing + _lists + _births + _engine + _enginedoc + _passing)

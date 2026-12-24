@@ -151,7 +151,7 @@ Not named, with reasons (0):
 | WorldModel | 0x23 | `bool AttachObject(GameBase* pObject)` | proven | result: its uses | - |
 | WorldModel | 0x24 | `void DetachObject(GameBase* pObject)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
 
-## Signatures the code proves of the unnamed slots (327: 114 with parameters and return type, 114 with parameters alone, 99 with neither whole)
+## Signatures the code proves of the unnamed slots (327: 116 with parameters and return type, 114 with parameters alone, 97 with neither whole)
 
 Read from the game's code (roadmap 3.11, slotproof.py): what every implementation reads and returns, what callers pass and do with the result. A parameter no implementation reads and no known call passes is not seen.
 
@@ -160,7 +160,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AINodeAbstract | 0x23 | `void Unk_023(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AINodeAbstract | 0x27 | `void Unk_027(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AINodeAbstract | 0x2B | `void Unk_02B()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
-| AINodeAbstract | 0x2C | `float Unk_02C()` | proven | an implementation returns a float in xmm0 | whole: no implementation may read another |
+| AINodeAbstract | 0x2C | `float Unk_02C()` | proven | an implementation returns a float in xmm0; a caller's use | whole: no implementation may read another |
 | AINodeAbstract | 0x2D | `void Unk_02D()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AINodeAbstract | 0x2E | `void Unk_02E(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AINodeAbstract | 0x30 | `bool Unk_030(void* pArg1)` | proven | every implementation (3) returns 0 or 1, in al | whole: no implementation may read another |
@@ -205,7 +205,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AISpawnerAmbientBase | 0x24 | `void Unk_024(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AISpawnerAmbientBase | 0x25 | `void Unk_025(void* pArg1, uint64 nArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more; a position between is read by none |
 | AISpawnerAmbientBase | 0x26 | `bool Unk_026(void* pArg1, void* pArg2, ...)` | partial | a caller's use | open: an implementation may read more |
-| AISpawnerAmbientBase | 0x27 | `void Unk_027(uint64 nArg1, uint64 nArg2, void* pArg3)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| AISpawnerAmbientBase | 0x27 | `void Unk_027(void* pArg1, uint64 nArg2, void* pArg3)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x28 | `bool Unk_028()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x29 | `bool Unk_029(void* pArg1)` | proven | a caller's use | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x2A | `void Unk_02A()` | result | not proven: callers use the result, which proves no type | whole: no implementation may read another |
@@ -213,7 +213,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AISpawnerAmbientBase | 0x2C | `void* Unk_02C(...)` | partial | 2 callers' uses | open: an implementation may read more |
 | AISpawnerAmbientBase | 0x2D | `void Unk_02D()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x2E | `void Unk_02E(...)` | partial | not proven: callers use the result, which proves no type | open: an implementation may read more |
-| AISpawnerAmbientBase | 0x30 | `void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| AISpawnerAmbientBase | 0x30 | `void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, void* pArg5, void* pArg6)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AISpawnerAmbientNemesis | 0x31 | `void Unk_031(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AISpawnerAmbientQuestJob | 0x31 | `void Unk_031()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AISpawnerAmbientSet | 0x23 | `void Unk_023(bool bArg1, bool bArg2, uint64 nArg3)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -222,7 +222,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AtmosphereController | 0x24 | `void Unk_024(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | AtmosphereController | 0x25 | `void Unk_025(uint64 nArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AtmosphereController | 0x26 | `void Unk_026(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| AtmosphereController | 0x27 | `void Unk_027(uint64 nArg1, void* pArg2, void* pArg3, uint64 nArg4, ...)` | partial | not proven: no implementation or caller proves its type | open: position 2 (xmm1) has no proven type |
+| AtmosphereController | 0x27 | `void Unk_027(uint64 nArg1, void* pArg2, void* pArg3, float fArg4, ...)` | partial | not proven: no implementation or caller proves its type | open: position 2 (xmm1) has no proven type |
 | AtmosphereController | 0x28 | `bool Unk_028()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | AtmosphereController | 0x29 | `void Unk_029(uint64 nArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AtmosphereLinear | 0x2A | `bool Unk_02A()` | proven | every implementation (1) returns 0 or 1, in al | whole: no implementation may read another |
@@ -236,7 +236,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AtmosphereVolume | 0x2C | `void Unk_02C()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | BaseClass | 0x1 | `bool Unk_001()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | BaseClass | 0x2 | `void* Unk_002()` | proven | an implementation returns the address of a place in its object | whole: no implementation may read another |
-| BaseClass | 0x3 | `void* Unk_003()` | proven | an implementation returns the address of a place in its object; 10 callers' uses | whole: no implementation may read another |
+| BaseClass | 0x3 | `void* Unk_003()` | proven | an implementation returns the address of a place in its object; 14 callers' uses | whole: no implementation may read another |
 | BaseClass | 0x4 | `bool Unk_004(void* pArg1)` | proven | 2 callers' uses | whole: no implementation may read another |
 | BaseClass | 0x5 | `void Unk_005(uint32 nArg1, void* pArg2)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | BaseClass | 0x6 | `void* Unk_006()` | proven | an implementation returns the address of a place in the image; 26 callers' uses | whole: no implementation may read another |
@@ -263,7 +263,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | BaseClass | 0x1F | `void Unk_01F(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | BaseLayerClass | 0x1 | `bool Unk_001()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | BaseLayerClass | 0x2 | `void* Unk_002()` | proven | an implementation returns the address of a place in its object | whole: no implementation may read another |
-| BaseLayerClass | 0x3 | `void* Unk_003()` | proven | an implementation returns the address of a place in its object; 10 callers' uses | whole: no implementation may read another |
+| BaseLayerClass | 0x3 | `void* Unk_003()` | proven | an implementation returns the address of a place in its object; 14 callers' uses | whole: no implementation may read another |
 | BaseLayerClass | 0x4 | `bool Unk_004(void* pArg1)` | proven | 2 callers' uses | whole: no implementation may read another |
 | BaseLayerClass | 0x5 | `void Unk_005(uint32 nArg1, void* pArg2)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | BaseLayerClass | 0x6 | `void* Unk_006()` | proven | an implementation returns the address of a place in the image; 26 callers' uses | whole: no implementation may read another |
@@ -290,7 +290,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | BaseLayerClass | 0x1F | `void Unk_01F(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | BrushBase | 0x1 | `bool Unk_001()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | BrushBase | 0x2 | `void* Unk_002()` | proven | an implementation returns the address of a place in its object | whole: no implementation may read another |
-| BrushBase | 0x3 | `void* Unk_003()` | proven | an implementation returns the address of a place in its object; 10 callers' uses | whole: no implementation may read another |
+| BrushBase | 0x3 | `void* Unk_003()` | proven | an implementation returns the address of a place in its object; 14 callers' uses | whole: no implementation may read another |
 | BrushBase | 0x4 | `bool Unk_004(void* pArg1)` | proven | 2 callers' uses | whole: no implementation may read another |
 | BrushBase | 0x5 | `void Unk_005(uint32 nArg1, void* pArg2)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | BrushBase | 0x6 | `void* Unk_006()` | proven | an implementation returns the address of a place in the image; 26 callers' uses | whole: no implementation may read another |
@@ -315,30 +315,30 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | BrushBase | 0x1D | `void Unk_01D(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | BrushBase | 0x1E | `void Unk_01E(uint64 nArg1, void* pArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | BrushBase | 0x1F | `void Unk_01F(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| CBehaviorVisualization | 0x23 | `void Unk_023(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| CBehaviorVisualization | 0x24 | `void Unk_024(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| CBehaviorVisualization | 0x23 | `void Unk_023(uint32 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| CBehaviorVisualization | 0x24 | `void Unk_024(uint32 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x23 | `void Unk_023()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x24 | `void Unk_024(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x25 | `void Unk_025()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
-| CCharacter | 0x26 | `void Unk_026(uint16 nArg1, bool bArg2, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
-| CCharacter | 0x27 | `void Unk_027(void* pArg1, uint64 nArg2, uint64 nArg3, uint64 nArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| CCharacter | 0x28 | `void Unk_028(uint64 nArg1, bool bArg2, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
+| CCharacter | 0x26 | `void Unk_026(uint32 nArg1, bool bArg2, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
+| CCharacter | 0x27 | `void Unk_027(void* pArg1, uint64 nArg2, uint64 nArg3, uint8 nArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| CCharacter | 0x28 | `void Unk_028(void* pArg1, bool bArg2, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x29 | `void Unk_029()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x2A | `void Unk_02A()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x2B | `void Unk_02B()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x2C | `void Unk_02C()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x2D | `void Unk_02D()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x2E | `void Unk_02E()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
-| CCharacter | 0x2F | `void Unk_02F(uint64 nArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: position 2 (xmm1) has no proven type |
+| CCharacter | 0x2F | `void Unk_02F(float fArg1)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x30 | `void Unk_030()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x31 | `void Unk_031(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
-| CCharacter | 0x32 | `void Unk_032(uint64 nArg1)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
+| CCharacter | 0x32 | `void Unk_032(uint32 nArg1)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x33 | `void Unk_033(uint32 nArg1, uint64 nArg2, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x34 | `void Unk_034(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x35 | `void Unk_035()` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
-| CCharacter | 0x36 | `void Unk_036(void* pArg1, uint32 nArg2, uint32 nArg3, uint64 nArg4, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| CCharacter | 0x37 | `void Unk_037(void* pArg1, void* pArg2, void* pArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
-| CCharacter | 0x38 | `void Unk_038(uint8 nArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
+| CCharacter | 0x36 | `void Unk_036(void* pArg1, uint32 nArg2, uint32 nArg3, uint8 nArg4, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| CCharacter | 0x37 | `void Unk_037(void* pArg1, void* pArg2, void* pArg3, uint8 nArg4, uint8 nArg5, uint32 nArg6)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
+| CCharacter | 0x38 | `void Unk_038(uint64 nArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x39 | `void Unk_039(void* pArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x3C | `void Unk_03C(void* pArg1, bool bArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x3D | `void Unk_03D(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
@@ -356,18 +356,18 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacter | 0x4D | `void Unk_04D()` | proven | 1 of 2 implementations returns nothing, none a value | whole: a call leaves position 2 unset |
 | CCharacter | 0x4E | `void Unk_04E()` | proven | 1 of 2 implementations returns nothing, none a value | whole: a call leaves position 2 unset |
 | CCharacter | 0x50 | `void Unk_050(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| CCharacter | 0x53 | `void Unk_053(uint64 nArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more; a position between is read by none |
+| CCharacter | 0x53 | `void Unk_053(void* pArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more; a position between is read by none |
 | CCharacter | 0x54 | `void Unk_054()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x55 | `float Unk_055()` | proven | an implementation returns a float in xmm0 | whole: no implementation may read another |
 | CCharacter | 0x56 | `void Unk_056(uint64 nArg1, void* pArg2, void* pArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6, uint64 nArg7)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| CCharacter | 0x57 | `void Unk_057(uint64 nArg1, void* pArg2, uint64 nArg3, uint64 nArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| CCharacter | 0x57 | `void Unk_057(uint64 nArg1, void* pArg2, uint64 nArg3, void* pArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x5C | `void Unk_05C()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x5D | `void Unk_05D()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x5E | `void Unk_05E()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x5F | `void Unk_05F()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x60 | `void Unk_060()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x6C | `void Unk_06C(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| CCharacter | 0x6F | `void Unk_06F(void* pArg1, void* pArg2, bool bArg3, uint64 nArg4, uint64 nArg5)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| CCharacter | 0x6F | `void Unk_06F(void* pArg1, void* pArg2, bool bArg3, uint8 nArg4, bool bArg5)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x70 | `bool Unk_070(int32 nArg1)` | proven | 6 callers' uses | whole: no implementation may read another |
 | CCharacter | 0x71 | `bool Unk_071(uint32 nArg1)` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | CCharacter | 0x72 | `void Unk_072()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -391,7 +391,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacter | 0x85 | `void Unk_085(void* pArg1, void* pArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x86 | `void Unk_086()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | CCharacter | 0x87 | `void Unk_087()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| CCharacter | 0x88 | `void Unk_088(uint64 nArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
+| CCharacter | 0x88 | `void Unk_088(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
 | CCharacterVisualization | 0x23 | `void Unk_023(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacterVisualization | 0x24 | `void Unk_024(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacterVisualization | 0x25 | `void* Unk_025()` | proven | an implementation returns the address of a place in the image | whole: no implementation may read another |
@@ -417,9 +417,9 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | ConstraintBase | 0x23 | `bool Unk_023(void* pArg1, void* pArg2)` | proven | a caller's use | whole: no implementation may read another |
 | ConstraintBase | 0x24 | `void Unk_024(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
 | ConstraintBase | 0x25 | `void Unk_025(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
-| EffectPreviewer | 0x23 | `void Unk_023(uint64 nArg1, void* pArg2, uint64 nArg3, uint64 nArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| EffectPreviewer | 0x23 | `void Unk_023(uint64 nArg1, void* pArg2, uint64 nArg3, void* pArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | EffectPreviewer | 0x24 | `void Unk_024(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| GameBase | 0x22 | `void Unk_022(void* pArg1, uint64 nArg2, uint64 nArg3, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| GameBase | 0x22 | `void Unk_022(void* pArg1, uint64 nArg2, uint64 nArg3)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 5 unset |
 | InventoryItem | 0x23 | `void Unk_023(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | InventoryItem | 0x24 | `bool Unk_024()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
 | LightBase | 0x23 | `void Unk_023(void* pArg1, void* pArg2)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -444,7 +444,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | TriggerSpatialBase | 0x2C | `void Unk_02C()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | TriggerSpatialBase | 0x2D | `void Unk_02D()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | TriggerSpatialBase | 0x2E | `void Unk_02E()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| WorldMapNavMarker | 0x23 | `void Unk_023(bool bArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| WorldMapNavMarker | 0x23 | `void Unk_023(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | WorldMapNavMarker | 0x24 | `void Unk_024(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | WorldUIInteractable | 0x25 | `void Unk_025(void* pArg1)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | WorldUIInteractable | 0x26 | `void Unk_026(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
@@ -460,14 +460,14 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | WorldUIInteractable | 0x30 | `void Unk_030()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | WorldUIInteractable | 0x31 | `void Unk_031()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | WorldUIInteractable | 0x32 | `void Unk_032()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| WorldUIInteractable | 0x33 | `void Unk_033()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| WorldUIInteractable | 0x33 | `void Unk_033()` | result | not proven: callers use the result, which proves no type | whole: no implementation may read another |
 | WorldUIInteractable | 0x34 | `void Unk_034()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | WorldUIInteractable | 0x35 | `void Unk_035()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | WorldUIInteractable | 0x36 | `void Unk_036()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | WorldUIInteractable | 0x37 | `void Unk_037()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | WorldUIInteractable | 0x38 | `void* Unk_038()` | proven | an implementation returns the address of a place in the image | whole: no implementation may read another |
 | WorldUIInteractable | 0x39 | `void Unk_039()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| WorldUIInteractable | 0x3A | `void Unk_03A()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| WorldUIInteractable | 0x3A | `uint8 Unk_03A()` | proven | a caller's use | whole: no implementation may read another |
 | WorldUIInteractable | 0x3B | `void Unk_03B()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | WorldUIInteractable | 0x3C | `void* Unk_03C()` | proven | an implementation returns the address of a place in the image | whole: no implementation may read another |
 | WorldUIInteractable | 0x3D | `void Unk_03D()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -642,13 +642,13 @@ Each the one engine function a static script function's handler calls with every
 | DifficultyMgr::SetScriptDifficultyRange | DifficultyMgr:SetScriptDifficultyRange | 0x1d86fd8 | `void SetScriptDifficultyRange(void* pScriptDifficultyRange)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | Engine::GetActivePlayer | Engine:GetActivePlayer | 0x360950 | `BaseClass* GetActivePlayer()` | proven | - |
 | Faction::ForceRemoveAllSimEvents | Faction:ForceRemoveAllSimEvents | 0x1d86c00 | `void ForceRemoveAllSimEvents(void* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
-| Faction::ForceRepickBundles | Faction:ForceRepickBundles | 0x103ed80 | `void ForceRepickBundles()` | unproven | its code reads rdx, which its call site may set and the walk does not follow |
+| Faction::ForceRepickBundles | Faction:ForceRepickBundles | 0x103ed80 | `void ForceRepickBundles()` | unproven | its code reads r9, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
 | Faction::IsEventOnEventList | Faction:IsEventOnEventList | 0x723ddc | `bool IsEventOnEventList(void* pArg1, void* pArg2)` | proven | - |
 | Faction::IsTraitOnTraitList | Faction:IsTraitOnTraitList | 0x4b3788 | `bool IsTraitOnTraitList(void* pArg1, void* pArg2)` | proven | - |
 | FortAssaultMgr::DeactivateJobGroup | FortAssaultMgr:DeactivateJobGroup | 0x11721e8 | `void DeactivateJobGroup(void* pArg1, void* pArg2)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | Math::GetRandomFloat | Math:GetRandomFloat | 0x114a314 | `float GetRandomFloat(float fArg1, float fArg2)` | proven | - |
 | Math::GetRandomInt | Math:GetRandomInt | 0x164918 | `int32 GetRandomInt(int32 nArg1, int32 nArg2)` | proven | - |
-| QuestSystem::MarkQuestComplete | QuestSystem:MarkQuestComplete | 0x103ef50 | `void MarkQuestComplete(uint64 nArg1, uint64 nArg2, uint64 nArg3)` | unproven | argument 2 has no C type; the call also passes a value (field) in r9, which its code reads; the call also passes a value (topv) in rdx, which its code reads; the parameters it is passed leave a position out |
+| QuestSystem::MarkQuestComplete | QuestSystem:MarkQuestComplete | 0x103ef50 | `void MarkQuestComplete(uint64 nArg1, uint64 nArg2)` | unproven | argument 2 has no C type; the call also passes a value (field) in r9, which its code reads; the parameters it is passed leave a position out |
 | System::ActivatePerspectivePuzzle | System:ActivatePerspectivePuzzle | 0x1d86b40 | `void ActivatePerspectivePuzzle(void* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | System::AdvanceTimeOfDay | System:AdvanceTimeOfDay | 0x1787d08 | `void AdvanceTimeOfDay()` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | System::ClearUIHUDCapturePointWidget | System:ClearUIHUDCapturePointWidget | 0x7e0f38 | `void ClearUIHUDCapturePointWidget()` | result | nothing uses its result, and its code may return one; none of its 2 call sites in the exe reads it |
@@ -1779,7 +1779,7 @@ Texts refused (11):
 
 ## Fields the classes' own functions use (7036 in 237 classes)
 
-Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3454 pointers, 857 floats, 25 doubles, 147 flags, 408 integers, 2145 of a kind not proven. 4897 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
+Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3455 pointers, 857 floats, 25 doubles, 147 flags, 408 integers, 2144 of a kind not proven. 4897 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
 
 | Class | Fields | Declared by offset | Pointers | Floats | Flags | Integers | Width alone |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1922,7 +1922,7 @@ Every place the functions of a class's table, its constructor, destructor and na
 | AnimatedCameraRig | 7 | 4 | 4 | 0 | 0 | 0 | 3 |
 | CShaderTreeEditGeometry | 7 | 10 | 6 | 0 | 0 | 1 | 0 |
 | CombatCompanionModelInstance | 7 | 3 | 7 | 0 | 0 | 0 | 0 |
-| CombatTrapPlacement | 7 | 2 | 6 | 0 | 0 | 0 | 1 |
+| CombatTrapPlacement | 7 | 2 | 7 | 0 | 0 | 0 | 0 |
 | ConstraintStiffSpring | 7 | 7 | 0 | 7 | 0 | 0 | 0 |
 | DOGTagOverrideVolume | 7 | 4 | 4 | 0 | 2 | 1 | 0 |
 | FactionSimEventGauntlet | 7 | 4 | 6 | 0 | 0 | 0 | 1 |
@@ -2072,11 +2072,11 @@ Named members whose type their uses give (48):
 - WorldPuzzleDoor.m_nConfig +0x190: void* m_pConfig
 - WorldUIRegionPoint.m_nRegion +0x188: void* m_pRegion
 
-## What the pointers point to (10725 fields of 1171 kinds of object)
+## What the pointers point to (10841 fields of 1172 kinds of object)
 
 What the classes' functions, and all they call, do with what a pointer of a class leads to (roadmap 3.14, sdkgen/pointed.py), alike on every build. `pointers.json` lists it all, with every use.
 
-Pointers to an object of a ClassDef class (135):
+Pointers to an object of a ClassDef class (137):
 
 - AINodePatrol.m_pUnk02D0 +0x2D0: AINodePatrol*
 - AINodeSmartObject.m_pUnk02A8 +0x2A8: NavMarker*
@@ -2133,6 +2133,7 @@ Pointers to an object of a ClassDef class (135):
 - CharacterSeverModel.m_pUnk0168 +0x168: CCharacter*
 - CombatProjectile.m_pUnk0210 +0x210: of a class below BaseClass
 - CombatProjectile.m_pUnk0298 +0x298: BaseClass*
+- CombatProjectile.m_pUnk02C0 +0x2C0: CombatProp*
 - CombatProjectileEmitter.m_pUnk0180 +0x180: BaseClass*
 - CombatProp.m_pUnk01B0 +0x1B0: BaseClass*
 - ConstraintBase.m_pUnk0150 +0x150: BaseClass*
@@ -2168,6 +2169,7 @@ Pointers to an object of a ClassDef class (135):
 - QuestRelay.m_pUnk0140 +0x140: Quest*
 - QuestTrigger.m_pUnk0138 +0x138: QuestTrigger*
 - QuestTrigger.m_pUnk0168 +0x168: Quest*
+- QuestTrigger.m_pUnk01E8 +0x1E8: CombatProp*
 - QuestTrigger.m_pUnk0210 +0x210: DynamicObjectGroup*
 - ResurrectionTower.m_pUnk01D8 +0x1D8: BaseClass*
 - ResurrectionTower.m_pUnk0200 +0x200: BaseClass*
@@ -2241,12 +2243,12 @@ Views several members share (58, in `include/sow/views/`):
 | AnimatedCameraAnchorUnk0220View | 15 | AnimatedCameraAnchor::m_pUnk0220, AvianObject::m_pUnk0230, CAnimatedExtra::m_pUnk0270, CBehaviorVisualization::m_pUnkF630, CCharacterVisualization::m_pUnk0268, CClientModelBase::m_pUnk01E8, CGlyphItemModel::m_pUnk0438, CWorldUICharacter::m_pUnk08B0, CWorldUICollectible::m_pUnk0320, CombatProp::m_pUnk0250, FactionMemberProp::m_pUnk0228, InventoryItemUI::m_pUnk0238, InventoryModelProjectile::m_pUnk0220, Prop::m_pUnk0270, SpiderObject::m_pUnk0638, WorldPerspectivePuzzle::m_pUnk0258 |
 | AnimatedCameraAnchorUnk0228View | 12 | AnimatedCameraAnchor::m_aUnk0228, AvianObject::m_aUnk0238, CAnimatedExtra::m_aUnk0278, CBehaviorVisualization::m_aUnkF638, CCharacterVisualization::m_aUnk0270, CClientModelBase::m_aUnk01F0, CGlyphItemModel::m_aUnk0440, CWorldUICharacter::m_aUnk08B8, CWorldUICollectible::m_aUnk0328, CombatProp::m_aUnk0258, FactionMemberProp::m_aUnk0230, InventoryItemUI::m_aUnk0240, InventoryModelProjectile::m_aUnk0228, Prop::m_aUnk0278, SpiderObject::m_aUnk0640, WorldPerspectivePuzzle::m_aUnk0260 |
 | AnimatedCameraAnchorUnk02E0View | 10 | AnimatedCameraAnchor::m_pUnk02E0, AvianObject::m_pUnk02F0, CAnimatedExtra::m_pUnk0330, CBehaviorVisualization::m_pUnkF6F0, CCharacterVisualization::m_pUnk0328, CClientModelBase::m_pUnk02A8, CGlyphItemModel::m_pUnk04F8, CWorldUICharacter::m_pUnk0970, CWorldUICollectible::m_pUnk03E0, CombatProp::m_pUnk0310, FactionMemberProp::m_pUnk02E8, InventoryItemUI::m_pUnk02F8, InventoryModelProjectile::m_pUnk02E0, Prop::m_pUnk0330, SpiderObject::m_pUnk06F8, WorldPerspectivePuzzle::m_pUnk0318 |
-| AnimatedCameraAnchorUnk02E8View | 30 | AnimatedCameraAnchor::m_pUnk02E8, AvianObject::m_pUnk02F8, CAnimatedExtra::m_pUnk0338, CBehaviorVisualization::m_pUnkF6F8, CCharacterVisualization::m_pUnk0330, CClientModelBase::m_pUnk02B0, CGlyphItemModel::m_pUnk0500, CWorldUICharacter::m_pUnk0978, CWorldUICollectible::m_pUnk03E8, CombatProp::m_pUnk0318, FactionMemberProp::m_pUnk02F0, InventoryItemUI::m_pUnk0300, InventoryModelProjectile::m_pUnk02E8, Prop::m_pUnk0338, SpiderObject::m_pUnk0700, WorldPerspectivePuzzle::m_pUnk0320 |
+| AnimatedCameraAnchorUnk02E8View | 32 | AnimatedCameraAnchor::m_pUnk02E8, AvianObject::m_pUnk02F8, CAnimatedExtra::m_pUnk0338, CBehaviorVisualization::m_pUnkF6F8, CCharacterVisualization::m_pUnk0330, CClientModelBase::m_pUnk02B0, CGlyphItemModel::m_pUnk0500, CWorldUICharacter::m_pUnk0978, CWorldUICollectible::m_pUnk03E8, CombatProp::m_pUnk0318, FactionMemberProp::m_pUnk02F0, InventoryItemUI::m_pUnk0300, InventoryModelProjectile::m_pUnk02E8, Prop::m_pUnk0338, SpiderObject::m_pUnk0700, WorldPerspectivePuzzle::m_pUnk0320 |
 | AnimatedCameraAnchorUnk0360View | 5 | AnimatedCameraAnchor::m_pUnk0360, AvianObject::m_pUnk0370, CAnimatedExtra::m_pUnk03B0, CBehaviorVisualization::m_pUnkF770, CCharacterVisualization::m_pUnk03A8, CClientModelBase::m_pUnk0328, CGlyphItemModel::m_pUnk0578, CWorldUICharacter::m_pUnk09F0, CWorldUICollectible::m_pUnk0460, CombatProp::m_pUnk0390, FactionMemberProp::m_pUnk0368, InventoryItemUI::m_pUnk0378, InventoryModelProjectile::m_pUnk0360, Prop::m_pUnk03B0, SpiderObject::m_pUnk0778, WorldPerspectivePuzzle::m_pUnk0398 |
 | AnimatedCameraAnchorUnk0368View | 1 | AnimatedCameraAnchor::m_pUnk0368, AvianObject::m_pUnk0378, CAnimatedExtra::m_pUnk03B8, CBehaviorVisualization::m_pUnkF778, CCharacterVisualization::m_pUnk03B0, CClientModelBase::m_pUnk0330, CGlyphItemModel::m_pUnk0580, CWorldUICharacter::m_pUnk09F8, CWorldUICollectible::m_pUnk0468, CombatProp::m_pUnk0398, FactionMemberProp::m_pUnk0370, InventoryItemUI::m_pUnk0380, InventoryModelProjectile::m_pUnk0368, Prop::m_pUnk03B8, SpiderObject::m_pUnk0780, WorldPerspectivePuzzle::m_pUnk03A0 |
 | AtmosphereLinearUnk0160View | 7 | AtmosphereLinear::m_refUnk0140, AtmosphereLinear::m_refUnk0168, AtmosphereSpatialBlend::m_refUnk0150, AtmosphereSpatialBlend::m_refUnk0178, UISceneCamera::Unk0178View::m_refUnk0008, UISceneCamera::Unk0180View::m_refUnk0008, UISceneCamera::Unk0188View::m_refUnk0008, UISceneCamera::Unk0190View::m_refUnk0008, UISceneCamera::Unk0198View::m_refUnk0008, UISceneCamera::Unk01A0View::m_refUnk0008, UISceneCamera::Unk01A8View::m_refUnk0008, UISceneCamera::Unk01B0View::m_refUnk0008 |
 | AvianObjectUnk03C8View | 8 | AvianObject::m_pUnk03C8, CClientCinematicSound::m_pUnk0158, Sound::m_pUnk0150, SpiderObject::m_pUnk07C8 |
-| CCharacterCombatView | 244 | AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600, CCharacter::m_refUnk2958, CCharacterCombatView::m_aUnk0400[i].m_refUnk0000, CCharacterCombatView::m_refUnk0088, CCharacterCombatView::m_refUnk00B0, CCharacterCombatView::m_refUnk0448, CCharacterVisualization::m_refUnk03E8, CPlayerObj::Unk2FA0View::m_aUnk04B0[i], CPlayerObj::Unk2FA0View::m_refUnk01C8, CPlayerObj::Unk2FA0View::m_refUnk01F0, CPlayerObj::Unk2FA0View::m_refUnk0698, CPlayerObj::Unk2FA0View::m_refUnk06C0, CPlayerObj::Unk2FA0View::m_refUnk0B80, CPlayerObj::Unk2FA0View::m_refUnk0E48, CPlayerObj::Unk2FA0View::m_refUnk0E70, CPlayerObj::Unk2FA0View::m_refUnk0E98, CPlayerObj::Unk2FA0View::m_refUnk0EC0, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::Unk0770View::m_refUnk0000, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::Unk01B0View::m_refUnk0088, CombatProjectile::Unk01B0View::m_refUnk00B0, CombatProjectile::Unk01B0View::m_refUnk0448, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::Unk2CD8View::m_refUnk02D8, NPC::Unk2CD8View::m_refUnk0468, NPC::Unk2CE8View::m_refUnk0008, NPC::Unk2CE8View::m_refUnk0030, NPC::Unk2CE8View::m_refUnk0070, NPC::Unk2CE8View::m_refUnk06E0, NPC::Unk2CE8View::m_refUnk07B0, NPC::Unk2CE8View::m_refUnk0BA8, NPC::Unk2CE8View::m_refUnk0CF0, NPC::Unk2CE8View::m_refUnk0D60, NPC::Unk2CE8View::m_refUnk0E10, NPC::Unk2CE8View::m_refUnk0E58, NPC::Unk2CE8View::m_refUnk0EB0, NPC::Unk2D08View::m_refUnk0060, NPC::Unk2D18View::Unk0010Entry::m_refUnk0010, NPC::Unk2D18View::Unk05B0Entry::m_refUnk0000, NPC::Unk2D18View::m_refUnk06F8, NPC::Unk2D28View::m_aUnk0020[i].m_refUnk0000, NPC::Unk2D28View::m_refUnk00D0, NPC::m_refUnk2E98, ResurrectionTower::Unk0178View::m_refUnk0010, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160 |
+| CCharacterCombatView | 244 | AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600, CCharacter::m_refUnk2958, CCharacterCombatView::m_aUnk0400[i].m_refUnk0000, CCharacterCombatView::m_refUnk0088, CCharacterCombatView::m_refUnk00B0, CCharacterCombatView::m_refUnk0448, CCharacterVisualization::m_refUnk03E8, CPlayerObj::Unk2FA0View::m_aUnk04B0[i], CPlayerObj::Unk2FA0View::m_refUnk01C8, CPlayerObj::Unk2FA0View::m_refUnk01F0, CPlayerObj::Unk2FA0View::m_refUnk0698, CPlayerObj::Unk2FA0View::m_refUnk06C0, CPlayerObj::Unk2FA0View::m_refUnk0B80, CPlayerObj::Unk2FA0View::m_refUnk0E48, CPlayerObj::Unk2FA0View::m_refUnk0E70, CPlayerObj::Unk2FA0View::m_refUnk0E98, CPlayerObj::Unk2FA0View::m_refUnk0EC0, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::Unk0770View::m_refUnk0000, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::Unk01B0View::m_refUnk0088, CombatProjectile::Unk01B0View::m_refUnk00B0, CombatProjectile::Unk01B0View::m_refUnk0448, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, CombatPropUnk04B0View::m_refUnk02F0, CombatPropUnk04B0View::m_refUnk0470, CombatPropUnk04B0View::m_refUnk0498, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::Unk2CD8View::m_refUnk02D8, NPC::Unk2CD8View::m_refUnk0468, NPC::Unk2CE8View::m_refUnk0008, NPC::Unk2CE8View::m_refUnk0030, NPC::Unk2CE8View::m_refUnk0070, NPC::Unk2CE8View::m_refUnk06E0, NPC::Unk2CE8View::m_refUnk07B0, NPC::Unk2CE8View::m_refUnk0BA8, NPC::Unk2CE8View::m_refUnk0CF0, NPC::Unk2CE8View::m_refUnk0D60, NPC::Unk2CE8View::m_refUnk0E10, NPC::Unk2CE8View::m_refUnk0E58, NPC::Unk2CE8View::m_refUnk0EB0, NPC::Unk2D08View::m_refUnk0060, NPC::Unk2D18View::Unk0010Entry::m_refUnk0010, NPC::Unk2D18View::Unk05B0Entry::m_refUnk0000, NPC::Unk2D18View::m_refUnk06F8, NPC::Unk2D28View::m_aUnk0020[i].m_refUnk0000, NPC::Unk2D28View::m_refUnk00D0, NPC::m_refUnk2E98, ResurrectionTower::Unk0178View::m_refUnk0010, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160 |
 | CAnimatedExtraUnk0168View | 2 | CAnimatedExtra::m_refUnk0148, CCharacter::m_refUnk2358 |
 | CBehaviorVisualizationUnk0678View | 112 | CBehaviorVisualization::m_refUnk0658, CBehaviorVisualization::m_refUnk07D0 |
 | CCharacterUnk1EA0View | 8 | CBehaviorVisualization::Unk6FC0Entry::m_pUnk0110, CCharacter::m_pUnk1EA0, CCharacter::m_pUnk1F40, CPlayerObj::m_pUnk3368, CPlayerObj::m_pUnk3870, CPlayerObj::m_pUnk3938, CPlayerObj::m_pUnk3968, CinemaPlayer::m_pUnk0180, CinemaPlayer::m_pUnk0190, ScriptRelay::m_pUnk0140, WorldUIMenuManager::m_pUnk0240, WorldUIMenuManager::m_pUnk0270, WorldUIMenuManager::m_pUnk02A0 |
@@ -2267,7 +2269,7 @@ Views several members share (58, in `include/sow/views/`):
 | CWorldUIGarrisonUnk01D0View | 39 | CWorldUIGarrison::m_pUnk01D0, CWorldUIProductDisplay::m_pUnk0228, CWorldUIStash::m_pUnk01D0, WorldUIFort::m_pUnk01E0, WorldUIStore::m_pUnk01D8 |
 | CinemaPlayerUnk0170View | 7 | CinemaPlayer::m_pUnk0170, WorldUIFortPiece::m_pUnk01E8, WorldUIZoneMap::m_pUnk02D0 |
 | CombatExplosionUnk0168View | 2 | CombatExplosion::m_refUnk0148, CombatTrapWorld::m_aUnk0170[i].m_refUnk0068, CombatTrapWorld::m_refUnk0130, DynamicObjectGroupState::m_aUnk02D8[i] |
-| CombatPropUnk04B0View | 12 | CPlayerObj::m_refUnk38B8, CPlayerObj::m_refUnk38E0, CombatProp::m_refUnk0490, CombatTrapPlacement::m_refUnk0130 |
+| CombatPropUnk04B0View | 78 | CPlayerObj::m_refUnk38B8, CPlayerObj::m_refUnk38E0, CombatProp::m_refUnk0490, CombatTrapPlacement::m_refUnk0130 |
 | DynamicObjectGroupUnk0188View | 47 | DynamicObjectGroup::m_aUnk0190[i], DynamicObjectGroup::m_refUnk0168, DynamicObjectGroupBrush::m_refUnk0128 |
 | InventoryItemUnk0140View | 5 | InventoryItem::m_refUnk0120 |
 | ResurrectionTowerUnk0158View | 3 | AISpawnCloset::m_refUnk0148, DynamicObjectGroupState::m_aUnk01A0[i], ResurrectionTower::m_refUnk0138, ResurrectionTower::m_refUnk04B0, WorldUIFortPiece::m_aUnk0158[i] |
@@ -2285,7 +2287,7 @@ Views several members share (58, in `include/sow/views/`):
 | CCharacterUnk1AD8Entry | 10 | CCharacter::m_aUnk1AD8, WorldModel::m_aUnk0138 |
 | CClientKeyframerUnk0238Entry | 10 | CClientKeyframer::m_aUnk0238, KeyFramer::m_aUnk0260 |
 
-Views of one member's object (575), nested in its class:
+Views of one member's object (576), nested in its class:
 
 | Class | Views | Fields |
 | --- | --- | --- |
@@ -2365,6 +2367,7 @@ Views of one member's object (575), nested in its class:
 | AvianMarker | 1 | 5 |
 | AvianObject | 1 | 26 |
 | CClientCinematicCrowd | 1 | 10 |
+| CClientCinematicEditorBase | 1 | 2 |
 | CClientCinematicEffect | 1 | 11 |
 | CParameterVisualization | 1 | 3 |
 | CShaderTreeEditGeometry | 1 | 1 |
@@ -2500,9 +2503,6 @@ Every place that the classes' functions, and all they call, store one setting in
 | InventoryItemUI | 0x9BA | Inventory.WorldItemData.AutoPickupEnabled | bool | m_bAutoPickupEnabled |
 | InventoryShield | 0x208 | InventoryShieldDamageState.IsBroken | bool | m_bIsBroken |
 | NPC | 0x2DD8 | AI.CharacterTypes.SenseUpdateRate | float | m_fSenseUpdateRate |
-| NPC | 0x2EC8 | AI.CharacterTypes.DespawnOffscreenAlignment | Character.Alignments | m_pDespawnOffscreenAlignment |
-| NPC | 0x2EE8 | AI.CharacterTypes.BrandedAlignment | Character.Alignments | m_pBrandedAlignment |
-| NPC | 0x2EF0 | AI.Template.Alignment | Character.Alignments | m_pAlignment |
 | NavMarker | 0x200 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
 | NavMarker | 0x248 | Interface.NavMarkerType.IconTexture | Texture | m_szIconTexture |
 | Prop | 0x3D0 | Props.Loop | bool | m_bLoop |
@@ -2826,6 +2826,9 @@ Every place that the classes' functions, and all they call, store one setting in
 | CharacterProp+0x400 | 0x48 | Character.Models.Skeletons.TrackerNodes.AimerIsObjectRelative | bool | m_bAimerIsObjectRelative |
 | CombatProjectile+0x2f0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
 | CombatProp+0x3f0 | 0xA8 | Character.Models.SimpleModel, Combat.CompanionModel.SimpleModel | Model.SimpleModel | m_pSimpleModel |
+| CombatProp+0x4b0 | 0x4C8 | Combat.Trap.LimitGroup | Combat.TrapLimitGroup | m_pLimitGroup |
+| CombatProp+0x4b0 | 0x5E0 | Combat.Trap.TrapFXSequence | Client.ClientFXSequence | m_pTrapFXSequence |
+| CombatProp+0x4b0 | 0x6F8 | Combat.Trap.PropFXSequence | Client.ClientFXSequence | m_pPropFXSequence |
 | CombatProp+0x4e0 | 0x38 | Combat.Prop.NavMarker | Interface.NavMarkerType | m_pNavMarker |
 | CombatProp+0x4e0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
 | FactionMemberProp+0x3a8 | 0xA8 | Character.Models.SimpleModel | Model.SimpleModel | m_pSimpleModel |
@@ -3117,6 +3120,9 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CombatProp+0x3f0 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
 | CombatProp+0x3f0 | 0xA8 | Model.SimpleModel/SimpleModel | the setting Character.Models.SimpleModel is stored in it |
 | CombatProp+0x4b0 | 0x4C0 | Combat.Trap/Trap | a getter of its settings is handed it |
+| CombatProp+0x4b0 | 0x4C8 | Combat.TrapLimitGroup/TrapLimitGroup | the setting Combat.Trap.LimitGroup is stored in it |
+| CombatProp+0x4b0 | 0x5E0 | Client.ClientFXSequence/ClientFXSequence | the setting Combat.Trap.TrapFXSequence is stored in it |
+| CombatProp+0x4b0 | 0x6F8 | Client.ClientFXSequence/ClientFXSequence | the setting Combat.Trap.PropFXSequence is stored in it |
 | CombatProp+0x4e0 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
 | CombatProp+0x4e0 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | CombatTrapPlacement | 0x120 | Combat.Trap/Trap | a getter of its settings is handed it |
@@ -3165,9 +3171,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | MapMarker+0x120 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | Movie | 0x120 | Interface.Movies/Movies | a getter of its settings is handed it |
 | NPC | 0x2E68 | AI.Template/Template | a getter of its settings is handed it |
-| NPC | 0x2EC8 | Character.Alignments/Alignments | the setting AI.CharacterTypes.DespawnOffscreenAlignment is stored in it |
-| NPC | 0x2EE8 | Character.Alignments/Alignments | the setting AI.CharacterTypes.BrandedAlignment is stored in it |
-| NPC | 0x2EF0 | Character.Alignments/Alignments | the setting AI.Template.Alignment is stored in it |
 | NPC+0x2cd8 | 0x498 | Combat.TranslationScaling/TranslationScaling | a getter of its settings is handed it |
 | NPC+0x2ce8 | 0x440 | AI.TargetSelectSets/TargetSelectSets | the setting AI.CharacterTypes.TargetSelectSet is stored in it |
 | NPC+0x2ce8 | 0x7A8 | AI.DispatchConfig/DispatchConfig | the setting AI.CharacterTypes.DispatchConfig is stored in it |
@@ -3281,10 +3284,13 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | WorldUIRegionPoint | 0x268 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | WorldUIStore | 0x258 | WorldUI.Store/Store | a getter of its settings is handed it |
 
-Not typed (4):
+Not typed (7):
 
 - AnimatedCameraAnchor+0x1f0+0x8: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2EC0: a setting leads to a record, but not all that is stored there is known
+- NPC+0x2EC8: a setting leads to a record, but not all that is stored there is known
+- NPC+0x2EE8: a setting leads to a record, but not all that is stored there is known
+- NPC+0x2EF0: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2d18+0x6E8: a setting leads to a record, but not all that is stored there is known
 - Quest+0x318: a setting leads to a record, but not all that is stored there is known
 
@@ -3308,9 +3314,9 @@ Each pointer leads to an object of `include/sow/saved.hpp`: a function that work
 - CCharacter +0x2708: a captain's key
 - InventoryItemUI +0x8C0: a captain's key
 
-## References to objects that may go (627, of 110 types)
+## References to objects that may go (639, of 110 types)
 
-Each is one object in place, by its tables, and leads to what every reference of its type is shown to lead to (roadmap 3.18, sdkgen/references.py). 463 say what that is.
+Each is one object in place, by its tables, and leads to what every reference of its type is shown to lead to (roadmap 3.18, sdkgen/references.py). 475 say what that is.
 
 - AINodeAnimatedAttack.m_refUnk02C8 +0x2C8: Reference<AINodeBattleUnk0268View>
 - AINodeAnimatedAttack.m_refUnk02F8 +0x2F8: Reference<AINodeBattleUnk0268View>
@@ -3643,7 +3649,7 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CombatProjectile.m_refUnk0228 +0x228: Reference<CCharacter>
 - CombatProjectile.m_refUnk0250 +0x250: Reference<CCharacterCombatView>
 - CombatProjectile.m_refUnk0278 +0x278: Reference<BaseClass>
-- CombatProjectile.m_refUnk02A0 +0x2A0: Reference<void>
+- CombatProjectile.m_refUnk02A0 +0x2A0: Reference<CombatProp>
 - CombatProjectile.m_refUnk02C8 +0x2C8: Reference<void>
 - CombatProjectile::Unk01B0View.m_refUnk0088 +0x88: Reference<CCharacterCombatView>
 - CombatProjectile::Unk01B0View.m_refUnk00B0 +0xB0: Reference<CCharacterCombatView>
@@ -3660,6 +3666,18 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CombatProp.m_refUnk0468 +0x468: Reference<Unk0488View>
 - CombatProp.m_refUnk0490 +0x490: Reference<CombatPropUnk04B0View>
 - CombatProp.m_refUnk04B8 +0x4B8: Reference<QuestTrigger>
+- CombatPropUnk04B0View.m_refUnk01D0 +0x1D0: Reference<CCharacter>
+- CombatPropUnk04B0View.m_refUnk02B0 +0x2B0: Reference<BaseClass>
+- CombatPropUnk04B0View.m_refUnk02F0 +0x2F0: Reference<CCharacterCombatView>
+- CombatPropUnk04B0View.m_refUnk0448 +0x448: Reference<CombatProp>
+- CombatPropUnk04B0View.m_refUnk0470 +0x470: Reference<CCharacterCombatView>
+- CombatPropUnk04B0View.m_refUnk0498 +0x498: Reference<CCharacterCombatView>
+- CombatPropUnk04B0View.m_refUnk0548 +0x548: Reference<BaseClass>
+- CombatPropUnk04B0View.m_refUnk0570 +0x570: Reference<BaseClass>
+- CombatPropUnk04B0View.m_refUnk05B8 +0x5B8: Reference<void>
+- CombatPropUnk04B0View.m_refUnk0660 +0x660: Reference<BaseClass>
+- CombatPropUnk04B0View.m_refUnk0688 +0x688: Reference<BaseClass>
+- CombatPropUnk04B0View.m_refUnk06D0 +0x6D0: Reference<void>
 - CombatTrapPlacement.m_refUnk0130 +0x130: Reference<CombatPropUnk04B0View>
 - CombatTrapWorld.m_refUnk0130 +0x130: Reference<CombatExplosionUnk0168View>
 - ConstraintBase.m_refUnk0130 +0x130: Reference<BaseClass>
@@ -3810,7 +3828,7 @@ Each is one object in place, by its tables, and leads to what every reference of
 - QuestRelay.m_refUnk0120 +0x120: Reference<Quest>
 - QuestTrigger.m_refUnk0148 +0x148: Reference<Quest>
 - QuestTrigger.m_refUnk0170 +0x170: Reference<Unk0190View>
-- QuestTrigger.m_refUnk01C8 +0x1C8: Reference<void>
+- QuestTrigger.m_refUnk01C8 +0x1C8: Reference<CombatProp>
 - QuestTrigger.m_refUnk01F0 +0x1F0: Reference<DynamicObjectGroup>
 - ResurrectionTower.m_refUnk0138 +0x138: Reference<ResurrectionTowerUnk0158View>
 - ResurrectionTower.m_refUnk01B8 +0x1B8: Reference<BaseClass>
@@ -3940,7 +3958,7 @@ Each is one object in place, by its tables, and leads to what every reference of
 - WorldUIStore.m_refUnk0230 +0x230: Reference<void>
 - WorldUIStore::Unk01D0View.m_refUnk0000 +0x0: Reference<WorldUIMenuManagerUnk0338View>
 
-## Lists that grow (464)
+## Lists that grow (466)
 
 Each is handed to functions that, run on a made-up list, add an element to it or free it, or is freed by code where it lies, on every build (roadmap 3.18, sdkgen/growing.py). Of 194 what they hold is known.
 
@@ -4217,6 +4235,8 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CombatProp.m_aUnk01F0 +0x1F0: DynArray<uint32>
 - CombatProp.m_aUnk0320 +0x320: DynArray<uint64>
 - CombatProp.m_aUnk0360 +0x360: DynArray<Reference<CCharacterUnk05C8View>>
+- CombatPropUnk04B0View.m_aUnk0090 +0x90: DynArray<Bytes<0x14>>
+- CombatPropUnk04B0View.m_aUnk0420 +0x420: DynArray<Bytes<0x28>>
 - CombatTrapWorld.m_aUnk0158 +0x158: DynArray<Unk0158Entry>
 - CombatTrapWorld.m_aUnk0170 +0x170: DynArray<Unk0170Entry>
 - DOGTagOverrideVolume.m_aUnk0130 +0x130: DynArray<Reference<DynamicObjectGroup>>
@@ -4240,7 +4260,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - DynamicObjectGroupState.m_aUnk02D8 +0x2D8: DynArray<Reference<CombatExplosionUnk0168View>>
 - DynamicObjectGroupState.m_aUnk02F0 +0x2F0: DynArray<Reference<void>>
 - DynamicObjectGroupState.m_aUnk0308 +0x308: DynArray<Reference<void>>
-- DynamicObjectGroupState.m_aUnk0320 +0x320: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0320 +0x320: DynArray<Reference<CombatProp>>
 - DynamicObjectGroupState.m_aUnk0338 +0x338: DynArray<Reference<NavMarker>>
 - DynamicObjectGroupState.m_aUnk0350 +0x350: DynArray<Reference<DynamicOffMeshLink>>
 - DynamicObjectGroupState.m_aUnk0368 +0x368: DynArray<Reference<void>>
@@ -4409,11 +4429,13 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - WorldUIMenuManager::Unk03F0View.m_aUnk00E0 +0xE0: DynArray<uint64>
 - WorldUIRegionPoint.m_aUnk02E0 +0x2E0: DynArray<WorldUIRegionPointUnk02E0Entry>
 
-## Arrays in place (74)
+## Arrays in place (76)
 
 What the classes, and what their pointers lead to, hold a fixed number of (roadmap 3.18, sdkgen/arrays.py), alike on every build: the game indexes it through a function that stops past the last, or MSVC builds each through its constructor.
 
 - CWorldUIGarrisonUnk01D0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
+- CombatPropUnk04B0View.m_aUnk0338 +0x338: Unk0338Entry[3], 0x1C bytes each
+- CombatPropUnk04B0View.m_aUnk002C +0x2C: Unk002CEntry[6], 0x10 bytes each
 - CCharacter::Unk22B0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
 - CCharacter::Unk26D8View.m_aUnk0000 +0x0: void*[4], 0x8 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk0700 +0x700: DynArray<uint64>[10], 0x18 bytes each

@@ -14,15 +14,15 @@ def m(label, path, old, new, select, tests=TB):
 m("two functions give memory", BI, "    if len(those) != 1:\n        return frozenset()\n", "    if not those:\n        return frozenset()\n", "gives_memory")
 m("what operator new jumps to is not seen", BI, "        those.add(first.operands[0].imm - pe.image_base)\n", "        pass\n", "gives_memory")
 m("any call it begins with is a jump", BI, 'mnemonic(first) == "jmp" and first', 'first', "gives_memory")
-m("a function makes what it only calls", OW, "        if one is None or not of_object(one) or one[0] < len(PARAMS) or one[1:] != ((), 0, 8):\n            return None\n",
-  "        if one is None or not of_object(one) or one[0] < len(PARAMS):\n            return None\n", "function_that_makes_one")
+m("a function makes what it only calls", OW, "        if one is None or not of_object(one) or one[0] < len(PARAMS) or one[1:] != ((), 0, 8):\n            return left\n",
+  "        if one is None or not of_object(one) or one[0] < len(PARAMS):\n            return left\n", "function_that_makes_one")
 m("one that may return null makes none", OW, " for v, _g in self.walk(fn).returns} - {num(0)[:4]}", " for v, _g in self.walk(fn).returns}", "function_that_makes_one")
 m("one that returns either of two makes one", OW, "        one = those.pop() if len(those) == 1 else None\n", "        one = those.pop() if those else None\n", "function_that_makes_one")
 m("a function that calls one that makes one makes none", BI, "        found.update(new)\n    return found\n", "        found.update(new)\n        break\n    return found\n",
   "function_that_makes_one")
-m("one made by another is as long as the last number", OW, "size, where = self.makers.get(t) or (", "size, where = (None, self.makers[t][1]) if t in self.makers else (", "function_that_makes_one")
+m("one made by another is as long as the last number", OW, "size, where = maker[:2] if maker is not None else (", "size, where = (None, maker.at) if maker is not None else (", "function_that_makes_one")
 m("a constructor's result is no object", OW, "            if self.itself(t):\n                return {\"rax\": this}\n", "", "new_object_is_followed")
-m("any function returns its first parameter", OW, "return bool(rets) and all(v is not None and v[:4] == (0, (), 0, 8) for v, _g in rets)", "return bool(rets)", "new_object_is_followed")
+m("any function returns its first parameter", OW, "return bool(rets) and all(v is not None and v[:4] == (i, (), 0, 8) for v, _g in rets)", "return bool(rets)", "new_object_is_followed")
 m("one that calls itself is walked for ever", OW, "        if fn in self._doing or not self.pe.is_exec(fn):\n", "        if not self.pe.is_exec(fn):\n", "new_object_is_followed")
 m("a place in a new object is the object", OW, "                if of_object(what) and what[1:4] == ((), 0, 8):\n                    rec.born", "                if of_object(what):\n                    rec.born", "setter_stores")
 m("what a caller hands on is nothing new", OW, "made = tuple(fresh[g[0]] if g is not None and g[1:4] == ((), 0, 8) else None for g in given)", "made = ()", "setter_stores")

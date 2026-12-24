@@ -128,7 +128,7 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Members a printed condition quotes | 4: AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutGangLeader, AISpawnerAmbientGangMember::m_bCanSpawnBeforeGangLeader, AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutTrait, AISpawnerAmbientGangMember::m_bCanSpawnWithoutTrait; 0 refused |
 | Singletons their messages name (global, getters read) | 4: CAvianMgr 0x2a86878, 4; CClutterMgr 0x2a86840, 3; CNativeLifeMgr 0x2a86848, 1; CSpiderMgr 0x2a86870, 12; 0 refused |
 | Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | 744: proven 211, return type unproven 526, unproven 7; 116 handlers or names refused |
-| Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 8, unproven 8; 211 handlers or names refused |
+| Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 9, unproven 7; 211 handlers or names refused |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1689 |
 | CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
 | References to the text "None", by where it goes | escapes 163, lua 130 |
@@ -141,18 +141,18 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 614 of 730 |
 | Handlers whose results the walk cannot read (a stack lost) | 0 |
 | Pushes by Lua type | argument 126, boolean 324, nil 1, number 113, string 2, table or struct 24, table 89, userdata 787 |
-| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, float 9, int32 326, not proven 44, uint32 4, void* 101 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, float 9, int32 326, not proven 43, uint32 4, void* 102 |
 | Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1, void* 2 |
 
 ## Fields the classes' own functions use
 
 | What | Count |
 | --- | --- |
-| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 21290 |
+| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 21649 |
 | CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4d6ac0 (433 classes, at -0x10, -0x8); 0x7f3f50 (1 class, at 0x12b); 0x81a06c (433 classes, at -0x10, -0x8); 0x81a514 (433 classes, at -0x10, -0x8); 0x1877600 (1 class, at 0x12a, 0x138); 0x187792c (1 class, at 0x128, 0x129) |
 | Functions cut (longer than the walk reads) | 0 |
 | Places touched | 8149 in 238 classes |
-| ... whose width is proven | 7036: 3454 pointers, 855 floats, 25 doubles, 148 flags, 408 integers, 2146 of a kind not proven |
+| ... whose width is proven | 7036: 3455 pointers, 855 floats, 25 doubles, 148 flags, 408 integers, 2145 of a kind not proven |
 | ... undecided: only set to constants, or copied with what lies beside it | 911 |
 | ... undecided: 8 bytes moved at once: one field or several | 134 |
 | ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 51 |
@@ -166,12 +166,12 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Pointers followed | 2403, to 1348 kinds of object |
-| ... to an object of a ClassDef class | 133 |
-| References to objects that may go (roadmap 3.18) | 630, of 110 types |
-| Lists that grow (roadmap 3.18) | 502, of 209 types |
-| Places used of what they lead to | 13085 |
-| ... whose width is proven | 11132 |
+| Pointers followed | 2405, to 1349 kinds of object |
+| ... to an object of a ClassDef class | 134 |
+| References to objects that may go (roadmap 3.18) | 642, of 110 types |
+| Lists that grow (roadmap 3.18) | 504, of 210 types |
+| Places used of what they lead to | 13338 |
+| ... whose width is proven | 11248 |
 | Proofs of a class that do not agree | 0 |
 
 ## The game database (schemas.json)
@@ -310,3 +310,18 @@ The game's database lies at `[0x2a68368]` once loaded. 6 modules list the record
 - FactionMgr: 0x7dbd90 answers warchief_slots_occupied (number)
 - FactionMgr: 0x7dbdb8 answers warchief_slots_unlocked (number)
 - SimEvent: 0x4fa64c answers turns_remaining (number)
+
+## The engine's interfaces (engine.json)
+
+The engine is the object the global 0x26fefd0 holds: the one most called through its table right where it is loaded, of those whose constructor makes others with tables of their own.
+
+| What | Count |
+| --- | --- |
+| Objects, tables, functions | 22, 35, 1063 |
+| Globals that lead to them | 18 |
+| Calls through their tables | 3779 |
+| Signatures | destructor 32, partial 198, proven 252, result 581 |
+| Interfaces the exe's texts name | Engine/0x8 IEnginePhysics; Engine+0x38 IEngineAnimation; Engine+0x48 IEngineInput |
+| Functions they name | Engine/0x8 slot 0x5 RegisterThread; Engine/0x8 slot 0x6 UnregisterThread; Engine+0x18 slot 0x32 BeginRenderTarget; Engine+0x18 slot 0x37 BeginPerspectiveViewport; Engine+0x38 slot 0xe CreateTracker; Engine+0x48 slot 0xb SetControllerPort; Engine+0x48 slot 0xf SetControllerThumbstickDeadzones |
+| CONTROL: calls past a table's end | 0 |
+| CONTROL: calls that leave unset a stack parameter that is read | 0 |

@@ -88,7 +88,7 @@ public:
     SOW_UNNAMED_RESULT void Unk_037() override;  // slot 0x37, declared on WorldUIInteractable
     SOW_UNNAMED_SLOT void* Unk_038() override;  // slot 0x38, declared on WorldUIInteractable
     SOW_UNNAMED_RESULT void Unk_039() override;  // slot 0x39, declared on WorldUIInteractable
-    SOW_UNNAMED_RESULT void Unk_03A() override;  // slot 0x3A, declared on WorldUIInteractable
+    SOW_UNNAMED_SLOT uint8 Unk_03A() override;  // slot 0x3A, declared on WorldUIInteractable
     SOW_UNNAMED_RESULT void Unk_03B() override;  // slot 0x3B, declared on WorldUIInteractable
     SOW_UNNAMED_SLOT void* Unk_03C() override;  // slot 0x3C, declared on WorldUIInteractable
     SOW_UNNAMED_RESULT void Unk_03D() override;  // slot 0x3D, declared on WorldUIInteractable

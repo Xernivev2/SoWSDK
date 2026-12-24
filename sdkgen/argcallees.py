@@ -11,7 +11,7 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from . import luahelpers as lh
 from . import registers
-from .argvalues import INT, MOVES, PARAM_REGS, VOLATILE, ZEROING, reg_size
+from .argvalues import INT, MOVES, PARAM_REGS, VOLATILE, reg_size, same_whatever_held
 from .bindings import L_STATE
 from .luastack import DEPTH
 from .vtables import _norm, mnemonic
@@ -151,8 +151,7 @@ class Callees:
                     rd, wr = (), ()
                 rd = {_norm(insn.reg_name(x)) for x in rd} - {saved}
                 wr = {_norm(insn.reg_name(x)) for x in wr}
-                if m in ZEROING and len(ops) == 2 and ops[0].type == X86_OP_REG and ops[1].type == X86_OP_REG \
-                        and ops[0].reg == ops[1].reg:
+                if same_whatever_held(m, ops):
                     rd = set()
                 reads |= {x for x in rd if x in PARAM_REGS and x not in written}
                 written = written | {x for x in wr if x in PARAM_REGS}

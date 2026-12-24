@@ -26,11 +26,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
-    SOW_UNNAMED_RESULT void Unk_027(uint64 nArg1, uint64 nArg2, void* pArg3) override;  // slot 0x27, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_RESULT void Unk_027(void* pArg1, uint64 nArg2, void* pArg3) override;  // slot 0x27, declared on AISpawnerAmbientBase
     SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
     SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
-    SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, void* pArg5, void* pArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
     Reference<Quest> m_refUnk01C0;               // +0x1C0  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70; what it leads to, at its +0x20: memory is reached through it, Steam 0x171a20, GOG 0x1f9fd4; a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88
     uint8 m_Unk01E8;                             // +0x1E8  kind not proven: compared with zero, Steam 0x1ac2796, GOG 0x1ae36ae

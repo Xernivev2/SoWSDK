@@ -7,7 +7,7 @@ the record names), `VTable:NPC` (the class's table, read from its constructor or
 its descendants'), and `NPC::GetFollowers` for a non-virtual method item 1.7 names. A class outside the
 ClassDef line that the exe's own texts name (item 3.12) has `Ctor:` and `VTable:` alike, and a
 singleton `Global:CAvianMgr`, the pointer that holds its one object; `Global:GameDatabase` is the pointer
-to the game's loaded database (item 3.15). `Saved:FactionMgr` is the pointer the way to an object the game saves
+to the game's loaded database (item 3.15), `Global:Engine` the pointer to its engine (item 3.19). `Saved:FactionMgr` is the pointer the way to an object the game saves
 begins at (item 3.16). Each build's
 IDs map to its RVAs in `data/<build>/addresses.json`.
 
@@ -86,6 +86,8 @@ def address_ids(cat: Dict) -> Dict[str, str]:
     out.update({k: v[0] for k, v in method_ids((cat.get("arguments") or {}).get("functions")).items()})
     if "database" in cat:
         out["Global:GameDatabase"] = cat["database"]["database"]
+    if (cat.get("engine") or {}).get("root"):
+        out["Global:Engine"] = cat["engine"]["root"]
     out.update({f"Saved:{o['name']}": o["ways"][0]["global"] for o in cat.get("saved", {}).get("objects", []) if o["ways"]})
     return dict(sorted(out.items()))
 
