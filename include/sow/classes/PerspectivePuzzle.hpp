@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct PerspectivePuzzle_Puzzle;
+}  // namespace db
+
 // PerspectivePuzzle
 //   size 0x168 (360 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -28,8 +32,7 @@ public:
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x185f3f4, GOG 0x1887050
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x185f57a, GOG 0x18871d6
     Reference<void> m_refUnk0130;                // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7f3d80, GOG 0x7efb40
-    // +0x158  8 bytes moved at once, one field or several: written, Steam 0x1860911, GOG 0x188856d
-    uint8 _pad_0158[0x8];
+    db::PerspectivePuzzle_Puzzle* m_pUnk0158;    // +0x158  it leads to a PerspectivePuzzle.Puzzle record: a record of the category PerspectivePuzzle/Puzzle is stored in it, Steam 0x1860911, GOG 0x188856d; an address is stored in it, Steam 0x1860911, GOG 0x188856d
     uint8 m_Unk0160;                             // +0x160  only moved: set to 0, Steam 0x185f3bd, GOG 0x1887019
     uint8 _pad_0161[0x7];
 };
@@ -37,6 +40,7 @@ static_assert(sizeof(PerspectivePuzzle) == 0x168, "PerspectivePuzzle size");
 static_assert(offsetof(PerspectivePuzzle, m_pUnk0120) == 0x120, "PerspectivePuzzle::m_pUnk0120");
 static_assert(offsetof(PerspectivePuzzle, m_pUnk0128) == 0x128, "PerspectivePuzzle::m_pUnk0128");
 static_assert(offsetof(PerspectivePuzzle, m_refUnk0130) == 0x130, "PerspectivePuzzle::m_refUnk0130");
+static_assert(offsetof(PerspectivePuzzle, m_pUnk0158) == 0x158, "PerspectivePuzzle::m_pUnk0158");
 static_assert(offsetof(PerspectivePuzzle, m_Unk0160) == 0x160, "PerspectivePuzzle::m_Unk0160");
 static_assert(offsetof(PerspectivePuzzle::Unk0120View, m_pUnk0008) == 0x8, "PerspectivePuzzle::Unk0120View::m_pUnk0008");
 

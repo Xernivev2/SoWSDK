@@ -677,6 +677,31 @@ def test_a_push_helper_with_a_tag_is_its_own_push():
     assert (a.pushes[0]["by"], a.pushes[0]["tag"], a.pushes[0]["lua_type"]) == ("0x5000", 0, "nil")
 
 
+def test_a_record_is_looked_up_in_a_category():
+    """A pop by a helper that is given a category (luaforms.record_fetch) notes the global whose value that is; any other value, a place
+    behind the global too, is not known, and two of them leave none."""
+    from sdkgen.argflow import Res
+    from sdkgen.bindings import L_STATE
+    insn = next(Decoder().disasm(rel(H("e8"), 0x1000, 0x5000), BASE + 0x1000))
+
+    def fetched(category, helper="rdx"):
+        a = _af()
+        a.base, a.pushes, a._clobbers, a._fwd, a.classes, a.max_depth = BASE, [], {}, {}, {}, 0
+        a.H = {0x5000: {"kind": "fetch", "tag": 5, "lua_type": "table", "c_type": "db::Record*", "register": "rax", **({"category": helper} if helper else {})}}
+        a.se = types.SimpleNamespace(thunk=lambda t: None, is_api=lambda t: False)
+        a.effect, a.uses_l, a.import_call = lambda f, lr="rcx": [-1], lambda t, lr: True, lambda site: False
+        a.param_reads, a.keeps_xmm0, a.clobbers = lambda f, depth=2: frozenset({"rcx", "rdx"}), lambda f: True, lambda f: frozenset({"rax", "rcx", "rdx"})
+        b, res = types.SimpleNamespace(self_class=None, handler=0x100, site=0), Res()
+        st = {"rcx": L_STATE, "rdx": category, "_stk": (1, 2)}
+        a.call(b, 0x100, insn, 0x1000, 0x5000, False, st, st["_stk"], None, 0, res)
+        assert st["_stk"] == (1,) and res.fetch == {2: ("0x5000", "fetch", "db::Record*")}
+        return res.categories
+    assert fetched(("gp", 0x26FF000, (), 0)) == {2: {"0x26ff000"}} and fetched(("gp", 0x26FF000, (), 0), None) == {}
+    for other in (("gp", 0x26FF000, (8,), 0), ("gp", 0x26FF000, (), 8), ("imm", 5), None):
+        assert fetched(other) == {2: {None}}, other
+    assert ArgFlow.one_of({"0x26ff000"}) == "0x26ff000" and ArgFlow.one_of({"0x26ff000", None}) is ArgFlow.one_of({"0x1", "0x2"}) is ArgFlow.one_of({None}) is None
+
+
 def test_a_branch_chooses_the_argument_it_tests():
     """An inlined lua_toboolean: rsi is 1 on one side of a test of argument 4's tag, 0 on the other."""
     af, work = _af(), []
@@ -821,6 +846,18 @@ def test_an_inlined_fetch_hands_on_its_object(steam_flow):
                                          "function": None, "in_loop": False}
     assert _params(row, "0xf7867e") == [(1, 1, "rcx", None, []), (2, 2, "rdx", "CombatProp*", []),
                                         (3, 3, "r8", "void*", [])]
+
+
+def test_the_category_an_argument_is_looked_up_in(steam_flow, steam_rows):
+    """Every record a Lua method takes, 455, is looked up in the category one global holds: CCharacter:ApplyBuff's in Combat/Buffs (database.json)."""
+    import json
+    import os
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "steam-1.21", "database.json"), encoding="utf-8") as f:
+        held = json.load(f)["categories"]
+    args = steam_flow.flow("CCharacter:ApplyBuff")["args"]
+    assert args["2"]["fetch"] == {"by": "0x407bac", "kind": "fetch", "c_type": "db::Record*", "category": held["Combat/Buffs"]} and "fetch" not in args["1"]
+    looked = [a["fetch"]["category"] for r in steam_rows for a in r["args"].values() if "category" in a.get("fetch", {})]
+    assert len(looked) == 455 and set(looked) <= set(held.values())
 
 
 def test_a_singleton_is_read_through_its_constructor(steam_flow):

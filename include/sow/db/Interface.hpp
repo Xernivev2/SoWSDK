@@ -10,6 +10,7 @@
 namespace sow::db {
 
 // Interface.AchievementSetup
+// in the game's category Interface/AchievementSetup
 struct Interface_AchievementSetup : Record {
     static constexpr const char* kPath = "Interface.AchievementSetup";
     static constexpr const char* kType = "AchievementSetup";
@@ -105,6 +106,7 @@ struct Interface_AchievementSetup : Record {
 };
 
 // Interface.Achievements
+// in the game's category Interface/Achievements
 struct Interface_Achievements : Record {
     static constexpr const char* kPath = "Interface.Achievements";
     static constexpr const char* kType = "Achievements";
@@ -140,6 +142,7 @@ struct Interface_Achievements : Record {
 };
 
 // Interface.AgeRatings
+// in the game's category Interface/AgeRatings
 struct Interface_AgeRatings : Record {
     static constexpr const char* kPath = "Interface.AgeRatings";
     static constexpr const char* kType = "AgeRatings";
@@ -175,6 +178,7 @@ struct Interface_BannerEvent : Interface_BaseTimelineEvent {
 };
 
 // Interface.BannerPendingData
+// in the game's category Interface/BannerPendingData
 struct Interface_BannerPendingData : Record {
     static constexpr const char* kPath = "Interface.BannerPendingData";
     static constexpr const char* kType = "BannerPendingData";
@@ -234,6 +238,7 @@ struct Interface_CameraState : Record {
 };
 
 // Interface.CameraTransitionDefinition
+// in the game's category Interface/Camera/TransitionDefinitions
 struct Interface_CameraTransitionDefinition : Record {
     static constexpr const char* kPath = "Interface.CameraTransitionDefinition";
     static constexpr const char* kType = "CameraTransitionDefinition";
@@ -269,6 +274,7 @@ struct Interface_CameraTransitionDefinition : Record {
 };
 
 // Interface.CameraTransitionPredicate
+// in the game's category Interface/Camera/TransitionPredicates
 struct Interface_CameraTransitionPredicate : Record {
     static constexpr const char* kPath = "Interface.CameraTransitionPredicate";
     static constexpr const char* kType = "CameraTransitionPredicate";
@@ -299,6 +305,7 @@ struct Interface_CameraTransitionPredicate : Record {
 };
 
 // Interface.Cheat
+// in the game's category Interface/Cheat
 struct Interface_Cheat : Record {
     static constexpr const char* kPath = "Interface.Cheat";
     static constexpr const char* kType = "Cheat";
@@ -309,6 +316,7 @@ struct Interface_Cheat : Record {
 };
 
 // Interface.Collectables
+// in the game's category Interface/Collectables
 struct Interface_Collectables : Record {
     static constexpr const char* kPath = "Interface.Collectables";
     static constexpr const char* kType = "Collectables";
@@ -319,6 +327,7 @@ struct Interface_Collectables : Record {
 };
 
 // Interface.Color
+// in the game's category Interface/Color
 struct Interface_Color : Record {
     static constexpr const char* kPath = "Interface.Color";
     static constexpr const char* kType = "Color";
@@ -362,6 +371,7 @@ struct Interface_CommandSetEvent : Interface_BaseTimelineEvent {
 };
 
 // Interface.CreditsShared
+// in the game's category Interface/CreditsShared
 struct Interface_CreditsShared : Record {
     static constexpr const char* kPath = "Interface.CreditsShared";
     static constexpr const char* kType = "CreditsShared";
@@ -398,6 +408,7 @@ struct Interface_CreditsShared : Record {
 };
 
 // Interface.Element
+// in the game's category Interface/Elements
 struct Interface_Element : Record {
     static constexpr const char* kPath = "Interface.Element";
     static constexpr const char* kType = "Element";
@@ -413,6 +424,7 @@ struct Interface_Element : Record {
 };
 
 // Interface.ElementAttribute
+// in the game's category Interface/ElementAttribute
 struct Interface_ElementAttribute : Record {
     static constexpr const char* kPath = "Interface.ElementAttribute";
     static constexpr const char* kType = "ElementAttribute";
@@ -449,6 +461,7 @@ struct Interface_ElementAttribute : Record {
 };
 
 // Interface.ElementFXList
+// in the game's category Interface/ElementFXList
 struct Interface_ElementFXList : Record {
     static constexpr const char* kPath = "Interface.ElementFXList";
     static constexpr const char* kType = "ElementFXList";
@@ -460,6 +473,7 @@ struct Interface_ElementFXList : Record {
 };
 
 // Interface.ElementFilter
+// in the game's category Interface/ElementFilter
 struct Interface_ElementFilter : Record {
     static constexpr const char* kPath = "Interface.ElementFilter";
     static constexpr const char* kType = "ElementFilter";
@@ -578,6 +592,7 @@ struct Interface_ElementFilter_List : Record {
 };
 
 // Interface.ElementSequence.Attributes (type ElementSequence_Attributes)
+// in the game's category Interface/ElementSequence/Attributes
 struct Interface_ElementSequence_Attributes : Interface_ElementSequence {
     static constexpr const char* kPath = "Interface.ElementSequence.Attributes";
     static constexpr const char* kType = "ElementSequence_Attributes";
@@ -588,6 +603,7 @@ struct Interface_ElementSequence_Attributes : Interface_ElementSequence {
 };
 
 // Interface.ElementSequence.Definition (type ElementSequence_Definition)
+// in the game's category Interface/ElementSequence/Definition
 struct Interface_ElementSequence_Definition : Record {
     static constexpr const char* kPath = "Interface.ElementSequence.Definition";
     static constexpr const char* kType = "ElementSequence_Definition";
@@ -599,6 +615,7 @@ struct Interface_ElementSequence_Definition : Record {
 };
 
 // Interface.ElementSequence.SkipToStep (type ElementSequence_SkipToStep)
+// in the game's category Interface/ElementSequence/SkipToStep
 struct Interface_ElementSequence_SkipToStep : Interface_ElementSequence {
     static constexpr const char* kPath = "Interface.ElementSequence.SkipToStep";
     static constexpr const char* kType = "ElementSequence_SkipToStep";
@@ -609,6 +626,7 @@ struct Interface_ElementSequence_SkipToStep : Interface_ElementSequence {
 };
 
 // Interface.ElementSequence.SoundFX (type ElementSequence_SoundFX)
+// in the game's category Interface/ElementSequence/SoundFX
 struct Interface_ElementSequence_SoundFX : Interface_ElementSequence {
     static constexpr const char* kPath = "Interface.ElementSequence.SoundFX";
     static constexpr const char* kType = "ElementSequence_SoundFX";
@@ -617,6 +635,7 @@ struct Interface_ElementSequence_SoundFX : Interface_ElementSequence {
 };
 
 // Interface.ElementSequence.Wait (type ElementSequence_Wait)
+// in the game's category Interface/ElementSequence/Wait
 struct Interface_ElementSequence_Wait : Interface_ElementSequence {
     static constexpr const char* kPath = "Interface.ElementSequence.Wait";
     static constexpr const char* kType = "ElementSequence_Wait";
@@ -625,6 +644,7 @@ struct Interface_ElementSequence_Wait : Interface_ElementSequence {
 };
 
 // Interface.ElementSetup
+// in the game's category Interface/ElementSetup
 struct Interface_ElementSetup : Record {
     static constexpr const char* kPath = "Interface.ElementSetup";
     static constexpr const char* kType = "ElementSetup";
@@ -828,6 +848,7 @@ struct Interface_FXEvent : Interface_BaseTimelineEvent {
 };
 
 // Interface.FactionMemberSummarySetup
+// in the game's category Interface/FactionMemberSummarySetup
 struct Interface_FactionMemberSummarySetup : Record {
     static constexpr const char* kPath = "Interface.FactionMemberSummarySetup";
     static constexpr const char* kType = "FactionMemberSummarySetup";
@@ -866,6 +887,7 @@ struct Interface_FakeNavMarkerEvent : Interface_BaseTimelineEvent {
 };
 
 // Interface.FloatingText
+// in the game's category Interface/FloatingText
 struct Interface_FloatingText : Record {
     static constexpr const char* kPath = "Interface.FloatingText";
     static constexpr const char* kType = "FloatingText";
@@ -911,6 +933,7 @@ struct Interface_FontMapping : Record {
 };
 
 // Interface.FrontEndWorld
+// in the game's category Interface/FrontEndWorld
 struct Interface_FrontEndWorld : Record {
     static constexpr const char* kPath = "Interface.FrontEndWorld";
     static constexpr const char* kType = "FrontEndWorld";
@@ -932,6 +955,7 @@ struct Interface_FrontEndWorld : Record {
 };
 
 // Interface.GameProfileData
+// in the game's category Interface/GameProfileData
 struct Interface_GameProfileData : Record {
     static constexpr const char* kPath = "Interface.GameProfileData";
     static constexpr const char* kType = "GameProfileData";
@@ -971,6 +995,7 @@ struct Interface_GenericEvent : Interface_BaseTimelineEvent {
 };
 
 // Interface.GlyphReplacement
+// in the game's category Interface/GlyphReplacement
 struct Interface_GlyphReplacement : Record {
     static constexpr const char* kPath = "Interface.GlyphReplacement";
     static constexpr const char* kType = "GlyphReplacement";
@@ -983,12 +1008,14 @@ struct Interface_GlyphReplacement : Record {
 };
 
 // Interface.HUD
+// in the game's category Interface/HUD
 struct Interface_HUD : Record {
     static constexpr const char* kPath = "Interface.HUD";
     static constexpr const char* kType = "HUD";
 };
 
 // Interface.HUD.State (type HUDState)
+// in the game's category Interface/HUD/State
 struct Interface_HUD_State : Record {
     static constexpr const char* kPath = "Interface.HUD.State";
     static constexpr const char* kType = "HUDState";
@@ -999,6 +1026,7 @@ struct Interface_HUD_State : Record {
 };
 
 // Interface.HUD.StateConfig (type HUDStateConfig)
+// in the game's category Interface/HUD/StateConfig
 struct Interface_HUD_StateConfig : Record {
     static constexpr const char* kPath = "Interface.HUD.StateConfig";
     static constexpr const char* kType = "HUDStateConfig";
@@ -1014,6 +1042,7 @@ struct Interface_HUD_StateConfig : Record {
 };
 
 // Interface.HUD.Widget.BrandNotification
+// in the game's category Interface/HUD/Widget/BrandNotification
 struct Interface_HUD_Widget_BrandNotification : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.BrandNotification";
     static constexpr const char* kType = "BrandNotification";
@@ -1029,6 +1058,7 @@ struct Interface_HUD_Widget_BrandNotification : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.CapturePoint
+// in the game's category Interface/HUD/Widget/CapturePoint
 struct Interface_HUD_Widget_CapturePoint : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.CapturePoint";
     static constexpr const char* kType = "CapturePoint";
@@ -1057,6 +1087,7 @@ struct Interface_HUD_Widget_CapturePoint : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.ChallengePinned
+// in the game's category Interface/HUD/Widget/ChallengePinned
 struct Interface_HUD_Widget_ChallengePinned : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.ChallengePinned";
     static constexpr const char* kType = "ChallengePinned";
@@ -1067,6 +1098,7 @@ struct Interface_HUD_Widget_ChallengePinned : Interface_HUD_Widget_Event {
 };
 
 // Interface.HUD.Widget.CharacterPresentation (type CharacterPresentationWidget)
+// in the game's category Interface/HUD/Widget/CharacterPresentation
 struct Interface_HUD_Widget_CharacterPresentation : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.CharacterPresentation";
     static constexpr const char* kType = "CharacterPresentationWidget";
@@ -1125,6 +1157,7 @@ struct Interface_HUD_Widget_CharacterPresentation : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.CombatBars
+// in the game's category Interface/HUD/Widget/CombatBars
 struct Interface_HUD_Widget_CombatBars : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.CombatBars";
     static constexpr const char* kType = "CombatBars";
@@ -1158,6 +1191,7 @@ struct Interface_HUD_Widget_CombatBars : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.Crosshair
+// in the game's category Interface/HUD/Widget/Crosshair
 struct Interface_HUD_Widget_Crosshair : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.Crosshair";
     static constexpr const char* kType = "Crosshair";
@@ -1172,6 +1206,7 @@ struct Interface_HUD_Widget_Crosshair : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.DoorPuzzle
+// in the game's category Interface/HUD/Widget/DoorPuzzle
 struct Interface_HUD_Widget_DoorPuzzle : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.DoorPuzzle";
     static constexpr const char* kType = "DoorPuzzle";
@@ -1180,6 +1215,7 @@ struct Interface_HUD_Widget_DoorPuzzle : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.Event.BossInfo
+// in the game's category Interface/HUD/Widget/Events/BossInfo
 struct Interface_HUD_Widget_Event_BossInfo : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.BossInfo";
     static constexpr const char* kType = "BossInfo";
@@ -1192,6 +1228,7 @@ struct Interface_HUD_Widget_Event_BossInfo : Interface_HUD_Widget_Event {
 };
 
 // Interface.HUD.Widget.Event.ChallengeComplete
+// in the game's category Interface/HUD/Widget/Events/ChallengeComplete
 struct Interface_HUD_Widget_Event_ChallengeComplete : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.ChallengeComplete";
     static constexpr const char* kType = "ChallengeComplete";
@@ -1202,6 +1239,7 @@ struct Interface_HUD_Widget_Event_ChallengeComplete : Interface_HUD_Widget_Event
 };
 
 // Interface.HUD.Widget.Event.ChallengeProgress
+// in the game's category Interface/HUD/Widget/Events/ChallengeProgress
 struct Interface_HUD_Widget_Event_ChallengeProgress : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.ChallengeProgress";
     static constexpr const char* kType = "ChallengeProgress";
@@ -1214,6 +1252,7 @@ struct Interface_HUD_Widget_Event_ChallengeProgress : Interface_HUD_Widget_Event
 };
 
 // Interface.HUD.Widget.Event.CurrencyAlert
+// in the game's category Interface/HUD/Widget/Events/CurrencyAlert
 struct Interface_HUD_Widget_Event_CurrencyAlert : Interface_HUD_Widget_Event_Alert {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.CurrencyAlert";
     static constexpr const char* kType = "CurrencyAlert";
@@ -1222,6 +1261,7 @@ struct Interface_HUD_Widget_Event_CurrencyAlert : Interface_HUD_Widget_Event_Ale
 };
 
 // Interface.HUD.Widget.Event.CurrencyEvent
+// in the game's category Interface/HUD/Widget/Events/CurrencyEvent
 struct Interface_HUD_Widget_Event_CurrencyEvent : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.CurrencyEvent";
     static constexpr const char* kType = "CurrencyEvent";
@@ -1236,12 +1276,14 @@ struct Interface_HUD_Widget_Event_CurrencyEvent : Interface_HUD_Widget_Event {
 };
 
 // Interface.HUD.Widget.Event.CurrentTarget
+// in the game's category Interface/HUD/Widget/Events/CurrentTarget
 struct Interface_HUD_Widget_Event_CurrentTarget : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.CurrentTarget";
     static constexpr const char* kType = "CurrentTarget";
 };
 
 // Interface.HUD.Widget.Event.EquipmentAcquired
+// in the game's category Interface/HUD/Widget/Events/EquipmentAcquired
 struct Interface_HUD_Widget_Event_EquipmentAcquired : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.EquipmentAcquired";
     static constexpr const char* kType = "EquipmentAcquired";
@@ -1251,24 +1293,28 @@ struct Interface_HUD_Widget_Event_EquipmentAcquired : Interface_HUD_Widget_Event
 };
 
 // Interface.HUD.Widget.Event.FactionMemberArrived
+// in the game's category Interface/HUD/Widget/Events/FactionMemberArrived
 struct Interface_HUD_Widget_Event_FactionMemberArrived : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.FactionMemberArrived";
     static constexpr const char* kType = "FactionMemberArrived";
 };
 
 // Interface.HUD.Widget.Event.GameModeChangeConfirm
+// in the game's category Interface/HUD/Widget/Events/GameModeChangeConfirm
 struct Interface_HUD_Widget_Event_GameModeChangeConfirm : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.GameModeChangeConfirm";
     static constexpr const char* kType = "GameModeChangeConfirm";
 };
 
 // Interface.HUD.Widget.Event.InvasionSelected
+// in the game's category Interface/HUD/Widget/Events/InvasionSelected
 struct Interface_HUD_Widget_Event_InvasionSelected : Interface_HUD_Widget_Event_Selected {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.InvasionSelected";
     static constexpr const char* kType = "InvasionSelected";
 };
 
 // Interface.HUD.Widget.Event.ItemAcquired
+// in the game's category Interface/HUD/Widget/Events/ItemAcquired
 struct Interface_HUD_Widget_Event_ItemAcquired : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.ItemAcquired";
     static constexpr const char* kType = "ItemAcquired";
@@ -1278,18 +1324,21 @@ struct Interface_HUD_Widget_Event_ItemAcquired : Interface_HUD_Widget_Event {
 };
 
 // Interface.HUD.Widget.Event.LevelUpEvent
+// in the game's category Interface/HUD/Widget/Events/LevelUpEvent
 struct Interface_HUD_Widget_Event_LevelUpEvent : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.LevelUpEvent";
     static constexpr const char* kType = "LevelUpEvent";
 };
 
 // Interface.HUD.Widget.Event.MoneywallAlert
+// in the game's category Interface/HUD/Widget/Events/MoneywallAlert
 struct Interface_HUD_Widget_Event_MoneywallAlert : Interface_HUD_Widget_Event_Alert {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.MoneywallAlert";
     static constexpr const char* kType = "MoneywallAlert";
 };
 
 // Interface.HUD.Widget.Event.MoneywallSelected
+// in the game's category Interface/HUD/Widget/Events/MoneywallSelected
 struct Interface_HUD_Widget_Event_MoneywallSelected : Interface_HUD_Widget_Event_Selected {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.MoneywallSelected";
     static constexpr const char* kType = "MoneywallSelected";
@@ -1298,6 +1347,7 @@ struct Interface_HUD_Widget_Event_MoneywallSelected : Interface_HUD_Widget_Event
 };
 
 // Interface.HUD.Widget.Event.OnlineEvent
+// in the game's category Interface/HUD/Widget/Events/OnlineEvent
 struct Interface_HUD_Widget_Event_OnlineEvent : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.OnlineEvent";
     static constexpr const char* kType = "OnlineEvent";
@@ -1312,24 +1362,28 @@ struct Interface_HUD_Widget_Event_OnlineEvent : Interface_HUD_Widget_Event {
 };
 
 // Interface.HUD.Widget.Event.QuestAlert
+// in the game's category Interface/HUD/Widget/Events/QuestAlert
 struct Interface_HUD_Widget_Event_QuestAlert : Interface_HUD_Widget_Event_Alert {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.QuestAlert";
     static constexpr const char* kType = "QuestAlert";
 };
 
 // Interface.HUD.Widget.Event.QuestConfirm
+// in the game's category Interface/HUD/Widget/Events/QuestConfirm
 struct Interface_HUD_Widget_Event_QuestConfirm : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.QuestConfirm";
     static constexpr const char* kType = "QuestConfirm";
 };
 
 // Interface.HUD.Widget.Event.QuestEvent
+// in the game's category Interface/HUD/Widget/Events/QuestEvent
 struct Interface_HUD_Widget_Event_QuestEvent : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.QuestEvent";
     static constexpr const char* kType = "QuestEvent";
 };
 
 // Interface.HUD.Widget.Event.QuestSelected
+// in the game's category Interface/HUD/Widget/Events/QuestSelected
 struct Interface_HUD_Widget_Event_QuestSelected : Interface_HUD_Widget_Event_Selected {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.QuestSelected";
     static constexpr const char* kType = "QuestSelected";
@@ -1349,6 +1403,7 @@ struct Interface_HUD_Widget_Event_QuestSelected : Interface_HUD_Widget_Event_Sel
 };
 
 // Interface.HUD.Widget.Event.ReplayEvent
+// in the game's category Interface/HUD/Widget/Events/ReplayEvent
 struct Interface_HUD_Widget_Event_ReplayEvent : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.ReplayEvent";
     static constexpr const char* kType = "ReplayEvent";
@@ -1365,6 +1420,7 @@ struct Interface_HUD_Widget_Event_ReplayEvent : Interface_HUD_Widget_Event {
 };
 
 // Interface.HUD.Widget.Event.SeeingStone
+// in the game's category Interface/HUD/Widget/Events/SeeingStone
 struct Interface_HUD_Widget_Event_SeeingStone : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.SeeingStone";
     static constexpr const char* kType = "SeeingStone";
@@ -1381,30 +1437,35 @@ struct Interface_HUD_Widget_Event_SeeingStone : Interface_HUD_Widget_Event {
 };
 
 // Interface.HUD.Widget.Event.SimEvent
+// in the game's category Interface/HUD/Widget/Events/SimEvent
 struct Interface_HUD_Widget_Event_SimEvent : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.SimEvent";
     static constexpr const char* kType = "SimEvent";
 };
 
 // Interface.HUD.Widget.Event.TargetChanged
+// in the game's category Interface/HUD/Widget/Events/TargetChanged
 struct Interface_HUD_Widget_Event_TargetChanged : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.TargetChanged";
     static constexpr const char* kType = "TargetChanged";
 };
 
 // Interface.HUD.Widget.Event.VendettaEvent
+// in the game's category Interface/HUD/Widget/Events/VendettaEvent
 struct Interface_HUD_Widget_Event_VendettaEvent : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.VendettaEvent";
     static constexpr const char* kType = "VendettaEvent";
 };
 
 // Interface.HUD.Widget.Event.XPAlert
+// in the game's category Interface/HUD/Widget/Events/XPAlert
 struct Interface_HUD_Widget_Event_XPAlert : Interface_HUD_Widget_Event_Alert {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.XPAlert";
     static constexpr const char* kType = "XPAlert";
 };
 
 // Interface.HUD.Widget.Event.XPEvent
+// in the game's category Interface/HUD/Widget/Events/XPEvent
 struct Interface_HUD_Widget_Event_XPEvent : Interface_HUD_Widget_Event {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event.XPEvent";
     static constexpr const char* kType = "XPEvent";
@@ -1415,6 +1476,7 @@ struct Interface_HUD_Widget_Event_XPEvent : Interface_HUD_Widget_Event {
 };
 
 // Interface.HUD.Widget.EventManager (type HUDEventManager)
+// in the game's category Interface/HUD/Widget/EventManager
 struct Interface_HUD_Widget_EventManager : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.EventManager";
     static constexpr const char* kType = "HUDEventManager";
@@ -1428,6 +1490,7 @@ struct Interface_HUD_Widget_EventManager : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.PausingTutorial
+// in the game's category Interface/HUD/Widget/PausingTutorial
 struct Interface_HUD_Widget_PausingTutorial : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.PausingTutorial";
     static constexpr const char* kType = "PausingTutorial";
@@ -1439,6 +1502,7 @@ struct Interface_HUD_Widget_PausingTutorial : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.Prompt
+// in the game's category Interface/HUD/Widget/Prompt
 struct Interface_HUD_Widget_Prompt : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.Prompt";
     static constexpr const char* kType = "Prompt";
@@ -1450,6 +1514,7 @@ struct Interface_HUD_Widget_Prompt : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.QuestFailWarning
+// in the game's category Interface/HUD/Widget/QuestFailWarning
 struct Interface_HUD_Widget_QuestFailWarning : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.QuestFailWarning";
     static constexpr const char* kType = "QuestFailWarning";
@@ -1460,6 +1525,7 @@ struct Interface_HUD_Widget_QuestFailWarning : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.QuestStartPresentation
+// in the game's category Interface/HUD/Widget/QuestStartPresentation
 struct Interface_HUD_Widget_QuestStartPresentation : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.QuestStartPresentation";
     static constexpr const char* kType = "QuestStartPresentation";
@@ -1474,6 +1540,7 @@ struct Interface_HUD_Widget_QuestStartPresentation : Interface_HUD_Widget {
 };
 
 // Interface.HUD.Widget.Timer
+// in the game's category Interface/HUD/Widget/Timer
 struct Interface_HUD_Widget_Timer : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.Timer";
     static constexpr const char* kType = "Timer";
@@ -1501,6 +1568,7 @@ struct Interface_HUD_WidgetList : Record {
 };
 
 // Interface.HardwareLightState
+// in the game's category Interface/HardwareLightState
 struct Interface_HardwareLightState : Record {
     static constexpr const char* kPath = "Interface.HardwareLightState";
     static constexpr const char* kType = "HardwareLightState";
@@ -1560,6 +1628,7 @@ struct Interface_HierarchyMode_Type : Record {
 };
 
 // Interface.HierarchyMode.TypeList (type HierarchyModeTypeList)
+// in the game's category Interface/HierarchyMode/TypeList
 struct Interface_HierarchyMode_TypeList : Record {
     static constexpr const char* kPath = "Interface.HierarchyMode.TypeList";
     static constexpr const char* kType = "HierarchyModeTypeList";
@@ -1633,6 +1702,7 @@ struct Interface_KeyMap : Record {
 };
 
 // Interface.Leaderboards
+// in the game's category Interface/Leaderboards
 struct Interface_Leaderboards : Record {
     static constexpr const char* kPath = "Interface.Leaderboards";
     static constexpr const char* kType = "Leaderboards";
@@ -1649,6 +1719,7 @@ struct Interface_Leaderboards : Record {
 };
 
 // Interface.LoadingScreen
+// in the game's category Interface/LoadingScreen
 struct Interface_LoadingScreen : Record {
     static constexpr const char* kPath = "Interface.LoadingScreen";
     static constexpr const char* kType = "LoadingScreen";
@@ -1707,6 +1778,7 @@ struct Interface_LoadingScreen : Record {
 };
 
 // Interface.MapCanvasSettings
+// in the game's category Interface/MapCanvasSettings
 struct Interface_MapCanvasSettings : Record {
     static constexpr const char* kPath = "Interface.MapCanvasSettings";
     static constexpr const char* kType = "MapCanvasSettings";
@@ -1761,6 +1833,7 @@ struct Interface_MapCanvasSettings : Record {
 };
 
 // Interface.MapCanvasStaticVisibility
+// in the game's category Interface/MapCanvasStaticVisibility
 struct Interface_MapCanvasStaticVisibility : Record {
     static constexpr const char* kPath = "Interface.MapCanvasStaticVisibility";
     static constexpr const char* kType = "MapCanvasStaticVisibility";
@@ -1770,6 +1843,7 @@ struct Interface_MapCanvasStaticVisibility : Record {
 };
 
 // Interface.MapDisplay.Shared (type MapDisplayShared)
+// in the game's category Interface/MapDisplay/Shared
 struct Interface_MapDisplay_Shared : Record {
     static constexpr const char* kPath = "Interface.MapDisplay.Shared";
     static constexpr const char* kType = "MapDisplayShared";
@@ -1810,6 +1884,7 @@ struct Interface_MapDisplay_Shared : Record {
 };
 
 // Interface.MapDisplay.Targets (type MapDisplayTargets)
+// in the game's category Interface/MapDisplay/Targets
 struct Interface_MapDisplay_Targets : Record {
     static constexpr const char* kPath = "Interface.MapDisplay.Targets";
     static constexpr const char* kType = "MapDisplayTargets";
@@ -1884,6 +1959,7 @@ struct Interface_MapDisplay_Targets : Record {
 };
 
 // Interface.MapMarker
+// in the game's category Interface/MapMarker
 struct Interface_MapMarker : Record {
     static constexpr const char* kPath = "Interface.MapMarker";
     static constexpr const char* kType = "MapMarker";
@@ -1893,6 +1969,7 @@ struct Interface_MapMarker : Record {
 };
 
 // Interface.MapPathSettings
+// in the game's category Interface/MapPathSettings
 struct Interface_MapPathSettings : Record {
     static constexpr const char* kPath = "Interface.MapPathSettings";
     static constexpr const char* kType = "MapPathSettings";
@@ -1964,12 +2041,14 @@ struct Interface_MaterialStateController : Record {
 };
 
 // Interface.Menu
+// in the game's category Interface/Menu
 struct Interface_Menu : Record {
     static constexpr const char* kPath = "Interface.Menu";
     static constexpr const char* kType = "Menu";
 };
 
 // Interface.Menu.ComponentTransition
+// in the game's category Interface/Menu/ComponentTransition
 struct Interface_Menu_ComponentTransition : Record {
     static constexpr const char* kPath = "Interface.Menu.ComponentTransition";
     static constexpr const char* kType = "ComponentTransition";
@@ -2003,6 +2082,7 @@ struct Interface_Menu_KeyRebindGroup : Record {
 };
 
 // Interface.Menu.MenuComponent.Button (type MenuButton)
+// in the game's category Interface/Menu/MenuComponent/Button
 struct Interface_Menu_MenuComponent_Button : Interface_Menu_MenuComponent {
     static constexpr const char* kPath = "Interface.Menu.MenuComponent.Button";
     static constexpr const char* kType = "MenuButton";
@@ -2019,6 +2099,7 @@ struct Interface_Menu_MenuComponent_Button : Interface_Menu_MenuComponent {
 };
 
 // Interface.Menu.MenuComponent.Checkbox (type MenuCheckbox)
+// in the game's category Interface/Menu/MenuComponent/Checkbox
 struct Interface_Menu_MenuComponent_Checkbox : Interface_Menu_MenuComponent {
     static constexpr const char* kPath = "Interface.Menu.MenuComponent.Checkbox";
     static constexpr const char* kType = "MenuCheckbox";
@@ -2029,6 +2110,7 @@ struct Interface_Menu_MenuComponent_Checkbox : Interface_Menu_MenuComponent {
 };
 
 // Interface.Menu.MenuComponent.Cycle (type MenuCycle)
+// in the game's category Interface/Menu/MenuComponent/Cycle
 struct Interface_Menu_MenuComponent_Cycle : Interface_Menu_MenuComponent {
     static constexpr const char* kPath = "Interface.Menu.MenuComponent.Cycle";
     static constexpr const char* kType = "MenuCycle";
@@ -2040,6 +2122,7 @@ struct Interface_Menu_MenuComponent_Cycle : Interface_Menu_MenuComponent {
 };
 
 // Interface.Menu.MenuComponent.Slider (type MenuSlider)
+// in the game's category Interface/Menu/MenuComponent/Slider
 struct Interface_Menu_MenuComponent_Slider : Interface_Menu_MenuComponent {
     static constexpr const char* kPath = "Interface.Menu.MenuComponent.Slider";
     static constexpr const char* kType = "MenuSlider";
@@ -2062,6 +2145,7 @@ struct Interface_Menu_MenuComponent_Slider : Interface_Menu_MenuComponent {
 };
 
 // Interface.Menu.MenuComponent.TextEntry (type MenuTextEntry)
+// in the game's category Interface/Menu/MenuComponent/TextEntry
 struct Interface_Menu_MenuComponent_TextEntry : Interface_Menu_MenuComponent {
     static constexpr const char* kPath = "Interface.Menu.MenuComponent.TextEntry";
     static constexpr const char* kType = "MenuTextEntry";
@@ -2088,6 +2172,7 @@ struct Interface_Menu_MenuComponent_TextEntry : Interface_Menu_MenuComponent {
 };
 
 // Interface.Menu.MenuLayer.AdvancedOptions (type MenuLayerAdvancedOptions)
+// in the game's category Interface/Menu/MenuLayer/AdvancedOptions
 struct Interface_Menu_MenuLayer_AdvancedOptions : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.AdvancedOptions";
     static constexpr const char* kType = "MenuLayerAdvancedOptions";
@@ -2101,12 +2186,14 @@ struct Interface_Menu_MenuLayer_AdvancedOptions : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.AgeGate (type MenuLayerAgeGate)
+// in the game's category Interface/Menu/MenuLayer/AgeGate
 struct Interface_Menu_MenuLayer_AgeGate : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.AgeGate";
     static constexpr const char* kType = "MenuLayerAgeGate";
 };
 
 // Interface.Menu.MenuLayer.Appendices (type MenuLayerAppendices)
+// in the game's category Interface/Menu/MenuLayer/Appendices
 struct Interface_Menu_MenuLayer_Appendices : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Appendices";
     static constexpr const char* kType = "MenuLayerAppendices";
@@ -2135,6 +2222,7 @@ struct Interface_Menu_MenuLayer_Appendices : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.ContractAssignment (type MenuLayerContractAssignment)
+// in the game's category Interface/Menu/MenuLayer/ContractAssignment
 struct Interface_Menu_MenuLayer_ContractAssignment : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.ContractAssignment";
     static constexpr const char* kType = "MenuLayerContractAssignment";
@@ -2162,6 +2250,7 @@ struct Interface_Menu_MenuLayer_ContractAssignment : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.ControlBindings (type MenuLayerControlBindings)
+// in the game's category Interface/Menu/MenuLayer/ControlBindings
 struct Interface_Menu_MenuLayer_ControlBindings : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.ControlBindings";
     static constexpr const char* kType = "MenuLayerControlBindings";
@@ -2175,6 +2264,7 @@ struct Interface_Menu_MenuLayer_ControlBindings : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Equipment (type MenuLayerEquipment)
+// in the game's category Interface/Menu/MenuLayer/Equipment
 struct Interface_Menu_MenuLayer_Equipment : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Equipment";
     static constexpr const char* kType = "MenuLayerEquipment";
@@ -2284,6 +2374,7 @@ struct Interface_Menu_MenuLayer_Equipment : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.FactionMember (type MenuLayerFactionMember)
+// in the game's category Interface/Menu/MenuLayer/FactionMember
 struct Interface_Menu_MenuLayer_FactionMember : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.FactionMember";
     static constexpr const char* kType = "MenuLayerFactionMember";
@@ -2363,6 +2454,7 @@ struct Interface_Menu_MenuLayer_FactionMember : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Feats (type MenuLayerFeats)
+// in the game's category Interface/Menu/MenuLayer/Feats
 struct Interface_Menu_MenuLayer_Feats : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Feats";
     static constexpr const char* kType = "MenuLayerFeats";
@@ -2387,6 +2479,7 @@ struct Interface_Menu_MenuLayer_Feats : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.FrontEndRoot (type MenuLayerFrontEndRoot)
+// in the game's category Interface/Menu/MenuLayer/FrontEndRoot
 struct Interface_Menu_MenuLayer_FrontEndRoot : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.FrontEndRoot";
     static constexpr const char* kType = "MenuLayerFrontEndRoot";
@@ -2410,6 +2503,7 @@ struct Interface_Menu_MenuLayer_FrontEndRoot : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.GameModeChangeConfirm (type MenuLayerGameModeChangeConfirm)
+// in the game's category Interface/Menu/MenuLayer/GameModeChangeConfirm
 struct Interface_Menu_MenuLayer_GameModeChangeConfirm : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.GameModeChangeConfirm";
     static constexpr const char* kType = "MenuLayerGameModeChangeConfirm";
@@ -2424,6 +2518,7 @@ struct Interface_Menu_MenuLayer_GameModeChangeConfirm : Interface_Menu_MenuLayer
 };
 
 // Interface.Menu.MenuLayer.GameModeComplete (type MenuLayerGameModeComplete)
+// in the game's category Interface/Menu/MenuLayer/GameModeComplete
 struct Interface_Menu_MenuLayer_GameModeComplete : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.GameModeComplete";
     static constexpr const char* kType = "MenuLayerGameModeComplete";
@@ -2440,6 +2535,7 @@ struct Interface_Menu_MenuLayer_GameModeComplete : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.GameModeSelect (type MenuLayerGameModeSelect)
+// in the game's category Interface/Menu/MenuLayer/GameModeSelect
 struct Interface_Menu_MenuLayer_GameModeSelect : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.GameModeSelect";
     static constexpr const char* kType = "MenuLayerGameModeSelect";
@@ -2455,6 +2551,7 @@ struct Interface_Menu_MenuLayer_GameModeSelect : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.GameOptions (type MenuLayerGameOptions)
+// in the game's category Interface/Menu/MenuLayer/GameOptions
 struct Interface_Menu_MenuLayer_GameOptions : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.GameOptions";
     static constexpr const char* kType = "MenuLayerGameOptions";
@@ -2463,6 +2560,7 @@ struct Interface_Menu_MenuLayer_GameOptions : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.GammaOptions (type MenuLayerGammaOptions)
+// in the game's category Interface/Menu/MenuLayer/GammaOptions
 struct Interface_Menu_MenuLayer_GammaOptions : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.GammaOptions";
     static constexpr const char* kType = "MenuLayerGammaOptions";
@@ -2474,6 +2572,7 @@ struct Interface_Menu_MenuLayer_GammaOptions : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.GarrisonAssignment (type MenuLayerGarrisonAssignment)
+// in the game's category Interface/Menu/MenuLayer/GarrisonAssignment
 struct Interface_Menu_MenuLayer_GarrisonAssignment : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.GarrisonAssignment";
     static constexpr const char* kType = "MenuLayerGarrisonAssignment";
@@ -2488,6 +2587,7 @@ struct Interface_Menu_MenuLayer_GarrisonAssignment : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Gem (type MenuLayerGem)
+// in the game's category Interface/Menu/MenuLayer/Gem
 struct Interface_Menu_MenuLayer_Gem : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Gem";
     static constexpr const char* kType = "MenuLayerGem";
@@ -2513,6 +2613,7 @@ struct Interface_Menu_MenuLayer_Gem : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Gold (type MenuLayerGold)
+// in the game's category Interface/Menu/MenuLayer/Gold
 struct Interface_Menu_MenuLayer_Gold : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Gold";
     static constexpr const char* kType = "MenuLayerGold";
@@ -2531,6 +2632,7 @@ struct Interface_Menu_MenuLayer_Gold : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Hierarchy (type MenuLayerHierarchy)
+// in the game's category Interface/Menu/MenuLayer/Hierarchy
 struct Interface_Menu_MenuLayer_Hierarchy : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Hierarchy";
     static constexpr const char* kType = "MenuLayerHierarchy";
@@ -2655,6 +2757,7 @@ struct Interface_Menu_MenuLayer_Hierarchy : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.InitialStartScreen (type MenuLayerInitialStartScreen)
+// in the game's category Interface/Menu/MenuLayer/InitialStartScreen
 struct Interface_Menu_MenuLayer_InitialStartScreen : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.InitialStartScreen";
     static constexpr const char* kType = "MenuLayerInitialStartScreen";
@@ -2676,6 +2779,7 @@ struct Interface_Menu_MenuLayer_InitialStartScreen : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.LanguageSelect (type MenuLayerLanguageSelect)
+// in the game's category Interface/Menu/MenuLayer/LanguageSelect
 struct Interface_Menu_MenuLayer_LanguageSelect : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.LanguageSelect";
     static constexpr const char* kType = "MenuLayerLanguageSelect";
@@ -2684,12 +2788,14 @@ struct Interface_Menu_MenuLayer_LanguageSelect : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Legal (type MenuLayerLegal)
+// in the game's category Interface/Menu/MenuLayer/Legal
 struct Interface_Menu_MenuLayer_Legal : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Legal";
     static constexpr const char* kType = "MenuLayerLegal";
 };
 
 // Interface.Menu.MenuLayer.Legend (type MenuLayerLegend)
+// in the game's category Interface/Menu/MenuLayer/Legend
 struct Interface_Menu_MenuLayer_Legend : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Legend";
     static constexpr const char* kType = "MenuLayerLegend";
@@ -2702,6 +2808,7 @@ struct Interface_Menu_MenuLayer_Legend : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Matchmaking (type MenuLayerMatchmaking)
+// in the game's category Interface/Menu/MenuLayer/Matchmaking
 struct Interface_Menu_MenuLayer_Matchmaking : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Matchmaking";
     static constexpr const char* kType = "MenuLayerMatchmaking";
@@ -2773,6 +2880,7 @@ struct Interface_Menu_MenuLayer_Matchmaking : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Mercenary (type MenuLayerMercenary)
+// in the game's category Interface/Menu/MenuLayer/Mercenary
 struct Interface_Menu_MenuLayer_Mercenary : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Mercenary";
     static constexpr const char* kType = "MenuLayerMercenary";
@@ -2784,6 +2892,7 @@ struct Interface_Menu_MenuLayer_Mercenary : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.OnlineArena (type MenuLayerOnlineArena)
+// in the game's category Interface/Menu/MenuLayer/OnlineArena
 struct Interface_Menu_MenuLayer_OnlineArena : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.OnlineArena";
     static constexpr const char* kType = "MenuLayerOnlineArena";
@@ -2847,6 +2956,7 @@ struct Interface_Menu_MenuLayer_OnlineArena : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.OnlineSearch (type MenuLayerOnlineSearch)
+// in the game's category Interface/Menu/MenuLayer/OnlineSearch
 struct Interface_Menu_MenuLayer_OnlineSearch : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.OnlineSearch";
     static constexpr const char* kType = "MenuLayerOnlineSearch";
@@ -2881,6 +2991,7 @@ struct Interface_Menu_MenuLayer_OnlineSearch : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Options (type MenuLayerOptions)
+// in the game's category Interface/Menu/MenuLayer/Options
 struct Interface_Menu_MenuLayer_Options : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Options";
     static constexpr const char* kType = "MenuLayerOptions";
@@ -2965,6 +3076,7 @@ struct Interface_Menu_MenuLayer_Pause : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.PerspectivePuzzle
+// in the game's category Interface/Menu/MenuLayer/PerspectivePuzzle
 struct Interface_Menu_MenuLayer_PerspectivePuzzle : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.PerspectivePuzzle";
     static constexpr const char* kType = "PerspectivePuzzle";
@@ -2973,12 +3085,14 @@ struct Interface_Menu_MenuLayer_PerspectivePuzzle : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.PerspectivePuzzleList
+// in the game's category Interface/Menu/MenuLayer/PerspectivePuzzleList
 struct Interface_Menu_MenuLayer_PerspectivePuzzleList : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.PerspectivePuzzleList";
     static constexpr const char* kType = "PerspectivePuzzleList";
 };
 
 // Interface.Menu.MenuLayer.PlayerCard (type MenuLayerPlayerCard)
+// in the game's category Interface/Menu/MenuLayer/PlayerCard
 struct Interface_Menu_MenuLayer_PlayerCard : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.PlayerCard";
     static constexpr const char* kType = "MenuLayerPlayerCard";
@@ -2994,6 +3108,7 @@ struct Interface_Menu_MenuLayer_PlayerCard : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.PuzzleDoor (type MenuLayerPuzzleDoor)
+// in the game's category Interface/Menu/MenuLayer/PuzzleDoor
 struct Interface_Menu_MenuLayer_PuzzleDoor : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.PuzzleDoor";
     static constexpr const char* kType = "MenuLayerPuzzleDoor";
@@ -3015,6 +3130,7 @@ struct Interface_Menu_MenuLayer_PuzzleDoor : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.QuestComplete (type MenuLayerQuestComplete)
+// in the game's category Interface/Menu/MenuLayer/QuestComplete
 struct Interface_Menu_MenuLayer_QuestComplete : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.QuestComplete";
     static constexpr const char* kType = "MenuLayerQuestComplete";
@@ -3026,6 +3142,7 @@ struct Interface_Menu_MenuLayer_QuestComplete : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.QuestLog (type MenuLayerQuestLog)
+// in the game's category Interface/Menu/MenuLayer/QuestLog
 struct Interface_Menu_MenuLayer_QuestLog : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.QuestLog";
     static constexpr const char* kType = "MenuLayerQuestLog";
@@ -3071,6 +3188,7 @@ struct Interface_Menu_MenuLayer_QuestLog : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.QuestStart (type MenuLayerQuestStart)
+// in the game's category Interface/Menu/MenuLayer/QuestStart
 struct Interface_Menu_MenuLayer_QuestStart : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.QuestStart";
     static constexpr const char* kType = "MenuLayerQuestStart";
@@ -3109,6 +3227,7 @@ struct Interface_Menu_MenuLayer_QuestStart : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.SafeZoneOptions (type MenuLayerSafeZoneOptions)
+// in the game's category Interface/Menu/MenuLayer/SafeZoneOptions
 struct Interface_Menu_MenuLayer_SafeZoneOptions : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.SafeZoneOptions";
     static constexpr const char* kType = "MenuLayerSafeZoneOptions";
@@ -3125,6 +3244,7 @@ struct Interface_Menu_MenuLayer_SafeZoneOptions : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.SingleOption (type MenuLayerSingleOption)
+// in the game's category Interface/Menu/MenuLayer/SingleOption
 struct Interface_Menu_MenuLayer_SingleOption : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.SingleOption";
     static constexpr const char* kType = "MenuLayerSingleOption";
@@ -3142,6 +3262,7 @@ struct Interface_Menu_MenuLayer_SingleOption : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.SkinSelect (type MenuLayerSkinSelect)
+// in the game's category Interface/Menu/MenuLayer/SkinSelect
 struct Interface_Menu_MenuLayer_SkinSelect : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.SkinSelect";
     static constexpr const char* kType = "MenuLayerSkinSelect";
@@ -3169,12 +3290,14 @@ struct Interface_Menu_MenuLayer_SkinSelect : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.SoundOptions (type MenuLayerSoundOptions)
+// in the game's category Interface/Menu/MenuLayer/SoundOptions
 struct Interface_Menu_MenuLayer_SoundOptions : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.SoundOptions";
     static constexpr const char* kType = "MenuLayerSoundOptions";
 };
 
 // Interface.Menu.MenuLayer.Stats (type MenuLayerStats)
+// in the game's category Interface/Menu/MenuLayer/Stats
 struct Interface_Menu_MenuLayer_Stats : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Stats";
     static constexpr const char* kType = "MenuLayerStats";
@@ -3199,6 +3322,7 @@ struct Interface_Menu_MenuLayer_Stats : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.Store (type MenuLayerStore)
+// in the game's category Interface/Menu/MenuLayer/Store
 struct Interface_Menu_MenuLayer_Store : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Store";
     static constexpr const char* kType = "MenuLayerStore";
@@ -3500,6 +3624,7 @@ struct Interface_Menu_MenuLayer_StoreStashRow : Record {
 };
 
 // Interface.Menu.MenuLayer.Upgrades (type MenuLayerUpgrades)
+// in the game's category Interface/Menu/MenuLayer/Upgrades
 struct Interface_Menu_MenuLayer_Upgrades : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.Upgrades";
     static constexpr const char* kType = "MenuLayerUpgrades";
@@ -3535,6 +3660,7 @@ struct Interface_Menu_MenuLayer_Upgrades : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.VideoOptions (type MenuLayerVideoOptions)
+// in the game's category Interface/Menu/MenuLayer/VideoOptions
 struct Interface_Menu_MenuLayer_VideoOptions : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.VideoOptions";
     static constexpr const char* kType = "MenuLayerVideoOptions";
@@ -3543,6 +3669,7 @@ struct Interface_Menu_MenuLayer_VideoOptions : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.WBPlay (type MenuLayerWBPlay)
+// in the game's category Interface/Menu/MenuLayer/WBPlay
 struct Interface_Menu_MenuLayer_WBPlay : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.WBPlay";
     static constexpr const char* kType = "MenuLayerWBPlay";
@@ -3557,6 +3684,7 @@ struct Interface_Menu_MenuLayer_WBPlay : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.WarUpgrades (type MenuLayerWarUpgrades)
+// in the game's category Interface/Menu/MenuLayer/WarUpgrades
 struct Interface_Menu_MenuLayer_WarUpgrades : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.WarUpgrades";
     static constexpr const char* kType = "MenuLayerWarUpgrades";
@@ -3613,6 +3741,7 @@ struct Interface_Menu_MenuLayer_WarUpgrades : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.WeaponWheel (type MenuLayerWeaponWheel)
+// in the game's category Interface/Menu/MenuLayer/WeaponWheel
 struct Interface_Menu_MenuLayer_WeaponWheel : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.WeaponWheel";
     static constexpr const char* kType = "MenuLayerWeaponWheel";
@@ -3663,6 +3792,7 @@ struct Interface_Menu_MenuLayer_WeaponWheel : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayer.WorldMap (type MenuLayerWorldMap)
+// in the game's category Interface/Menu/MenuLayer/WorldMap
 struct Interface_Menu_MenuLayer_WorldMap : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.WorldMap";
     static constexpr const char* kType = "MenuLayerWorldMap";
@@ -3852,6 +3982,7 @@ struct Interface_Menu_MenuLayer_WorldMap_CameraState : Record {
 };
 
 // Interface.Menu.MenuLayer.ZoneMap (type MenuLayerZoneMap)
+// in the game's category Interface/Menu/MenuLayer/ZoneMap
 struct Interface_Menu_MenuLayer_ZoneMap : Interface_Menu_MenuLayer {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer.ZoneMap";
     static constexpr const char* kType = "MenuLayerZoneMap";
@@ -3891,6 +4022,7 @@ struct Interface_Menu_MenuLayer_ZoneMap : Interface_Menu_MenuLayer {
 };
 
 // Interface.Menu.MenuLayerList
+// in the game's category Interface/Menu/MenuLayerList
 struct Interface_Menu_MenuLayerList : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuLayerList";
     static constexpr const char* kType = "MenuLayerList";
@@ -3922,6 +4054,7 @@ struct Interface_Menu_MenuLayerState : Record {
 };
 
 // Interface.Menu.MenuManager
+// in the game's category Interface/Menu/MenuManager
 struct Interface_Menu_MenuManager : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuManager";
     static constexpr const char* kType = "MenuManager";
@@ -4030,6 +4163,7 @@ struct Interface_Menu_MenuManager : Record {
 };
 
 // Interface.Menu.MenuNavPane
+// in the game's category Interface/Menu/MenuNavPane
 struct Interface_Menu_MenuNavPane : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuNavPane";
     static constexpr const char* kType = "MenuNavPane";
@@ -4066,6 +4200,7 @@ struct Interface_Menu_MenuSelection : Record {
 };
 
 // Interface.Menu.MenuSelection.Action.Faction (type MenuSelectionActionFaction)
+// in the game's category Interface/Menu/MenuSelection/Action/Faction
 struct Interface_Menu_MenuSelection_Action_Faction : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Faction";
     static constexpr const char* kType = "MenuSelectionActionFaction";
@@ -4078,6 +4213,7 @@ struct Interface_Menu_MenuSelection_Action_Faction : Interface_Menu_MenuSelectio
 };
 
 // Interface.Menu.MenuSelection.Action.Game (type MenuSelectionActionGame)
+// in the game's category Interface/Menu/MenuSelection/Action/Game
 struct Interface_Menu_MenuSelection_Action_Game : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Game";
     static constexpr const char* kType = "MenuSelectionActionGame";
@@ -4090,6 +4226,7 @@ struct Interface_Menu_MenuSelection_Action_Game : Interface_Menu_MenuSelection_A
 };
 
 // Interface.Menu.MenuSelection.Action.HierarchyDialogue (type MenuSelectionActionHierarchyDialogue)
+// in the game's category Interface/Menu/MenuSelection/Action/HierarchyDialogue
 struct Interface_Menu_MenuSelection_Action_HierarchyDialogue : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.HierarchyDialogue";
     static constexpr const char* kType = "MenuSelectionActionHierarchyDialogue";
@@ -4100,6 +4237,7 @@ struct Interface_Menu_MenuSelection_Action_HierarchyDialogue : Interface_Menu_Me
 };
 
 // Interface.Menu.MenuSelection.Action.Menu (type MenuSelectionActionMenu)
+// in the game's category Interface/Menu/MenuSelection/Action/Menu
 struct Interface_Menu_MenuSelection_Action_Menu : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Menu";
     static constexpr const char* kType = "MenuSelectionActionMenu";
@@ -4123,6 +4261,7 @@ struct Interface_Menu_MenuSelection_Action_Menu : Interface_Menu_MenuSelection_A
 };
 
 // Interface.Menu.MenuSelection.Action.Menu.LayerData.Hierarchy (type MenuSelectionHierarchyLayerData)
+// in the game's category Interface/Menu/MenuSelection/Action/Menu/LayerData/Hierarchy
 struct Interface_Menu_MenuSelection_Action_Menu_LayerData_Hierarchy : Interface_Menu_MenuSelection_Action_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Menu.LayerData.Hierarchy";
     static constexpr const char* kType = "MenuSelectionHierarchyLayerData";
@@ -4145,6 +4284,7 @@ struct Interface_Menu_MenuSelection_Action_Menu_LayerData_Hierarchy : Interface_
 };
 
 // Interface.Menu.MenuSelection.Action.Menu.LayerData.Mercenary (type MenuSelectionMercenaryLayerData)
+// in the game's category Interface/Menu/MenuSelection/Action/Menu/LayerData/Mercenary
 struct Interface_Menu_MenuSelection_Action_Menu_LayerData_Mercenary : Interface_Menu_MenuSelection_Action_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Menu.LayerData.Mercenary";
     static constexpr const char* kType = "MenuSelectionMercenaryLayerData";
@@ -4153,6 +4293,7 @@ struct Interface_Menu_MenuSelection_Action_Menu_LayerData_Mercenary : Interface_
 };
 
 // Interface.Menu.MenuSelection.Action.Menu.LayerData.Store (type MenuSelectionStoreLayerData)
+// in the game's category Interface/Menu/MenuSelection/Action/Menu/LayerData/Store
 struct Interface_Menu_MenuSelection_Action_Menu_LayerData_Store : Interface_Menu_MenuSelection_Action_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Menu.LayerData.Store";
     static constexpr const char* kType = "MenuSelectionStoreLayerData";
@@ -4161,6 +4302,7 @@ struct Interface_Menu_MenuSelection_Action_Menu_LayerData_Store : Interface_Menu
 };
 
 // Interface.Menu.MenuSelection.Action.Menu.LayerData.WorldMap (type MenuSelectionWorldMapLayerData)
+// in the game's category Interface/Menu/MenuSelection/Action/Menu/LayerData/WorldMap
 struct Interface_Menu_MenuSelection_Action_Menu_LayerData_WorldMap : Interface_Menu_MenuSelection_Action_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Menu.LayerData.WorldMap";
     static constexpr const char* kType = "MenuSelectionWorldMapLayerData";
@@ -4179,6 +4321,7 @@ struct Interface_Menu_MenuSelection_Action_Menu_LayerData_WorldMap : Interface_M
 };
 
 // Interface.Menu.MenuSelection.Action.Menu.LayerData.ZoneMap (type MenuSelectionZoneMapLayerData)
+// in the game's category Interface/Menu/MenuSelection/Action/Menu/LayerData/ZoneMap
 struct Interface_Menu_MenuSelection_Action_Menu_LayerData_ZoneMap : Interface_Menu_MenuSelection_Action_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Menu.LayerData.ZoneMap";
     static constexpr const char* kType = "MenuSelectionZoneMapLayerData";
@@ -4191,6 +4334,7 @@ struct Interface_Menu_MenuSelection_Action_Menu_LayerData_ZoneMap : Interface_Me
 };
 
 // Interface.Menu.MenuSelection.Action.MessageBox (type MenuSelectionActionMessageBox)
+// in the game's category Interface/Menu/MenuSelection/Action/MessageBox
 struct Interface_Menu_MenuSelection_Action_MessageBox : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.MessageBox";
     static constexpr const char* kType = "MenuSelectionActionMessageBox";
@@ -4211,6 +4355,7 @@ struct Interface_Menu_MenuSelection_Action_MessageBox : Interface_Menu_MenuSelec
 };
 
 // Interface.Menu.MenuSelection.Action.Quest (type MenuSelectionActionQuest)
+// in the game's category Interface/Menu/MenuSelection/Action/Quest
 struct Interface_Menu_MenuSelection_Action_Quest : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Quest";
     static constexpr const char* kType = "MenuSelectionActionQuest";
@@ -4227,6 +4372,7 @@ struct Interface_Menu_MenuSelection_Action_Quest : Interface_Menu_MenuSelection_
 };
 
 // Interface.Menu.MenuSelection.Action.Region (type MenuSelectionActionRegion)
+// in the game's category Interface/Menu/MenuSelection/Action/Region
 struct Interface_Menu_MenuSelection_Action_Region : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Region";
     static constexpr const char* kType = "MenuSelectionActionRegion";
@@ -4237,6 +4383,7 @@ struct Interface_Menu_MenuSelection_Action_Region : Interface_Menu_MenuSelection
 };
 
 // Interface.Menu.MenuSelection.Action.Tree (type MenuSelectionActionTree)
+// in the game's category Interface/Menu/MenuSelection/Action/Tree
 struct Interface_Menu_MenuSelection_Action_Tree : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Tree";
     static constexpr const char* kType = "MenuSelectionActionTree";
@@ -4256,6 +4403,7 @@ struct Interface_Menu_MenuSelection_Action_Tree : Interface_Menu_MenuSelection_A
 };
 
 // Interface.Menu.MenuSelection.Action.Video (type MenuSelectionActionVideo)
+// in the game's category Interface/Menu/MenuSelection/Action/Video
 struct Interface_Menu_MenuSelection_Action_Video : Interface_Menu_MenuSelection_Action {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action.Video";
     static constexpr const char* kType = "MenuSelectionActionVideo";
@@ -4298,6 +4446,7 @@ struct Interface_Menu_MenuSelection_Context : Record {
 };
 
 // Interface.Menu.MenuSelection.Group (type MenuSelectionGroup)
+// in the game's category Interface/Menu/MenuSelection/Group
 struct Interface_Menu_MenuSelection_Group : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Group";
     static constexpr const char* kType = "MenuSelectionGroup";
@@ -4331,6 +4480,7 @@ struct Interface_Menu_MenuSelection_HoldBehavior : Record {
 };
 
 // Interface.Menu.MenuSelection.Predicate.FactionMember (type MenuSelectionPredicateFactionMember)
+// in the game's category Interface/Menu/MenuSelection/Predicate/FactionMember
 struct Interface_Menu_MenuSelection_Predicate_FactionMember : Interface_Menu_MenuSelection_Predicate {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Predicate.FactionMember";
     static constexpr const char* kType = "MenuSelectionPredicateFactionMember";
@@ -4352,6 +4502,7 @@ struct Interface_Menu_MenuSelection_Predicate_FactionMember : Interface_Menu_Men
 };
 
 // Interface.Menu.MenuSelection.Predicate.Node (type MenuSelectionPredicateNode)
+// in the game's category Interface/Menu/MenuSelection/Predicate/Node
 struct Interface_Menu_MenuSelection_Predicate_Node : Interface_Menu_MenuSelection_Predicate {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Predicate.Node";
     static constexpr const char* kType = "MenuSelectionPredicateNode";
@@ -4360,6 +4511,7 @@ struct Interface_Menu_MenuSelection_Predicate_Node : Interface_Menu_MenuSelectio
 };
 
 // Interface.Menu.MenuSelection.Predicate.Quest (type MenuSelectionPredicateQuest)
+// in the game's category Interface/Menu/MenuSelection/Predicate/Quest
 struct Interface_Menu_MenuSelection_Predicate_Quest : Interface_Menu_MenuSelection_Predicate {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Predicate.Quest";
     static constexpr const char* kType = "MenuSelectionPredicateQuest";
@@ -4370,6 +4522,7 @@ struct Interface_Menu_MenuSelection_Predicate_Quest : Interface_Menu_MenuSelecti
 };
 
 // Interface.Menu.MenuSelection.Priority (type MenuSelectionPriority)
+// in the game's category Interface/Menu/MenuSelection/Priority
 struct Interface_Menu_MenuSelection_Priority : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Priority";
     static constexpr const char* kType = "MenuSelectionPriority";
@@ -4502,6 +4655,7 @@ struct Interface_Menu_MenuStatusHeader : Record {
 };
 
 // Interface.Menu.MenuTransition
+// in the game's category Interface/Menu/MenuTransition
 struct Interface_Menu_MenuTransition : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuTransition";
     static constexpr const char* kType = "MenuTransition";
@@ -4537,6 +4691,7 @@ struct Interface_Menu_MenuWidget_Fort : Interface_Menu_MenuWidget {
 };
 
 // Interface.Menu.MenuWidget.OnlineProgression (type MenuLayerWidgetOnlineProgression)
+// in the game's category Interface/Menu/MenuWidget/OnlineProgression
 struct Interface_Menu_MenuWidget_OnlineProgression : Interface_Menu_MenuWidget {
     static constexpr const char* kPath = "Interface.Menu.MenuWidget.OnlineProgression";
     static constexpr const char* kType = "MenuLayerWidgetOnlineProgression";
@@ -4571,6 +4726,7 @@ struct Interface_Menu_MenuWidget_Prompt : Interface_Menu_MenuWidget {
 };
 
 // Interface.Menu.ModelViewerCamera
+// in the game's category Interface/Menu/ModelViewerCamera
 struct Interface_Menu_ModelViewerCamera : Record {
     static constexpr const char* kPath = "Interface.Menu.ModelViewerCamera";
     static constexpr const char* kType = "ModelViewerCamera";
@@ -4589,6 +4745,7 @@ struct Interface_Menu_ModelViewerCamera : Record {
 };
 
 // Interface.Menu.ModelViewerCameraData
+// in the game's category Interface/Menu/ModelViewerCameraData
 struct Interface_Menu_ModelViewerCameraData : Record {
     static constexpr const char* kPath = "Interface.Menu.ModelViewerCameraData";
     static constexpr const char* kType = "ModelViewerCameraData";
@@ -4611,6 +4768,7 @@ struct Interface_Menu_ModelViewerCameraData : Record {
 };
 
 // Interface.Menu.ProgressBar
+// in the game's category Interface/Menu/ProgressBar
 struct Interface_Menu_ProgressBar : Record {
     static constexpr const char* kPath = "Interface.Menu.ProgressBar";
     static constexpr const char* kType = "ProgressBar";
@@ -5498,6 +5656,7 @@ struct Interface_Menu_TreeNode_Skills : Interface_Menu_TreeNode {
 };
 
 // Interface.Menu.TreeNode.Skin (type MenuTreeNodeSkin)
+// in the game's category Interface/Menu/MenuTreeNode/Skin
 struct Interface_Menu_TreeNode_Skin : Interface_Menu_TreeNode {
     static constexpr const char* kPath = "Interface.Menu.TreeNode.Skin";
     static constexpr const char* kType = "MenuTreeNodeSkin";
@@ -6109,6 +6268,7 @@ struct Interface_MercenaryWidget : Record {
 };
 
 // Interface.MessageBox (type MessageBoxW)
+// in the game's category Interface/MessageBox
 struct Interface_MessageBox : Record {
     static constexpr const char* kPath = "Interface.MessageBox";
     static constexpr const char* kType = "MessageBoxW";
@@ -6147,6 +6307,7 @@ struct Interface_MessageBox : Record {
 };
 
 // Interface.Movies
+// in the game's category Interface/Movies
 struct Interface_Movies : Record {
     static constexpr const char* kPath = "Interface.Movies";
     static constexpr const char* kType = "Movies";
@@ -6227,6 +6388,7 @@ struct Interface_Movies_Events_BossHealthEvent : Interface_Movies_Events {
 };
 
 // Interface.Movies.Events.GameEvent (type MovieGameEvent)
+// in the game's category Interface/Movies/Events/GameEvents
 struct Interface_Movies_Events_GameEvent : Interface_Movies_Events {
     static constexpr const char* kPath = "Interface.Movies.Events.GameEvent";
     static constexpr const char* kType = "MovieGameEvent";
@@ -6235,6 +6397,7 @@ struct Interface_Movies_Events_GameEvent : Interface_Movies_Events {
 };
 
 // Interface.Movies.Events.PresentationEvent (type MoviePresentationEvent)
+// in the game's category Interface/Movies/Events/PresentationEvents
 struct Interface_Movies_Events_PresentationEvent : Interface_Movies_Events {
     static constexpr const char* kPath = "Interface.Movies.Events.PresentationEvent";
     static constexpr const char* kType = "MoviePresentationEvent";
@@ -6255,6 +6418,7 @@ struct Interface_Movies_Events_PresentationEvent : Interface_Movies_Events {
 };
 
 // Interface.Movies.Events.UIVideoElementEvent
+// in the game's category Interface/Movies/Events/UIVideoElementEvents
 struct Interface_Movies_Events_UIVideoElementEvent : Interface_Movies_Events {
     static constexpr const char* kPath = "Interface.Movies.Events.UIVideoElementEvent";
     static constexpr const char* kType = "UIVideoElementEvent";
@@ -6316,6 +6480,7 @@ struct Interface_NavMarkerCharData : Record {
 };
 
 // Interface.NavMarkerCharacterData
+// in the game's category Interface/NavMarkerCharacterData
 struct Interface_NavMarkerCharacterData : Record {
     static constexpr const char* kPath = "Interface.NavMarkerCharacterData";
     static constexpr const char* kType = "NavMarkerCharacterData";
@@ -6325,6 +6490,7 @@ struct Interface_NavMarkerCharacterData : Record {
 };
 
 // Interface.NavMarkerCharacterData.Override (type NavMarkerCharacterOverride)
+// in the game's category Interface/NavMarkerCharacterData/Override
 struct Interface_NavMarkerCharacterData_Override : Record {
     static constexpr const char* kPath = "Interface.NavMarkerCharacterData.Override";
     static constexpr const char* kType = "NavMarkerCharacterOverride";
@@ -6337,6 +6503,7 @@ struct Interface_NavMarkerCharacterData_Override : Record {
 };
 
 // Interface.NavMarkerCharacterData.State (type NavMarkerCharacterState)
+// in the game's category Interface/NavMarkerCharacterData/State
 struct Interface_NavMarkerCharacterData_State : Record {
     static constexpr const char* kPath = "Interface.NavMarkerCharacterData.State";
     static constexpr const char* kType = "NavMarkerCharacterState";
@@ -6472,6 +6639,7 @@ struct Interface_NavMarkerCharacterStateTintOverride : Record {
 };
 
 // Interface.NavMarkerCustomDraw
+// in the game's category Interface/NavMarkerCustomDraw
 struct Interface_NavMarkerCustomDraw : Record {
     static constexpr const char* kPath = "Interface.NavMarkerCustomDraw";
     static constexpr const char* kType = "NavMarkerCustomDraw";
@@ -6560,6 +6728,7 @@ struct Interface_NavMarkerCustomQuadList : Record {
 };
 
 // Interface.NavMarkerLabel
+// in the game's category Interface/NavMarkerLabel
 struct Interface_NavMarkerLabel : Record {
     static constexpr const char* kPath = "Interface.NavMarkerLabel";
     static constexpr const char* kType = "NavMarkerLabel";
@@ -6577,6 +6746,7 @@ struct Interface_NavMarkerLabel : Record {
 };
 
 // Interface.NavMarkerLabelShared
+// in the game's category Interface/NavMarkerLabelShared
 struct Interface_NavMarkerLabelShared : Record {
     static constexpr const char* kPath = "Interface.NavMarkerLabelShared";
     static constexpr const char* kType = "NavMarkerLabelShared";
@@ -6608,6 +6778,7 @@ struct Interface_NavMarkerObjectiveConfig : Record {
 };
 
 // Interface.NavMarkerOffScreenConfig
+// in the game's category Interface/NavMarkerOffScreenConfig
 struct Interface_NavMarkerOffScreenConfig : Interface_NavMarkerScreenConfigCommon {
     static constexpr const char* kPath = "Interface.NavMarkerOffScreenConfig";
     static constexpr const char* kType = "NavMarkerOffScreenConfig";
@@ -6622,6 +6793,7 @@ struct Interface_NavMarkerOffScreenConfig : Interface_NavMarkerScreenConfigCommo
 };
 
 // Interface.NavMarkerOnScreenConfig
+// in the game's category Interface/NavMarkerOnScreenConfig
 struct Interface_NavMarkerOnScreenConfig : Interface_NavMarkerScreenConfigCommon {
     static constexpr const char* kPath = "Interface.NavMarkerOnScreenConfig";
     static constexpr const char* kType = "NavMarkerOnScreenConfig";
@@ -6647,6 +6819,7 @@ struct Interface_NavMarkerQuestConfig : Record {
 };
 
 // Interface.NavMarkerQuestData
+// in the game's category Interface/NavMarkerQuestData
 struct Interface_NavMarkerQuestData : Record {
     static constexpr const char* kPath = "Interface.NavMarkerQuestData";
     static constexpr const char* kType = "NavMarkerQuestData";
@@ -6672,6 +6845,7 @@ struct Interface_NavMarkerStringData : Record {
 };
 
 // Interface.NavMarkerType
+// in the game's category Interface/NavMarkerTypes
 struct Interface_NavMarkerType : Record {
     static constexpr const char* kPath = "Interface.NavMarkerType";
     static constexpr const char* kType = "NavMarkerType";
@@ -6789,6 +6963,7 @@ struct Interface_NavMarkerWorldOffsetOverride : Record {
 };
 
 // Interface.PingData
+// in the game's category Interface/PingData
 struct Interface_PingData : Record {
     static constexpr const char* kPath = "Interface.PingData";
     static constexpr const char* kType = "PingData";
@@ -6809,6 +6984,7 @@ struct Interface_PingData : Record {
 };
 
 // Interface.PortraitData
+// in the game's category Interface/PortraitData
 struct Interface_PortraitData : Record {
     static constexpr const char* kPath = "Interface.PortraitData";
     static constexpr const char* kType = "PortraitData";
@@ -6824,6 +7000,7 @@ struct Interface_Predicates : Record {
 };
 
 // Interface.Predicates.Bodyguard (type BodyguardPredicates)
+// in the game's category Interface/Predicates/Bodyguard
 struct Interface_Predicates_Bodyguard : Record {
     static constexpr const char* kPath = "Interface.Predicates.Bodyguard";
     static constexpr const char* kType = "BodyguardPredicates";
@@ -7557,6 +7734,7 @@ struct Interface_Predicates_Options : Record {
 };
 
 // Interface.Predicates.Player (type PlayerPredicates)
+// in the game's category Interface/Predicates/Player
 struct Interface_Predicates_Player : Record {
     static constexpr const char* kPath = "Interface.Predicates.Player";
     static constexpr const char* kType = "PlayerPredicates";
@@ -7800,6 +7978,7 @@ struct Interface_Predicates_Value_IntRange : Record {
 };
 
 // Interface.ProfileStatsOverride
+// in the game's category Interface/ProfileStatsOverride
 struct Interface_ProfileStatsOverride : Record {
     static constexpr const char* kPath = "Interface.ProfileStatsOverride";
     static constexpr const char* kType = "ProfileStatsOverride";
@@ -7809,6 +7988,7 @@ struct Interface_ProfileStatsOverride : Record {
 };
 
 // Interface.ProfileStatsSetup
+// in the game's category Interface/ProfileStatsSetup
 struct Interface_ProfileStatsSetup : Record {
     static constexpr const char* kPath = "Interface.ProfileStatsSetup";
     static constexpr const char* kType = "ProfileStatsSetup";
@@ -7830,6 +8010,7 @@ struct Interface_ProfileStatsSetup : Record {
 };
 
 // Interface.QuestImage
+// in the game's category Interface/QuestImages
 struct Interface_QuestImage : Record {
     static constexpr const char* kPath = "Interface.QuestImage";
     static constexpr const char* kType = "QuestImage";
@@ -7838,6 +8019,7 @@ struct Interface_QuestImage : Record {
 };
 
 // Interface.Shared
+// in the game's category Interface/Shared
 struct Interface_Shared : Record {
     static constexpr const char* kPath = "Interface.Shared";
     static constexpr const char* kType = "Shared";
@@ -8205,6 +8387,7 @@ struct Interface_Shared : Record {
 };
 
 // Interface.Text
+// in the game's category Interface/GFX/Text
 struct Interface_Text : Record {
     static constexpr const char* kPath = "Interface.Text";
     static constexpr const char* kType = "Text";
@@ -8280,6 +8463,7 @@ struct Interface_Tutorial : Record {
 };
 
 // Interface.Tutorial.Gameplay (type Tutorial_Gameplay)
+// in the game's category Interface/Tutorial/Gameplay
 struct Interface_Tutorial_Gameplay : Record {
     static constexpr const char* kPath = "Interface.Tutorial.Gameplay";
     static constexpr const char* kType = "Tutorial_Gameplay";
@@ -8300,6 +8484,7 @@ struct Interface_Tutorial_Gameplay : Record {
 };
 
 // Interface.Tutorial.Menu (type Tutorial_Menu)
+// in the game's category Interface/Tutorial/Menu
 struct Interface_Tutorial_Menu : Record {
     static constexpr const char* kPath = "Interface.Tutorial.Menu";
     static constexpr const char* kType = "Tutorial_Menu";
@@ -8317,6 +8502,7 @@ struct Interface_Tutorial_Menu : Record {
 };
 
 // Interface.Tutorial.Menu.LayerData.Equipment (type Tutorial_MenuEquipmentData)
+// in the game's category Interface/Tutorial/Menu/LayerData/Equipment
 struct Interface_Tutorial_Menu_LayerData_Equipment : Interface_Tutorial_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Tutorial.Menu.LayerData.Equipment";
     static constexpr const char* kType = "Tutorial_MenuEquipmentData";
@@ -8327,6 +8513,7 @@ struct Interface_Tutorial_Menu_LayerData_Equipment : Interface_Tutorial_Menu_Lay
 };
 
 // Interface.Tutorial.Menu.LayerData.Hierarchy (type Tutorial_MenuHierarchyData)
+// in the game's category Interface/Tutorial/Menu/LayerData/Hierarchy
 struct Interface_Tutorial_Menu_LayerData_Hierarchy : Interface_Tutorial_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Tutorial.Menu.LayerData.Hierarchy";
     static constexpr const char* kType = "Tutorial_MenuHierarchyData";
@@ -8349,6 +8536,7 @@ struct Interface_Tutorial_Menu_LayerData_Hierarchy : Interface_Tutorial_Menu_Lay
 };
 
 // Interface.Tutorial.Menu.LayerData.QuestLog (type Tutorial_MenuQuestLogData)
+// in the game's category Interface/Tutorial/Menu/LayerData/QuestLog
 struct Interface_Tutorial_Menu_LayerData_QuestLog : Interface_Tutorial_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Tutorial.Menu.LayerData.QuestLog";
     static constexpr const char* kType = "Tutorial_MenuQuestLogData";
@@ -8357,6 +8545,7 @@ struct Interface_Tutorial_Menu_LayerData_QuestLog : Interface_Tutorial_Menu_Laye
 };
 
 // Interface.Tutorial.Menu.LayerData.ZoneMap (type Tutorial_MenuZoneMapData)
+// in the game's category Interface/Tutorial/Menu/LayerData/ZoneMap
 struct Interface_Tutorial_Menu_LayerData_ZoneMap : Interface_Tutorial_Menu_LayerData {
     static constexpr const char* kPath = "Interface.Tutorial.Menu.LayerData.ZoneMap";
     static constexpr const char* kType = "Tutorial_MenuZoneMapData";
@@ -8434,6 +8623,7 @@ struct Interface_Tutorial_Menu_WidgetData : Record {
 };
 
 // Interface.Tutorial.Pausing (type Tutorial_Pausing)
+// in the game's category Interface/Tutorial/Pausing
 struct Interface_Tutorial_Pausing : Record {
     static constexpr const char* kPath = "Interface.Tutorial.Pausing";
     static constexpr const char* kType = "Tutorial_Pausing";
@@ -8549,6 +8739,7 @@ struct Interface_UIMapCanvasEvent : Interface_BaseTimelineEvent {
 };
 
 // Interface.UIMaterialOverride
+// in the game's category Interface/UIMaterialOverride
 struct Interface_UIMaterialOverride : Record {
     static constexpr const char* kPath = "Interface.UIMaterialOverride";
     static constexpr const char* kType = "UIMaterialOverride";
@@ -8598,6 +8789,7 @@ struct Interface_UIMaterialOverride : Record {
 };
 
 // Interface.UIMaterialOverrideCapturePointList
+// in the game's category Interface/UIMaterialOverride/CapturePointList
 struct Interface_UIMaterialOverrideCapturePointList : Record {
     static constexpr const char* kPath = "Interface.UIMaterialOverrideCapturePointList";
     static constexpr const char* kType = "UIMaterialOverrideCapturePointList";
@@ -8607,6 +8799,7 @@ struct Interface_UIMaterialOverrideCapturePointList : Record {
 };
 
 // Interface.UIMaterialOverrideStruggle
+// in the game's category Interface/UIMaterialOverride/Struggle
 struct Interface_UIMaterialOverrideStruggle : Record {
     static constexpr const char* kPath = "Interface.UIMaterialOverrideStruggle";
     static constexpr const char* kType = "UIMaterialOverrideStruggle";
@@ -8673,6 +8866,7 @@ struct Interface_UIMaterialOverrideStruggle : Record {
 };
 
 // Interface.UISceneCameraTag
+// in the game's category Interface/UISceneCameraTag
 struct Interface_UISceneCameraTag : Record {
     static constexpr const char* kPath = "Interface.UISceneCameraTag";
     static constexpr const char* kType = "UISceneCameraTag";
@@ -8701,6 +8895,7 @@ struct Interface_WorldMapMaterialOverrideEvent : Interface_BaseTimelineEvent {
 };
 
 // Interface.XDPEvents
+// in the game's category Interface/XDPEvents
 struct Interface_XDPEvents : Record {
     static constexpr const char* kPath = "Interface.XDPEvents";
     static constexpr const char* kType = "XDPEvents";
@@ -8714,6 +8909,7 @@ struct Interface_XDPEvents : Record {
 };
 
 // Interface.ZoneMapPresentation
+// in the game's category Interface/ZoneMapPresentation
 struct Interface_ZoneMapPresentation : Record {
     static constexpr const char* kPath = "Interface.ZoneMapPresentation";
     static constexpr const char* kType = "ZoneMapPresentation";

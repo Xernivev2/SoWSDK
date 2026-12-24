@@ -5,19 +5,25 @@
 
 #include "sow/address.hpp"
 
+namespace sow {
+namespace db {
+struct Difficulty_Range;
+}  // namespace db
+}
+
 // Lua's static DifficultyMgr functions (roadmap 3.10): each the one engine function its handler calls with
 // every Lua argument, named and typed by it and called through the running build's address of it
 // (roadmap 2.4: sow::Init first). One whose return type is unproven is declared void, marked; calling
 // it warns.
 namespace sow::script::DifficultyMgr {
 
-// Lua DifficultyMgr:SetScriptDifficultyRange; Steam 0x1d86fd8, Gog 0x1da037c
-SOW_UNPROVEN_RESULT inline void SetScriptDifficultyRange(void* pScriptDifficultyRange) {
+// Lua DifficultyMgr:SetScriptDifficultyRange; Steam 0x1d86fd8, Gog 0x1da037c; pScriptDifficultyRange: of Difficulty/Ranges
+SOW_UNPROVEN_RESULT inline void SetScriptDifficultyRange(db::Difficulty_Range* pScriptDifficultyRange) {
     void* at = sow::Address(sow::ids::DifficultyMgr::SetScriptDifficultyRange);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::DifficultyMgr::SetScriptDifficultyRange);
     }
-    return reinterpret_cast<void (*)(void*)>(at)(pScriptDifficultyRange);
+    return reinterpret_cast<void (*)(db::Difficulty_Range*)>(at)(pScriptDifficultyRange);
 }
 
 }  // namespace sow::script::DifficultyMgr

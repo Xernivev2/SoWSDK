@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Camera.BaseSettings
+// in the game's category Camera/BaseSettings
 struct Camera_BaseSettings : Record {
     static constexpr const char* kPath = "Camera.BaseSettings";
     static constexpr const char* kType = "BaseSettings";
@@ -55,6 +56,7 @@ struct Camera_BaseSettings : Record {
 };
 
 // Camera.Behavior
+// in the game's category Camera/Behavior
 struct Camera_Behavior : Record {
     static constexpr const char* kPath = "Camera.Behavior";
     static constexpr const char* kType = "Behavior";
@@ -85,6 +87,7 @@ struct Camera_Behavior : Record {
 };
 
 // Camera.BehaviorPicker
+// in the game's category Camera/BehaviorPicker
 struct Camera_BehaviorPicker : Record {
     static constexpr const char* kPath = "Camera.BehaviorPicker";
     static constexpr const char* kType = "BehaviorPicker";
@@ -106,6 +109,7 @@ struct Camera_BehaviorRuleList : Record {
 };
 
 // Camera.CharacterDissolve
+// in the game's category Camera/CharacterDissolve
 struct Camera_CharacterDissolve : Record {
     static constexpr const char* kPath = "Camera.CharacterDissolve";
     static constexpr const char* kType = "CharacterDissolve";
@@ -122,6 +126,7 @@ struct Camera_CharacterDissolve : Record {
 };
 
 // Camera.CharacterDissolvePicker
+// in the game's category Camera/CharacterDissolvePicker
 struct Camera_CharacterDissolvePicker : Record {
     static constexpr const char* kPath = "Camera.CharacterDissolvePicker";
     static constexpr const char* kType = "CharacterDissolvePicker";
@@ -131,6 +136,7 @@ struct Camera_CharacterDissolvePicker : Record {
 };
 
 // Camera.ColliderList
+// in the game's category Camera/ColliderList
 struct Camera_ColliderList : Record {
     static constexpr const char* kPath = "Camera.ColliderList";
     static constexpr const char* kType = "ColliderList";
@@ -140,6 +146,7 @@ struct Camera_ColliderList : Record {
 };
 
 // Camera.MovementFX
+// in the game's category Camera/MovementFX
 struct Camera_MovementFX : Record {
     static constexpr const char* kPath = "Camera.MovementFX";
     static constexpr const char* kType = "MovementFX";
@@ -149,6 +156,7 @@ struct Camera_MovementFX : Record {
 };
 
 // Camera.RigAnimation
+// in the game's category Camera/RigAnimation
 struct Camera_RigAnimation : Record {
     static constexpr const char* kPath = "Camera.RigAnimation";
     static constexpr const char* kType = "RigAnimation";
@@ -161,6 +169,7 @@ struct Camera_RigAnimation : Record {
 };
 
 // Camera.RigSettings
+// in the game's category Camera/RigSettings
 struct Camera_RigSettings : Record {
     static constexpr const char* kPath = "Camera.RigSettings";
     static constexpr const char* kType = "RigSettings";
@@ -179,6 +188,7 @@ struct Camera_RigSettings : Record {
 };
 
 // Camera.Transition
+// in the game's category Camera/Transition
 struct Camera_Transition : Record {
     static constexpr const char* kPath = "Camera.Transition";
     static constexpr const char* kType = "Transition";
@@ -229,6 +239,7 @@ struct Camera_Transition : Record {
 };
 
 // Camera.TransitionPicker
+// in the game's category Camera/TransitionPicker
 struct Camera_TransitionPicker : Record {
     static constexpr const char* kPath = "Camera.TransitionPicker";
     static constexpr const char* kType = "TransitionPicker";

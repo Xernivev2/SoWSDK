@@ -111,7 +111,7 @@ public:
     AnimatedCameraAnchorUnk0360View* m_pUnk03B0; // +0x3B0  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk03B8; // +0x3B8  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_03C0[0x8];
-    db::AnimatedExtra_Object* m_pUnk03C8;        // +0x3C8  it leads to a AnimatedExtra.Object record: a getter of its settings is handed it, Steam 0xd43f50, GOG 0xd234b0; memory is reached through it, Steam 0xd43f7d, GOG 0xd234dd
+    db::AnimatedExtra_Object* m_pUnk03C8;        // +0x3C8  it leads to an AnimatedExtra.Object record: a getter of its settings is handed it, Steam 0xd43f50, GOG 0xd234b0; memory is reached through it, Steam 0xd43f7d, GOG 0xd234dd
     db::Model* m_pModel;                         // +0x3D0  the setting AnimatedExtra.Object.Model fills it, a record of type Model, Steam 0xd47858, GOG 0xd26db8; it leads to a Model record: a getter of its settings is handed it, Steam 0x1cb584, GOG 0x3235d0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint32 m_Unk03D8;                            // +0x3D8  kind not proven: compared with zero, Steam 0x113166, GOG 0x2f2932
     uint32 m_Unk03DC;                            // +0x3DC  kind not proven: compared with zero, Steam 0xd43cc7, GOG 0xd23227

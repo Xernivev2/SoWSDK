@@ -6,6 +6,7 @@
 #include "sow/classes/GameBase.hpp"
 #include "sow/views/WorldUIFactionHierarchyUnk01B8View.hpp"
 #include "sow/views/WorldUIFactionHierarchyUnk01E8View.hpp"
+#include "sow/views/WorldUIRegionPointUnk02E0Entry.hpp"
 
 namespace sow {
 
@@ -77,7 +78,16 @@ public:
         uint32 m_Unk0000;                        // +0x0  only moved: written, Steam 0x182112, GOG 0x1ee642
         uint32 m_Unk0004;                        // +0x4  only moved: written, Steam 0x182117, GOG 0x1ee647
         uint32 m_Unk0008;                        // +0x8  only moved: written, Steam 0x182122, GOG 0x1ee652
-        uint8 _pad_000C[0x2C];
+        uint8 _pad_000C[0x24];
+        struct Unk0030View : ObjectView {
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4b5bff, GOG 0x1b16a3
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4b5bbc, GOG 0x1b1660
+            uint8 _pad_0010[0x8];
+            DynArray<WorldUIRegionPointUnk02E0Entry> m_aUnk0018; // +0x18  a list that grows: code frees it where it lies, Steam 0x4b5b94, GOG 0x1b1638
+            uint8 _pad_0030[0x210];
+            void* m_pUnk0240;                        // +0x240  memory is reached through it, Steam 0x115d9b8, GOG 0x11839b4
+        };
+        Unk0030View* m_pUnk0030;                 // +0x30  memory is reached through it, Steam 0x4b5b5a, GOG 0x1b15fe
     };
     Unk02B0Entry m_aUnk02B0[2];                  // +0x2B0  2 of them: the code has them indexed or built, as at Steam 0x1a27b85, GOG 0x1a49759
     uint8 m_Unk0320;                             // +0x320  only moved: set to 0, Steam 0x1a27f2e, GOG 0x1a49b02
@@ -121,5 +131,10 @@ static_assert(sizeof(WorldUIFactionHierarchy::Unk02B0Entry) == 0x38, "WorldUIFac
 static_assert(offsetof(WorldUIFactionHierarchy::Unk02B0Entry, m_Unk0000) == 0x0, "WorldUIFactionHierarchy::Unk02B0Entry::m_Unk0000");
 static_assert(offsetof(WorldUIFactionHierarchy::Unk02B0Entry, m_Unk0004) == 0x4, "WorldUIFactionHierarchy::Unk02B0Entry::m_Unk0004");
 static_assert(offsetof(WorldUIFactionHierarchy::Unk02B0Entry, m_Unk0008) == 0x8, "WorldUIFactionHierarchy::Unk02B0Entry::m_Unk0008");
+static_assert(offsetof(WorldUIFactionHierarchy::Unk02B0Entry, m_pUnk0030) == 0x30, "WorldUIFactionHierarchy::Unk02B0Entry::m_pUnk0030");
+static_assert(offsetof(WorldUIFactionHierarchy::Unk02B0Entry::Unk0030View, m_pUnk0000) == 0x0, "WorldUIFactionHierarchy::Unk02B0Entry::Unk0030View::m_pUnk0000");
+static_assert(offsetof(WorldUIFactionHierarchy::Unk02B0Entry::Unk0030View, m_pUnk0008) == 0x8, "WorldUIFactionHierarchy::Unk02B0Entry::Unk0030View::m_pUnk0008");
+static_assert(offsetof(WorldUIFactionHierarchy::Unk02B0Entry::Unk0030View, m_aUnk0018) == 0x18, "WorldUIFactionHierarchy::Unk02B0Entry::Unk0030View::m_aUnk0018");
+static_assert(offsetof(WorldUIFactionHierarchy::Unk02B0Entry::Unk0030View, m_pUnk0240) == 0x240, "WorldUIFactionHierarchy::Unk02B0Entry::Unk0030View::m_pUnk0240");
 
 }  // namespace sow

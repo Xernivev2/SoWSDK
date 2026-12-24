@@ -628,28 +628,28 @@ KINDS = {"BaseClass": 12, "CPlayerObj": 4, "CWorldUICharacter": 3, "CCharacter":
 
 
 def test_the_pointers_of_both_builds():
-    """Measured 2026-12-23: 2,421 pointers lead to 1,312 kinds of object, the same on both builds, 45 of them of a ClassDef
-    class (134 pointers) and none refused; 11,689 fields in 1,054 of them (38 more places lie before the address the
+    """Measured 2026-12-24: 2,424 pointers lead to 1,309 kinds of object, the same on both builds, 45 of them of a ClassDef
+    class (135 pointers) and none refused; 11,729 fields in 1,056 of them (38 more places lie before the address the
     pointer holds), none decided two ways and three on one build alone, one of an object the GOG build shows nothing else of.
-    The control: the 820 fields those 45 show that the class's own functions show too are the same."""
+    The control: the 826 fields those 45 show that the class's own functions show too are the same."""
     docs = {b: _committed(b) for b in ("steam-1.21", "gog-1.21")}
     r = pointed.compare(docs["steam-1.21"], docs["gog-1.21"])
     assert (r["objects"], r["differ"], len(r["fuller"])) == ([], [], 11)
-    assert (r["alike"], r["one"]) == (11714, ["AINodeUsableAbstract+0x1f0+0x0", "UISceneCamera+0x190+0x78", "WorldUIMenuManager+0x3f0+0xd8"])
+    assert (r["alike"], r["one"]) == (11754, ["AINodeUsableAbstract+0x1f0+0x0", "UISceneCamera+0x190+0x78", "WorldUIMenuManager+0x3f0+0xd8"])
     assert set(docs["steam-1.21"]["objects"]) - set(docs["gog-1.21"]["objects"]) == {"AINodeUsableAbstract+0x1f0"}
     for d, only in zip(docs.values(), (1, 0)):
         objs = d["objects"].values()
-        assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1312 + only, 2421 + only) and not [o for o in objs if "refused" in o]
+        assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1309 + only, 2424 + only) and not [o for o in objs if "refused" in o]
         known = [o for o in objs if o["is"]]
-        assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (45, 134, 820)
+        assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (45, 135, 826)
         assert collections.Counter(o["is"] for o in known) == KINDS
         with open(os.path.join(ROOT, "data", d["build"]["name"], "report.md"), encoding="utf-8") as f:
             text = f.read()
-        assert f"| Pointers followed | {2421 + only}, to {1312 + only} kinds of object |\n| ... to an object of a ClassDef class | 134 |" in text
+        assert f"| Pointers followed | {2424 + only}, to {1309 + only} kinds of object |\n| ... to an object of a ClassDef class | 135 |" in text
         assert "| Proofs of a class that do not agree | 0 |" in text
     got = pointed.together(docs)
     at = [[off for off in o["fields"] if off >= 0] for o in got.values()]
-    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (11689, 1054, 11727)
+    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (11729, 1056, 11767)
     assert collections.Counter(o["by"][0] for o in got.values() if o["by"]) == {"uses": 33, "method": 12}
 
 
@@ -662,9 +662,9 @@ def test_the_pointers_in_the_headers():
     character, quest = read("classes/CCharacter.hpp"), read("classes/Quest.hpp")
     assert "    CCharacter* m_pMount; " in character and "    CCharacter* m_pRider; " in character
     assert "    BaseClass* m_pTargetObject; " in read("classes/NavMarker.hpp")
-    for name in ("m_pAreaRecord", "m_pFailureReason", "m_pDistanceFailureReason", "m_pPlayerDeathFailureReason", "m_bClearSimEventOnCleanup"):
-        assert re.search(rf"^    \S+ {name}; +// \+0x[0-9A-F]+  derived\n    //     Lua Quest:.* QuestRelay::m_pUnk0140 leads to it, and there: Lua QuestRelay:",
-                         quest, re.M), name
+    assert re.search(r"^    uint8 m_bClearSimEventOnCleanup; +// \+0x[0-9A-F]+  derived\n    //     Lua Quest:.* QuestRelay::m_pUnk0140 leads to it, and there: Lua QuestRelay:", quest, re.M)
+    for name, record in {"m_pAreaRecord": "AI_SpawnAmbientArea", **dict.fromkeys(("m_pFailureReason", "m_pDistanceFailureReason", "m_pPlayerDeathFailureReason"), "Quest_FailureReason")}.items():
+        assert re.search(rf"^    db::{record}\* {name}; +// \+0x[0-9A-F]+  derived\n    //     Lua Quest:.* It leads to an? {record.replace('_', '.')} record: ", quest, re.M), name
     assert "    CPlayerObj* m_pUnk2680; " in character
     views = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "include", "sow", "views", "*.hpp"))}
     used = set()

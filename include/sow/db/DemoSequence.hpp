@@ -27,6 +27,7 @@ struct DemoSequence_CommandList : DemoSequence_Attribute {
 };
 
 // DemoSequence.Definition
+// in the game's category DemoSequence/Definition
 struct DemoSequence_Definition : Record {
     static constexpr const char* kPath = "DemoSequence.Definition";
     static constexpr const char* kType = "Definition";

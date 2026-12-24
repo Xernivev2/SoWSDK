@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct AI_Detours;
+}  // namespace db
+
 // AINodeDetour
 //   size 0x320 (800 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
@@ -40,8 +44,7 @@ public:
     float m_fUnk02E8;                            // +0x2E8  a float instruction uses it, Steam 0x1acb94d, GOG 0x1aeaecd
     uint8 _pad_02EC[0x4];
     Reference<AINodeBattleUnk0268View> m_refUnk02F0; // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
-    // +0x318  8 bytes moved at once, one field or several: written, Steam 0x1acbf96, GOG 0x1aeb516
-    uint8 _pad_0318[0x8];
+    db::AI_Detours* m_pUnk0318;                  // +0x318  it leads to an AI.Detours record: a record of the category AI/Detours is stored in it, Steam 0x1acbf96, GOG 0x1aeb516; an address is stored in it, Steam 0x1acbf96, GOG 0x1aeb516
 };
 static_assert(sizeof(AINodeDetour) == 0x320, "AINodeDetour size");
 static_assert(offsetof(AINodeDetour, m_nUnk02B0) == 0x2B0, "AINodeDetour::m_nUnk02B0");
@@ -49,5 +52,6 @@ static_assert(offsetof(AINodeDetour, m_fRadius) == 0x2B8, "AINodeDetour::m_fRadi
 static_assert(offsetof(AINodeDetour, m_refUnk02C0) == 0x2C0, "AINodeDetour::m_refUnk02C0");
 static_assert(offsetof(AINodeDetour, m_fUnk02E8) == 0x2E8, "AINodeDetour::m_fUnk02E8");
 static_assert(offsetof(AINodeDetour, m_refUnk02F0) == 0x2F0, "AINodeDetour::m_refUnk02F0");
+static_assert(offsetof(AINodeDetour, m_pUnk0318) == 0x318, "AINodeDetour::m_pUnk0318");
 
 }  // namespace sow

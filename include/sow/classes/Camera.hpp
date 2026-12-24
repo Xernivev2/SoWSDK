@@ -13,8 +13,10 @@
 namespace sow {
 
 namespace db {
+struct Camera_Transition;
 struct Client_ClientFXSequence;
 struct Interface_HUD_State;
+struct Profile_CommandSet;
 }  // namespace db
 
 class BaseClass;
@@ -98,17 +100,11 @@ public:
     uint32 m_Unk0144;                            // +0x144  only moved: written, Steam 0x1b50c6c, GOG 0x1b6f7c4
     uint32 m_nUnk0148;                           // +0x148  used as an integer, Steam 0x1b50aca, GOG 0x1b6f622
     uint32 m_nUnk014C;                           // +0x14C  used as an integer, Steam 0x1b50aca, GOG 0x1b6f622
-    uint64 m_nTransitionOut;                     // +0x150  derived
-    //     Lua Camera:SetTransitionOut: this field is the method's only effect on self.
-    struct Unk0158View : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    db::Camera_Transition* m_pTransitionOut;     // +0x150  derived
+    //     Lua Camera:SetTransitionOut: this field is the method's only effect on self. Its type by its uses: an address is stored in it, Steam 0x1a00d1d, GOG 0x1a22b19. It leads to a record, which Lua looks up in Camera/Transition. It leads to a Camera.Transition record: a record of the category Camera/Transition is stored in it, Steam 0x1a00d1d, GOG 0x1a22b19.
+    db::Profile_CommandSet* m_pUnk0158;          // +0x158  it leads to a Profile.CommandSet record: a record of the category Profile/CommandSets is stored in it, Steam 0x1a00d2c, GOG 0x1a22b28; memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     // +0x158 r:i64: Lua Camera:SetEnabled, Camera:Skip
-    db::Interface_HUD_State* m_pUnk0160;         // +0x160  it leads to a Interface.HUD.State (HUDState) record: a getter of its settings is handed it, Steam 0x437b6c, GOG 0x5e61b0; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::Interface_HUD_State* m_pUnk0160;         // +0x160  it leads to an Interface.HUD.State (HUDState) record: a getter of its settings is handed it, Steam 0x437b6c, GOG 0x5e61b0; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     // +0x160 r:i64: Lua Camera:SetEnabled, Camera:Skip
     db::Client_ClientFXSequence* m_pUnk0168;     // +0x168  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15acd0, GOG 0x5f7300; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x168 r:i64: Lua Camera:SetEnabled, Camera:Skip
@@ -157,7 +153,7 @@ static_assert(offsetof(Camera, m_Unk0140) == 0x140, "Camera::m_Unk0140");
 static_assert(offsetof(Camera, m_Unk0144) == 0x144, "Camera::m_Unk0144");
 static_assert(offsetof(Camera, m_nUnk0148) == 0x148, "Camera::m_nUnk0148");
 static_assert(offsetof(Camera, m_nUnk014C) == 0x14C, "Camera::m_nUnk014C");
-static_assert(offsetof(Camera, m_nTransitionOut) == 0x150, "Camera::m_nTransitionOut");
+static_assert(offsetof(Camera, m_pTransitionOut) == 0x150, "Camera::m_pTransitionOut");
 static_assert(offsetof(Camera, m_pUnk0158) == 0x158, "Camera::m_pUnk0158");
 static_assert(offsetof(Camera, m_pUnk0160) == 0x160, "Camera::m_pUnk0160");
 static_assert(offsetof(Camera, m_pUnk0168) == 0x168, "Camera::m_pUnk0168");
@@ -187,7 +183,5 @@ static_assert(offsetof(Camera, m_Unk0270) == 0x270, "Camera::m_Unk0270");
 static_assert(offsetof(Camera, m_Unk0274) == 0x274, "Camera::m_Unk0274");
 static_assert(offsetof(Camera, m_bEnabled) == 0x278, "Camera::m_bEnabled");
 static_assert(offsetof(Camera::Unk0120View, m_pUnk0008) == 0x8, "Camera::Unk0120View::m_pUnk0008");
-static_assert(offsetof(Camera::Unk0158View, m_nUnk0001) == 0x1, "Camera::Unk0158View::m_nUnk0001");
-static_assert(offsetof(Camera::Unk0158View, m_pUnk0018) == 0x18, "Camera::Unk0158View::m_pUnk0018");
 
 }  // namespace sow

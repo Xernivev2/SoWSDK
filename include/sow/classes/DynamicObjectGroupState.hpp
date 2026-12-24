@@ -9,6 +9,10 @@
 
 namespace sow {
 
+namespace db {
+struct DOG_StateType;
+}  // namespace db
+
 class AISpawnerAmbientSet;
 class CombatProp;
 class DynamicObjectGroup;
@@ -37,8 +41,7 @@ public:
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x75e70e, GOG 0x75a23e
     Reference<DynamicObjectGroup> m_refUnk0130;  // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620
     Reference<DynamicObjectGroup> m_refUnk0158;  // +0x158  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620
-    // +0x180  8 bytes moved at once, one field or several: written, Steam 0x72685a, GOG 0x72677a
-    uint8 _pad_0180[0x8];
+    db::DOG_StateType* m_pUnk0180;               // +0x180  it leads to a DOG.StateType record: a record of the category DynamicObjectGroup/StateType is stored in it, Steam 0x72685a, GOG 0x72677a; an address is stored in it, Steam 0x72685a, GOG 0x72677a
     DynArray<Reference<void>> m_aUnk0188;        // +0x188  a list that grows: what adds to one or frees it is handed this, Steam 0x1a480e0, GOG 0x1a69abc
     DynArray<Reference<ResurrectionTowerUnk0158View>> m_aUnk01A0; // +0x1A0  a list that grows: what adds to one or frees it is handed this, Steam 0x1a48204, GOG 0x1a69be0
     DynArray<Reference<void>> m_aUnk01B8;        // +0x1B8  a list that grows: what adds to one or frees it is handed this, Steam 0x74bf68, GOG 0x749830
@@ -69,6 +72,7 @@ static_assert(offsetof(DynamicObjectGroupState, m_pUnk0120) == 0x120, "DynamicOb
 static_assert(offsetof(DynamicObjectGroupState, m_pUnk0128) == 0x128, "DynamicObjectGroupState::m_pUnk0128");
 static_assert(offsetof(DynamicObjectGroupState, m_refUnk0130) == 0x130, "DynamicObjectGroupState::m_refUnk0130");
 static_assert(offsetof(DynamicObjectGroupState, m_refUnk0158) == 0x158, "DynamicObjectGroupState::m_refUnk0158");
+static_assert(offsetof(DynamicObjectGroupState, m_pUnk0180) == 0x180, "DynamicObjectGroupState::m_pUnk0180");
 static_assert(offsetof(DynamicObjectGroupState, m_aUnk0188) == 0x188, "DynamicObjectGroupState::m_aUnk0188");
 static_assert(offsetof(DynamicObjectGroupState, m_aUnk01A0) == 0x1A0, "DynamicObjectGroupState::m_aUnk01A0");
 static_assert(offsetof(DynamicObjectGroupState, m_aUnk01B8) == 0x1B8, "DynamicObjectGroupState::m_aUnk01B8");

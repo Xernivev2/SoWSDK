@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Character.Alignments
+// in the game's category Character/Alignments
 struct Character_Alignments : Record {
     static constexpr const char* kPath = "Character.Alignments";
     static constexpr const char* kType = "Alignments";
@@ -36,6 +37,7 @@ struct Character_BodyCleanup : Record {
 };
 
 // Character.CameraCollisionShapeList
+// in the game's category Character/CameraCollisionShapeList
 struct Character_CameraCollisionShapeList : Record {
     static constexpr const char* kPath = "Character.CameraCollisionShapeList";
     static constexpr const char* kType = "CameraCollisionShapeList";
@@ -62,6 +64,7 @@ struct Character_CharacterClipping : Record {
 };
 
 // Character.CinematicsReferences
+// in the game's category Character/CinematicsReferences
 struct Character_CinematicsReferences : Record {
     static constexpr const char* kPath = "Character.CinematicsReferences";
     static constexpr const char* kType = "CinematicsReferences";
@@ -70,6 +73,7 @@ struct Character_CinematicsReferences : Record {
 };
 
 // Character.FacialBlend
+// in the game's category Character/FacialBlend
 struct Character_FacialBlend : Record {
     static constexpr const char* kPath = "Character.FacialBlend";
     static constexpr const char* kType = "FacialBlend";
@@ -95,6 +99,7 @@ struct Character_ModelPicker : Record {
 };
 
 // Character.Models
+// in the game's category Character/Models
 struct Character_Models : Record {
     static constexpr const char* kPath = "Character.Models";
     static constexpr const char* kType = "Models";
@@ -319,12 +324,14 @@ struct Character_Models_AlertnessFX : Record {
 };
 
 // Character.Models.BehaviorVolumes (type ModelsBehaviorVolumes)
+// in the game's category Character/Models/BehaviorVolumes
 struct Character_Models_BehaviorVolumes : Record {
     static constexpr const char* kPath = "Character.Models.BehaviorVolumes";
     static constexpr const char* kType = "ModelsBehaviorVolumes";
 };
 
 // Character.Models.ContextActionCutGroup (type ModelsContextActionCutGroup)
+// in the game's category Character/Models/ContextActionCutGroup
 struct Character_Models_ContextActionCutGroup : Record {
     static constexpr const char* kPath = "Character.Models.ContextActionCutGroup";
     static constexpr const char* kType = "ModelsContextActionCutGroup";
@@ -349,6 +356,7 @@ struct Character_Models_ContextActionPoint : Record {
 };
 
 // Character.Models.ContextActionRender (type ModelsContextActionRender)
+// in the game's category Character/Models/ContextActionRender
 struct Character_Models_ContextActionRender : Record {
     static constexpr const char* kPath = "Character.Models.ContextActionRender";
     static constexpr const char* kType = "ModelsContextActionRender";
@@ -371,6 +379,7 @@ struct Character_Models_ContextActionRig : Record {
 };
 
 // Character.Models.ContextActions (type ModelsContextActions)
+// in the game's category Character/Models/ContextActions
 struct Character_Models_ContextActions : Record {
     static constexpr const char* kPath = "Character.Models.ContextActions";
     static constexpr const char* kType = "ModelsContextActions";
@@ -384,6 +393,7 @@ struct Character_Models_ContextActions : Record {
 };
 
 // Character.Models.Global (type ModelsGlobal)
+// in the game's category Character/Models/Global
 struct Character_Models_Global : Record {
     static constexpr const char* kPath = "Character.Models.Global";
     static constexpr const char* kType = "ModelsGlobal";
@@ -414,6 +424,7 @@ struct Character_Models_Global : Record {
 };
 
 // Character.Models.IKChain (type ModelsIKChain)
+// in the game's category Character/Models/IKChain
 struct Character_Models_IKChain : Record {
     static constexpr const char* kPath = "Character.Models.IKChain";
     static constexpr const char* kType = "ModelsIKChain";
@@ -441,6 +452,7 @@ struct Character_Models_LocomotionIK : Record {
 };
 
 // Character.Models.Skeletons (type ModelsSkeletons)
+// in the game's category Character/Models/Skeletons
 struct Character_Models_Skeletons : Record {
     static constexpr const char* kPath = "Character.Models.Skeletons";
     static constexpr const char* kType = "ModelsSkeletons";
@@ -469,6 +481,7 @@ struct Character_Models_Skeletons : Record {
 };
 
 // Character.Models.Skeletons.Nodes (type ModelsSkeletonsNodes)
+// in the game's category Character/Models/Skeletons/Nodes
 struct Character_Models_Skeletons_Nodes : Record {
     static constexpr const char* kPath = "Character.Models.Skeletons.Nodes";
     static constexpr const char* kType = "ModelsSkeletonsNodes";
@@ -511,6 +524,7 @@ struct Character_Models_Skeletons_TrackerNodes : Record {
 };
 
 // Character.NodeTrackingContext
+// in the game's category Character/NodeTrackingContext
 struct Character_NodeTrackingContext : Record {
     static constexpr const char* kPath = "Character.NodeTrackingContext";
     static constexpr const char* kType = "NodeTrackingContext";
@@ -519,6 +533,7 @@ struct Character_NodeTrackingContext : Record {
 };
 
 // Character.PlayerID
+// in the game's category Character/PlayerID
 struct Character_PlayerID : Record {
     static constexpr const char* kPath = "Character.PlayerID";
     static constexpr const char* kType = "PlayerID";
@@ -562,6 +577,7 @@ struct Character_ProceduralBody : Record {
 };
 
 // Character.RenderID
+// in the game's category Character/RenderIDs/IDs
 struct Character_RenderID : Record {
     static constexpr const char* kPath = "Character.RenderID";
     static constexpr const char* kType = "RenderID";
@@ -570,6 +586,7 @@ struct Character_RenderID : Record {
 };
 
 // Character.RenderIDSetup
+// in the game's category Character/RenderIDs/Setup
 struct Character_RenderIDSetup : Record {
     static constexpr const char* kPath = "Character.RenderIDSetup";
     static constexpr const char* kType = "RenderIDSetup";
@@ -605,6 +622,7 @@ struct Character_StateEffects : Record {
 };
 
 // Character.StateTagVolume
+// in the game's category Character/StateTagVolume
 struct Character_StateTagVolume : Record {
     static constexpr const char* kPath = "Character.StateTagVolume";
     static constexpr const char* kType = "StateTagVolume";

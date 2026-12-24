@@ -9,6 +9,7 @@ namespace sow {
 
 namespace db {
 struct Combat_Bool;
+struct Faction_Row;
 }  // namespace db
 
 // AISpawnerAmbientRow
@@ -30,13 +31,13 @@ public:
     SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
 
-    uint64 m_nRequiredRow;                       // +0x1C0  derived
-    //     Property RequiredRow: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequiredRow"), default).
+    db::Faction_Row* m_pRequiredRow;             // +0x1C0  derived
+    //     Property RequiredRow: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequiredRow"), default). Its type by its uses: an address is stored in it, Steam 0x1ac1b76, GOG 0x1ae2a8e. It leads to a Faction.Row record: a record of the category Faction/Rows is stored in it, Steam 0x1ac1b76, GOG 0x1ae2a8e.
     db::Combat_Bool* m_pRequirePlayerFollower;   // +0x1C8  derived
     //     Property RequirePlayerFollower: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequirePlayerFollower"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Combat.Bool record: a getter of its settings is handed it, Steam 0x367a24, GOG 0x31ba18.
 };
 static_assert(sizeof(AISpawnerAmbientRow) == 0x1D0, "AISpawnerAmbientRow size");
-static_assert(offsetof(AISpawnerAmbientRow, m_nRequiredRow) == 0x1C0, "AISpawnerAmbientRow::m_nRequiredRow");
+static_assert(offsetof(AISpawnerAmbientRow, m_pRequiredRow) == 0x1C0, "AISpawnerAmbientRow::m_pRequiredRow");
 static_assert(offsetof(AISpawnerAmbientRow, m_pRequirePlayerFollower) == 0x1C8, "AISpawnerAmbientRow::m_pRequirePlayerFollower");
 
 }  // namespace sow

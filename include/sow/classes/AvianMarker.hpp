@@ -11,6 +11,7 @@ namespace sow {
 namespace db {
 struct Avian_Definition;
 struct Character_RenderIDSetup;
+struct Record;
 }  // namespace db
 
 class GameBase;
@@ -41,13 +42,13 @@ public:
         }
         return reinterpret_cast<bool (*)(AvianMarker*)>(at)(this);
     }
-    // Lua AvianMarker:Script_StartAttack; Steam 0x1a41fbc, Gog 0x1a639d4
-    SOW_UNPROVEN_RESULT void Script_StartAttack(void* pArg1, GameBase* pArg2) {
+    // Lua AvianMarker:Script_StartAttack; Steam 0x1a41fbc, Gog 0x1a639d4; pArg1: of Combat/Predicates/TypeOfAttack
+    SOW_UNPROVEN_RESULT void Script_StartAttack(db::Record* pArg1, GameBase* pArg2) {
         void* at = sow::Address(sow::ids::AvianMarker::Script_StartAttack);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::AvianMarker::Script_StartAttack);
         }
-        return reinterpret_cast<void (*)(AvianMarker*, void*, GameBase*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(AvianMarker*, db::Record*, GameBase*)>(at)(this, pArg1, pArg2);
     }
 
     uint32 m_Unk0120;                            // +0x120  only moved: written, Steam 0x1a41e13, GOG 0x1a6382b
@@ -55,7 +56,7 @@ public:
     uint32 m_Unk0128;                            // +0x128  only moved: written, Steam 0x1a41e30, GOG 0x1a63848
     uint32 m_Unk012C;                            // +0x12C  only moved: written, Steam 0x1a41e39, GOG 0x1a63851
     uint8 _pad_0130[0x10];
-    db::Avian_Definition* m_pUnk0140;            // +0x140  it leads to a Avian.Definition record: a getter of its settings is handed it, Steam 0x1a41aa4, GOG 0x1a634bc; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Avian_Definition* m_pUnk0140;            // +0x140  it leads to an Avian.Definition record: a getter of its settings is handed it, Steam 0x1a41aa4, GOG 0x1a634bc; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 m_bEnabled;                            // +0x148  derived
     //     Lua AvianMarker:GetEnabled, AvianMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84e40). Property StartEnabled: its class's reader 0x1a41df4 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     uint8 _pad_0149[0x3];
@@ -87,8 +88,8 @@ public:
     //     Property FlightRadius: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("FlightRadius"), default).
     uint8 _pad_0184[0x4];
     db::Character_RenderIDSetup* m_pRenderIDSetup; // +0x188  the setting Avian.Definition.RenderIDSetup fills it, a record of type Character.RenderIDSetup, Steam 0x1a41fa1, GOG 0x1a639b9; an address is stored in it, Steam 0x1a41fa1, GOG 0x1a639b9
-    uint64 m_nAvianRenderIDSetup;                // +0x190  derived
-    //     Lua AvianMarker:SetAvianRenderIDSetup: this field is the method's only effect on self.
+    db::Record* m_pAvianRenderIDSetup;           // +0x190  derived
+    //     Lua AvianMarker:SetAvianRenderIDSetup: this field is the method's only effect on self. It leads to a record, which Lua looks up in Character/RenderIDs/Setup.
     uint8 m_bUnk0198;                            // +0x198  set to 1, Steam 0x1a41cbf, GOG 0x1a636d7
     uint8 _pad_0199[0x3];
     uint32 m_Unk019C;                            // +0x19C  only moved: written, Steam 0x1a41ca1, GOG 0x1a636b9
@@ -142,7 +143,7 @@ static_assert(offsetof(AvianMarker, m_fFlightBottom) == 0x178, "AvianMarker::m_f
 static_assert(offsetof(AvianMarker, m_fFlightTop) == 0x17C, "AvianMarker::m_fFlightTop");
 static_assert(offsetof(AvianMarker, m_fFlightRadius) == 0x180, "AvianMarker::m_fFlightRadius");
 static_assert(offsetof(AvianMarker, m_pRenderIDSetup) == 0x188, "AvianMarker::m_pRenderIDSetup");
-static_assert(offsetof(AvianMarker, m_nAvianRenderIDSetup) == 0x190, "AvianMarker::m_nAvianRenderIDSetup");
+static_assert(offsetof(AvianMarker, m_pAvianRenderIDSetup) == 0x190, "AvianMarker::m_pAvianRenderIDSetup");
 static_assert(offsetof(AvianMarker, m_bUnk0198) == 0x198, "AvianMarker::m_bUnk0198");
 static_assert(offsetof(AvianMarker, m_Unk019C) == 0x19C, "AvianMarker::m_Unk019C");
 static_assert(offsetof(AvianMarker, m_Unk01A0) == 0x1A0, "AvianMarker::m_Unk01A0");

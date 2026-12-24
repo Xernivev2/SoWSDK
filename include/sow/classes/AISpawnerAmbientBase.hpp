@@ -10,7 +10,14 @@ namespace sow {
 
 namespace db {
 struct AI_SpawnAmbientAlarmArea;
+struct AI_SpawnAmbientArea;
+struct AI_SpawnAmbientPredicate;
+struct FortAssault_Side;
+struct FortAssault_SpawnTag;
+struct FortAssault_Stage;
+struct FortAssault_StageList;
 struct Inventory_Transform;
+struct Record;
 }  // namespace db
 
 // AISpawnerAmbientBase
@@ -83,42 +90,23 @@ public:
     uint32 m_Unk0138;                            // +0x138  kind not proven: compared with zero, Steam 0x35dbac, GOG 0x4167e8
     uint8 _pad_013C[0x4];
     DynArray<Reference<void>> m_aUnk0140;        // +0x140  a list that grows: what adds to one or frees it is handed this, Steam 0x659144, GOG 0x5a592c
-    struct AreaView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    AreaView* m_pArea;                           // +0x158  derived
-    //     Property Area: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Area"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
-    db::AI_SpawnAmbientAlarmArea* m_pUnk0160;    // +0x160  it leads to a AI.SpawnAmbientAlarmArea record: a getter of its settings is handed it, Steam 0x11fcb4, GOG 0x13b23c; memory is reached through it, Steam 0x11fc11, GOG 0x10d756
-    uint64 m_nPredicate;                         // +0x168  derived
-    //     Lua AISpawnerAmbientBase:SetPredicate: stores its argument in this field, and only constants in others. Property Predicate: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Predicate"), default).
-    uint64 m_nAutoNodeTag;                       // +0x170  derived
-    //     Lua AISpawnerAmbientBase:SetAutoNodeTag: this field is the method's only effect on self. Property AutoNodeTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
-    struct FortAssaultSideView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    FortAssaultSideView* m_pFortAssaultSide;     // +0x178  derived
-    //     Property FortAssaultSide: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default). Its type by its uses: memory is reached through it, Steam 0x167f24, GOG 0x18bb50.
-    uint64 m_nFortAssaultStage;                  // +0x180  derived
-    //     Property FortAssaultStage: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStage"), default).
-    struct FortAssaultTagView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    FortAssaultTagView* m_pFortAssaultTag;       // +0x188  derived
-    //     Property FortAssaultTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
-    uint64 m_nFortAssaultStageList;              // +0x190  derived
-    //     Property FortAssaultStageList: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStageList"), default).
+    db::AI_SpawnAmbientArea* m_pArea;            // +0x158  derived
+    //     Property Area: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Area"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16. It leads to an AI.SpawnAmbientArea record: a record of the category AI/SpawnAmbient/Areas is stored in it, Steam 0x168626, GOG 0x2c80ee.
+    db::AI_SpawnAmbientAlarmArea* m_pUnk0160;    // +0x160  it leads to an AI.SpawnAmbientAlarmArea record: a getter of its settings is handed it, Steam 0x11fcb4, GOG 0x13b23c; memory is reached through it, Steam 0x11fc11, GOG 0x10d756
+    db::AI_SpawnAmbientPredicate* m_pPredicate;  // +0x168  derived
+    //     Lua AISpawnerAmbientBase:SetPredicate: stores its argument in this field, and only constants in others. Property Predicate: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Predicate"), default). Its type by its uses: an address is stored in it, Steam 0x16863d, GOG 0x2c8105. It leads to a record, which Lua looks up in AI/SpawnAmbient/Predicates. It leads to an AI.SpawnAmbientPredicate record: a record of the category AI/SpawnAmbient/Predicates is stored in it, Steam 0x16863d, GOG 0x2c8105.
+    db::Record* m_pAutoNodeTag;                  // +0x170  derived
+    //     Lua AISpawnerAmbientBase:SetAutoNodeTag: this field is the method's only effect on self. Property AutoNodeTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default). Its type by its uses: an address is stored in it, Steam 0x168654, GOG 0x2c811c. It leads to a record, which Lua looks up in AI/SpawnAmbient/AutoNodeTag. It leads to a record: only records are stored in it, those of the category AI/SpawnAmbient/AutoNodeTag, Steam 0x168654, GOG 0x2c811c.
+    db::FortAssault_Side* m_pFortAssaultSide;    // +0x178  derived
+    //     Property FortAssaultSide: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default). Its type by its uses: memory is reached through it, Steam 0x167f24, GOG 0x18bb50. It leads to a FortAssault.Side record: a record of the category FortAssault/Side is stored in it, Steam 0x16866b, GOG 0x2c8133.
+    db::FortAssault_Stage* m_pFortAssaultStage;  // +0x180  derived
+    //     Property FortAssaultStage: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStage"), default). Its type by its uses: an address is stored in it, Steam 0x168682, GOG 0x2c814a. It leads to a FortAssault.Stage record: a record of the category FortAssault/Stage is stored in it, Steam 0x168682, GOG 0x2c814a.
+    db::FortAssault_SpawnTag* m_pFortAssaultTag; // +0x188  derived
+    //     Property FortAssaultTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16. It leads to a FortAssault.SpawnTag record: a record of the category FortAssault/SpawnTag is stored in it, Steam 0x1686b0, GOG 0x2c8178.
+    db::FortAssault_StageList* m_pFortAssaultStageList; // +0x190  derived
+    //     Property FortAssaultStageList: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStageList"), default). Its type by its uses: an address is stored in it, Steam 0x168699, GOG 0x2c8161. It leads to a FortAssault.StageList record: a record of the category FortAssault/StageList is stored in it, Steam 0x168699, GOG 0x2c8161.
     db::Inventory_Transform* m_pGruntInventoryTransform; // +0x198  derived
-    //     Property GruntInventoryTransform: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GruntInventoryTransform"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Inventory.Transform record: a getter of its settings is handed it, Steam 0x1bca850, GOG 0x1be88e8.
+    //     Property GruntInventoryTransform: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GruntInventoryTransform"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to an Inventory.Transform record: a getter of its settings is handed it, Steam 0x1bca850, GOG 0x1be88e8.
     uint8 m_nUnk01A0;                            // +0x1A0  used as an unsigned number, Steam 0x1682b9, GOG 0x2c7f15
     uint8 _pad_01A1[0x3];
     uint32 m_Unk01A4;                            // +0x1A4  only moved: read, Steam 0x658ef3, GOG 0x5a543f
@@ -153,12 +141,12 @@ static_assert(offsetof(AISpawnerAmbientBase, m_Unk0138) == 0x138, "AISpawnerAmbi
 static_assert(offsetof(AISpawnerAmbientBase, m_aUnk0140) == 0x140, "AISpawnerAmbientBase::m_aUnk0140");
 static_assert(offsetof(AISpawnerAmbientBase, m_pArea) == 0x158, "AISpawnerAmbientBase::m_pArea");
 static_assert(offsetof(AISpawnerAmbientBase, m_pUnk0160) == 0x160, "AISpawnerAmbientBase::m_pUnk0160");
-static_assert(offsetof(AISpawnerAmbientBase, m_nPredicate) == 0x168, "AISpawnerAmbientBase::m_nPredicate");
-static_assert(offsetof(AISpawnerAmbientBase, m_nAutoNodeTag) == 0x170, "AISpawnerAmbientBase::m_nAutoNodeTag");
+static_assert(offsetof(AISpawnerAmbientBase, m_pPredicate) == 0x168, "AISpawnerAmbientBase::m_pPredicate");
+static_assert(offsetof(AISpawnerAmbientBase, m_pAutoNodeTag) == 0x170, "AISpawnerAmbientBase::m_pAutoNodeTag");
 static_assert(offsetof(AISpawnerAmbientBase, m_pFortAssaultSide) == 0x178, "AISpawnerAmbientBase::m_pFortAssaultSide");
-static_assert(offsetof(AISpawnerAmbientBase, m_nFortAssaultStage) == 0x180, "AISpawnerAmbientBase::m_nFortAssaultStage");
+static_assert(offsetof(AISpawnerAmbientBase, m_pFortAssaultStage) == 0x180, "AISpawnerAmbientBase::m_pFortAssaultStage");
 static_assert(offsetof(AISpawnerAmbientBase, m_pFortAssaultTag) == 0x188, "AISpawnerAmbientBase::m_pFortAssaultTag");
-static_assert(offsetof(AISpawnerAmbientBase, m_nFortAssaultStageList) == 0x190, "AISpawnerAmbientBase::m_nFortAssaultStageList");
+static_assert(offsetof(AISpawnerAmbientBase, m_pFortAssaultStageList) == 0x190, "AISpawnerAmbientBase::m_pFortAssaultStageList");
 static_assert(offsetof(AISpawnerAmbientBase, m_pGruntInventoryTransform) == 0x198, "AISpawnerAmbientBase::m_pGruntInventoryTransform");
 static_assert(offsetof(AISpawnerAmbientBase, m_nUnk01A0) == 0x1A0, "AISpawnerAmbientBase::m_nUnk01A0");
 static_assert(offsetof(AISpawnerAmbientBase, m_Unk01A4) == 0x1A4, "AISpawnerAmbientBase::m_Unk01A4");
@@ -177,12 +165,5 @@ static_assert(offsetof(AISpawnerAmbientBase, m_bFortAssaultInitialSpawner) == 0x
 static_assert(offsetof(AISpawnerAmbientBase, m_bFortAssaultCaptureSpawner) == 0x1B7, "AISpawnerAmbientBase::m_bFortAssaultCaptureSpawner");
 static_assert(offsetof(AISpawnerAmbientBase, m_Unk01B8) == 0x1B8, "AISpawnerAmbientBase::m_Unk01B8");
 static_assert(offsetof(AISpawnerAmbientBase::Unk0120View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0120View::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientBase::AreaView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::AreaView::m_nUnk0001");
-static_assert(offsetof(AISpawnerAmbientBase::AreaView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::AreaView::m_pUnk0018");
-static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::FortAssaultSideView::m_nUnk0001");
-static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::FortAssaultSideView::m_pUnk0018");
-static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_Unk0020) == 0x20, "AISpawnerAmbientBase::FortAssaultSideView::m_Unk0020");
-static_assert(offsetof(AISpawnerAmbientBase::FortAssaultTagView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::FortAssaultTagView::m_nUnk0001");
-static_assert(offsetof(AISpawnerAmbientBase::FortAssaultTagView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::FortAssaultTagView::m_pUnk0018");
 
 }  // namespace sow

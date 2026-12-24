@@ -31,7 +31,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
 
     db::Record* m_pSpawnSocialExcludeTypes;      // +0x1C0  derived
-    //     Property SpawnSocialExcludeTypes: its class's reader 0x1ac14ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SpawnSocialExcludeTypes"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
+    //     Property SpawnSocialExcludeTypes: its class's reader 0x1ac14ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SpawnSocialExcludeTypes"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a record: only records are stored in it, those of the category Combat/Predicates/CharacterType, Steam 0x1ac14fb, GOG 0x1ae2413.
 };
 static_assert(sizeof(AISpawnerAmbientSocial) == 0x1C8, "AISpawnerAmbientSocial size");
 static_assert(offsetof(AISpawnerAmbientSocial, m_pSpawnSocialExcludeTypes) == 0x1C0, "AISpawnerAmbientSocial::m_pSpawnSocialExcludeTypes");

@@ -8,6 +8,8 @@
 // One of the engine's interfaces (roadmap 3.19): sow/engine/Engine.hpp says how they are named.
 namespace sow::engine {
 
+class EngineMade_028_004;
+
 // What the function at slot 0x4 of Engine.0x28 makes at each call: 0x40 bytes, constructor Steam 0x117fb04, GOG 0x11c69a0.
 // 34 functions, table Steam 0x22bfb00, GOG 0x22d5250.
 class EngineMade_028_004 {
@@ -51,7 +53,7 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_01E(uint64 nArg1);  // slot 0x1e; Steam 0x1180954, GOG 0x11c77f0
     SOW_UNNAMED_RESULT virtual void Unk_01F(uint64 nArg1);  // slot 0x1f; Steam 0x1180934, GOG 0x11c77d0
     SOW_UNNAMED_RESULT virtual void Unk_020(void* pArg1);  // slot 0x20; Steam 0x1180a48, GOG 0x11c78e4
-    SOW_UNNAMED_RESULT virtual void Unk_021(void* pArg1);  // slot 0x21; Steam 0x1180434, GOG 0x11c72d0; 5 calls
+    SOW_UNNAMED_SLOT virtual EngineMade_028_004* Unk_021(void* pArg1);  // slot 0x21; Steam 0x1180434, GOG 0x11c72d0; 5 calls; makes a new EngineMade_028_004
 
     uint8 _pad_0008[0x38];
 };

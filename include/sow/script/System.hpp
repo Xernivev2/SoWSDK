@@ -6,6 +6,10 @@
 #include "sow/address.hpp"
 
 namespace sow {
+namespace db {
+struct AI_SpawnAmbientAlarmArea;
+struct PerspectivePuzzle_Puzzle;
+}  // namespace db
 class BaseClass;
 }
 
@@ -15,13 +19,13 @@ class BaseClass;
 // it warns.
 namespace sow::script::System {
 
-// Lua System:ActivatePerspectivePuzzle; Steam 0x1d86b40, Gog 0x1d9fee4
-SOW_UNPROVEN_RESULT inline void ActivatePerspectivePuzzle(void* pArg1) {
+// Lua System:ActivatePerspectivePuzzle; Steam 0x1d86b40, Gog 0x1d9fee4; pPuzzle: of PerspectivePuzzle/Puzzle
+SOW_UNPROVEN_RESULT inline void ActivatePerspectivePuzzle(db::PerspectivePuzzle_Puzzle* pPuzzle) {
     void* at = sow::Address(sow::ids::System::ActivatePerspectivePuzzle);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::System::ActivatePerspectivePuzzle);
     }
-    return reinterpret_cast<void (*)(void*)>(at)(pArg1);
+    return reinterpret_cast<void (*)(db::PerspectivePuzzle_Puzzle*)>(at)(pPuzzle);
 }
 
 // Lua System:AdvanceTimeOfDay; Steam 0x1787d08, Gog 0x17b2f38
@@ -42,22 +46,22 @@ SOW_UNPROVEN_RESULT inline void ClearUIHUDCapturePointWidget() {
     return reinterpret_cast<void (*)()>(at)();
 }
 
-// Lua System:DisableAlarm; Steam 0x1aa08a0, Gog 0x1ac17ec
-SOW_UNPROVEN_RESULT inline void DisableAlarm(void* pAlarm) {
+// Lua System:DisableAlarm; Steam 0x1aa08a0, Gog 0x1ac17ec; pAlarm: of AI/SpawnAmbient/AlarmAreas
+SOW_UNPROVEN_RESULT inline void DisableAlarm(db::AI_SpawnAmbientAlarmArea* pAlarm) {
     void* at = sow::Address(sow::ids::System::DisableAlarm);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::System::DisableAlarm);
     }
-    return reinterpret_cast<void (*)(void*)>(at)(pAlarm);
+    return reinterpret_cast<void (*)(db::AI_SpawnAmbientAlarmArea*)>(at)(pAlarm);
 }
 
-// Lua System:ElevateAlarmLevel; Steam 0x1aa0974, Gog 0x1ac18c0
-SOW_UNPROVEN_RESULT inline void ElevateAlarmLevel(void* pArg1) {
+// Lua System:ElevateAlarmLevel; Steam 0x1aa0974, Gog 0x1ac18c0; pSpawnAmbientAlarmArea: of AI/SpawnAmbient/AlarmAreas
+SOW_UNPROVEN_RESULT inline void ElevateAlarmLevel(db::AI_SpawnAmbientAlarmArea* pSpawnAmbientAlarmArea) {
     void* at = sow::Address(sow::ids::System::ElevateAlarmLevel);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::System::ElevateAlarmLevel);
     }
-    return reinterpret_cast<void (*)(void*)>(at)(pArg1);
+    return reinterpret_cast<void (*)(db::AI_SpawnAmbientAlarmArea*)>(at)(pSpawnAmbientAlarmArea);
 }
 
 // Lua System:GetPlayer; Steam 0x2f9f90, Gog 0x13b9dc
@@ -75,6 +79,6 @@ inline sow::BaseClass* GetPlayer() {
 //   void OpenHierarchyMenuInterrogation(); (unproven)  Lua System:OpenHierarchyMenuInterrogation; Steam 0x1d86d50, Gog 0x1da00f4
 //   void OpenHierarchyMenuNormal(); (unproven)  Lua System:OpenHierarchyMenuNormal; Steam 0x1d86df8, Gog 0x1da019c
 //   void OpenHierarchyMenuReplay(); (unproven)  Lua System:OpenHierarchyMenuReplay; Steam 0x1d86e80, Gog 0x1da0224
-//   void SetAlarmLevel(void* pArg1, void* pArg2, uint32 nArg3); (unproven)  Lua System:SetAlarmLevel; Steam 0x1aa0a80, Gog 0x1ac19cc
+//   void SetAlarmLevel(db::AI_SpawnAmbientAlarmArea* pSpawnAmbientAlarmArea, db::AI_SpawnAmbientAlarmLevel* pSpawnAmbientAlarmLevel, uint32 nArg3); (unproven)  Lua System:SetAlarmLevel; Steam 0x1aa0a80, Gog 0x1ac19cc
 
 }  // namespace sow::script::System

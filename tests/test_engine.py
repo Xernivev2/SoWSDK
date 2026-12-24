@@ -195,7 +195,7 @@ def test_an_address_converted_to_its_bases():
 
 def test_a_function_that_returns_what_a_global_holds(small):
     """And one that has an object in rax as it ends, which no caller of its reads."""
-    assert {small.at[f]: to for f, to in small.known.direct.items()} == {"helper": (0, 0), "keeps": (1, 0), "uses": (1, 0)}
+    assert {small.at[f]: to for f, to in small.known.direct.items()} == {"helper": (0, 0), "keeps": (1, 0), "uses": (1, 0), "tail": (2, 0)}
 
 
 def sites(w, *names):
@@ -234,7 +234,7 @@ def test_the_calls_the_tables_own_functions_make():
 def test_a_function_that_calls_one_that_hands_the_engine_out():
     """What it stores and returns is read too: G3 is filled there, and only there."""
     w = world({**CODE, "keeps": [RET], "through": ["4883EC28", ("E8", "helper"), "488B4018", ("488905", G3), "4883C428", RET]})
-    assert w.known.globals_[G3] == (1, 0) and {w.at[f] for f in w.known.direct} == {"helper", "uses", "through"}
+    assert w.known.globals_[G3] == (1, 0) and {w.at[f] for f in w.known.direct} == {"helper", "uses", "through", "tail"}
 
 
 def test_a_member_of_the_engine():

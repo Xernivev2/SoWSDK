@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // GameModes.Session
+// in the game's category GameModes/Session
 struct GameModes_Session : Record {
     static constexpr const char* kPath = "GameModes.Session";
     static constexpr const char* kType = "Session";

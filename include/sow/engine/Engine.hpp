@@ -13,6 +13,7 @@
 // the engine's +0x18 leads to, EnginePart_048_0F0 the interface at that object's +0xF0.
 namespace sow::engine {
 
+class EngineMade_008_017;
 class EngineMade_008_02F;
 class EngineMade_008_030;
 class EngineMade_008_031;
@@ -75,7 +76,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_014();  // slot 0x14; Steam 0x48e9ea0, GOG 0x733288; 1 call; takes at least rdx (void*), r8 (void*)
     SOW_UNNAMED_RESULT virtual void Unk_015(uint64 nArg1, void* pArg2);  // slot 0x15; Steam 0x119c0bc, GOG 0x11e2f54; 1 call
     SOW_UNNAMED_RESULT virtual void Unk_016(void* pArg1);  // slot 0x16; Steam 0x72a898, GOG 0x729888; 2 calls
-    SOW_UNNAMED_SLOT virtual void* Unk_017(void* pArg1, void* pArg2, uint64 nArg3, uint32 nArg4, uint64 nArg5);  // slot 0x17; Steam 0x47e9470, GOG 0x2bb488; 1 call; a caller's use
+    SOW_UNNAMED_SLOT virtual void* Unk_017(EngineMade_008_017** pArg1, void* pArg2, uint64 nArg3, uint32 nArg4, uint64 nArg5);  // slot 0x17; Steam 0x47e9470, GOG 0x2bb488; 1 call; makes a new EngineMade_008_017, and leaves its address where rdx points
     SOW_UNNAMED_RESULT virtual void Unk_018();  // slot 0x18; Steam 0x119d248, GOG 0x11e40e0
     SOW_UNNAMED_RESULT virtual void Unk_019(float fArg1);  // slot 0x19; Steam 0x6ec218, GOG 0x6f19a4; 2 calls
     SOW_UNNAMED_RESULT virtual void Unk_01A();  // slot 0x1a; Steam 0x119d4c4, GOG 0x11e435c; 1 call

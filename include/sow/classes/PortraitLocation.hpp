@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Faction_PortraitState;
+}  // namespace db
+
 namespace saved {
 struct FactionMemberInventory;
 struct SMCStorage;
@@ -91,11 +95,14 @@ public:
     uint8 _pad_01F8[0x10];
     struct Unk0208View : ObjectView {
         // 0x240 bytes, as built by Steam 0x2eb5d4, GOG 0x499c70
-        uint8 _pad_0000[0x8];
-        uint8 m_nUnk0008;                        // +0x8  used as an integer, Steam 0xd0f8ab, GOG 0xcea8bb
-        uint8 m_Unk0009;                         // +0x9  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
-        uint8 m_Unk000A;                         // +0xA  only moved: written, Steam 0xd0f8d1, GOG 0xcea8e1
-        uint8 _pad_000B[0x235];
+        struct Unk0000Entry {
+            uint8 _pad_0000[0x8];
+            uint8 m_nUnk0008;                        // +0x8  used as an integer, Steam 0x60304d, GOG 0x61e9f1
+            uint8 m_Unk0009;                         // +0x9  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
+            uint8 m_Unk000A;                         // +0xA  only moved: written, Steam 0xd0f8d1, GOG 0xcea8e1
+            uint8 _pad_000B[0x5];
+        };
+        Unk0000Entry m_aUnk0000[36];             // +0x0  36 of them: the code has them indexed or built, as at Steam 0x2edb3c, GOG 0x49c174
     };
     Unk0208View* m_pUnk0208;                     // +0x208  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -114,8 +121,7 @@ public:
     uint8 _pad_0315[0x3];
     Reference<CWorldUICharacter> m_refUnk0318;   // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7d86f0, GOG 0x7d4c40; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d310, GOG 0x17d8ea; a CWorldUICharacter: a function it is handed to uses that class's own part, Steam 0x4c82f0, GOG 0x27b3e8
     Reference<void> m_refUnk0340;                // +0x340  a reference: the table of one lies in it, its type's function Steam 0x7f31a0, GOG 0x7eef60; what it leads to, at its +0x20: kind not proven: compared, Steam 0x628092, GOG 0x5b1e02
-    // +0x368  8 bytes moved at once, one field or several: written, Steam 0x17e222b, GOG 0x180ac17
-    uint8 _pad_0368[0x8];
+    db::Faction_PortraitState* m_pUnk0368;       // +0x368  it leads to a Faction.PortraitState record: a record of the category Faction/PortraitState is stored in it, Steam 0x17e222b, GOG 0x180ac17; an address is stored in it, Steam 0x17e222b, GOG 0x180ac17
 };
 static_assert(sizeof(PortraitLocation) == 0x370, "PortraitLocation size");
 static_assert(offsetof(PortraitLocation, m_pUnk0120) == 0x120, "PortraitLocation::m_pUnk0120");
@@ -146,6 +152,7 @@ static_assert(offsetof(PortraitLocation, m_Unk0313) == 0x313, "PortraitLocation:
 static_assert(offsetof(PortraitLocation, m_Unk0314) == 0x314, "PortraitLocation::m_Unk0314");
 static_assert(offsetof(PortraitLocation, m_refUnk0318) == 0x318, "PortraitLocation::m_refUnk0318");
 static_assert(offsetof(PortraitLocation, m_refUnk0340) == 0x340, "PortraitLocation::m_refUnk0340");
+static_assert(offsetof(PortraitLocation, m_pUnk0368) == 0x368, "PortraitLocation::m_pUnk0368");
 static_assert(offsetof(PortraitLocation::Unk0130View, m_pUnk0010) == 0x10, "PortraitLocation::Unk0130View::m_pUnk0010");
 static_assert(offsetof(PortraitLocation::Unk0180View, m_pUnk0010) == 0x10, "PortraitLocation::Unk0180View::m_pUnk0010");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_Unk0008) == 0x8, "PortraitLocation::Unk0188View::m_Unk0008");
@@ -158,8 +165,10 @@ static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0008) == 0x8, "Portr
 static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0158) == 0x158, "PortraitLocation::Unk01B0View::m_aUnk0158");
 static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0178) == 0x178, "PortraitLocation::Unk01B0View::m_aUnk0178");
 static_assert(sizeof(PortraitLocation::Unk0208View) == 0x240, "PortraitLocation::Unk0208View size");
-static_assert(offsetof(PortraitLocation::Unk0208View, m_nUnk0008) == 0x8, "PortraitLocation::Unk0208View::m_nUnk0008");
-static_assert(offsetof(PortraitLocation::Unk0208View, m_Unk0009) == 0x9, "PortraitLocation::Unk0208View::m_Unk0009");
-static_assert(offsetof(PortraitLocation::Unk0208View, m_Unk000A) == 0xA, "PortraitLocation::Unk0208View::m_Unk000A");
+static_assert(offsetof(PortraitLocation::Unk0208View, m_aUnk0000) == 0x0, "PortraitLocation::Unk0208View::m_aUnk0000");
+static_assert(sizeof(PortraitLocation::Unk0208View::Unk0000Entry) == 0x10, "PortraitLocation::Unk0208View::Unk0000Entry size");
+static_assert(offsetof(PortraitLocation::Unk0208View::Unk0000Entry, m_nUnk0008) == 0x8, "PortraitLocation::Unk0208View::Unk0000Entry::m_nUnk0008");
+static_assert(offsetof(PortraitLocation::Unk0208View::Unk0000Entry, m_Unk0009) == 0x9, "PortraitLocation::Unk0208View::Unk0000Entry::m_Unk0009");
+static_assert(offsetof(PortraitLocation::Unk0208View::Unk0000Entry, m_Unk000A) == 0xA, "PortraitLocation::Unk0208View::Unk0000Entry::m_Unk000A");
 
 }  // namespace sow

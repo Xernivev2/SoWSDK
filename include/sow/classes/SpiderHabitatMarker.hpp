@@ -8,6 +8,11 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+struct Spider_Definition;
+}  // namespace db
+
 // SpiderHabitatMarker
 //   size 0x218 (536 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -38,8 +43,8 @@ public:
     uint32 m_Unk0120;                            // +0x120  only moved: written, Steam 0x1a36cfb, GOG 0x1a588d7
     uint32 m_Unk0124;                            // +0x124  only moved: written, Steam 0x1a36d07, GOG 0x1a588e3
     uint32 m_Unk0128;                            // +0x128  only moved: written, Steam 0x1a36d13, GOG 0x1a588ef
-    // +0x130  8 bytes moved at once, one field or several: written, Steam 0x1a36d72, GOG 0x1a5894e
-    uint8 _pad_012C[0xC];
+    uint8 _pad_012C[0x4];
+    db::Spider_Definition* m_pUnk0130;           // +0x130  it leads to a Spider.Definition record: a record of the category Spider/Definition is stored in it, Steam 0x1a36d72, GOG 0x1a5894e; an address is stored in it, Steam 0x1a36d72, GOG 0x1a5894e
     DynArray<void*> m_aUnk0138;                  // +0x138  a list that grows: what adds to one or frees it is handed this, Steam 0x1a35538, GOG 0x1a57114
     DynArray<uint64> m_aUnk0150;                 // +0x150  a list that grows: what adds to one or frees it is handed this, Steam 0x1a353a0, GOG 0x1a56f7c
     float m_fUnk0168;                            // +0x168  a float instruction uses it, Steam 0x25954e, GOG 0x11548e
@@ -62,8 +67,8 @@ public:
     int32 m_nMaxSpiders;                         // +0x1A4  derived
     //     Property MaxSpiders: its class's reader 0x1a36ce0 stores here the int its object's property record holds for it, Get(record, Hash("MaxSpiders"), default).
     uint8 _pad_01A8[0x8];
-    uint64 m_nSpiderRenderIDSetup;               // +0x1B0  derived
-    //     Lua SpiderHabitatMarker:SetSpiderRenderIDSetup: this field is the method's only effect on self.
+    db::Record* m_pSpiderRenderIDSetup;          // +0x1B0  derived
+    //     Lua SpiderHabitatMarker:SetSpiderRenderIDSetup: this field is the method's only effect on self. It leads to a record, which Lua looks up in Character/RenderIDs/Setup.
     uint32 m_Unk01B8;                            // +0x1B8  only moved: written, Steam 0x1a36e44, GOG 0x1a58a20
     uint32 m_Unk01BC;                            // +0x1BC  only moved: written, Steam 0x1a36e60, GOG 0x1a58a3c
     uint32 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x1a36e7c, GOG 0x1a58a58
@@ -83,6 +88,7 @@ static_assert(sizeof(SpiderHabitatMarker) == 0x218, "SpiderHabitatMarker size");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk0120) == 0x120, "SpiderHabitatMarker::m_Unk0120");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk0124) == 0x124, "SpiderHabitatMarker::m_Unk0124");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk0128) == 0x128, "SpiderHabitatMarker::m_Unk0128");
+static_assert(offsetof(SpiderHabitatMarker, m_pUnk0130) == 0x130, "SpiderHabitatMarker::m_pUnk0130");
 static_assert(offsetof(SpiderHabitatMarker, m_aUnk0138) == 0x138, "SpiderHabitatMarker::m_aUnk0138");
 static_assert(offsetof(SpiderHabitatMarker, m_aUnk0150) == 0x150, "SpiderHabitatMarker::m_aUnk0150");
 static_assert(offsetof(SpiderHabitatMarker, m_fUnk0168) == 0x168, "SpiderHabitatMarker::m_fUnk0168");
@@ -101,7 +107,7 @@ static_assert(offsetof(SpiderHabitatMarker, m_fUnk0198) == 0x198, "SpiderHabitat
 static_assert(offsetof(SpiderHabitatMarker, m_nSpawnChance) == 0x19C, "SpiderHabitatMarker::m_nSpawnChance");
 static_assert(offsetof(SpiderHabitatMarker, m_nMinSpiders) == 0x1A0, "SpiderHabitatMarker::m_nMinSpiders");
 static_assert(offsetof(SpiderHabitatMarker, m_nMaxSpiders) == 0x1A4, "SpiderHabitatMarker::m_nMaxSpiders");
-static_assert(offsetof(SpiderHabitatMarker, m_nSpiderRenderIDSetup) == 0x1B0, "SpiderHabitatMarker::m_nSpiderRenderIDSetup");
+static_assert(offsetof(SpiderHabitatMarker, m_pSpiderRenderIDSetup) == 0x1B0, "SpiderHabitatMarker::m_pSpiderRenderIDSetup");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk01B8) == 0x1B8, "SpiderHabitatMarker::m_Unk01B8");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk01BC) == 0x1BC, "SpiderHabitatMarker::m_Unk01BC");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk01C0) == 0x1C0, "SpiderHabitatMarker::m_Unk01C0");

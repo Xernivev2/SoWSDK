@@ -286,7 +286,7 @@ def test_a_link_types_a_pointer():
 
 def test_a_record_of_a_known_type():
     """One the save code names, in the object, in a list or an element of one, and one it does not."""
-    said = "it leads to a Orc (Tribe) record: a getter of its settings is handed it, Steam 0x7, GOG 0x8"
+    said = "it leads to an Orc (Tribe) record: a getter of its settings is handed it, Steam 0x7, GOG 0x8"
     _whole, got = worked(one("Orc", value(0, "Tribe", "record", 8), listed(8, "Kin", {"is": "value", "kind": "record", "width": 8}),
                              listed(0x18, "Item", copy.deepcopy(ROW), "array", 0x18)),
                          rows=used({"Orc": {0x28: POINTER}}, {("Orc", 0x28): {"record": {"type": "Orc/Tribe", "struct": "Orc_Tribe", "how": "it is", "at": {}, "setting": None}}}),

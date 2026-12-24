@@ -7,6 +7,11 @@
 
 namespace sow {
 
+namespace db {
+struct Inventory_Item;
+struct Quest_Quest;
+}  // namespace db
+
 // What 7 members point to (roadmap 3.14):
 //   AINodeBattleUnk0570View::m_refUnk0040, CPlayerObj::Unk2FC8View::m_refUnk04F8, CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0,
 //   InventoryItemUISpawner::Unk0188View::m_refUnk00A0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8
@@ -22,11 +27,11 @@ struct NavMarkerUnk0180View : ObjectView {
     uint8 m_Unk005A;                         // +0x5A  only moved: read, Steam 0x10a8da, GOG 0x47ddde
     // +0x2C0: 8 bytes moved at once, one field or several: written, Steam 0x109c0a, GOG 0x19eb0a
     uint8 _pad_005B[0x26D];
-    void* m_pQuestRecord;                    // +0x2C8  derived
-    //     Lua NavMarker:SetQuestRecord: its method 0x1a23234 stores its argument in this field.
+    db::Quest_Quest* m_pQuestRecord;         // +0x2C8  derived
+    //     Lua NavMarker:SetQuestRecord: its method 0x1a23234 stores its argument in this field. It leads to a Quest.Quest record: a record of the category Quest/Quests is stored in it, Steam 0x79aaf8, GOG 0x795134.
     // +0x2D8: 8 bytes moved at once, one field or several: written, Steam 0x17b6b60, GOG 0x17e17b8
-    // +0x2E0: 8 bytes moved at once, one field or several: written, Steam 0x113a8df, GOG 0x1149b3d
-    uint8 _pad_02D0[0x18];
+    uint8 _pad_02D0[0x10];
+    db::Inventory_Item* m_pUnk02E0;          // +0x2E0  it leads to an Inventory.Item record: a record of the category Inventory/Items is stored in it, Steam 0x113a8df, GOG 0x1149b3d; an address is stored in it, Steam 0x113a8df, GOG 0x1149b3d
     void* m_pUnk02E8;                        // +0x2E8  an address is stored in it, Steam 0x7be850, GOG 0x7ba918
     uint8 _pad_02F0[0x20];
     uint32 m_nUnk0310;                       // +0x310  masked, Steam 0x355f48, GOG 0x610ef8
@@ -55,6 +60,7 @@ static_assert(offsetof(NavMarkerUnk0180View, m_nUnk0058) == 0x58, "NavMarkerUnk0
 static_assert(offsetof(NavMarkerUnk0180View, m_Unk0059) == 0x59, "NavMarkerUnk0180View::m_Unk0059");
 static_assert(offsetof(NavMarkerUnk0180View, m_Unk005A) == 0x5A, "NavMarkerUnk0180View::m_Unk005A");
 static_assert(offsetof(NavMarkerUnk0180View, m_pQuestRecord) == 0x2C8, "NavMarkerUnk0180View::m_pQuestRecord");
+static_assert(offsetof(NavMarkerUnk0180View, m_pUnk02E0) == 0x2E0, "NavMarkerUnk0180View::m_pUnk02E0");
 static_assert(offsetof(NavMarkerUnk0180View, m_pUnk02E8) == 0x2E8, "NavMarkerUnk0180View::m_pUnk02E8");
 static_assert(offsetof(NavMarkerUnk0180View, m_nUnk0310) == 0x310, "NavMarkerUnk0180View::m_nUnk0310");
 static_assert(offsetof(NavMarkerUnk0180View, m_szIconTexture) == 0x318, "NavMarkerUnk0180View::m_szIconTexture");

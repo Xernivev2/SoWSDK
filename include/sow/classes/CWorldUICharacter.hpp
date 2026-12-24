@@ -376,11 +376,11 @@ public:
     Unk0748View* m_pUnk0748;                     // +0x748  memory is reached through it, Steam 0x1762d4, GOG 0x18e01c
     struct Unk0750View : ObjectView {
         struct Unk0000Entry {
-            uint8 _pad_0000[0x8];
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x76190b, GOG 0x75dbf3
             void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a329f, GOG 0x465eb2
             uint8 _pad_0010[0x8];
         };
-        Unk0000Entry m_aUnk0000[4];              // +0x0  4 of them: the code has them indexed or built, as at Steam 0x799d5b, GOG 0x7945a3
+        Unk0000Entry m_aUnk0000[4];              // +0x0  4 of them: the code has them indexed or built, as at Steam 0x6b9579, GOG 0x6b5915
         uint8 _pad_0060[0x8];
         DynArray<db::Record*> m_aUnk0068;        // +0x68  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
         DynArray<Bytes<0x38>> m_aUnk0080;        // +0x80  a list that grows: code frees it where it lies, Steam 0x6b9530, GOG 0x6b58cc
@@ -916,6 +916,7 @@ static_assert(offsetof(CWorldUICharacter::Unk0750View, m_aUnk0068) == 0x68, "CWo
 static_assert(offsetof(CWorldUICharacter::Unk0750View, m_aUnk0080) == 0x80, "CWorldUICharacter::Unk0750View::m_aUnk0080");
 static_assert(offsetof(CWorldUICharacter::Unk0750View, m_refUnk0098) == 0x98, "CWorldUICharacter::Unk0750View::m_refUnk0098");
 static_assert(sizeof(CWorldUICharacter::Unk0750View::Unk0000Entry) == 0x18, "CWorldUICharacter::Unk0750View::Unk0000Entry size");
+static_assert(offsetof(CWorldUICharacter::Unk0750View::Unk0000Entry, m_pUnk0000) == 0x0, "CWorldUICharacter::Unk0750View::Unk0000Entry::m_pUnk0000");
 static_assert(offsetof(CWorldUICharacter::Unk0750View::Unk0000Entry, m_pUnk0008) == 0x8, "CWorldUICharacter::Unk0750View::Unk0000Entry::m_pUnk0008");
 static_assert(offsetof(CWorldUICharacter::Unk0758View, m_pUnk0000) == 0x0, "CWorldUICharacter::Unk0758View::m_pUnk0000");
 static_assert(offsetof(CWorldUICharacter::Unk0758View, m_refUnk0008) == 0x8, "CWorldUICharacter::Unk0758View::m_refUnk0008");

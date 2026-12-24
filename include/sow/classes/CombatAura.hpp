@@ -40,8 +40,8 @@ public:
     };
     Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     uint8 m_Unk0138;                             // +0x138  kind not proven: compared, Steam 0x1a3068e, GOG 0x1a5226a
-    // +0x140  8 bytes moved at once, one field or several: written, Steam 0x1a30747, GOG 0x1a52323
-    uint8 _pad_0139[0xF];
+    uint8 _pad_0139[0x7];
+    db::Record* m_pUnk0140;                      // +0x140  it leads to a record: only records are stored in it, those of the category Combat/Buffs/Auras, Steam 0x1a30747, GOG 0x1a52323; an address is stored in it, Steam 0x1a30747, GOG 0x1a52323
     DynArray<db::Record*> m_aUnk0148;            // +0x148  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     DynArray<db::Record*> m_aUnk0160;            // +0x160  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     DynArray<db::Record*> m_aUnk0178;            // +0x178  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
@@ -55,6 +55,7 @@ static_assert(offsetof(CombatAura, m_pUnk0120) == 0x120, "CombatAura::m_pUnk0120
 static_assert(offsetof(CombatAura, m_pUnk0128) == 0x128, "CombatAura::m_pUnk0128");
 static_assert(offsetof(CombatAura, m_pUnk0130) == 0x130, "CombatAura::m_pUnk0130");
 static_assert(offsetof(CombatAura, m_Unk0138) == 0x138, "CombatAura::m_Unk0138");
+static_assert(offsetof(CombatAura, m_pUnk0140) == 0x140, "CombatAura::m_pUnk0140");
 static_assert(offsetof(CombatAura, m_aUnk0148) == 0x148, "CombatAura::m_aUnk0148");
 static_assert(offsetof(CombatAura, m_aUnk0160) == 0x160, "CombatAura::m_aUnk0160");
 static_assert(offsetof(CombatAura, m_aUnk0178) == 0x178, "CombatAura::m_aUnk0178");

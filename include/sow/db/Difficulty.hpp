@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Difficulty.AnimRate
+// in the game's category Difficulty/AnimRate
 struct Difficulty_AnimRate : Record {
     static constexpr const char* kPath = "Difficulty.AnimRate";
     static constexpr const char* kType = "AnimRate";
@@ -78,6 +79,7 @@ struct Difficulty_GlobalSettings : Record {
 };
 
 // Difficulty.List
+// in the game's category Difficulty/Lists
 struct Difficulty_List : Record {
     static constexpr const char* kPath = "Difficulty.List";
     static constexpr const char* kType = "List";
@@ -89,6 +91,7 @@ struct Difficulty_List : Record {
 };
 
 // Difficulty.Range
+// in the game's category Difficulty/Ranges
 struct Difficulty_Range : Record {
     static constexpr const char* kPath = "Difficulty.Range";
     static constexpr const char* kType = "Range";
@@ -103,6 +106,7 @@ struct Difficulty_SimEventLifeSpan : Record {
 };
 
 // Difficulty.VariableFloat
+// in the game's category Difficulty/VariableFloat
 struct Difficulty_VariableFloat : Record {
     static constexpr const char* kPath = "Difficulty.VariableFloat";
     static constexpr const char* kType = "VariableFloat";

@@ -166,6 +166,7 @@ struct Spider_Death : Record {
 };
 
 // Spider.Definition
+// in the game's category Spider/Definition
 struct Spider_Definition : Record {
     static constexpr const char* kPath = "Spider.Definition";
     static constexpr const char* kType = "Definition";

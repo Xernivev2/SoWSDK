@@ -11,16 +11,34 @@
 namespace sow {
 
 namespace db {
+struct AI_SpawnAmbientAlarmArea;
+struct AI_SpawnAmbientArea;
 struct AI_SpawnScenarioOverrideList;
 struct Combat_Buff;
 struct Combat_CharacterType;
 struct Combat_XPEventQuest;
 struct Difficulty_VariableFloat;
+struct Faction_Event;
+struct Faction_Personality;
+struct Faction_RoleList;
+struct Faction_SimEventResultType;
+struct Faction_Trait;
+struct Faction_TribeList;
+struct Inventory_Item;
+struct Profile_CommandSet;
 struct Quest_Challenge;
+struct Quest_Checkpoint;
+struct Quest_FailureReason;
 struct Quest_InventorySaveData;
+struct Quest_Job;
+struct Quest_JobGroup;
 struct Quest_Objective;
+struct Quest_ObjectiveList;
 struct Quest_Quest;
+struct Quest_QuestList;
 struct Record;
+struct SlowMo;
+struct Tags;
 }  // namespace db
 
 namespace saved {
@@ -70,45 +88,45 @@ public:
         }
         return reinterpret_cast<void (*)(Quest*)>(at)(this);
     }
-    // Lua Quest:AddQuestItem; Steam 0x574978, Gog 0x5bd050
-    SOW_UNPROVEN_RESULT void AddQuestItem(void* pQuestItem) {
+    // Lua Quest:AddQuestItem; Steam 0x574978, Gog 0x5bd050; pQuestItem: of Inventory/Items
+    SOW_UNPROVEN_RESULT void AddQuestItem(db::Inventory_Item* pQuestItem) {
         void* at = sow::Address(sow::ids::Quest::AddQuestItem);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::AddQuestItem);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pQuestItem);
+        return reinterpret_cast<void (*)(Quest*, db::Inventory_Item*)>(at)(this, pQuestItem);
     }
-    // Lua Quest:AddStateTag; Steam 0x591778, Gog 0x5bd528
-    SOW_UNPROVEN_RESULT void AddStateTag(void* pStateTag) {
+    // Lua Quest:AddStateTag; Steam 0x591778, Gog 0x5bd528; pStateTag: of Tags
+    SOW_UNPROVEN_RESULT void AddStateTag(db::Tags* pStateTag) {
         void* at = sow::Address(sow::ids::Quest::AddStateTag);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::AddStateTag);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pStateTag);
+        return reinterpret_cast<void (*)(Quest*, db::Tags*)>(at)(this, pStateTag);
     }
-    // Lua Quest:ApplyCommandSet; Steam 0x7d21ac, Gog 0x7ce99c
-    SOW_UNPROVEN_RESULT void ApplyCommandSet(void* pCommandSet) {
+    // Lua Quest:ApplyCommandSet; Steam 0x7d21ac, Gog 0x7ce99c; pCommandSet: of Profile/CommandSets
+    SOW_UNPROVEN_RESULT void ApplyCommandSet(db::Profile_CommandSet* pCommandSet) {
         void* at = sow::Address(sow::ids::Quest::ApplyCommandSet);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::ApplyCommandSet);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pCommandSet);
+        return reinterpret_cast<void (*)(Quest*, db::Profile_CommandSet*)>(at)(this, pCommandSet);
     }
-    // Lua Quest:ApplyFactionEvent; Steam 0x19f0bf0, Gog 0x1a12bc8
-    bool ApplyFactionEvent(void* pArg1, void* pArg2, void* pArg3) {
+    // Lua Quest:ApplyFactionEvent; Steam 0x19f0bf0, Gog 0x1a12bc8; pEvent: of Faction/Events/Events; pArg2: of Quest/Jobs/Definition; pArg3: of Quest/Jobs/Definition
+    bool ApplyFactionEvent(db::Faction_Event* pEvent, db::Quest_Job* pArg2, db::Quest_Job* pArg3) {
         void* at = sow::Address(sow::ids::Quest::ApplyFactionEvent);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::ApplyFactionEvent);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*, void*, void*)>(at)(this, pArg1, pArg2, pArg3);
+        return reinterpret_cast<bool (*)(Quest*, db::Faction_Event*, db::Quest_Job*, db::Quest_Job*)>(at)(this, pEvent, pArg2, pArg3);
     }
-    // Lua Quest:CalcJobsAssignedFromGroup; Steam 0x19f0e24, Gog 0x1a12dfc
-    int32 CalcJobsAssignedFromGroup(void* pArg1) {
+    // Lua Quest:CalcJobsAssignedFromGroup; Steam 0x19f0e24, Gog 0x1a12dfc; pJobGroup: of Quest/Jobs/Group
+    int32 CalcJobsAssignedFromGroup(db::Quest_JobGroup* pJobGroup) {
         void* at = sow::Address(sow::ids::Quest::CalcJobsAssignedFromGroup);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::CalcJobsAssignedFromGroup);
         }
-        return reinterpret_cast<int32 (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<int32 (*)(Quest*, db::Quest_JobGroup*)>(at)(this, pJobGroup);
     }
     // Lua Quest:ClearFailObject; Steam 0x765cb4, Gog 0x73e2fc
     SOW_UNPROVEN_RESULT void ClearFailObject() {
@@ -118,37 +136,37 @@ public:
         }
         return reinterpret_cast<void (*)(Quest*)>(at)(this);
     }
-    // Lua Quest:DEBUG_SelectNextObjectiveFromPicker; Steam 0x19f1744, Gog 0x1a13714
-    SOW_UNPROVEN_RESULT void DEBUG_SelectNextObjectiveFromPicker(void* pArg1) {
+    // Lua Quest:DEBUG_SelectNextObjectiveFromPicker; Steam 0x19f1744, Gog 0x1a13714; pArg1: of Quest/ObjectivePicker/Lists
+    SOW_UNPROVEN_RESULT void DEBUG_SelectNextObjectiveFromPicker(db::Record* pArg1) {
         void* at = sow::Address(sow::ids::Quest::DEBUG_SelectNextObjectiveFromPicker);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::DEBUG_SelectNextObjectiveFromPicker);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Quest*, db::Record*)>(at)(this, pArg1);
     }
-    // Lua Quest:DecrementObjective; Steam 0x19f1a90, Gog 0x1a13a60
-    SOW_UNPROVEN_RESULT void DecrementObjective(void* pArg1) {
+    // Lua Quest:DecrementObjective; Steam 0x19f1a90, Gog 0x1a13a60; pObjective: of Quest/Objectives
+    SOW_UNPROVEN_RESULT void DecrementObjective(db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::DecrementObjective);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::DecrementObjective);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Objective*)>(at)(this, pObjective);
     }
-    // Lua Quest:DisplayObjective; Steam 0x7d3b84, Gog 0x7d0cfc
-    SOW_UNPROVEN_RESULT void DisplayObjective(void* pArg1, bool bArg2) {
+    // Lua Quest:DisplayObjective; Steam 0x7d3b84, Gog 0x7d0cfc; pObjective: of Quest/Objectives
+    SOW_UNPROVEN_RESULT void DisplayObjective(db::Quest_Objective* pObjective, bool bArg2) {
         void* at = sow::Address(sow::ids::Quest::DisplayObjective);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::DisplayObjective);
         }
-        return reinterpret_cast<void (*)(Quest*, void*, bool)>(at)(this, pArg1, bArg2);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Objective*, bool)>(at)(this, pObjective, bArg2);
     }
-    // Lua Quest:DisplayObjectiveList; Steam 0x19f1ea0, Gog 0x1a13e70
-    SOW_UNPROVEN_RESULT void DisplayObjectiveList(void* pArg1, bool bArg2) {
+    // Lua Quest:DisplayObjectiveList; Steam 0x19f1ea0, Gog 0x1a13e70; pObjectiveList: of Quest/ObjectiveLists
+    SOW_UNPROVEN_RESULT void DisplayObjectiveList(db::Quest_ObjectiveList* pObjectiveList, bool bArg2) {
         void* at = sow::Address(sow::ids::Quest::DisplayObjectiveList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::DisplayObjectiveList);
         }
-        return reinterpret_cast<void (*)(Quest*, void*, bool)>(at)(this, pArg1, bArg2);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_ObjectiveList*, bool)>(at)(this, pObjectiveList, bArg2);
     }
     // Lua Quest:EndChallenge; Steam 0x19f1f1c, Gog 0x1a13eec
     SOW_UNPROVEN_RESULT void EndChallenge() {
@@ -158,21 +176,21 @@ public:
         }
         return reinterpret_cast<void (*)(Quest*)>(at)(this);
     }
-    // Lua Quest:FailObjective; Steam 0x19f2b4c, Gog 0x1a14b1c
-    SOW_UNPROVEN_RESULT void FailObjective(void* pArg1) {
+    // Lua Quest:FailObjective; Steam 0x19f2b4c, Gog 0x1a14b1c; pObjective: of Quest/Objectives
+    SOW_UNPROVEN_RESULT void FailObjective(db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::FailObjective);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::FailObjective);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Objective*)>(at)(this, pObjective);
     }
-    // Lua Quest:FailObjectiveList; Steam 0x19f2c98, Gog 0x1a14c68
-    SOW_UNPROVEN_RESULT void FailObjectiveList(void* pArg1) {
+    // Lua Quest:FailObjectiveList; Steam 0x19f2c98, Gog 0x1a14c68; pObjectiveList: of Quest/ObjectiveLists
+    SOW_UNPROVEN_RESULT void FailObjectiveList(db::Quest_ObjectiveList* pObjectiveList) {
         void* at = sow::Address(sow::ids::Quest::FailObjectiveList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::FailObjectiveList);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_ObjectiveList*)>(at)(this, pObjectiveList);
     }
     // Lua Quest:FailQuest; Steam 0x19f2ce8, Gog 0x1a14cb8
     SOW_UNPROVEN_RESULT void FailQuest() {
@@ -199,20 +217,20 @@ public:
         return reinterpret_cast<void (*)(Quest*, bool)>(at)(this, bArg1);
     }
     // Lua Quest:GetCheckpointRecord; Steam 0x5984a4, Gog 0x269e1c
-    void* GetCheckpointRecord() {
+    db::Record* GetCheckpointRecord() {
         void* at = sow::Address(sow::ids::Quest::GetCheckpointRecord);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetCheckpointRecord);
         }
-        return reinterpret_cast<void* (*)(Quest*)>(at)(this);
+        return reinterpret_cast<db::Record* (*)(Quest*)>(at)(this);
     }
     // Lua Quest:GetCombatHint; Steam 0x19f3a34, Gog 0x1a159cc
-    void* GetCombatHint(int32 nArg1) {
+    db::Record* GetCombatHint(int32 nArg1) {
         void* at = sow::Address(sow::ids::Quest::GetCombatHint);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetCombatHint);
         }
-        return reinterpret_cast<void* (*)(Quest*, int32)>(at)(this, nArg1);
+        return reinterpret_cast<db::Record* (*)(Quest*, int32)>(at)(this, nArg1);
     }
     // Lua Quest:GetCombatHintCount; Steam 0x19f3a78, Gog 0x1a15a10
     int32 GetCombatHintCount() {
@@ -223,28 +241,28 @@ public:
         return reinterpret_cast<int32 (*)(Quest*)>(at)(this);
     }
     // Lua Quest:GetFactionMemberCombatTree; Steam 0x19f3c4c, Gog 0x1a15be4
-    void* GetFactionMemberCombatTree(bool bArg1) {
+    db::Record* GetFactionMemberCombatTree(bool bArg1) {
         void* at = sow::Address(sow::ids::Quest::GetFactionMemberCombatTree);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetFactionMemberCombatTree);
         }
-        return reinterpret_cast<void* (*)(Quest*, bool)>(at)(this, bArg1);
+        return reinterpret_cast<db::Record* (*)(Quest*, bool)>(at)(this, bArg1);
     }
-    // Lua Quest:GetFactionMemberHasPersonality; Steam 0x19f3c68, Gog 0x1a15c00
-    bool GetFactionMemberHasPersonality(bool bArg1, void* pArg2) {
+    // Lua Quest:GetFactionMemberHasPersonality; Steam 0x19f3c68, Gog 0x1a15c00; pPersonality: of Faction/Personalities
+    bool GetFactionMemberHasPersonality(bool bArg1, db::Faction_Personality* pPersonality) {
         void* at = sow::Address(sow::ids::Quest::GetFactionMemberHasPersonality);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetFactionMemberHasPersonality);
         }
-        return reinterpret_cast<bool (*)(Quest*, bool, void*)>(at)(this, bArg1, pArg2);
+        return reinterpret_cast<bool (*)(Quest*, bool, db::Faction_Personality*)>(at)(this, bArg1, pPersonality);
     }
-    // Lua Quest:GetFactionMemberHasTrait; Steam 0x19f3c90, Gog 0x1a15c28
-    bool GetFactionMemberHasTrait(bool bArg1, void* pArg2) {
+    // Lua Quest:GetFactionMemberHasTrait; Steam 0x19f3c90, Gog 0x1a15c28; pTrait: of Faction/Traits/Definitions
+    bool GetFactionMemberHasTrait(bool bArg1, db::Faction_Trait* pTrait) {
         void* at = sow::Address(sow::ids::Quest::GetFactionMemberHasTrait);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetFactionMemberHasTrait);
         }
-        return reinterpret_cast<bool (*)(Quest*, bool, void*)>(at)(this, bArg1, pArg2);
+        return reinterpret_cast<bool (*)(Quest*, bool, db::Faction_Trait*)>(at)(this, bArg1, pTrait);
     }
     // Lua Quest:GetFactionMemberHenchmenCount; Steam 0x19f3cc0, Gog 0x1a15c58
     int32 GetFactionMemberHenchmenCount(bool bArg1) {
@@ -278,21 +296,21 @@ public:
         }
         return reinterpret_cast<int32 (*)(Quest*, bool)>(at)(this, bArg1);
     }
-    // Lua Quest:GetFactionMemberOnRoleList; Steam 0x19f3d98, Gog 0x1a15d30
-    bool GetFactionMemberOnRoleList(bool bArg1, void* pArg2) {
+    // Lua Quest:GetFactionMemberOnRoleList; Steam 0x19f3d98, Gog 0x1a15d30; pRoleList: of Faction/Predicates/RoleLists
+    bool GetFactionMemberOnRoleList(bool bArg1, db::Faction_RoleList* pRoleList) {
         void* at = sow::Address(sow::ids::Quest::GetFactionMemberOnRoleList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetFactionMemberOnRoleList);
         }
-        return reinterpret_cast<bool (*)(Quest*, bool, void*)>(at)(this, bArg1, pArg2);
+        return reinterpret_cast<bool (*)(Quest*, bool, db::Faction_RoleList*)>(at)(this, bArg1, pRoleList);
     }
-    // Lua Quest:GetFactionMemberOnTribeList; Steam 0x19f3dc8, Gog 0x1a15d60
-    bool GetFactionMemberOnTribeList(bool bArg1, void* pArg2) {
+    // Lua Quest:GetFactionMemberOnTribeList; Steam 0x19f3dc8, Gog 0x1a15d60; pTribeList: of Faction/Tribes/Lists
+    bool GetFactionMemberOnTribeList(bool bArg1, db::Faction_TribeList* pTribeList) {
         void* at = sow::Address(sow::ids::Quest::GetFactionMemberOnTribeList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetFactionMemberOnTribeList);
         }
-        return reinterpret_cast<bool (*)(Quest*, bool, void*)>(at)(this, bArg1, pArg2);
+        return reinterpret_cast<bool (*)(Quest*, bool, db::Faction_TribeList*)>(at)(this, bArg1, pTribeList);
     }
     // Lua Quest:GetFactionMemberRow; Steam 0x19f3e44, Gog 0x1a15ddc
     int32 GetFactionMemberRow(bool bArg1) {
@@ -318,109 +336,109 @@ public:
         }
         return reinterpret_cast<bool (*)(Quest*)>(at)(this);
     }
-    // Lua Quest:GetIsJobAssigned; Steam 0x4f8e04, Gog 0x78cb18
-    bool GetIsJobAssigned(void* pArg1) {
+    // Lua Quest:GetIsJobAssigned; Steam 0x4f8e04, Gog 0x78cb18; pJob: of Quest/Jobs/Definition
+    bool GetIsJobAssigned(db::Quest_Job* pJob) {
         void* at = sow::Address(sow::ids::Quest::GetIsJobAssigned);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetIsJobAssigned);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Quest_Job*)>(at)(this, pJob);
     }
-    // Lua Quest:GetIsJobGroupAssigned; Steam 0x19f408c, Gog 0x1a16024
-    bool GetIsJobGroupAssigned(void* pArg1) {
+    // Lua Quest:GetIsJobGroupAssigned; Steam 0x19f408c, Gog 0x1a16024; pJobGroup: of Quest/Jobs/Group
+    bool GetIsJobGroupAssigned(db::Quest_JobGroup* pJobGroup) {
         void* at = sow::Address(sow::ids::Quest::GetIsJobGroupAssigned);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetIsJobGroupAssigned);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Quest_JobGroup*)>(at)(this, pJobGroup);
     }
-    // Lua Quest:GetIsQuestOverrideOnQuestList; Steam 0x19f4104, Gog 0x1a1609c
-    bool GetIsQuestOverrideOnQuestList(void* pArg1) {
+    // Lua Quest:GetIsQuestOverrideOnQuestList; Steam 0x19f4104, Gog 0x1a1609c; pQuestList: of Quest/QuestLists
+    bool GetIsQuestOverrideOnQuestList(db::Quest_QuestList* pQuestList) {
         void* at = sow::Address(sow::ids::Quest::GetIsQuestOverrideOnQuestList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetIsQuestOverrideOnQuestList);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Quest_QuestList*)>(at)(this, pQuestList);
     }
-    // Lua Quest:GetIsQuestRecordOnQuestList; Steam 0x19f4118, Gog 0x1a160b0
-    bool GetIsQuestRecordOnQuestList(void* pArg1) {
+    // Lua Quest:GetIsQuestRecordOnQuestList; Steam 0x19f4118, Gog 0x1a160b0; pQuestList: of Quest/QuestLists
+    bool GetIsQuestRecordOnQuestList(db::Quest_QuestList* pQuestList) {
         void* at = sow::Address(sow::ids::Quest::GetIsQuestRecordOnQuestList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetIsQuestRecordOnQuestList);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Quest_QuestList*)>(at)(this, pQuestList);
     }
-    // Lua Quest:GetIsSimEventRecordOnSimEventList; Steam 0x19f4174, Gog 0x1a1610c
-    bool GetIsSimEventRecordOnSimEventList(void* pArg1) {
+    // Lua Quest:GetIsSimEventRecordOnSimEventList; Steam 0x19f4174, Gog 0x1a1610c; pArg1: of Faction/Events/SimEventList
+    bool GetIsSimEventRecordOnSimEventList(db::Record* pArg1) {
         void* at = sow::Address(sow::ids::Quest::GetIsSimEventRecordOnSimEventList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetIsSimEventRecordOnSimEventList);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Record*)>(at)(this, pArg1);
     }
     // Lua Quest:GetJobForNPC; Steam 0x4f9920, Gog 0x554f94
-    void* GetJobForNPC(NPC* pArg1) {
+    db::Record* GetJobForNPC(NPC* pArg1) {
         void* at = sow::Address(sow::ids::Quest::GetJobForNPC);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetJobForNPC);
         }
-        return reinterpret_cast<void* (*)(Quest*, NPC*)>(at)(this, pArg1);
+        return reinterpret_cast<db::Record* (*)(Quest*, NPC*)>(at)(this, pArg1);
     }
-    // Lua Quest:GetJobHenchmenCount; Steam 0x19f4270, Gog 0x1a16208
-    int32 GetJobHenchmenCount(void* pArg1) {
+    // Lua Quest:GetJobHenchmenCount; Steam 0x19f4270, Gog 0x1a16208; pJob: of Quest/Jobs/Definition
+    int32 GetJobHenchmenCount(db::Quest_Job* pJob) {
         void* at = sow::Address(sow::ids::Quest::GetJobHenchmenCount);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetJobHenchmenCount);
         }
-        return reinterpret_cast<int32 (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<int32 (*)(Quest*, db::Quest_Job*)>(at)(this, pJob);
     }
-    // Lua Quest:GetJobItem; Steam 0x4fbd2c, Gog 0x79555c
-    void* GetJobItem(void* pArg1) {
+    // Lua Quest:GetJobItem; Steam 0x4fbd2c, Gog 0x79555c; pJob: of Quest/Jobs/Definition
+    db::Record* GetJobItem(db::Quest_Job* pJob) {
         void* at = sow::Address(sow::ids::Quest::GetJobItem);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetJobItem);
         }
-        return reinterpret_cast<void* (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<db::Record* (*)(Quest*, db::Quest_Job*)>(at)(this, pJob);
     }
-    // Lua Quest:GetObjectiveComplete; Steam 0x4fb504, Gog 0x798a3c
-    bool GetObjectiveComplete(void* pArg1) {
+    // Lua Quest:GetObjectiveComplete; Steam 0x4fb504, Gog 0x798a3c; pObjective: of Quest/Objectives
+    bool GetObjectiveComplete(db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::GetObjectiveComplete);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetObjectiveComplete);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Quest_Objective*)>(at)(this, pObjective);
     }
-    // Lua Quest:GetObjectiveFailed; Steam 0x19f44b8, Gog 0x1a1645c
-    bool GetObjectiveFailed(void* pArg1) {
+    // Lua Quest:GetObjectiveFailed; Steam 0x19f44b8, Gog 0x1a1645c; pObjective: of Quest/Objectives
+    bool GetObjectiveFailed(db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::GetObjectiveFailed);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetObjectiveFailed);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Quest_Objective*)>(at)(this, pObjective);
     }
-    // Lua Quest:GetObjectiveListComplete; Steam 0x19f44e0, Gog 0x1a16484
-    bool GetObjectiveListComplete(void* pArg1) {
+    // Lua Quest:GetObjectiveListComplete; Steam 0x19f44e0, Gog 0x1a16484; pObjectiveList: of Quest/ObjectiveLists
+    bool GetObjectiveListComplete(db::Quest_ObjectiveList* pObjectiveList) {
         void* at = sow::Address(sow::ids::Quest::GetObjectiveListComplete);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetObjectiveListComplete);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Quest_ObjectiveList*)>(at)(this, pObjectiveList);
     }
-    // Lua Quest:GetObjectiveListFailed; Steam 0x19f4538, Gog 0x1a164dc
-    bool GetObjectiveListFailed(void* pArg1) {
+    // Lua Quest:GetObjectiveListFailed; Steam 0x19f4538, Gog 0x1a164dc; pObjectiveList: of Quest/ObjectiveLists
+    bool GetObjectiveListFailed(db::Quest_ObjectiveList* pObjectiveList) {
         void* at = sow::Address(sow::ids::Quest::GetObjectiveListFailed);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetObjectiveListFailed);
         }
-        return reinterpret_cast<bool (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<bool (*)(Quest*, db::Quest_ObjectiveList*)>(at)(this, pObjectiveList);
     }
     // Lua Quest:GetObjectivePicker; Steam 0x19f4590, Gog 0x1a16534
-    void* GetObjectivePicker(int32 nArg1) {
+    db::Record* GetObjectivePicker(int32 nArg1) {
         void* at = sow::Address(sow::ids::Quest::GetObjectivePicker);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetObjectivePicker);
         }
-        return reinterpret_cast<void* (*)(Quest*, int32)>(at)(this, nArg1);
+        return reinterpret_cast<db::Record* (*)(Quest*, int32)>(at)(this, nArg1);
     }
     // Lua Quest:GetObjectivePickerCount; Steam 0x19f45c8, Gog 0x1a1656c
     int32 GetObjectivePickerCount() {
@@ -430,13 +448,13 @@ public:
         }
         return reinterpret_cast<int32 (*)(Quest*)>(at)(this);
     }
-    // Lua Quest:GetObjectiveProgress; Steam 0x7befa8, Gog 0x7bb078
-    int32 GetObjectiveProgress(void* pArg1) {
+    // Lua Quest:GetObjectiveProgress; Steam 0x7befa8, Gog 0x7bb078; pObjective: of Quest/Objectives
+    int32 GetObjectiveProgress(db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::GetObjectiveProgress);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetObjectiveProgress);
         }
-        return reinterpret_cast<int32 (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<int32 (*)(Quest*, db::Quest_Objective*)>(at)(this, pObjective);
     }
     // Lua Quest:GetPlayerFactionMemberIndex; Steam 0x19f4d30, Gog 0x1a16cd4
     int32 GetPlayerFactionMemberIndex() {
@@ -447,60 +465,60 @@ public:
         return reinterpret_cast<int32 (*)(Quest*)>(at)(this);
     }
     // Lua Quest:GetQuestTypeRecord; Steam 0x1169628, Gog 0x118f688
-    void* GetQuestTypeRecord() {
+    db::Record* GetQuestTypeRecord() {
         void* at = sow::Address(sow::ids::Quest::GetQuestTypeRecord);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetQuestTypeRecord);
         }
-        return reinterpret_cast<void* (*)(Quest*)>(at)(this);
+        return reinterpret_cast<db::Record* (*)(Quest*)>(at)(this);
     }
-    // Lua Quest:GetRewardForJob; Steam 0x19f52f8, Gog 0x1a1729c
-    void* GetRewardForJob(void* pArg1) {
+    // Lua Quest:GetRewardForJob; Steam 0x19f52f8, Gog 0x1a1729c; pJob: of Quest/Jobs/Definition
+    db::Record* GetRewardForJob(db::Quest_Job* pJob) {
         void* at = sow::Address(sow::ids::Quest::GetRewardForJob);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetRewardForJob);
         }
-        return reinterpret_cast<void* (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<db::Record* (*)(Quest*, db::Quest_Job*)>(at)(this, pJob);
     }
     // Lua Quest:GetSimEventRecord; Steam 0x733754, Gog 0x73168c
-    void* GetSimEventRecord() {
+    db::Record* GetSimEventRecord() {
         void* at = sow::Address(sow::ids::Quest::GetSimEventRecord);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetSimEventRecord);
         }
-        return reinterpret_cast<void* (*)(Quest*)>(at)(this);
+        return reinterpret_cast<db::Record* (*)(Quest*)>(at)(this);
     }
     // Lua Quest:GetSimEventUnlockSubjectTrait; Steam 0x19f5464, Gog 0x1a17408
-    void* GetSimEventUnlockSubjectTrait() {
+    db::Record* GetSimEventUnlockSubjectTrait() {
         void* at = sow::Address(sow::ids::Quest::GetSimEventUnlockSubjectTrait);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::GetSimEventUnlockSubjectTrait);
         }
-        return reinterpret_cast<void* (*)(Quest*)>(at)(this);
+        return reinterpret_cast<db::Record* (*)(Quest*)>(at)(this);
     }
-    // Lua Quest:HideObjectiveHealthBar; Steam 0x19f6894, Gog 0x1a18864
-    SOW_UNPROVEN_RESULT void HideObjectiveHealthBar(void* pArg1) {
+    // Lua Quest:HideObjectiveHealthBar; Steam 0x19f6894, Gog 0x1a18864; pObjective: of Quest/Objectives
+    SOW_UNPROVEN_RESULT void HideObjectiveHealthBar(db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::HideObjectiveHealthBar);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::HideObjectiveHealthBar);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Objective*)>(at)(this, pObjective);
     }
-    // Lua Quest:IncrementObjective; Steam 0x4aef04, Gog 0x5e401c
-    SOW_UNPROVEN_RESULT void IncrementObjective(void* pArg1) {
+    // Lua Quest:IncrementObjective; Steam 0x4aef04, Gog 0x5e401c; pObjective: of Quest/Objectives
+    SOW_UNPROVEN_RESULT void IncrementObjective(db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::IncrementObjective);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::IncrementObjective);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Objective*)>(at)(this, pObjective);
     }
-    // Lua Quest:IncrementObjectiveList; Steam 0x19f6c30, Gog 0x1a18c00
-    SOW_UNPROVEN_RESULT void IncrementObjectiveList(void* pArg1) {
+    // Lua Quest:IncrementObjectiveList; Steam 0x19f6c30, Gog 0x1a18c00; pObjectiveList: of Quest/ObjectiveLists
+    SOW_UNPROVEN_RESULT void IncrementObjectiveList(db::Quest_ObjectiveList* pObjectiveList) {
         void* at = sow::Address(sow::ids::Quest::IncrementObjectiveList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::IncrementObjectiveList);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_ObjectiveList*)>(at)(this, pObjectiveList);
     }
     // Lua Quest:RegisterForCleanup; Steam 0x19f92a8, Gog 0x1a1b27c
     SOW_UNPROVEN_RESULT void RegisterForCleanup(GameBase* pArg1) {
@@ -510,45 +528,45 @@ public:
         }
         return reinterpret_cast<void (*)(Quest*, GameBase*)>(at)(this, pArg1);
     }
-    // Lua Quest:ReleaseCommandSet; Steam 0x7ce194, Gog 0x5c3704
-    SOW_UNPROVEN_RESULT void ReleaseCommandSet(void* pCommandSet) {
+    // Lua Quest:ReleaseCommandSet; Steam 0x7ce194, Gog 0x5c3704; pCommandSet: of Profile/CommandSets
+    SOW_UNPROVEN_RESULT void ReleaseCommandSet(db::Profile_CommandSet* pCommandSet) {
         void* at = sow::Address(sow::ids::Quest::ReleaseCommandSet);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::ReleaseCommandSet);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pCommandSet);
+        return reinterpret_cast<void (*)(Quest*, db::Profile_CommandSet*)>(at)(this, pCommandSet);
     }
-    // Lua Quest:RemoveQuestItem; Steam 0x7d5f94, Gog 0x5c35e0
-    SOW_UNPROVEN_RESULT void RemoveQuestItem(void* pQuestItem) {
+    // Lua Quest:RemoveQuestItem; Steam 0x7d5f94, Gog 0x5c35e0; pQuestItem: of Inventory/Items
+    SOW_UNPROVEN_RESULT void RemoveQuestItem(db::Inventory_Item* pQuestItem) {
         void* at = sow::Address(sow::ids::Quest::RemoveQuestItem);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::RemoveQuestItem);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pQuestItem);
+        return reinterpret_cast<void (*)(Quest*, db::Inventory_Item*)>(at)(this, pQuestItem);
     }
-    // Lua Quest:RemoveStateTag; Steam 0x19f92e4, Gog 0x1a1b2b8
-    SOW_UNPROVEN_RESULT void RemoveStateTag(void* pStateTag) {
+    // Lua Quest:RemoveStateTag; Steam 0x19f92e4, Gog 0x1a1b2b8; pStateTag: of Tags
+    SOW_UNPROVEN_RESULT void RemoveStateTag(db::Tags* pStateTag) {
         void* at = sow::Address(sow::ids::Quest::RemoveStateTag);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::RemoveStateTag);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pStateTag);
+        return reinterpret_cast<void (*)(Quest*, db::Tags*)>(at)(this, pStateTag);
     }
-    // Lua Quest:ResetObjective; Steam 0x19f9350, Gog 0x1a1b324
-    SOW_UNPROVEN_RESULT void ResetObjective(void* pObjective) {
+    // Lua Quest:ResetObjective; Steam 0x19f9350, Gog 0x1a1b324; pObjective: of Quest/Objectives
+    SOW_UNPROVEN_RESULT void ResetObjective(db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::ResetObjective);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::ResetObjective);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pObjective);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Objective*)>(at)(this, pObjective);
     }
-    // Lua Quest:ResetObjectiveList; Steam 0x19f945c, Gog 0x1a1b430
-    SOW_UNPROVEN_RESULT void ResetObjectiveList(void* pObjectiveList) {
+    // Lua Quest:ResetObjectiveList; Steam 0x19f945c, Gog 0x1a1b430; pObjectiveList: of Quest/ObjectiveLists
+    SOW_UNPROVEN_RESULT void ResetObjectiveList(db::Quest_ObjectiveList* pObjectiveList) {
         void* at = sow::Address(sow::ids::Quest::ResetObjectiveList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::ResetObjectiveList);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pObjectiveList);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_ObjectiveList*)>(at)(this, pObjectiveList);
     }
     // Lua Quest:ResetToCheckpoint; Steam 0x19f94ac, Gog 0x1a1b480
     SOW_UNPROVEN_RESULT void ResetToCheckpoint(float fArg1) {
@@ -606,29 +624,29 @@ public:
         }
         return reinterpret_cast<void (*)(Quest*, bool)>(at)(this, bCanAwardPower);
     }
-    // Lua Quest:SetCheckpointRecord; Steam 0x19f9818, Gog 0x1a1b810
-    SOW_UNPROVEN_RESULT void SetCheckpointRecord(void* pCheckpointRecord) {
+    // Lua Quest:SetCheckpointRecord; Steam 0x19f9818, Gog 0x1a1b810; pCheckpointRecord: of Quest/Checkpoints
+    SOW_UNPROVEN_RESULT void SetCheckpointRecord(db::Quest_Checkpoint* pCheckpointRecord) {
         void* at = sow::Address(sow::ids::Quest::SetCheckpointRecord);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::SetCheckpointRecord);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pCheckpointRecord);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Checkpoint*)>(at)(this, pCheckpointRecord);
     }
-    // Lua Quest:SetFactionMemberTarget; Steam 0x19f9b34, Gog 0x1a1bb34
-    SOW_UNPROVEN_RESULT void SetFactionMemberTarget(void* pFactionMemberTarget) {
+    // Lua Quest:SetFactionMemberTarget; Steam 0x19f9b34, Gog 0x1a1bb34; pFactionMemberTarget: of Faction/PresetMembers
+    SOW_UNPROVEN_RESULT void SetFactionMemberTarget(db::Record* pFactionMemberTarget) {
         void* at = sow::Address(sow::ids::Quest::SetFactionMemberTarget);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::SetFactionMemberTarget);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pFactionMemberTarget);
+        return reinterpret_cast<void (*)(Quest*, db::Record*)>(at)(this, pFactionMemberTarget);
     }
-    // Lua Quest:SetFactionMemberTarget_Job; Steam 0x19f9b3c, Gog 0x1a1bb3c
-    SOW_UNPROVEN_RESULT void SetFactionMemberTarget_Job(void* pFactionMemberTargetJob) {
+    // Lua Quest:SetFactionMemberTarget_Job; Steam 0x19f9b3c, Gog 0x1a1bb3c; pFactionMemberTargetJob: of Quest/Jobs/Definition
+    SOW_UNPROVEN_RESULT void SetFactionMemberTarget_Job(db::Quest_Job* pFactionMemberTargetJob) {
         void* at = sow::Address(sow::ids::Quest::SetFactionMemberTarget_Job);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::SetFactionMemberTarget_Job);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pFactionMemberTargetJob);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Job*)>(at)(this, pFactionMemberTargetJob);
     }
     // Lua Quest:SetFailObject; Steam 0x765a2c, Gog 0x73de20
     SOW_UNPROVEN_RESULT void SetFailObject(GameBase* pArg1, float fArg2, float fArg3) {
@@ -638,13 +656,13 @@ public:
         }
         return reinterpret_cast<void (*)(Quest*, GameBase*, float, float)>(at)(this, pArg1, fArg2, fArg3);
     }
-    // Lua Quest:SetFailObjectWithFakeObjective; Steam 0x765aa8, Gog 0x73de9c
-    SOW_UNPROVEN_RESULT void SetFailObjectWithFakeObjective(GameBase* pArg1, float fArg2, float fArg3, void* pArg4) {
+    // Lua Quest:SetFailObjectWithFakeObjective; Steam 0x765aa8, Gog 0x73de9c; pObjective: of Quest/Objectives
+    SOW_UNPROVEN_RESULT void SetFailObjectWithFakeObjective(GameBase* pArg1, float fArg2, float fArg3, db::Quest_Objective* pObjective) {
         void* at = sow::Address(sow::ids::Quest::SetFailObjectWithFakeObjective);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::SetFailObjectWithFakeObjective);
         }
-        return reinterpret_cast<void (*)(Quest*, GameBase*, float, float, void*)>(at)(this, pArg1, fArg2, fArg3, pArg4);
+        return reinterpret_cast<void (*)(Quest*, GameBase*, float, float, db::Quest_Objective*)>(at)(this, pArg1, fArg2, fArg3, pObjective);
     }
     // Lua Quest:SetFortAssaultComplete; Steam 0x19f9b8c, Gog 0x1a1bb8c
     SOW_UNPROVEN_RESULT void SetFortAssaultComplete(bool bFortAssaultComplete) {
@@ -686,21 +704,21 @@ public:
         }
         return reinterpret_cast<void (*)(Quest*, GameBase*)>(at)(this, pNavMarkerTarget);
     }
-    // Lua Quest:SetObjectiveHealthBar; Steam 0x19fa03c, Gog 0x1a1c03c
-    SOW_UNPROVEN_RESULT void SetObjectiveHealthBar(void* pArg1, float fArg2) {
+    // Lua Quest:SetObjectiveHealthBar; Steam 0x19fa03c, Gog 0x1a1c03c; pObjective: of Quest/Objectives
+    SOW_UNPROVEN_RESULT void SetObjectiveHealthBar(db::Quest_Objective* pObjective, float fArg2) {
         void* at = sow::Address(sow::ids::Quest::SetObjectiveHealthBar);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::SetObjectiveHealthBar);
         }
-        return reinterpret_cast<void (*)(Quest*, void*, float)>(at)(this, pArg1, fArg2);
+        return reinterpret_cast<void (*)(Quest*, db::Quest_Objective*, float)>(at)(this, pObjective, fArg2);
     }
-    // Lua Quest:SetSimEventResultType; Steam 0x19fa100, Gog 0x1a1c100
-    SOW_UNPROVEN_RESULT void SetSimEventResultType(void* pSimEventResultType) {
+    // Lua Quest:SetSimEventResultType; Steam 0x19fa100, Gog 0x1a1c100; pSimEventResultType: of Faction/Events/SimEventResultTypePicker
+    SOW_UNPROVEN_RESULT void SetSimEventResultType(db::Faction_SimEventResultType* pSimEventResultType) {
         void* at = sow::Address(sow::ids::Quest::SetSimEventResultType);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::SetSimEventResultType);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pSimEventResultType);
+        return reinterpret_cast<void (*)(Quest*, db::Faction_SimEventResultType*)>(at)(this, pSimEventResultType);
     }
     // Lua Quest:SimulateSimEvent; Steam 0x19fa8ec, Gog 0x1a1c8ec
     SOW_UNPROVEN_RESULT void SimulateSimEvent() {
@@ -718,13 +736,13 @@ public:
         }
         return reinterpret_cast<void (*)(Quest*)>(at)(this);
     }
-    // Lua Quest:StartSlowMo; Steam 0x19faaf0, Gog 0x1a1caf0
-    SOW_UNPROVEN_RESULT void StartSlowMo(void* pArg1) {
+    // Lua Quest:StartSlowMo; Steam 0x19faaf0, Gog 0x1a1caf0; pSlowMo: of SlowMo
+    SOW_UNPROVEN_RESULT void StartSlowMo(db::SlowMo* pSlowMo) {
         void* at = sow::Address(sow::ids::Quest::StartSlowMo);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Quest::StartSlowMo);
         }
-        return reinterpret_cast<void (*)(Quest*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Quest*, db::SlowMo*)>(at)(this, pSlowMo);
     }
     // Lua Quest:StopSlowMo; Steam 0x626c60, Gog 0x73e574
     SOW_UNPROVEN_RESULT void StopSlowMo() {
@@ -737,8 +755,8 @@ public:
 
     // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, an
     // address not every build has, or a name a virtual along this class's line has:
-    //   void SetObjectiveListProgressMax(void* pArg1, uint8 nArg2); (unproven)  Lua Quest:SetObjectiveListProgressMax; Steam 0x19fa0a0, Gog 0x1a1c0a0
-    //   void SetObjectiveProgressMax(void* pArg1, uint8 nArg2); (unproven)  Lua Quest:SetObjectiveProgressMax; Steam 0x4ae538, Gog 0x5e596c
+    //   void SetObjectiveListProgressMax(db::Quest_ObjectiveList* pObjectiveList, uint8 nArg2); (unproven)  Lua Quest:SetObjectiveListProgressMax; Steam 0x19fa0a0, Gog 0x1a1c0a0
+    //   void SetObjectiveProgressMax(db::Quest_Objective* pObjective, uint8 nArg2); (unproven)  Lua Quest:SetObjectiveProgressMax; Steam 0x4ae538, Gog 0x5e596c
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of Quest store 0x1db7508 (unnamed, 5 slots), 0x1f9dfb8 (unnamed, 5 slots) here.
@@ -753,7 +771,7 @@ public:
     db::Record* m_pUnk0188;                      // +0x188  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     struct Unk0190Entry {
         db::Quest_Objective* m_pObjective;       // +0x0  the setting Quest.ObjectivePickerEntry.Objective fills it, a record of type Quest.Objective, Steam 0x4aed11, GOG 0x5e5529; it leads to a Quest.Objective record: a getter of its settings is handed it, Steam 0x1715e4, GOG 0x237984; memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        uint64 m_Unk0008;                        // +0x8  kind not proven: compared with zero, Steam 0x19f45e6, GOG 0x1a1658a
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x4aed17, GOG 0x5e552f
         uint32 m_Unk0010;                        // +0x10  only moved: written, Steam 0x1049ed, GOG 0x454ab9
         uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x1049f4, GOG 0x454ac0
         uint32 m_Unk0018;                        // +0x18  only moved: written, Steam 0x624545, GOG 0x5e5d61
@@ -810,27 +828,23 @@ public:
     // +0x228 r:i64: Lua Quest:ReleaseCommandSet
     DynArray<db::Record*> m_aUnk0238;            // +0x238  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     // +0x240 r:i64: Lua Quest:RemoveQuestItem
-    struct Unk0250View : ObjectView {
-        uint8 _pad_0000[0x20];
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk0250View* m_pUnk0250;                     // +0x250  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    db::SlowMo* m_pUnk0250;                      // +0x250  it leads to a SlowMo record: a record of the category SlowMo is stored in it, Steam 0x19fab47, GOG 0x1a1cb47; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     // +0x250 r:i64/w:i64: Lua Quest:StartSlowMo, Quest:StopSlowMo
     db::Quest_Quest* m_pQuestRecord;             // +0x258  derived
     //     Lua Quest:GetQuestRecord: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x189860, GOG 0x10d756. It leads to a Quest.Quest record: a getter of its settings is handed it, Steam 0x16d2cc, GOG 0x26abc0.
     db::Quest_Quest* m_pQuestOverride;           // +0x260  derived
     //     Lua Quest:GetQuestOverride: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x189860, GOG 0x10d756. It leads to a Quest.Quest record: a getter of its settings is handed it, Steam 0x16d2cc, GOG 0x49f690.
-    void* m_pAreaRecord;                         // +0x268  derived
-    //     Lua Quest:GetAreaRecord: this field is the method's only effect on self. QuestRelay::m_pUnk0140 leads to it, and there: Lua QuestRelay:GetAreaRecord: the value its method 0x1a50cc8 returns is this field.
-    // +0x270  8 bytes moved at once, one field or several: written, Steam 0x19f7c33, GOG 0x1a19c03
-    uint8 _pad_0270[0x10];
+    db::AI_SpawnAmbientArea* m_pAreaRecord;      // +0x268  derived
+    //     Lua Quest:GetAreaRecord: this field is the method's only effect on self. Its type by its uses: an address is stored in it, Steam 0x19f7c17, GOG 0x1a19be7. It leads to an AI.SpawnAmbientArea record: a record of the category AI/SpawnAmbient/Areas is stored in it, Steam 0x19f7c17, GOG 0x1a19be7.
+    db::AI_SpawnAmbientAlarmArea* m_pUnk0270;    // +0x270  it leads to an AI.SpawnAmbientAlarmArea record: a record of the category AI/SpawnAmbient/AlarmAreas is stored in it, Steam 0x19f7c33, GOG 0x1a19c03; an address is stored in it, Steam 0x19f7c33, GOG 0x1a19c03
+    uint8 _pad_0278[0x8];
     db::AI_SpawnScenarioOverrideList* m_pOverrideScenarioList; // +0x280  the setting Quest.Quest.OverrideScenarioList fills it, a record of type AI.SpawnScenarioOverrideList, Steam 0x19f6a23, GOG 0x1a189f3; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
-    void* m_pFailureReason;                      // +0x288  derived
-    //     Lua Quest:SetFailureReason: this field is the method's only effect on self. QuestRelay::m_pUnk0140 leads to it, and there: Lua QuestRelay:SetFailureReason: its method 0x1a51138 stores its argument in this field.
-    void* m_pDistanceFailureReason;              // +0x290  derived
-    //     Lua Quest:SetDistanceFailureReason: this field is the method's only effect on self. QuestRelay::m_pUnk0140 leads to it, and there: Lua QuestRelay:SetDistanceFailureReason: its method 0x1a510c8 stores its argument in this field.
-    void* m_pPlayerDeathFailureReason;           // +0x298  derived
-    //     Lua Quest:SetPlayerDeathFailureReason: this field is the method's only effect on self. QuestRelay::m_pUnk0140 leads to it, and there: Lua QuestRelay:SetPlayerDeathFailureReason: its method 0x1a51210 stores its argument in this field.
+    db::Quest_FailureReason* m_pFailureReason;   // +0x288  derived
+    //     Lua Quest:SetFailureReason: this field is the method's only effect on self. Its type by its uses: an address is stored in it, Steam 0x171093, GOG 0x23751b. It leads to a record, which Lua looks up in Quest/FailureReason. It leads to a Quest.FailureReason record: a record of the category Quest/FailureReason is stored in it, Steam 0x171093, GOG 0x23751b.
+    db::Quest_FailureReason* m_pDistanceFailureReason; // +0x290  derived
+    //     Lua Quest:SetDistanceFailureReason: this field is the method's only effect on self. Its type by its uses: an address is stored in it, Steam 0x1a510d4, GOG 0x1a72ab8. It leads to a record, which Lua looks up in Quest/FailureReason. It leads to a Quest.FailureReason record: a record of the category Quest/FailureReason is stored in it, Steam 0x1a510d4, GOG 0x1a72ab8.
+    db::Quest_FailureReason* m_pPlayerDeathFailureReason; // +0x298  derived
+    //     Lua Quest:SetPlayerDeathFailureReason: this field is the method's only effect on self. Its type by its uses: an address is stored in it, Steam 0x1a5121c, GOG 0x1a72c00. It leads to a record, which Lua looks up in Quest/FailureReason. It leads to a Quest.FailureReason record: a record of the category Quest/FailureReason is stored in it, Steam 0x1a5121c, GOG 0x1a72c00.
     // +0x2A0 w:i64: Lua Quest:SetFactionMemberTarget, Quest:SetFactionMemberTarget_Job
     uint8 _pad_02A0[0x8];
     uint32 m_nUnk02A8;                           // +0x2A8  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
@@ -965,6 +979,7 @@ static_assert(offsetof(Quest, m_pUnk0250) == 0x250, "Quest::m_pUnk0250");
 static_assert(offsetof(Quest, m_pQuestRecord) == 0x258, "Quest::m_pQuestRecord");
 static_assert(offsetof(Quest, m_pQuestOverride) == 0x260, "Quest::m_pQuestOverride");
 static_assert(offsetof(Quest, m_pAreaRecord) == 0x268, "Quest::m_pAreaRecord");
+static_assert(offsetof(Quest, m_pUnk0270) == 0x270, "Quest::m_pUnk0270");
 static_assert(offsetof(Quest, m_pOverrideScenarioList) == 0x280, "Quest::m_pOverrideScenarioList");
 static_assert(offsetof(Quest, m_pFailureReason) == 0x288, "Quest::m_pFailureReason");
 static_assert(offsetof(Quest, m_pDistanceFailureReason) == 0x290, "Quest::m_pDistanceFailureReason");
@@ -1014,7 +1029,7 @@ static_assert(offsetof(Quest, m_Unk0496) == 0x496, "Quest::m_Unk0496");
 static_assert(offsetof(Quest, m_Unk0497) == 0x497, "Quest::m_Unk0497");
 static_assert(sizeof(Quest::Unk0190Entry) == 0x40, "Quest::Unk0190Entry size");
 static_assert(offsetof(Quest::Unk0190Entry, m_pObjective) == 0x0, "Quest::Unk0190Entry::m_pObjective");
-static_assert(offsetof(Quest::Unk0190Entry, m_Unk0008) == 0x8, "Quest::Unk0190Entry::m_Unk0008");
+static_assert(offsetof(Quest::Unk0190Entry, m_pUnk0008) == 0x8, "Quest::Unk0190Entry::m_pUnk0008");
 static_assert(offsetof(Quest::Unk0190Entry, m_Unk0010) == 0x10, "Quest::Unk0190Entry::m_Unk0010");
 static_assert(offsetof(Quest::Unk0190Entry, m_Unk0014) == 0x14, "Quest::Unk0190Entry::m_Unk0014");
 static_assert(offsetof(Quest::Unk0190Entry, m_Unk0018) == 0x18, "Quest::Unk0190Entry::m_Unk0018");
@@ -1036,7 +1051,6 @@ static_assert(offsetof(Quest::Unk01D0View, m_nUnk0108) == 0x108, "Quest::Unk01D0
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0210) == 0x210, "Quest::Unk01D0View::m_nUnk0210");
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0298) == 0x298, "Quest::Unk01D0View::m_nUnk0298");
 static_assert(offsetof(Quest::Unk01D0View, m_pCharacterType) == 0x430, "Quest::Unk01D0View::m_pCharacterType");
-static_assert(offsetof(Quest::Unk0250View, m_Unk0020) == 0x20, "Quest::Unk0250View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0318View, m_Unk0020) == 0x20, "Quest::Unk0318View::m_Unk0020");
 static_assert(sizeof(Quest::Unk0428View) == 0x28, "Quest::Unk0428View size");
 static_assert(offsetof(Quest::Unk0428View, m_refUnk0000) == 0x0, "Quest::Unk0428View::m_refUnk0000");

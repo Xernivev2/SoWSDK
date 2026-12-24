@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Arena.CameraDirector
+// in the game's category Arena/CameraDirector
 struct Arena_CameraDirector : Record {
     static constexpr const char* kPath = "Arena.CameraDirector";
     static constexpr const char* kType = "CameraDirector";
@@ -40,6 +41,7 @@ struct Arena_CameraDirector : Record {
 };
 
 // Arena.CameraEntry
+// in the game's category Arena/CameraEntry
 struct Arena_CameraEntry : Record {
     static constexpr const char* kPath = "Arena.CameraEntry";
     static constexpr const char* kType = "CameraEntry";
@@ -73,12 +75,14 @@ struct Arena_CameraEntry : Record {
 };
 
 // Arena.CameraObject
+// in the game's category Arena/CameraObject
 struct Arena_CameraObject : Record {
     static constexpr const char* kPath = "Arena.CameraObject";
     static constexpr const char* kType = "CameraObject";
 };
 
 // Arena.CameraPrerequisite
+// in the game's category Arena/CameraPrerequisite
 struct Arena_CameraPrerequisite : Record {
     static constexpr const char* kPath = "Arena.CameraPrerequisite";
     static constexpr const char* kType = "CameraPrerequisite";
@@ -94,6 +98,7 @@ struct Arena_CameraPrerequisite : Record {
 };
 
 // Arena.CameraValidation
+// in the game's category Arena/CameraValidation
 struct Arena_CameraValidation : Record {
     static constexpr const char* kPath = "Arena.CameraValidation";
     static constexpr const char* kType = "CameraValidation";

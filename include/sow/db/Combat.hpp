@@ -28,6 +28,7 @@ struct Combat_AIStimuliPicker : Record {
 };
 
 // Combat.AOE
+// in the game's category Combat/AOE
 struct Combat_AOE : Record {
     static constexpr const char* kPath = "Combat.AOE";
     static constexpr const char* kType = "AOE";
@@ -225,6 +226,7 @@ struct Combat_AOETick : Record {
 };
 
 // Combat.Action.AOECreate (type ActionAOECreate)
+// in the game's category Combat/Actions/AOECreate
 struct Combat_Action_AOECreate : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.AOECreate";
     static constexpr const char* kType = "ActionAOECreate";
@@ -233,6 +235,7 @@ struct Combat_Action_AOECreate : Combat_ActionBase {
 };
 
 // Combat.Action.AOEPickerCreate (type ActionAOEPickerCreate)
+// in the game's category Combat/Actions/AOEPickerCreate
 struct Combat_Action_AOEPickerCreate : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.AOEPickerCreate";
     static constexpr const char* kType = "ActionAOEPickerCreate";
@@ -243,6 +246,7 @@ struct Combat_Action_AOEPickerCreate : Combat_ActionBase {
 };
 
 // Combat.Action.AOERemove (type ActionAOERemove)
+// in the game's category Combat/Actions/AOERemove
 struct Combat_Action_AOERemove : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.AOERemove";
     static constexpr const char* kType = "ActionAOERemove";
@@ -252,6 +256,7 @@ struct Combat_Action_AOERemove : Combat_ActionBase {
 };
 
 // Combat.Action.AmmoResourceTypeActivate (type ActionAmmoResourceTypeActivate)
+// in the game's category Combat/Actions/AmmoResourceTypeActivate
 struct Combat_Action_AmmoResourceTypeActivate : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.AmmoResourceTypeActivate";
     static constexpr const char* kType = "ActionAmmoResourceTypeActivate";
@@ -260,6 +265,7 @@ struct Combat_Action_AmmoResourceTypeActivate : Combat_ActionBase {
 };
 
 // Combat.Action.AudioKey (type ActionAudioKey)
+// in the game's category Combat/Actions/AudioKey
 struct Combat_Action_AudioKey : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.AudioKey";
     static constexpr const char* kType = "ActionAudioKey";
@@ -268,6 +274,7 @@ struct Combat_Action_AudioKey : Combat_ActionBase {
 };
 
 // Combat.Action.BehaviorStateAddTemporary (type ActionBehaviorStateAddTemporary)
+// in the game's category Combat/Actions/BehaviorStateAddTemporary
 struct Combat_Action_BehaviorStateAddTemporary : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.BehaviorStateAddTemporary";
     static constexpr const char* kType = "ActionBehaviorStateAddTemporary";
@@ -278,12 +285,14 @@ struct Combat_Action_BehaviorStateAddTemporary : Combat_ActionBase {
 };
 
 // Combat.Action.BuddyClearTarget (type ActionBuddyClearTarget)
+// in the game's category Combat/Actions/BuddyClearTarget
 struct Combat_Action_BuddyClearTarget : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.BuddyClearTarget";
     static constexpr const char* kType = "ActionBuddyClearTarget";
 };
 
 // Combat.Action.BuddyMarkTarget (type ActionBuddyMarkTarget)
+// in the game's category Combat/Actions/BuddyMarkTarget
 struct Combat_Action_BuddyMarkTarget : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.BuddyMarkTarget";
     static constexpr const char* kType = "ActionBuddyMarkTarget";
@@ -294,6 +303,7 @@ struct Combat_Action_BuddyMarkTarget : Combat_ActionBase {
 };
 
 // Combat.Action.BuffRemove (type ActionBuffRemove)
+// in the game's category Combat/Actions/BuffRemove
 struct Combat_Action_BuffRemove : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.BuffRemove";
     static constexpr const char* kType = "ActionBuffRemove";
@@ -303,18 +313,21 @@ struct Combat_Action_BuffRemove : Combat_ActionBase {
 };
 
 // Combat.Action.CancelAttackMount (type ActionCancelAttackMount)
+// in the game's category Combat/Actions/CancelAttackMount
 struct Combat_Action_CancelAttackMount : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.CancelAttackMount";
     static constexpr const char* kType = "ActionCancelAttackMount";
 };
 
 // Combat.Action.CancelAttackRider (type ActionCancelAttackRider)
+// in the game's category Combat/Actions/CancelAttackRider
 struct Combat_Action_CancelAttackRider : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.CancelAttackRider";
     static constexpr const char* kType = "ActionCancelAttackRider";
 };
 
 // Combat.Action.ChainCreate (type ActionChainCreate)
+// in the game's category Combat/Actions/ChainCreate
 struct Combat_Action_ChainCreate : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ChainCreate";
     static constexpr const char* kType = "ActionChainCreate";
@@ -323,24 +336,28 @@ struct Combat_Action_ChainCreate : Combat_ActionBase {
 };
 
 // Combat.Action.ChainReturn (type ActionChainReturn)
+// in the game's category Combat/Actions/ChainReturn
 struct Combat_Action_ChainReturn : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ChainReturn";
     static constexpr const char* kType = "ActionChainReturn";
 };
 
 // Combat.Action.ClearAllDOTBuffs (type ActionClearAllDOTBuffs)
+// in the game's category Combat/Actions/ClearAllDOTBuffs
 struct Combat_Action_ClearAllDOTBuffs : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ClearAllDOTBuffs";
     static constexpr const char* kType = "ActionClearAllDOTBuffs";
 };
 
 // Combat.Action.ClearGruntTrait (type ActionClearGruntTrait)
+// in the game's category Combat/Actions/ClearGruntTrait
 struct Combat_Action_ClearGruntTrait : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ClearGruntTrait";
     static constexpr const char* kType = "ActionClearGruntTrait";
 };
 
 // Combat.Action.ConditionalResourceGain (type ActionConditionalResourceGain)
+// in the game's category Combat/Actions/ConditionalResourceGain
 struct Combat_Action_ConditionalResourceGain : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ConditionalResourceGain";
     static constexpr const char* kType = "ActionConditionalResourceGain";
@@ -349,18 +366,21 @@ struct Combat_Action_ConditionalResourceGain : Combat_ActionBase {
 };
 
 // Combat.Action.ConsumeDamageCounterCharge (type ActionConsumeDamageCounterCharge)
+// in the game's category Combat/Actions/ConsumeDamageCounterCharge
 struct Combat_Action_ConsumeDamageCounterCharge : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ConsumeDamageCounterCharge";
     static constexpr const char* kType = "ActionConsumeDamageCounterCharge";
 };
 
 // Combat.Action.ConsumeHitCounterCharge (type ActionConsumeHitCounterCharge)
+// in the game's category Combat/Actions/ConsumeHitCounterCharge
 struct Combat_Action_ConsumeHitCounterCharge : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ConsumeHitCounterCharge";
     static constexpr const char* kType = "ActionConsumeHitCounterCharge";
 };
 
 // Combat.Action.CooldownReset (type ActionCooldownReset)
+// in the game's category Combat/Actions/CooldownReset
 struct Combat_Action_CooldownReset : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.CooldownReset";
     static constexpr const char* kType = "ActionCooldownReset";
@@ -370,6 +390,7 @@ struct Combat_Action_CooldownReset : Combat_ActionBase {
 };
 
 // Combat.Action.CreateNavMarkerAttack (type ActionCreateNavMarkerAttack)
+// in the game's category Combat/Actions/CreateNavMarkerAttack
 struct Combat_Action_CreateNavMarkerAttack : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.CreateNavMarkerAttack";
     static constexpr const char* kType = "ActionCreateNavMarkerAttack";
@@ -380,6 +401,7 @@ struct Combat_Action_CreateNavMarkerAttack : Combat_ActionBase {
 };
 
 // Combat.Action.CreateTrapAtSource (type ActionCreateTrapAtSource)
+// in the game's category Combat/Actions/CreateTrapAtSource
 struct Combat_Action_CreateTrapAtSource : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.CreateTrapAtSource";
     static constexpr const char* kType = "ActionCreateTrapAtSource";
@@ -390,6 +412,7 @@ struct Combat_Action_CreateTrapAtSource : Combat_ActionBase {
 };
 
 // Combat.Action.CreateTrapAtTarget (type ActionCreateTrapAtTarget)
+// in the game's category Combat/Actions/CreateTrapAtTarget
 struct Combat_Action_CreateTrapAtTarget : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.CreateTrapAtTarget";
     static constexpr const char* kType = "ActionCreateTrapAtTarget";
@@ -400,24 +423,28 @@ struct Combat_Action_CreateTrapAtTarget : Combat_ActionBase {
 };
 
 // Combat.Action.DespawnNPC (type ActionDespawnNPC)
+// in the game's category Combat/Actions/DespawnNPC
 struct Combat_Action_DespawnNPC : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.DespawnNPC";
     static constexpr const char* kType = "ActionDespawnNPC";
 };
 
 // Combat.Action.DespawnNPCOffscreen (type ActionDespawnNPCOffscreen)
+// in the game's category Combat/Actions/DespawnNPCOffscreen
 struct Combat_Action_DespawnNPCOffscreen : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.DespawnNPCOffscreen";
     static constexpr const char* kType = "ActionDespawnNPCOffscreen";
 };
 
 // Combat.Action.DifficultyIncrementKillCount (type ActionDifficultyIncrementKillCount)
+// in the game's category Combat/Actions/DifficultyIncrementKillCount
 struct Combat_Action_DifficultyIncrementKillCount : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.DifficultyIncrementKillCount";
     static constexpr const char* kType = "ActionDifficultyIncrementKillCount";
 };
 
 // Combat.Action.FactionAmbushTrigger (type ActionFactionAmbushTrigger)
+// in the game's category Combat/Actions/FactionAmbushTrigger
 struct Combat_Action_FactionAmbushTrigger : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.FactionAmbushTrigger";
     static constexpr const char* kType = "ActionFactionAmbushTrigger";
@@ -426,6 +453,7 @@ struct Combat_Action_FactionAmbushTrigger : Combat_ActionBase {
 };
 
 // Combat.Action.FactionEventAdd (type ActionFactionEventAdd)
+// in the game's category Combat/Actions/FactionEventAdd
 struct Combat_Action_FactionEventAdd : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.FactionEventAdd";
     static constexpr const char* kType = "ActionFactionEventAdd";
@@ -434,6 +462,7 @@ struct Combat_Action_FactionEventAdd : Combat_ActionBase {
 };
 
 // Combat.Action.InventoryItemAdd (type ActionInventoryItemAdd)
+// in the game's category Combat/Actions/InventoryItemAdd
 struct Combat_Action_InventoryItemAdd : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.InventoryItemAdd";
     static constexpr const char* kType = "ActionInventoryItemAdd";
@@ -447,6 +476,7 @@ struct Combat_Action_InventoryItemAdd : Combat_ActionBase {
 };
 
 // Combat.Action.InventoryItemConvertToResource (type ActionInventoryItemConvertToResource)
+// in the game's category Combat/Actions/InventoryItemConvertToResource
 struct Combat_Action_InventoryItemConvertToResource : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.InventoryItemConvertToResource";
     static constexpr const char* kType = "ActionInventoryItemConvertToResource";
@@ -457,6 +487,7 @@ struct Combat_Action_InventoryItemConvertToResource : Combat_ActionBase {
 };
 
 // Combat.Action.InventoryItemDropLoot (type ActionInventoryItemDropLoot)
+// in the game's category Combat/Actions/InventoryItemDropLoot
 struct Combat_Action_InventoryItemDropLoot : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.InventoryItemDropLoot";
     static constexpr const char* kType = "ActionInventoryItemDropLoot";
@@ -469,6 +500,7 @@ struct Combat_Action_InventoryItemDropLoot : Combat_ActionBase {
 };
 
 // Combat.Action.InventoryItemRemove (type ActionInventoryItemRemove)
+// in the game's category Combat/Actions/InventoryItemRemove
 struct Combat_Action_InventoryItemRemove : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.InventoryItemRemove";
     static constexpr const char* kType = "ActionInventoryItemRemove";
@@ -478,6 +510,7 @@ struct Combat_Action_InventoryItemRemove : Combat_ActionBase {
 };
 
 // Combat.Action.InventoryItemSlotVisible (type ActionInventoryItemSlotVisible)
+// in the game's category Combat/Actions/InventoryItemSlotVisible
 struct Combat_Action_InventoryItemSlotVisible : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.InventoryItemSlotVisible";
     static constexpr const char* kType = "ActionInventoryItemSlotVisible";
@@ -489,6 +522,7 @@ struct Combat_Action_InventoryItemSlotVisible : Combat_ActionBase {
 };
 
 // Combat.Action.MeleeFX (type ActionMeleeFX)
+// in the game's category Combat/Actions/MeleeFX
 struct Combat_Action_MeleeFX : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.MeleeFX";
     static constexpr const char* kType = "ActionMeleeFX";
@@ -515,6 +549,7 @@ struct Combat_Action_MeterClearSource : Combat_ActionBase {
 };
 
 // Combat.Action.ModelString (type ActionModelString)
+// in the game's category Combat/Actions/ModelString
 struct Combat_Action_ModelString : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ModelString";
     static constexpr const char* kType = "ActionModelString";
@@ -523,6 +558,7 @@ struct Combat_Action_ModelString : Combat_ActionBase {
 };
 
 // Combat.Action.NPCDismiss (type ActionNPCDismiss)
+// in the game's category Combat/Actions/NPCDismiss
 struct Combat_Action_NPCDismiss : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.NPCDismiss";
     static constexpr const char* kType = "ActionNPCDismiss";
@@ -531,6 +567,7 @@ struct Combat_Action_NPCDismiss : Combat_ActionBase {
 };
 
 // Combat.Action.NPCSummon (type ActionNPCSummon)
+// in the game's category Combat/Actions/NPCSummon
 struct Combat_Action_NPCSummon : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.NPCSummon";
     static constexpr const char* kType = "ActionNPCSummon";
@@ -544,6 +581,7 @@ struct Combat_Action_NPCSummon : Combat_ActionBase {
 };
 
 // Combat.Action.PauseStateTimer (type ActionPauseStateTimer)
+// in the game's category Combat/Actions/PauseStateTimer
 struct Combat_Action_PauseStateTimer : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.PauseStateTimer";
     static constexpr const char* kType = "ActionPauseStateTimer";
@@ -552,6 +590,7 @@ struct Combat_Action_PauseStateTimer : Combat_ActionBase {
 };
 
 // Combat.Action.ProfileStatIncrement (type ActionProfileStatIncrement)
+// in the game's category Combat/Actions/ProfileStatIncrement
 struct Combat_Action_ProfileStatIncrement : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ProfileStatIncrement";
     static constexpr const char* kType = "ActionProfileStatIncrement";
@@ -561,18 +600,21 @@ struct Combat_Action_ProfileStatIncrement : Combat_ActionBase {
 };
 
 // Combat.Action.QuestStartAmbient (type ActionQuestStartAmbient)
+// in the game's category Combat/Actions/QuestStartAmbient
 struct Combat_Action_QuestStartAmbient : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.QuestStartAmbient";
     static constexpr const char* kType = "ActionQuestStartAmbient";
 };
 
 // Combat.Action.RemoveAttachedProjectiles (type ActionRemoveAttachedProjectiles)
+// in the game's category Combat/Actions/RemoveAttachedProjectiles
 struct Combat_Action_RemoveAttachedProjectiles : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.RemoveAttachedProjectiles";
     static constexpr const char* kType = "ActionRemoveAttachedProjectiles";
 };
 
 // Combat.Action.ResetStruggleCount (type ActionResetStruggleCount)
+// in the game's category Combat/Actions/ResetStruggleCount
 struct Combat_Action_ResetStruggleCount : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ResetStruggleCount";
     static constexpr const char* kType = "ActionResetStruggleCount";
@@ -581,6 +623,7 @@ struct Combat_Action_ResetStruggleCount : Combat_ActionBase {
 };
 
 // Combat.Action.ResourceGain (type ActionResourceGain)
+// in the game's category Combat/Actions/ResourceGain
 struct Combat_Action_ResourceGain : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.ResourceGain";
     static constexpr const char* kType = "ActionResourceGain";
@@ -591,6 +634,7 @@ struct Combat_Action_ResourceGain : Combat_ActionBase {
 };
 
 // Combat.Action.SetBrand (type ActionSetBrand)
+// in the game's category Combat/Actions/SetBrand
 struct Combat_Action_SetBrand : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.SetBrand";
     static constexpr const char* kType = "ActionSetBrand";
@@ -599,6 +643,7 @@ struct Combat_Action_SetBrand : Combat_ActionBase {
 };
 
 // Combat.Action.SetPlayerFollower (type ActionSetPlayerFollower)
+// in the game's category Combat/Actions/SetPlayerFollower
 struct Combat_Action_SetPlayerFollower : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.SetPlayerFollower";
     static constexpr const char* kType = "ActionSetPlayerFollower";
@@ -607,6 +652,7 @@ struct Combat_Action_SetPlayerFollower : Combat_ActionBase {
 };
 
 // Combat.Action.SetVisible (type ActionSetVisible)
+// in the game's category Combat/Actions/SetVisible
 struct Combat_Action_SetVisible : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.SetVisible";
     static constexpr const char* kType = "ActionSetVisible";
@@ -615,6 +661,7 @@ struct Combat_Action_SetVisible : Combat_ActionBase {
 };
 
 // Combat.Action.SeverFactionMember (type ActionSeverFactionMember)
+// in the game's category Combat/Actions/SeverFactionMember
 struct Combat_Action_SeverFactionMember : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.SeverFactionMember";
     static constexpr const char* kType = "ActionSeverFactionMember";
@@ -623,6 +670,7 @@ struct Combat_Action_SeverFactionMember : Combat_ActionBase {
 };
 
 // Combat.Action.SheatheWeapon (type ActionSheatheWeapon)
+// in the game's category Combat/Actions/SheatheWeapon
 struct Combat_Action_SheatheWeapon : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.SheatheWeapon";
     static constexpr const char* kType = "ActionSheatheWeapon";
@@ -631,6 +679,7 @@ struct Combat_Action_SheatheWeapon : Combat_ActionBase {
 };
 
 // Combat.Action.StartConeSequence (type ActionStartConeSequence)
+// in the game's category Combat/Actions/StartConeSequence
 struct Combat_Action_StartConeSequence : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.StartConeSequence";
     static constexpr const char* kType = "ActionStartConeSequence";
@@ -639,6 +688,7 @@ struct Combat_Action_StartConeSequence : Combat_ActionBase {
 };
 
 // Combat.Action.StartCooldown (type ActionStartCooldown)
+// in the game's category Combat/Actions/StartCooldown
 struct Combat_Action_StartCooldown : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.StartCooldown";
     static constexpr const char* kType = "ActionStartCooldown";
@@ -648,12 +698,14 @@ struct Combat_Action_StartCooldown : Combat_ActionBase {
 };
 
 // Combat.Action.StartRangedDrawTimer (type ActionStartRangedDrawTimer)
+// in the game's category Combat/Actions/StartRangedDrawTimer
 struct Combat_Action_StartRangedDrawTimer : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.StartRangedDrawTimer";
     static constexpr const char* kType = "ActionStartRangedDrawTimer";
 };
 
 // Combat.Action.StateFlagRemove (type ActionStateFlagRemove)
+// in the game's category Combat/Actions/StateFlagRemove
 struct Combat_Action_StateFlagRemove : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.StateFlagRemove";
     static constexpr const char* kType = "ActionStateFlagRemove";
@@ -667,6 +719,7 @@ struct Combat_Action_StateFlagRemove : Combat_ActionBase {
 };
 
 // Combat.Action.StateTagVolumeAttach (type ActionStateTagVolumeAttach)
+// in the game's category Combat/Actions/StateTagVolumeAttach
 struct Combat_Action_StateTagVolumeAttach : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.StateTagVolumeAttach";
     static constexpr const char* kType = "ActionStateTagVolumeAttach";
@@ -675,12 +728,14 @@ struct Combat_Action_StateTagVolumeAttach : Combat_ActionBase {
 };
 
 // Combat.Action.StateTagVolumeClear (type ActionStateTagVolumeClear)
+// in the game's category Combat/Actions/StateTagVolumeClear
 struct Combat_Action_StateTagVolumeClear : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.StateTagVolumeClear";
     static constexpr const char* kType = "ActionStateTagVolumeClear";
 };
 
 // Combat.Action.StopAISlowMo (type ActionStopAISlowMo)
+// in the game's category Combat/Actions/StopAISlowMo
 struct Combat_Action_StopAISlowMo : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.StopAISlowMo";
     static constexpr const char* kType = "ActionStopAISlowMo";
@@ -690,12 +745,14 @@ struct Combat_Action_StopAISlowMo : Combat_ActionBase {
 };
 
 // Combat.Action.TeleportToRangedTargetLocation (type ActionTeleportToRangedTargetLocation)
+// in the game's category Combat/Actions/TeleportToRangedTargetLocation
 struct Combat_Action_TeleportToRangedTargetLocation : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.TeleportToRangedTargetLocation";
     static constexpr const char* kType = "ActionTeleportToRangedTargetLocation";
 };
 
 // Combat.Action.UIProgressMeterStart (type ActionUIProgressMeterStart)
+// in the game's category Combat/Actions/UIProgressMeterStart
 struct Combat_Action_UIProgressMeterStart : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.UIProgressMeterStart";
     static constexpr const char* kType = "ActionUIProgressMeterStart";
@@ -704,6 +761,7 @@ struct Combat_Action_UIProgressMeterStart : Combat_ActionBase {
 };
 
 // Combat.Action.UIProgressMeterStop (type ActionUIProgressMeterStop)
+// in the game's category Combat/Actions/UIProgressMeterStop
 struct Combat_Action_UIProgressMeterStop : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.UIProgressMeterStop";
     static constexpr const char* kType = "ActionUIProgressMeterStop";
@@ -712,6 +770,7 @@ struct Combat_Action_UIProgressMeterStop : Combat_ActionBase {
 };
 
 // Combat.Action.WeaponAnimStart (type ActionWeaponAnimStart)
+// in the game's category Combat/Actions/WeaponAnimStart
 struct Combat_Action_WeaponAnimStart : Combat_ActionBase {
     static constexpr const char* kPath = "Combat.Action.WeaponAnimStart";
     static constexpr const char* kType = "ActionWeaponAnimStart";
@@ -872,6 +931,7 @@ struct Combat_AnimOverridePicker : Record {
 };
 
 // Combat.AnimPartialWeightSet
+// in the game's category Combat/AnimPartialWeightSet
 struct Combat_AnimPartialWeightSet : Record {
     static constexpr const char* kPath = "Combat.AnimPartialWeightSet";
     static constexpr const char* kType = "AnimPartialWeightSet";
@@ -897,6 +957,7 @@ struct Combat_AnimRateController : Record {
 };
 
 // Combat.AppliedState
+// in the game's category Combat/States/AppliedState
 struct Combat_AppliedState : Record {
     static constexpr const char* kPath = "Combat.AppliedState";
     static constexpr const char* kType = "AppliedState";
@@ -929,6 +990,7 @@ struct Combat_ArmorSlot : Record {
 };
 
 // Combat.AttachedWeaponFX
+// in the game's category Combat/FX/AttachedWeaponFX
 struct Combat_AttachedWeaponFX : Record {
     static constexpr const char* kPath = "Combat.AttachedWeaponFX";
     static constexpr const char* kType = "AttachedWeaponFX";
@@ -947,6 +1009,7 @@ struct Combat_AttachedWeaponFX : Record {
 };
 
 // Combat.Attack
+// in the game's category Combat/Attack
 struct Combat_Attack : Record {
     static constexpr const char* kPath = "Combat.Attack";
     static constexpr const char* kType = "Attack";
@@ -1008,6 +1071,7 @@ struct Combat_Attack : Record {
 };
 
 // Combat.AttackAnimOverride
+// in the game's category Combat/AttackAnimOverride
 struct Combat_AttackAnimOverride : Record {
     static constexpr const char* kPath = "Combat.AttackAnimOverride";
     static constexpr const char* kType = "AttackAnimOverride";
@@ -1066,6 +1130,7 @@ struct Combat_AttackTypeFX : Record {
 };
 
 // Combat.AttackTypePicker
+// in the game's category Combat/AttackTypePicker
 struct Combat_AttackTypePicker : Record {
     static constexpr const char* kPath = "Combat.AttackTypePicker";
     static constexpr const char* kType = "AttackTypePicker";
@@ -1243,6 +1308,7 @@ struct Combat_BrandedTargetMgrData : Record {
 };
 
 // Combat.Buff
+// in the game's category Combat/Buffs
 struct Combat_Buff : Record {
     static constexpr const char* kPath = "Combat.Buff";
     static constexpr const char* kType = "Buff";
@@ -1686,6 +1752,7 @@ struct Combat_CancelConditionType : Record {
 };
 
 // Combat.Category
+// in the game's category Combat/Category
 struct Combat_Category : Record {
     static constexpr const char* kPath = "Combat.Category";
     static constexpr const char* kType = "Category";
@@ -1869,6 +1936,7 @@ struct Combat_ChainSetup : Record {
 };
 
 // Combat.ChallengeDefinition
+// in the game's category Combat/Challenge/Definition
 struct Combat_ChallengeDefinition : Record {
     static constexpr const char* kPath = "Combat.ChallengeDefinition";
     static constexpr const char* kType = "ChallengeDefinition";
@@ -1895,6 +1963,7 @@ struct Combat_ChallengeDefinition : Record {
 };
 
 // Combat.ChallengeEval
+// in the game's category Combat/Challenge/Eval
 struct Combat_ChallengeEval : Record {
     static constexpr const char* kPath = "Combat.ChallengeEval";
     static constexpr const char* kType = "ChallengeEval";
@@ -1915,6 +1984,7 @@ struct Combat_ChallengeEval : Record {
 };
 
 // Combat.ChallengeReward
+// in the game's category Combat/Challenge/Reward
 struct Combat_ChallengeReward : Record {
     static constexpr const char* kPath = "Combat.ChallengeReward";
     static constexpr const char* kType = "ChallengeReward";
@@ -1929,6 +1999,7 @@ struct Combat_ChallengeReward : Record {
 };
 
 // Combat.CharacterType
+// in the game's category Combat/CharacterType
 struct Combat_CharacterType : Record {
     static constexpr const char* kPath = "Combat.CharacterType";
     static constexpr const char* kType = "CharacterType";
@@ -1975,6 +2046,7 @@ struct Combat_ChargeWeaponFX : Record {
 };
 
 // Combat.Chord
+// in the game's category Combat/Predicates/Chord
 struct Combat_Chord : Record {
     static constexpr const char* kPath = "Combat.Chord";
     static constexpr const char* kType = "Chord";
@@ -2290,6 +2362,7 @@ struct Combat_CircleRingSettings : Record {
 };
 
 // Combat.Collider
+// in the game's category Combat/Collider
 struct Combat_Collider : Record {
     static constexpr const char* kPath = "Combat.Collider";
     static constexpr const char* kType = "Collider";
@@ -2316,6 +2389,7 @@ struct Combat_Collider : Record {
 };
 
 // Combat.ColliderSet
+// in the game's category Combat/ColliderSets
 struct Combat_ColliderSet : Record {
     static constexpr const char* kPath = "Combat.ColliderSet";
     static constexpr const char* kType = "ColliderSet";
@@ -2499,6 +2573,7 @@ struct Combat_CompanionGroup : Record {
 };
 
 // Combat.CompanionModel
+// in the game's category Combat/CompanionModel
 struct Combat_CompanionModel : Record {
     static constexpr const char* kPath = "Combat.CompanionModel";
     static constexpr const char* kType = "CompanionModel";
@@ -2661,6 +2736,7 @@ struct Combat_ConvertResourceToItem : Record {
 };
 
 // Combat.Cooldown
+// in the game's category Combat/Cooldown
 struct Combat_Cooldown : Record {
     static constexpr const char* kPath = "Combat.Cooldown";
     static constexpr const char* kType = "Cooldown";
@@ -2700,6 +2776,7 @@ struct Combat_CounterType : Record {
 };
 
 // Combat.Coupling
+// in the game's category Combat/Coupling
 struct Combat_Coupling : Record {
     static constexpr const char* kPath = "Combat.Coupling";
     static constexpr const char* kType = "Coupling";
@@ -2777,6 +2854,7 @@ struct Combat_DamageCounterSetup : Record {
 };
 
 // Combat.DamageOverTime
+// in the game's category Combat/DamageOverTime
 struct Combat_DamageOverTime : Record {
     static constexpr const char* kPath = "Combat.DamageOverTime";
     static constexpr const char* kType = "DamageOverTime";
@@ -2887,6 +2965,7 @@ struct Combat_Direction : Record {
 };
 
 // Combat.DispatchPredicate
+// in the game's category Quest/AutoObjectives
 struct Combat_DispatchPredicate : Record {
     static constexpr const char* kPath = "Combat.DispatchPredicate";
     static constexpr const char* kType = "DispatchPredicate";
@@ -3104,6 +3183,7 @@ struct Combat_Distance : Record {
 };
 
 // Combat.Echo
+// in the game's category Combat/Echo
 struct Combat_Echo : Record {
     static constexpr const char* kPath = "Combat.Echo";
     static constexpr const char* kType = "Echo";
@@ -3165,6 +3245,7 @@ struct Combat_EnergySetup : Record {
 };
 
 // Combat.ExitNavMesh
+// in the game's category Combat/ExitNavMesh
 struct Combat_ExitNavMesh : Record {
     static constexpr const char* kPath = "Combat.ExitNavMesh";
     static constexpr const char* kType = "ExitNavMesh";
@@ -3369,6 +3450,7 @@ struct Combat_Frequency : Record {
 };
 
 // Combat.Global
+// in the game's category Combat/Global
 struct Combat_Global : Record {
     static constexpr const char* kPath = "Combat.Global";
     static constexpr const char* kType = "Global";
@@ -3434,6 +3516,7 @@ struct Combat_Height : Record {
 };
 
 // Combat.Hint
+// in the game's category Combat/Hint
 struct Combat_Hint : Record {
     static constexpr const char* kPath = "Combat.Hint";
     static constexpr const char* kType = "Hint";
@@ -3586,6 +3669,7 @@ struct Combat_Input : Record {
 };
 
 // Combat.InputString
+// in the game's category Combat/InputString
 struct Combat_InputString : Record {
     static constexpr const char* kPath = "Combat.InputString";
     static constexpr const char* kType = "InputString";
@@ -3639,6 +3723,7 @@ struct Combat_Interrogation : Record {
 };
 
 // Combat.InterrogationOption
+// in the game's category Combat/Interrogation/Options
 struct Combat_InterrogationOption : Record {
     static constexpr const char* kPath = "Combat.InterrogationOption";
     static constexpr const char* kType = "InterrogationOption";
@@ -3830,6 +3915,7 @@ struct Combat_MaterialOverrideStateTag : Record {
 };
 
 // Combat.MaterialState
+// in the game's category Combat/FX/MaterialController/States
 struct Combat_MaterialState : Record {
     static constexpr const char* kPath = "Combat.MaterialState";
     static constexpr const char* kType = "MaterialState";
@@ -3890,6 +3976,7 @@ struct Combat_MaterialState : Record {
 };
 
 // Combat.MaterialTransform
+// in the game's category Combat/FX/MaterialController/Transforms
 struct Combat_MaterialTransform : Record {
     static constexpr const char* kPath = "Combat.MaterialTransform";
     static constexpr const char* kType = "MaterialTransform";
@@ -3916,6 +4003,7 @@ struct Combat_MaterialTransform : Record {
 };
 
 // Combat.MeleeFX
+// in the game's category Combat/FX/MeleeFX
 struct Combat_MeleeFX : Record {
     static constexpr const char* kPath = "Combat.MeleeFX";
     static constexpr const char* kType = "MeleeFX";
@@ -3983,6 +4071,7 @@ struct Combat_MeterSetup : Record {
 };
 
 // Combat.MeterType
+// in the game's category Combat/Meter/Type
 struct Combat_MeterType : Record {
     static constexpr const char* kPath = "Combat.MeterType";
     static constexpr const char* kType = "MeterType";
@@ -4040,6 +4129,7 @@ struct Combat_ModVariable : Record {
 };
 
 // Combat.MountData
+// in the game's category Combat/MountData
 struct Combat_MountData : Record {
     static constexpr const char* kPath = "Combat.MountData";
     static constexpr const char* kType = "MountData";
@@ -4186,6 +4276,7 @@ struct Combat_NPCSummonSpawnTypePicker : Record {
 };
 
 // Combat.Node
+// in the game's category Combat/Node
 struct Combat_Node : Record {
     static constexpr const char* kPath = "Combat.Node";
     static constexpr const char* kType = "Node";
@@ -4246,6 +4337,7 @@ struct Combat_NodePicker : Record {
 };
 
 // Combat.NodeTransitionType
+// in the game's category Combat/NodeTransitionType
 struct Combat_NodeTransitionType : Record {
     static constexpr const char* kPath = "Combat.NodeTransitionType";
     static constexpr const char* kType = "NodeTransitionType";
@@ -4285,6 +4377,7 @@ struct Combat_PlayerStance : Record {
 };
 
 // Combat.PlayerWeaponMode
+// in the game's category Combat/PlayerWeaponModes/Modes
 struct Combat_PlayerWeaponMode : Record {
     static constexpr const char* kPath = "Combat.PlayerWeaponMode";
     static constexpr const char* kType = "PlayerWeaponMode";
@@ -5442,6 +5535,7 @@ struct Combat_ProjectileCluster : Record {
 };
 
 // Combat.ProjectileTable
+// in the game's category Combat/ProjectileTable
 struct Combat_ProjectileTable : Record {
     static constexpr const char* kPath = "Combat.ProjectileTable";
     static constexpr const char* kType = "ProjectileTable";
@@ -5482,6 +5576,7 @@ struct Combat_PromptOverride : Record {
 };
 
 // Combat.PromptOverrideEntry
+// in the game's category Combat/PromptOverride/Entry
 struct Combat_PromptOverrideEntry : Record {
     static constexpr const char* kPath = "Combat.PromptOverrideEntry";
     static constexpr const char* kType = "PromptOverrideEntry";
@@ -5607,6 +5702,7 @@ struct Combat_PromptOverrideEntry : Record {
 };
 
 // Combat.PromptOverrideSetup
+// in the game's category Combat/PromptOverride/Setup
 struct Combat_PromptOverrideSetup : Record {
     static constexpr const char* kPath = "Combat.PromptOverrideSetup";
     static constexpr const char* kType = "PromptOverrideSetup";
@@ -5631,6 +5727,7 @@ struct Combat_PromptType : Record {
 };
 
 // Combat.Prop
+// in the game's category Combat/Prop
 struct Combat_Prop : Record {
     static constexpr const char* kPath = "Combat.Prop";
     static constexpr const char* kType = "Prop";
@@ -5934,6 +6031,7 @@ struct Combat_ReactiveAttack : Record {
 };
 
 // Combat.ReactiveAttackSetup
+// in the game's category Combat/ReactiveAttack/Setup
 struct Combat_ReactiveAttackSetup : Record {
     static constexpr const char* kPath = "Combat.ReactiveAttackSetup";
     static constexpr const char* kType = "ReactiveAttackSetup";
@@ -5961,6 +6059,7 @@ struct Combat_RequiredAttackStance : Record {
 };
 
 // Combat.ResourceGain
+// in the game's category Combat/ResourceGain
 struct Combat_ResourceGain : Record {
     static constexpr const char* kPath = "Combat.ResourceGain";
     static constexpr const char* kType = "ResourceGain";
@@ -6010,6 +6109,7 @@ struct Combat_ResurrectionData : Record {
 };
 
 // Combat.ScarSetup
+// in the game's category Combat/Scar/Setup
 struct Combat_ScarSetup : Record {
     static constexpr const char* kPath = "Combat.ScarSetup";
     static constexpr const char* kType = "ScarSetup";
@@ -6019,6 +6119,7 @@ struct Combat_ScarSetup : Record {
 };
 
 // Combat.ScarType
+// in the game's category Combat/Scar/Type
 struct Combat_ScarType : Record {
     static constexpr const char* kPath = "Combat.ScarType";
     static constexpr const char* kType = "ScarType";
@@ -6057,6 +6158,7 @@ struct Combat_SetVariable : Record {
 };
 
 // Combat.SeverAction
+// in the game's category Combat/Sever/Actions
 struct Combat_SeverAction : Record {
     static constexpr const char* kPath = "Combat.SeverAction";
     static constexpr const char* kType = "SeverAction";
@@ -6094,6 +6196,7 @@ struct Combat_SeverAction : Record {
 };
 
 // Combat.SeverFX
+// in the game's category Combat/Sever/FX
 struct Combat_SeverFX : Record {
     static constexpr const char* kPath = "Combat.SeverFX";
     static constexpr const char* kType = "SeverFX";
@@ -6154,6 +6257,7 @@ struct Combat_SeverFactionMember : Record {
 };
 
 // Combat.SeverSetup
+// in the game's category Combat/Sever/Setup
 struct Combat_SeverSetup : Record {
     static constexpr const char* kPath = "Combat.SeverSetup";
     static constexpr const char* kType = "SeverSetup";
@@ -6229,6 +6333,7 @@ struct Combat_SlowMoSetup : Record {
 };
 
 // Combat.SpatialQuery
+// in the game's category Combat/SpatialQuery
 struct Combat_SpatialQuery : Record {
     static constexpr const char* kPath = "Combat.SpatialQuery";
     static constexpr const char* kType = "SpatialQuery";
@@ -6247,12 +6352,14 @@ struct Combat_SpatialQuery : Record {
 };
 
 // Combat.SpatialQueryKey
+// in the game's category Combat/SpatialQuery/Keys
 struct Combat_SpatialQueryKey : Record {
     static constexpr const char* kPath = "Combat.SpatialQueryKey";
     static constexpr const char* kType = "SpatialQueryKey";
 };
 
 // Combat.SpatialQueryMap
+// in the game's category Combat/SpatialQuery/Maps
 struct Combat_SpatialQueryMap : Record {
     static constexpr const char* kPath = "Combat.SpatialQueryMap";
     static constexpr const char* kType = "SpatialQueryMap";
@@ -6446,6 +6553,7 @@ struct Combat_StateFlag : Record {
 };
 
 // Combat.StateLimitGroup
+// in the game's category Combat/States/LimitGroups
 struct Combat_StateLimitGroup : Record {
     static constexpr const char* kPath = "Combat.StateLimitGroup";
     static constexpr const char* kType = "StateLimitGroup";
@@ -6478,6 +6586,7 @@ struct Combat_StateSetup : Record {
 };
 
 // Combat.Statistics
+// in the game's category Combat/Statistics
 struct Combat_Statistics : Record {
     static constexpr const char* kPath = "Combat.Statistics";
     static constexpr const char* kType = "Statistics";
@@ -6520,6 +6629,7 @@ struct Combat_Stats : Record {
 };
 
 // Combat.Struggle
+// in the game's category Combat/Struggle/Struggle
 struct Combat_Struggle : Record {
     static constexpr const char* kPath = "Combat.Struggle";
     static constexpr const char* kType = "Struggle";
@@ -6611,6 +6721,7 @@ struct Combat_StrugglePool : Record {
 };
 
 // Combat.StruggleRemaining
+// in the game's category Combat/Struggle/Remaining
 struct Combat_StruggleRemaining : Record {
     static constexpr const char* kPath = "Combat.StruggleRemaining";
     static constexpr const char* kType = "StruggleRemaining";
@@ -6622,6 +6733,7 @@ struct Combat_StruggleRemaining : Record {
 };
 
 // Combat.StruggleType
+// in the game's category Combat/Struggle/Types
 struct Combat_StruggleType : Record {
     static constexpr const char* kPath = "Combat.StruggleType";
     static constexpr const char* kType = "StruggleType";
@@ -6648,6 +6760,7 @@ struct Combat_StruggleType : Record {
 };
 
 // Combat.SummonData
+// in the game's category Combat/SummonData
 struct Combat_SummonData : Record {
     static constexpr const char* kPath = "Combat.SummonData";
     static constexpr const char* kType = "SummonData";
@@ -6710,6 +6823,7 @@ struct Combat_SummonFollowers : Record {
 };
 
 // Combat.Sync
+// in the game's category Combat/Sync
 struct Combat_Sync : Record {
     static constexpr const char* kPath = "Combat.Sync";
     static constexpr const char* kType = "Sync";
@@ -6831,6 +6945,7 @@ struct Combat_SyncInterrupt : Record {
 };
 
 // Combat.Target
+// in the game's category Combat/Target
 struct Combat_Target : Record {
     static constexpr const char* kPath = "Combat.Target";
     static constexpr const char* kType = "Target";
@@ -7066,6 +7181,7 @@ struct Combat_TeleportToObjectSettings : Record {
 };
 
 // Combat.Threat
+// in the game's category Combat/Threat
 struct Combat_Threat : Record {
     static constexpr const char* kPath = "Combat.Threat";
     static constexpr const char* kType = "Threat";
@@ -7094,6 +7210,7 @@ struct Combat_ThreatMod : Record {
 };
 
 // Combat.TranslationScaling
+// in the game's category Combat/TranslationScaling
 struct Combat_TranslationScaling : Record {
     static constexpr const char* kPath = "Combat.TranslationScaling";
     static constexpr const char* kType = "TranslationScaling";
@@ -7118,6 +7235,7 @@ struct Combat_TranslationScaling : Record {
 };
 
 // Combat.Trap
+// in the game's category Combat/Trap
 struct Combat_Trap : Record {
     static constexpr const char* kPath = "Combat.Trap";
     static constexpr const char* kType = "Trap";
@@ -7219,6 +7337,7 @@ struct Combat_TrapLimitGroup : Record {
 };
 
 // Combat.Tree
+// in the game's category Combat/Tree
 struct Combat_Tree : Record {
     static constexpr const char* kPath = "Combat.Tree";
     static constexpr const char* kType = "Tree";
@@ -7633,6 +7752,7 @@ struct Combat_VariablePredicate : Record {
 };
 
 // Combat.VariableSetup
+// in the game's category Combat/Stat/Variable/Setup
 struct Combat_VariableSetup : Record {
     static constexpr const char* kPath = "Combat.VariableSetup";
     static constexpr const char* kType = "VariableSetup";
@@ -8156,6 +8276,7 @@ struct Combat_WeaponModeVisionMode : Record {
 };
 
 // Combat.WeaponType
+// in the game's category Combat/WeaponType
 struct Combat_WeaponType : Record {
     static constexpr const char* kPath = "Combat.WeaponType";
     static constexpr const char* kType = "WeaponType";

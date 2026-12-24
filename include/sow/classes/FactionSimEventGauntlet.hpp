@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Faction_SimEventGauntlet;
+}  // namespace db
+
 class Quest;
 
 // FactionSimEventGauntlet
@@ -32,14 +36,15 @@ public:
     };
     Unk0150View* m_pUnk0150;                     // +0x150  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
     uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
-    // +0x160  8 bytes moved at once, one field or several: written, Steam 0x1a61cb4, GOG 0x1a83698
-    uint8 _pad_0160[0x10];
+    db::Faction_SimEventGauntlet* m_pUnk0160;    // +0x160  it leads to a Faction.SimEventGauntlet record: a record of the category Faction/SimEvent/Gauntlet is stored in it, Steam 0x1a61cb4, GOG 0x1a83698; an address is stored in it, Steam 0x1a61cb4, GOG 0x1a83698
+    uint8 _pad_0168[0x8];
 };
 static_assert(sizeof(FactionSimEventGauntlet) == 0x170, "FactionSimEventGauntlet size");
 static_assert(offsetof(FactionSimEventGauntlet, m_refUnk0120) == 0x120, "FactionSimEventGauntlet::m_refUnk0120");
 static_assert(offsetof(FactionSimEventGauntlet, m_pUnk0148) == 0x148, "FactionSimEventGauntlet::m_pUnk0148");
 static_assert(offsetof(FactionSimEventGauntlet, m_pUnk0150) == 0x150, "FactionSimEventGauntlet::m_pUnk0150");
 static_assert(offsetof(FactionSimEventGauntlet, m_Unk0158) == 0x158, "FactionSimEventGauntlet::m_Unk0158");
+static_assert(offsetof(FactionSimEventGauntlet, m_pUnk0160) == 0x160, "FactionSimEventGauntlet::m_pUnk0160");
 static_assert(offsetof(FactionSimEventGauntlet::Unk0150View, m_pUnk96090) == 0x96090, "FactionSimEventGauntlet::Unk0150View::m_pUnk96090");
 
 }  // namespace sow

@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // AreaListener
 //   size 0x140 (320 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -23,15 +27,15 @@ public:
 
     void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a620ac, GOG 0x1a83a90
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a620b7, GOG 0x1a83a9b
-    uint64 m_nAreaRecord;                        // +0x130  derived
-    //     Lua AreaListener:GetAreaRecord: this field is the method's only effect on self.
-    uint64 m_nAreaForAILocations;                // +0x138  derived
-    //     Lua AreaListener:GetAreaForAILocations: this field is the method's only effect on self.
+    db::Record* m_pAreaRecord;                   // +0x130  derived
+    //     Lua AreaListener:GetAreaRecord: this field is the method's only effect on self. It leads to a record.
+    db::Record* m_pAreaForAILocations;           // +0x138  derived
+    //     Lua AreaListener:GetAreaForAILocations: this field is the method's only effect on self. It leads to a record.
 };
 static_assert(sizeof(AreaListener) == 0x140, "AreaListener size");
 static_assert(offsetof(AreaListener, m_pUnk0120) == 0x120, "AreaListener::m_pUnk0120");
 static_assert(offsetof(AreaListener, m_pUnk0128) == 0x128, "AreaListener::m_pUnk0128");
-static_assert(offsetof(AreaListener, m_nAreaRecord) == 0x130, "AreaListener::m_nAreaRecord");
-static_assert(offsetof(AreaListener, m_nAreaForAILocations) == 0x138, "AreaListener::m_nAreaForAILocations");
+static_assert(offsetof(AreaListener, m_pAreaRecord) == 0x130, "AreaListener::m_pAreaRecord");
+static_assert(offsetof(AreaListener, m_pAreaForAILocations) == 0x138, "AreaListener::m_pAreaForAILocations");
 
 }  // namespace sow

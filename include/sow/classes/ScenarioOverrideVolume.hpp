@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 class AISpawnerAmbientSet;
 
 // ScenarioOverrideVolume
@@ -53,13 +57,13 @@ public:
         }
         return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*)>(at)(this, pArg1);
     }
-    // Lua ScenarioOverrideVolume:GetSetsFromCategory; Steam 0x1ab5188, Gog 0x1ad60a0
-    SOW_UNPROVEN_RESULT void GetSetsFromCategory(void* pArg1, void* pArg2) {
+    // Lua ScenarioOverrideVolume:GetSetsFromCategory; Steam 0x1ab5188, Gog 0x1ad60a0; pArg2: of AI/SpawnAmbient/SpawnScenarioCategory
+    SOW_UNPROVEN_RESULT void GetSetsFromCategory(void* pArg1, db::Record* pArg2) {
         void* at = sow::Address(sow::ids::ScenarioOverrideVolume::GetSetsFromCategory);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::ScenarioOverrideVolume::GetSetsFromCategory);
         }
-        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*, db::Record*)>(at)(this, pArg1, pArg2);
     }
     // Lua ScenarioOverrideVolume:SetEnabled; Steam 0x1ab55f8, Gog 0x1ad6510
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
@@ -70,16 +74,7 @@ public:
         return reinterpret_cast<void (*)(ScenarioOverrideVolume*, bool)>(at)(this, bEnabled);
     }
 
-    struct Unk0120View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0xf3ab97, GOG 0xf51ba7
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x18bdb5, GOG 0x1f82d5
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0xf3abaf, GOG 0xf51bbf
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0xf3a992, GOG 0xf519a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xf3abf6, GOG 0xf51c06
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    db::Record* m_pUnk0120;                      // +0x120  it leads to a record: only records are stored in it, those of the category AI/SpawnAmbient/SpawnScenarioOverrideList, Steam 0x1ab550f, GOG 0x1ad6427; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled
     struct Unk0128View : ObjectView {
         uint8 _pad_0000[0x96090];
@@ -126,12 +121,6 @@ static_assert(offsetof(ScenarioOverrideVolume, m_bTriggerOnPlayer) == 0x159, "Sc
 static_assert(offsetof(ScenarioOverrideVolume, m_Unk015A) == 0x15A, "ScenarioOverrideVolume::m_Unk015A");
 static_assert(offsetof(ScenarioOverrideVolume, m_Unk015B) == 0x15B, "ScenarioOverrideVolume::m_Unk015B");
 static_assert(offsetof(ScenarioOverrideVolume, m_Unk015C) == 0x15C, "ScenarioOverrideVolume::m_Unk015C");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_nUnk0000) == 0x0, "ScenarioOverrideVolume::Unk0120View::m_nUnk0000");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_nUnk0001) == 0x1, "ScenarioOverrideVolume::Unk0120View::m_nUnk0001");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_pUnk0008) == 0x8, "ScenarioOverrideVolume::Unk0120View::m_pUnk0008");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_pUnk0010) == 0x10, "ScenarioOverrideVolume::Unk0120View::m_pUnk0010");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_pUnk0018) == 0x18, "ScenarioOverrideVolume::Unk0120View::m_pUnk0018");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_Unk0020) == 0x20, "ScenarioOverrideVolume::Unk0120View::m_Unk0020");
 static_assert(offsetof(ScenarioOverrideVolume::Unk0128View, m_pUnk96090) == 0x96090, "ScenarioOverrideVolume::Unk0128View::m_pUnk96090");
 static_assert(offsetof(ScenarioOverrideVolume::Unk0130View, m_Unk0000) == 0x0, "ScenarioOverrideVolume::Unk0130View::m_Unk0000");
 static_assert(offsetof(ScenarioOverrideVolume::Unk0130View, m_Unk0008) == 0x8, "ScenarioOverrideVolume::Unk0130View::m_Unk0008");

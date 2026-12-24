@@ -51,13 +51,13 @@ public:
         }
         return reinterpret_cast<bool (*)(ResurrectionTower*)>(at)(this);
     }
-    // Lua ResurrectionTower:OverrideCombatMaterialTransform; Steam 0x1a160ac, Gog 0x1a37dec
-    SOW_UNPROVEN_RESULT void OverrideCombatMaterialTransform(void* pArg1) {
+    // Lua ResurrectionTower:OverrideCombatMaterialTransform; Steam 0x1a160ac, Gog 0x1a37dec; pMaterialTransform: of Combat/FX/MaterialController/Transforms
+    SOW_UNPROVEN_RESULT void OverrideCombatMaterialTransform(db::Combat_MaterialTransform* pMaterialTransform) {
         void* at = sow::Address(sow::ids::ResurrectionTower::OverrideCombatMaterialTransform);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::ResurrectionTower::OverrideCombatMaterialTransform);
         }
-        return reinterpret_cast<void (*)(ResurrectionTower*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(ResurrectionTower*, db::Combat_MaterialTransform*)>(at)(this, pMaterialTransform);
     }
     // Lua ResurrectionTower:SetActive; Steam 0x1a16104, Gog 0x1a37e50
     SOW_UNPROVEN_RESULT void SetActive(bool bActive) {

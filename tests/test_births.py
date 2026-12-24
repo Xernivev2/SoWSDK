@@ -127,6 +127,21 @@ def test_a_function_that_makes_one(code):
     assert {n for n in sym if sym[n] in w.makers} == {"factory", "again", "null", "apart", *left} and w.makers[sym["again"]][0] == 0x40
 
 
+def test_what_a_function_that_ends_in_a_jump_returns():
+    """What the one it goes to does, there or by a jump of its own: a constructor's `this`, a factory's new object; what no walk knows where it goes through
+    a pointer. A jump through a register is a switch's. One way back that returns something else is enough for neither; two that end in each other never return."""
+    this, else_ = ["84D2", "7404", "488BC1", RET], ["84D2", "740E", "4883EC28", ("E8", "factory"), "4883C428", RET]
+    more = {**CODE, "ctor_by": [("E9", "ctor")], "ctor_on": [("E9", "ctor_by")], "this_or": [*this, ("E9", "ctor")], "this_not": [*this, ("E9", "slot")],
+            "this_far": [*this, "FF2500010000"], "this_slot": [*this, "488B01", "48FF6008"], "this_case": [*this, "FFE0"],
+            "of_rdx": ["488BCA", ("E9", "ctor")], "round": [*this, ("E9", "round_on")], "round_on": [*this, ("E9", "round")],
+            "makes_by": [("E9", "factory")], "makes_or": [*else_, ("E9", "factory")], "makes_not": [*else_, ("E9", "slot")]}
+    w, sym = walked(more)
+    same = {n for n in ("ctor", "ctor_by", "ctor_on", "this_or", "this_not", "this_far", "this_slot", "this_case", "of_rdx", "round") if w.itself(sym[n])}
+    assert same == {"ctor", "ctor_by", "ctor_on", "this_or", "this_case"} and w.itself(sym["of_rdx"], 1) and not w.itself(sym["ctor_by"], 1)
+    assert {n for n in ("makes_by", "makes_or", "makes_not") if sym[n] in w.makers} == {"makes_by"}, "makes_or makes two"
+    assert w.makers[sym["makes_by"]][0] == 0x40 and not {sym["new"], sym["real"]} & set(w.makers), "`operator new` makes no kind"
+
+
 HAND = ["488BD9", *BUILT, "488903", "488BC3"]                           # *rcx = ctor(new(0x40)); it returns rcx
 LEFT = {**CODE,
         "hand": ["53", "4883EC20", *HAND, *OUT],

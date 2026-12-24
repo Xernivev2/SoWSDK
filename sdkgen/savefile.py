@@ -233,6 +233,9 @@ class SaveWalks(ObjWalks):
             return {"rax": answer, "xmm0": answer}
         return got
 
+    def _ends_in(self, insn, ops, t, vals, guards, rec):
+        """What a tail jump is handed `_uses` reads; what one returns the walks that ask for it add."""
+
     @staticmethod
     def _flag(name: str, place: Tuple, bit: int, how: str, guards, rec, at: int):
         rec.use(place, guards, f"{how}{SAVED} {FLAG} {name} {bit}", place[3], at)

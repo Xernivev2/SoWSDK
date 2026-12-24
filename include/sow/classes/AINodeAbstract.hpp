@@ -8,6 +8,11 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SmartObjectPicker;
+struct AI_SmartObjects;
+}  // namespace db
+
 class BaseClass;
 class NPC;
 
@@ -28,8 +33,8 @@ public:
     // slots 0x23..0x41: first declared on this class
     SOW_UNNAMED_RESULT virtual void Unk_023(void* pArg1);  // slot 0x23, 18 implementations
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x24, Lua AINodeAbstract:SetEnabled
-    virtual void SetSmartObject(void* pSmartObject);  // slot 0x25, Lua AINodeAbstract:SetSmartObject
-    virtual void SetSmartObjectPicker(void* pSmartObjectPicker);  // slot 0x26, Lua AINodeAbstract:SetSmartObjectPicker
+    virtual void SetSmartObject(db::AI_SmartObjects* pSmartObject);  // slot 0x25, Lua AINodeAbstract:SetSmartObject; pSmartObject: of AI/SmartObjects
+    virtual void SetSmartObjectPicker(db::AI_SmartObjectPicker* pSmartObjectPicker);  // slot 0x26, Lua AINodeAbstract:SetSmartObjectPicker; pSmartObjectPicker: of AI/SmartObjectPicker
     SOW_UNNAMED_RESULT virtual void Unk_027(void* pArg1);  // slot 0x27, 2 implementations  // called by Lua AINodeAbstract:IsUsable
     virtual void ClearReactivationTimer();  // slot 0x28, Lua AINodeAbstract:ClearReactivationTimer
     virtual void SetSelectionPriority(int32 nSelectionPriority);  // slot 0x29, Lua AINodeAbstract:SetSelectionPriority

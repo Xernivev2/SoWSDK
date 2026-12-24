@@ -9,7 +9,7 @@
 namespace sow {
 
 namespace db {
-struct Record;
+struct Quest_GlobalVarPredicate;
 }  // namespace db
 
 // ResurrectionPoint
@@ -45,8 +45,8 @@ public:
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x19ebb3c, GOG 0x1a0ee44
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x19ebb47, GOG 0x1a0ee4f
     DynArray<uint64> m_aUnk0130;                 // +0x130  a list that grows: what adds to one or frees it is handed this, Steam 0x2ebc00, GOG 0x49a29c
-    db::Record* m_pGlobalVarPredicate;           // +0x148  derived
-    //     Property GlobalVarPredicate: its class's reader 0x19ec0e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GlobalVarPredicate"), default). Its type by its uses: memory is reached through it, Steam 0x1e12d7, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
+    db::Quest_GlobalVarPredicate* m_pGlobalVarPredicate; // +0x148  derived
+    //     Property GlobalVarPredicate: its class's reader 0x19ec0e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GlobalVarPredicate"), default). Its type by its uses: memory is reached through it, Steam 0x1e12d7, GOG 0x10d756. It leads to a Quest.GlobalVarPredicate record: a record of the category Quest/GlobalVarPredicates is stored in it, Steam 0x19ec11b, GOG 0x1a0f423.
     uint8 m_bEnabled;                            // +0x150  derived
     //     Lua ResurrectionPoint:GetEnabled: the value its method 0x19ebe78 returns is this field, read in the method's code (a constant default aside).
     uint8 m_Unk0151;                             // +0x151  kind not proven: compared, Steam 0x19ebe87, GOG 0x1a0f18f

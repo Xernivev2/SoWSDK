@@ -10,6 +10,7 @@ namespace sow {
 
 namespace db {
 struct AI_SpawnAmbientAlarmArea;
+struct Record;
 }  // namespace db
 
 // AlarmAreaListener
@@ -30,18 +31,18 @@ public:
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
     // Lua AlarmAreaListener:GetAlarmLevel; Steam 0x1a622c0, Gog 0x1a83ca4
-    void* GetAlarmLevel() {
+    db::Record* GetAlarmLevel() {
         void* at = sow::Address(sow::ids::AlarmAreaListener::GetAlarmLevel);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::AlarmAreaListener::GetAlarmLevel);
         }
-        return reinterpret_cast<void* (*)(AlarmAreaListener*)>(at)(this);
+        return reinterpret_cast<db::Record* (*)(AlarmAreaListener*)>(at)(this);
     }
 
     void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a62018, GOG 0x1a839fc
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a62023, GOG 0x1a83a07
     db::AI_SpawnAmbientAlarmArea* m_pAlarmAreaRecord; // +0x130  derived
-    //     Lua AlarmAreaListener:GetAlarmAreaRecord: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x11fc11, GOG 0x10d756. It leads to a AI.SpawnAmbientAlarmArea record: a getter of its settings is handed it, Steam 0x11fcb4, GOG 0x13b23c.
+    //     Lua AlarmAreaListener:GetAlarmAreaRecord: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x11fc11, GOG 0x10d756. It leads to an AI.SpawnAmbientAlarmArea record: a getter of its settings is handed it, Steam 0x11fcb4, GOG 0x13b23c.
 };
 static_assert(sizeof(AlarmAreaListener) == 0x138, "AlarmAreaListener size");
 static_assert(offsetof(AlarmAreaListener, m_pUnk0120) == 0x120, "AlarmAreaListener::m_pUnk0120");

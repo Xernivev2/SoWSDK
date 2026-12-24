@@ -5,19 +5,26 @@
 
 #include "sow/address.hpp"
 
+namespace sow {
+namespace db {
+struct FortAssault_Side;
+struct Quest_Job;
+}  // namespace db
+}
+
 // Lua's static FortAssaultMgr functions (roadmap 3.10): each the one engine function its handler calls with
 // every Lua argument, named and typed by it and called through the running build's address of it
 // (roadmap 2.4: sow::Init first). One whose return type is unproven is declared void, marked; calling
 // it warns.
 namespace sow::script::FortAssaultMgr {
 
-// Lua FortAssaultMgr:DeactivateJobGroup; Steam 0x11721e8, Gog 0x11a9a94
-SOW_UNPROVEN_RESULT inline void DeactivateJobGroup(void* pArg1, void* pArg2) {
+// Lua FortAssaultMgr:DeactivateJobGroup; Steam 0x11721e8, Gog 0x11a9a94; pSide: of FortAssault/Side; pJob: of Quest/Jobs/Definition
+SOW_UNPROVEN_RESULT inline void DeactivateJobGroup(db::FortAssault_Side* pSide, db::Quest_Job* pJob) {
     void* at = sow::Address(sow::ids::FortAssaultMgr::DeactivateJobGroup);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::FortAssaultMgr::DeactivateJobGroup);
     }
-    return reinterpret_cast<void (*)(void*, void*)>(at)(pArg1, pArg2);
+    return reinterpret_cast<void (*)(db::FortAssault_Side*, db::Quest_Job*)>(at)(pSide, pJob);
 }
 
 }  // namespace sow::script::FortAssaultMgr

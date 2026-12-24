@@ -18,6 +18,7 @@ struct Inventory_ActiveItemGroup : Record {
 };
 
 // Inventory.ArmorData
+// in the game's category Inventory/ArmorData
 struct Inventory_ArmorData : Record {
     static constexpr const char* kPath = "Inventory.ArmorData";
     static constexpr const char* kType = "ArmorData";
@@ -61,6 +62,7 @@ struct Inventory_AudioSetup : Record {
 };
 
 // Inventory.BaseGemType
+// in the game's category Inventory/BaseGemType
 struct Inventory_BaseGemType : Record {
     static constexpr const char* kPath = "Inventory.BaseGemType";
     static constexpr const char* kType = "BaseGemType";
@@ -111,6 +113,7 @@ struct Inventory_ChildItemPicker : Record {
 };
 
 // Inventory.CombinedItemData
+// in the game's category Inventory/CombinedItemData
 struct Inventory_CombinedItemData : Record {
     static constexpr const char* kPath = "Inventory.CombinedItemData";
     static constexpr const char* kType = "CombinedItemData";
@@ -155,6 +158,7 @@ struct Inventory_DifficultyData : Record {
 };
 
 // Inventory.DisplayPredicate
+// in the game's category Inventory/DisplayPredicate
 struct Inventory_DisplayPredicate : Record {
     static constexpr const char* kPath = "Inventory.DisplayPredicate";
     static constexpr const char* kType = "DisplayPredicate";
@@ -209,6 +213,7 @@ struct Inventory_EquipmentPose : Record {
 };
 
 // Inventory.EquipmentSettings
+// in the game's category Inventory/EquipmentSettings
 struct Inventory_EquipmentSettings : Record {
     static constexpr const char* kPath = "Inventory.EquipmentSettings";
     static constexpr const char* kType = "EquipmentSettings";
@@ -405,6 +410,7 @@ struct Inventory_GemSocketType : Record {
 };
 
 // Inventory.Item
+// in the game's category Inventory/Items
 struct Inventory_Item : Record {
     static constexpr const char* kPath = "Inventory.Item";
     static constexpr const char* kType = "Item";
@@ -700,6 +706,7 @@ struct Inventory_ItemAffixUISubCategory : Record {
 };
 
 // Inventory.ItemBuilder
+// in the game's category Inventory/ItemBuilder
 struct Inventory_ItemBuilder : Record {
     static constexpr const char* kPath = "Inventory.ItemBuilder";
     static constexpr const char* kType = "ItemBuilder";
@@ -735,6 +742,7 @@ struct Inventory_ItemCategory : Record {
 };
 
 // Inventory.ItemCategoryList
+// in the game's category Inventory/ItemCategoryList
 struct Inventory_ItemCategoryList : Record {
     static constexpr const char* kPath = "Inventory.ItemCategoryList";
     static constexpr const char* kType = "ItemCategoryList";
@@ -744,6 +752,7 @@ struct Inventory_ItemCategoryList : Record {
 };
 
 // Inventory.ItemGroup
+// in the game's category Inventory/ItemGroups
 struct Inventory_ItemGroup : Record {
     static constexpr const char* kPath = "Inventory.ItemGroup";
     static constexpr const char* kType = "ItemGroup";
@@ -764,6 +773,7 @@ struct Inventory_ItemList : Record {
 };
 
 // Inventory.ItemLoadout
+// in the game's category Inventory/ItemLoadouts
 struct Inventory_ItemLoadout : Record {
     static constexpr const char* kPath = "Inventory.ItemLoadout";
     static constexpr const char* kType = "ItemLoadout";
@@ -810,6 +820,7 @@ struct Inventory_ItemQuantityPair : Record {
 };
 
 // Inventory.ItemSequence
+// in the game's category Inventory/ItemSequences
 struct Inventory_ItemSequence : Record {
     static constexpr const char* kPath = "Inventory.ItemSequence";
     static constexpr const char* kType = "ItemSequence";
@@ -819,6 +830,7 @@ struct Inventory_ItemSequence : Record {
 };
 
 // Inventory.ItemSet
+// in the game's category Inventory/ItemSets
 struct Inventory_ItemSet : Record {
     static constexpr const char* kPath = "Inventory.ItemSet";
     static constexpr const char* kType = "ItemSet";
@@ -838,6 +850,7 @@ struct Inventory_ItemTimedRemove : Record {
 };
 
 // Inventory.MaterialOverride
+// in the game's category Inventory/MaterialOverride
 struct Inventory_MaterialOverride : Record {
     static constexpr const char* kPath = "Inventory.MaterialOverride";
     static constexpr const char* kType = "MaterialOverride";
@@ -1085,6 +1098,7 @@ struct Inventory_ShieldWeaponData : Record {
 };
 
 // Inventory.Skill
+// in the game's category Inventory/Skill/Skills
 struct Inventory_Skill : Record {
     static constexpr const char* kPath = "Inventory.Skill";
     static constexpr const char* kType = "Skill";
@@ -1195,6 +1209,7 @@ struct Inventory_StickyProjectileData : Record {
 };
 
 // Inventory.Transform
+// in the game's category Inventory/Transform
 struct Inventory_Transform : Record {
     static constexpr const char* kPath = "Inventory.Transform";
     static constexpr const char* kType = "Transform";
@@ -1215,6 +1230,7 @@ struct Inventory_Transform : Record {
 };
 
 // Inventory.Type
+// in the game's category Inventory/Types
 struct Inventory_Type : Record {
     static constexpr const char* kPath = "Inventory.Type";
     static constexpr const char* kType = "Type";

@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Performance.Global
+// in the game's category Performance/Global
 struct Performance_Global : Record {
     static constexpr const char* kPath = "Performance.Global";
     static constexpr const char* kType = "Global";
@@ -18,6 +19,7 @@ struct Performance_Global : Record {
 };
 
 // Performance.Group
+// in the game's category Performance/Groups
 struct Performance_Group : Record {
     static constexpr const char* kPath = "Performance.Group";
     static constexpr const char* kType = "Group";
@@ -47,6 +49,7 @@ struct Performance_Option : Record {
 };
 
 // Performance.Test
+// in the game's category Performance/Test
 struct Performance_Test : Record {
     static constexpr const char* kPath = "Performance.Test";
     static constexpr const char* kType = "Test";

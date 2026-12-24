@@ -24,6 +24,7 @@ struct Debug_AnimFrameError : NamedNode {
 };
 
 // Debug.Color
+// in the game's category Debug/Color
 struct Debug_Color : Record {
     static constexpr const char* kPath = "Debug.Color";
     static constexpr const char* kType = "Color";
@@ -32,6 +33,7 @@ struct Debug_Color : Record {
 };
 
 // Debug.ConvarShortcut
+// in the game's category Debug/ConvarShortcut
 struct Debug_ConvarShortcut : Record {
     static constexpr const char* kPath = "Debug.ConvarShortcut";
     static constexpr const char* kType = "ConvarShortcut";
@@ -52,6 +54,7 @@ struct Debug_ConvarShortcut : Record {
 };
 
 // Debug.DebugDraw
+// in the game's category Debug/DebugDraw
 struct Debug_DebugDraw : Record {
     static constexpr const char* kPath = "Debug.DebugDraw";
     static constexpr const char* kType = "DebugDraw";
@@ -66,6 +69,7 @@ struct Debug_DebugDraw : Record {
 };
 
 // Debug.DebugScript
+// in the game's category Debug/DebugScript
 struct Debug_DebugScript : Record {
     static constexpr const char* kPath = "Debug.DebugScript";
     static constexpr const char* kType = "DebugScript";
@@ -74,6 +78,7 @@ struct Debug_DebugScript : Record {
 };
 
 // Debug.FactionMember
+// in the game's category Debug/FactionMember
 struct Debug_FactionMember : Record {
     static constexpr const char* kPath = "Debug.FactionMember";
     static constexpr const char* kType = "FactionMember";
@@ -83,18 +88,21 @@ struct Debug_FactionMember : Record {
 };
 
 // Debug.LevelScriptType
+// in the game's category Debug/LevelScriptType
 struct Debug_LevelScriptType : Record {
     static constexpr const char* kPath = "Debug.LevelScriptType";
     static constexpr const char* kType = "LevelScriptType";
 };
 
 // Debug.MetadataType
+// in the game's category Debug/MetadataType
 struct Debug_MetadataType : Record {
     static constexpr const char* kPath = "Debug.MetadataType";
     static constexpr const char* kType = "MetadataType";
 };
 
 // Debug.Shared
+// in the game's category Debug/Shared
 struct Debug_Shared : Record {
     static constexpr const char* kPath = "Debug.Shared";
     static constexpr const char* kType = "Shared";

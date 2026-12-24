@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // DLC.Config
+// in the game's category DLC/Config
 struct DLC_Config : Record {
     static constexpr const char* kPath = "DLC.Config";
     static constexpr const char* kType = "Config";

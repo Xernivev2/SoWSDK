@@ -8,6 +8,13 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SmartObjectPicker;
+struct AI_SmartObjects;
+struct AI_SpawnAmbientNodeTag;
+struct Record;
+}  // namespace db
+
 class BaseClass;
 
 // AINodeSet
@@ -53,21 +60,21 @@ public:
         }
         return reinterpret_cast<void (*)(AINodeSet*, bool)>(at)(this, bEnabled);
     }
-    // Lua AINodeSet:SetSmartObjectOverride; Steam 0x1ac882c, Gog 0x1ae8558
-    SOW_UNPROVEN_RESULT void SetSmartObjectOverride(void* pSmartObjectOverride) {
+    // Lua AINodeSet:SetSmartObjectOverride; Steam 0x1ac882c, Gog 0x1ae8558; pSmartObjectOverride: of AI/SmartObjects
+    SOW_UNPROVEN_RESULT void SetSmartObjectOverride(db::AI_SmartObjects* pSmartObjectOverride) {
         void* at = sow::Address(sow::ids::AINodeSet::SetSmartObjectOverride);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::AINodeSet::SetSmartObjectOverride);
         }
-        return reinterpret_cast<void (*)(AINodeSet*, void*)>(at)(this, pSmartObjectOverride);
+        return reinterpret_cast<void (*)(AINodeSet*, db::AI_SmartObjects*)>(at)(this, pSmartObjectOverride);
     }
-    // Lua AINodeSet:SetSmartObjectPickerOverride; Steam 0x1ac88b8, Gog 0x1ae85e4
-    SOW_UNPROVEN_RESULT void SetSmartObjectPickerOverride(void* pSmartObjectPickerOverride) {
+    // Lua AINodeSet:SetSmartObjectPickerOverride; Steam 0x1ac88b8, Gog 0x1ae85e4; pSmartObjectPickerOverride: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void SetSmartObjectPickerOverride(db::AI_SmartObjectPicker* pSmartObjectPickerOverride) {
         void* at = sow::Address(sow::ids::AINodeSet::SetSmartObjectPickerOverride);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::AINodeSet::SetSmartObjectPickerOverride);
         }
-        return reinterpret_cast<void (*)(AINodeSet*, void*)>(at)(this, pSmartObjectPickerOverride);
+        return reinterpret_cast<void (*)(AINodeSet*, db::AI_SmartObjectPicker*)>(at)(this, pSmartObjectPickerOverride);
     }
 
     DynArray<Reference<BaseClass>> m_aUnk0120;   // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x1ac83f4, GOG 0x1ae8120
@@ -76,20 +83,20 @@ public:
     uint8 m_bEnabled;                            // +0x138  derived
     //     Lua AINodeSet:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84c68). Lua AINodeSet:SetEnabled: its method 0x35a420 writes this field and no other of its object, a value made from its argument.
     uint8 _pad_0139[0x7];
-    uint64 m_nSmartObjectOverride;               // +0x140  derived
-    //     Lua AINodeSet:SetSmartObjectOverride: its method 0x1ac882c writes this field and no other of its object, a value made from its argument.
-    uint64 m_Unk0148;                            // +0x148  kind not proven: compared, Steam 0x1ac88ca, GOG 0x1ae85f6
+    db::AI_SmartObjects* m_pSmartObjectOverride; // +0x140  derived
+    //     Lua AINodeSet:SetSmartObjectOverride: its method 0x1ac882c writes this field and no other of its object, a value made from its argument. Its type by its uses: an address is stored in it, Steam 0x73e014, GOG 0x73a140. It leads to an AI.SmartObjects record: a record of the category AI/SmartObjects is stored in it, Steam 0x73e014, GOG 0x73a140.
+    db::AI_SmartObjectPicker* m_pUnk0148;        // +0x148  it leads to an AI.SmartObjectPicker record: a record of the category AI/SmartObjectPicker is stored in it, Steam 0x73e04e, GOG 0x73a17a; an address is stored in it, Steam 0x73e04e, GOG 0x73a17a
     // +0x148 r:i64: Lua AINodeSet:SetSmartObjectPickerOverride
-    uint64 m_nAutoNodeTag;                       // +0x150  derived
-    //     Property AutoNodeTag: its class's reader 0x788b04 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
-    uint64 m_aUnk0158[4];                        // +0x158  4 of them: the code has them indexed or built, as at Steam 0x73dfb9, GOG 0x73a0e5; each: nothing shows its kind
+    db::Record* m_pAutoNodeTag;                  // +0x150  derived
+    //     Property AutoNodeTag: its class's reader 0x788b04 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default). Its type by its uses: an address is stored in it, Steam 0x788b23, GOG 0x781d0b. It leads to a record: only records are stored in it, those of the category AI/SpawnAmbient/AutoNodeTag, Steam 0x788b23, GOG 0x781d0b.
+    db::AI_SpawnAmbientNodeTag* m_aUnk0158[4];   // +0x158  4 of them: the code has them indexed or built, as at Steam 0x73dfb9, GOG 0x73a0e5; each: it leads to an AI.SpawnAmbientNodeTag record: a record of the category AI/SpawnAmbient/NodeTags is stored in it, Steam 0x73dfcc, GOG 0x73a0f8; an address is stored in it, Steam 0x73dfcc, GOG 0x73a0f8
 };
 static_assert(sizeof(AINodeSet) == 0x178, "AINodeSet size");
 static_assert(offsetof(AINodeSet, m_aUnk0120) == 0x120, "AINodeSet::m_aUnk0120");
 static_assert(offsetof(AINodeSet, m_bEnabled) == 0x138, "AINodeSet::m_bEnabled");
-static_assert(offsetof(AINodeSet, m_nSmartObjectOverride) == 0x140, "AINodeSet::m_nSmartObjectOverride");
-static_assert(offsetof(AINodeSet, m_Unk0148) == 0x148, "AINodeSet::m_Unk0148");
-static_assert(offsetof(AINodeSet, m_nAutoNodeTag) == 0x150, "AINodeSet::m_nAutoNodeTag");
+static_assert(offsetof(AINodeSet, m_pSmartObjectOverride) == 0x140, "AINodeSet::m_pSmartObjectOverride");
+static_assert(offsetof(AINodeSet, m_pUnk0148) == 0x148, "AINodeSet::m_pUnk0148");
+static_assert(offsetof(AINodeSet, m_pAutoNodeTag) == 0x150, "AINodeSet::m_pAutoNodeTag");
 static_assert(offsetof(AINodeSet, m_aUnk0158) == 0x158, "AINodeSet::m_aUnk0158");
 
 }  // namespace sow

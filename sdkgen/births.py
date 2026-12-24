@@ -60,7 +60,7 @@ def makers(news: Iterable[int], callers: Callable[[int], Iterable[int]], walks: 
     new = set(news)
     while new:
         walk = walks(MappingProxyType(dict(found)))
-        new = {f: one for f in sorted({c for t in new for c in callers(t)} - set(found)) if (one := walk.makes(f)) is not None}
+        new = {f: one for f in sorted({c for t in new for c in callers(t)} - set(found) - set(news)) if (one := walk.makes(f)) is not None}
         found.update(new)
     return found
 

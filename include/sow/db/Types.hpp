@@ -2140,6 +2140,7 @@ struct CollisionPredictionData : LogicNodeData {
 };
 
 // Collisions
+// in the game's category Collisions
 struct Collisions : Record {
     static constexpr const char* kPath = "Collisions";
     static constexpr const char* kType = "Collisions";
@@ -7895,6 +7896,7 @@ struct GameDataPredicatePair : Record {
 };
 
 // GameModes
+// in the game's category GameModes
 struct GameModes : Record {
     static constexpr const char* kPath = "GameModes";
     static constexpr const char* kType = "GameModes";
@@ -9284,6 +9286,7 @@ struct MobMoodCriteria : Record {
 };
 
 // Model
+// in the game's category Model
 struct Model : Record {
     static constexpr const char* kPath = "Model";
     static constexpr const char* kType = "Model";
@@ -9483,6 +9486,7 @@ struct NodePair : Record {
 };
 
 // Notifier
+// in the game's category Notifier
 struct Notifier : Record {
     static constexpr const char* kPath = "Notifier";
     static constexpr const char* kType = "Notifier";
@@ -10431,6 +10435,7 @@ struct ProjectedTextures : Record {
 };
 
 // Props
+// in the game's category Props
 struct Props : Record {
     static constexpr const char* kPath = "Props";
     static constexpr const char* kType = "Props";
@@ -11032,6 +11037,7 @@ struct Relationship : Record {
 };
 
 // RemoteScript (type DBRemoteScript)
+// in the game's category RemoteScript
 struct RemoteScript : Record {
     static constexpr const char* kPath = "RemoteScript";
     static constexpr const char* kType = "DBRemoteScript";
@@ -11169,6 +11175,7 @@ struct SchemaRemap : BaseNode {
 };
 
 // ScriptOutputChannel (type DBScriptOutputChannel)
+// in the game's category ScriptOutputChannel
 struct ScriptOutputChannel : Record {
     static constexpr const char* kPath = "ScriptOutputChannel";
     static constexpr const char* kType = "DBScriptOutputChannel";
@@ -11461,6 +11468,7 @@ struct SlopeData : LogicNodeData {
 };
 
 // SlowMo
+// in the game's category SlowMo
 struct SlowMo : Record {
     static constexpr const char* kPath = "SlowMo";
     static constexpr const char* kType = "SlowMo";
@@ -11815,6 +11823,7 @@ struct StatsEntry : Record {
 };
 
 // StreamingStamp
+// in the game's category StreamingStamp
 struct StreamingStamp : Record {
     static constexpr const char* kPath = "StreamingStamp";
     static constexpr const char* kType = "StreamingStamp";
@@ -11925,6 +11934,7 @@ struct TagPredicate : Record {
 };
 
 // Tags
+// in the game's category Tags
 struct Tags : Record {
     static constexpr const char* kPath = "Tags";
     static constexpr const char* kType = "Tags";

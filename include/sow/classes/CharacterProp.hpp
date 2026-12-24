@@ -10,6 +10,7 @@ namespace sow {
 
 namespace db {
 struct Character_Models_Skeletons_TrackerNodes;
+struct Character_NodeTrackingContext;
 }  // namespace db
 
 class BaseClass;
@@ -41,21 +42,21 @@ public:
         }
         return reinterpret_cast<void (*)(CharacterProp*)>(at)(this);
     }
-    // Lua CharacterProp:SetNodeTrackingCamera; Steam 0x1a4b03c, Gog 0x1a6ca20
-    SOW_UNPROVEN_RESULT void SetNodeTrackingCamera(void* pNodeTrackingCamera) {
+    // Lua CharacterProp:SetNodeTrackingCamera; Steam 0x1a4b03c, Gog 0x1a6ca20; pNodeTrackingCamera: of Character/NodeTrackingContext
+    SOW_UNPROVEN_RESULT void SetNodeTrackingCamera(db::Character_NodeTrackingContext* pNodeTrackingCamera) {
         void* at = sow::Address(sow::ids::CharacterProp::SetNodeTrackingCamera);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CharacterProp::SetNodeTrackingCamera);
         }
-        return reinterpret_cast<void (*)(CharacterProp*, void*)>(at)(this, pNodeTrackingCamera);
+        return reinterpret_cast<void (*)(CharacterProp*, db::Character_NodeTrackingContext*)>(at)(this, pNodeTrackingCamera);
     }
-    // Lua CharacterProp:SetNodeTrackingTarget; Steam 0x1a4b07c, Gog 0x1a6ca60
-    SOW_UNPROVEN_RESULT void SetNodeTrackingTarget(void* pArg1, GameBase* pArg2, const char* pszArg3) {
+    // Lua CharacterProp:SetNodeTrackingTarget; Steam 0x1a4b07c, Gog 0x1a6ca60; pNodeTrackingContext: of Character/NodeTrackingContext
+    SOW_UNPROVEN_RESULT void SetNodeTrackingTarget(db::Character_NodeTrackingContext* pNodeTrackingContext, GameBase* pArg2, const char* pszArg3) {
         void* at = sow::Address(sow::ids::CharacterProp::SetNodeTrackingTarget);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CharacterProp::SetNodeTrackingTarget);
         }
-        return reinterpret_cast<void (*)(CharacterProp*, void*, GameBase*, const char*)>(at)(this, pArg1, pArg2, pszArg3);
+        return reinterpret_cast<void (*)(CharacterProp*, db::Character_NodeTrackingContext*, GameBase*, const char*)>(at)(this, pNodeTrackingContext, pArg2, pszArg3);
     }
 
     Reference<BaseClass> m_refUnk03D8;           // +0x3D8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18

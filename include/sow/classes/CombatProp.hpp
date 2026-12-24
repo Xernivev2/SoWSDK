@@ -29,7 +29,9 @@
 namespace sow {
 
 namespace db {
+struct Character_RenderIDSetup;
 struct Combat_AppliedState;
+struct Combat_Attack;
 struct Combat_Prop;
 struct Model;
 struct Model_MaterialSet;
@@ -68,13 +70,13 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua CombatProp:ApplyCombatState; Steam 0x1a26a68, Gog 0x1a4862c
-    SOW_UNPROVEN_RESULT void ApplyCombatState(void* pCombatState) {
+    // Lua CombatProp:ApplyCombatState; Steam 0x1a26a68, Gog 0x1a4862c; pCombatState: of Combat/States/AppliedState
+    SOW_UNPROVEN_RESULT void ApplyCombatState(db::Combat_AppliedState* pCombatState) {
         void* at = sow::Address(sow::ids::CombatProp::ApplyCombatState);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CombatProp::ApplyCombatState);
         }
-        return reinterpret_cast<void (*)(CombatProp*, void*)>(at)(this, pCombatState);
+        return reinterpret_cast<void (*)(CombatProp*, db::Combat_AppliedState*)>(at)(this, pCombatState);
     }
     // Lua CombatProp:ClearRenderIDSetup; Steam 0x1a26c1c, Gog 0x1a487e0
     SOW_UNPROVEN_RESULT void ClearRenderIDSetup() {
@@ -84,13 +86,13 @@ public:
         }
         return reinterpret_cast<void (*)(CombatProp*)>(at)(this);
     }
-    // Lua CombatProp:PlayAttack; Steam 0x1a2738c, Gog 0x1a48f50
-    SOW_UNPROVEN_RESULT void PlayAttack(void* pArg1, GameBase* pArg2) {
+    // Lua CombatProp:PlayAttack; Steam 0x1a2738c, Gog 0x1a48f50; pAttack: of Combat/Attack
+    SOW_UNPROVEN_RESULT void PlayAttack(db::Combat_Attack* pAttack, GameBase* pArg2) {
         void* at = sow::Address(sow::ids::CombatProp::PlayAttack);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CombatProp::PlayAttack);
         }
-        return reinterpret_cast<void (*)(CombatProp*, void*, GameBase*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(CombatProp*, db::Combat_Attack*, GameBase*)>(at)(this, pAttack, pArg2);
     }
     // Lua CombatProp:SetHiddenIgnoreWorldModel; Steam 0x56ddf4, Gog 0x4a7d00
     SOW_UNPROVEN_RESULT void SetHiddenIgnoreWorldModel(bool bHiddenIgnoreWorldModel) {
@@ -100,13 +102,13 @@ public:
         }
         return reinterpret_cast<void (*)(CombatProp*, bool)>(at)(this, bHiddenIgnoreWorldModel);
     }
-    // Lua CombatProp:SetRenderIDSetup; Steam 0x1a27520, Gog 0x1a490e4
-    SOW_UNPROVEN_RESULT void SetRenderIDSetup(void* pRenderIDSetup) {
+    // Lua CombatProp:SetRenderIDSetup; Steam 0x1a27520, Gog 0x1a490e4; pRenderIDSetup: of Character/RenderIDs/Setup
+    SOW_UNPROVEN_RESULT void SetRenderIDSetup(db::Character_RenderIDSetup* pRenderIDSetup) {
         void* at = sow::Address(sow::ids::CombatProp::SetRenderIDSetup);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CombatProp::SetRenderIDSetup);
         }
-        return reinterpret_cast<void (*)(CombatProp*, void*)>(at)(this, pRenderIDSetup);
+        return reinterpret_cast<void (*)(CombatProp*, db::Character_RenderIDSetup*)>(at)(this, pRenderIDSetup);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
@@ -264,7 +266,7 @@ public:
     // +0x4F0 r:i32: Lua CombatProp:ApplyCombatState
     uint8 _pad_04F4[0x4];
     db::Combat_AppliedState* m_pDefaultState;    // +0x4F8  derived
-    //     Lua CombatProp:SetDefaultState: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x104aaf, GOG 0x10d756. The setting Combat.Prop.DefaultState fills it, a record of type Combat.AppliedState, Steam 0x56d8d3, GOG 0x4a77df. It leads to a Combat.AppliedState record: a getter of its settings is handed it, Steam 0x1049fc, GOG 0x454a24.
+    //     Lua CombatProp:SetDefaultState: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x104aaf, GOG 0x10d756. The setting Combat.Prop.DefaultState fills it, a record of type Combat.AppliedState, Steam 0x56d8d3, GOG 0x4a77df. It leads to a record, which Lua looks up in Combat/States/Definitions. It leads to a Combat.AppliedState record: a getter of its settings is handed it, Steam 0x1049fc, GOG 0x454a24.
     uint32 m_nUnk0500;                           // +0x500  used as an integer, Steam 0x1b50a0a, GOG 0x1b6f562
     uint32 m_nUnk0504;                           // +0x504  used as an integer, Steam 0x1b50a0a, GOG 0x1b6f562
     db::Combat_Prop* m_pUnk0508;                 // +0x508  it leads to a Combat.Prop record: a getter of its settings is handed it, Steam 0x56db18, GOG 0x4a7a24; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756

@@ -74,13 +74,13 @@ import collections
 import json
 import re
 from types import MappingProxyType
-from typing import Callable, Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
+from typing import Callable, Dict, FrozenSet, Iterable, List, Mapping, Optional, Set, Tuple
 
 from . import arrays, births, growing, setnames
 from .inner import Inner
 from .inplace import Builders, Indexers
 from .objclass import ObjectClasses
-from .objwalk import CLASS_INFO, SET as STORED, ObjWalks, Reach
+from .objwalk import CLASS_INFO, SET as STORED, Looks, ObjWalks, Reach
 from .recordtypes import READ_AS, said as leads_to
 from .vtables import own_blocks
 
@@ -218,7 +218,8 @@ def functions_of(classes: List[Dict], methods: List[Dict]) -> Dict[int, Set[str]
 
 
 def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots, settings: Dict[int, Tuple] = MappingProxyType({}),
-              records: Dict[int, str] = MappingProxyType({}), news: FrozenSet[int] = frozenset(), meets: Callable[[ObjWalks], ObjWalks] = lambda w: w) -> Dict:
+              records: Dict[int, str] = MappingProxyType({}), news: FrozenSet[int] = frozenset(), meets: Callable[[ObjWalks], ObjWalks] = lambda w: w,
+              looks: Looks = Looks(), tells: Mapping[int, Tuple] = MappingProxyType({})) -> Dict:
     """What the classes' own functions do with their objects, by (class, path): {"places": {class: {path: {(use, width):
     (function, address)}}}, "past": {function: {class: offsets}}, "asked": the pointers whose object is asked for its
     class, "handed": {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it came,
@@ -229,13 +230,14 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     its object}, "through": {(class, a table's path): the calls through it (objwalk.Reached)}, the class the one the function
     runs on, "walks": the walks}. `settings`: the getters of the database's settings (getters.returns), `records`: the type
     whose records each of them, and of those that pick one of several values, reads (getters.record_types); `news`: `operator new`
-    (births.allocators); `meets`: the walks that meet the engine's objects too, of walks that know who makes one (enginedoc.know); "made": what a member leads to where one kind of new object is stored there, "beyond": where one is used past its end, "one_type": the members one constructor's objects are stored in (births.read)."""
+    (births.allocators); `looks`: how the code finds the database's records (categories.py); `tells`: {a function: what its parameters are where Lua's methods
+    call it} (recordparams.tells); `meets`: the walks that meet the engine's objects too, of walks that know who makes one (enginedoc.know); "made": what a member leads to where one kind of new object is stored there, "beyond": where one is used past its end, "one_type": the members one constructor's objects are stored in (births.read)."""
     from .arguments import base_of_classes
     blocks = own_blocks(reader)
     known = ObjectClasses(classes, base_of_classes({c["name"]: c for c in classes}), blocks)
 
     def fresh(makers=MappingProxyType({})) -> ObjWalks:
-        return ObjWalks(reader, fg, ends, blocks, frozenset(known.records), settings, Indexers(reader.pe), Builders(reader.pe), news, makers)
+        return ObjWalks(reader, fg, ends, blocks, frozenset(known.records), settings, Indexers(reader.pe), Builders(reader.pe), news, makers, looks)
     _ = fg.entries                                      # the reader's call sites
     walks = meets(fresh(births.makers(news, lambda t: {fg.primary(s) for s in reader.sites.get(t, ())} - {None}, fresh)))
     reach = Reach(walks, known.narrow)
@@ -259,7 +261,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
         tops = [top] if top is not None else sorted({known.line(n)[-1] for n in names})
         least = min(known.size[t] for t in tops)
         for t in tops:
-            got = reach.read(f, t, lambda c: known.size[c] if len(tops) == 1 else min(known.size[c], least))
+            got = reach.read(f, t, lambda c: known.size[c] if len(tops) == 1 else min(known.size[c], least), tell=tells.get(f, ()))
             for (g, cls), offs in got.past.items():
                 past[g][cls] = sorted(set(offs) | set(past[g].get(cls, [])))
             for into, those_ in ((asked, got.asked), (handed, got.handed), (given, got.given), (born, got.born)):

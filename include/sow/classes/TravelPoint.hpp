@@ -82,7 +82,7 @@ public:
     uint32 m_Unk0194;                            // +0x194  only moved: written, Steam 0x380081, GOG 0x271501
     uint8 m_Unk0198;                             // +0x198  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
     uint8 _pad_0199[0x7];
-    db::Interface_NavMarkerType* m_pUnk01A0;     // +0x1A0  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Interface_NavMarkerType* m_pUnk01A0;     // +0x1A0  it leads to an Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     Reference<NavMarkerUnk0180View> m_refUnk01A8; // +0x1A8  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at its +0x20: memory is reached through it, Steam 0x108154, GOG 0x19e746
     Reference<BaseClass> m_refUnk01D0;           // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
     Reference<BaseClass> m_refUnk01F8;           // +0x1F8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
@@ -93,7 +93,7 @@ public:
     CPlayerObjUnk3B60View* m_pUnk0230;           // +0x230  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
     void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
     CPlayerObjUnk3B70View* m_pUnk0240;           // +0x240  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0x248  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0x248  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to an Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
     float m_fUnk0258;                            // +0x258  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
     float m_fUnk025C;                            // +0x25C  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -151,11 +151,14 @@ public:
     uint8 m_Unk02C0;                             // +0x2C0  kind not proven: set to 1, Steam 0x60d268, GOG 0x283284
     uint8 _pad_02C1[0x3];
     uint32 m_nUnk02C4;                           // +0x2C4  masked, Steam 0x355ee0, GOG 0x610e90
-    uint8 _pad_02C8[0x8];
-    uint8 m_nUnk02D0;                            // +0x2D0  used as an integer, Steam 0x10a8e9, GOG 0x47dded
-    uint8 m_Unk02D1;                             // +0x2D1  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
-    uint8 m_Unk02D2;                             // +0x2D2  only moved: read, Steam 0x10a8da, GOG 0x47ddde
-    uint8 _pad_02D3[0x235];
+    struct Unk02C8Entry {
+        uint8 _pad_0000[0x8];
+        uint8 m_nUnk0008;                        // +0x8  used as an integer, Steam 0x10a8e9, GOG 0x47dded
+        uint8 m_Unk0009;                         // +0x9  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
+        uint8 m_Unk000A;                         // +0xA  only moved: read, Steam 0x10a8da, GOG 0x47ddde
+        uint8 _pad_000B[0x5];
+    };
+    Unk02C8Entry m_aUnk02C8[36];                 // +0x2C8  36 of them: the code has them indexed or built, as at Steam 0x2edb3c, GOG 0x49c174
     DynArray<CPlayerObjUnk3E38Entry> m_aUnk0508; // +0x508  a list that grows: code frees it where it lies, Steam 0x60cf3a, GOG 0x282f56
     uint64 m_Unk0520;                            // +0x520  kind not proven: compared, Steam 0x109ab2, GOG 0x19eeb2
     uint8 m_Unk0528;                             // +0x528  kind not proven: compared, Steam 0x109abd, GOG 0x19eebd
@@ -235,9 +238,7 @@ static_assert(offsetof(TravelPoint, m_Unk02BE) == 0x2BE, "TravelPoint::m_Unk02BE
 static_assert(offsetof(TravelPoint, m_Unk02BF) == 0x2BF, "TravelPoint::m_Unk02BF");
 static_assert(offsetof(TravelPoint, m_Unk02C0) == 0x2C0, "TravelPoint::m_Unk02C0");
 static_assert(offsetof(TravelPoint, m_nUnk02C4) == 0x2C4, "TravelPoint::m_nUnk02C4");
-static_assert(offsetof(TravelPoint, m_nUnk02D0) == 0x2D0, "TravelPoint::m_nUnk02D0");
-static_assert(offsetof(TravelPoint, m_Unk02D1) == 0x2D1, "TravelPoint::m_Unk02D1");
-static_assert(offsetof(TravelPoint, m_Unk02D2) == 0x2D2, "TravelPoint::m_Unk02D2");
+static_assert(offsetof(TravelPoint, m_aUnk02C8) == 0x2C8, "TravelPoint::m_aUnk02C8");
 static_assert(offsetof(TravelPoint, m_aUnk0508) == 0x508, "TravelPoint::m_aUnk0508");
 static_assert(offsetof(TravelPoint, m_Unk0520) == 0x520, "TravelPoint::m_Unk0520");
 static_assert(offsetof(TravelPoint, m_Unk0528) == 0x528, "TravelPoint::m_Unk0528");
@@ -292,5 +293,9 @@ static_assert(offsetof(TravelPoint::Unk0278View, m_pUnk18310) == 0x18310, "Trave
 static_assert(offsetof(TravelPoint::Unk0278View, m_pUnk18318) == 0x18318, "TravelPoint::Unk0278View::m_pUnk18318");
 static_assert(offsetof(TravelPoint::Unk0278View, m_pUnk18320) == 0x18320, "TravelPoint::Unk0278View::m_pUnk18320");
 static_assert(offsetof(TravelPoint::Unk0278View, m_nUnk18328) == 0x18328, "TravelPoint::Unk0278View::m_nUnk18328");
+static_assert(sizeof(TravelPoint::Unk02C8Entry) == 0x10, "TravelPoint::Unk02C8Entry size");
+static_assert(offsetof(TravelPoint::Unk02C8Entry, m_nUnk0008) == 0x8, "TravelPoint::Unk02C8Entry::m_nUnk0008");
+static_assert(offsetof(TravelPoint::Unk02C8Entry, m_Unk0009) == 0x9, "TravelPoint::Unk02C8Entry::m_Unk0009");
+static_assert(offsetof(TravelPoint::Unk02C8Entry, m_Unk000A) == 0xA, "TravelPoint::Unk02C8Entry::m_Unk000A");
 
 }  // namespace sow

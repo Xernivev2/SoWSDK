@@ -57,6 +57,7 @@ struct Region_CameraState : Record {
 };
 
 // Region.Global
+// in the game's category Regions/Global
 struct Region_Global : Record {
     static constexpr const char* kPath = "Region.Global";
     static constexpr const char* kType = "Global";
@@ -101,6 +102,7 @@ struct Region_Name : Record {
 };
 
 // Region.PointOfInterest
+// in the game's category Regions/PointOfInterest
 struct Region_PointOfInterest : Record {
     static constexpr const char* kPath = "Region.PointOfInterest";
     static constexpr const char* kType = "PointOfInterest";
@@ -119,6 +121,7 @@ struct Region_PointOfInterest : Record {
 };
 
 // Region.Region
+// in the game's category Regions/Region
 struct Region_Region : Record {
     static constexpr const char* kPath = "Region.Region";
     static constexpr const char* kType = "Region";
@@ -231,6 +234,7 @@ struct Region_Region : Record {
 };
 
 // Region.ResurrectionTowerSetup
+// in the game's category Regions/ResurrectionTowerSetup
 struct Region_ResurrectionTowerSetup : Record {
     static constexpr const char* kPath = "Region.ResurrectionTowerSetup";
     static constexpr const char* kType = "ResurrectionTowerSetup";
@@ -266,6 +270,7 @@ struct Region_StatePredicate : Record {
 };
 
 // Region.TravelPoint
+// in the game's category Regions/TravelPoint
 struct Region_TravelPoint : Record {
     static constexpr const char* kPath = "Region.TravelPoint";
     static constexpr const char* kType = "TravelPoint";
@@ -306,6 +311,7 @@ struct Region_TravelPoint : Record {
 };
 
 // Region.ZoneInfoNode
+// in the game's category Regions/ZoneInfoNode
 struct Region_ZoneInfoNode : Record {
     static constexpr const char* kPath = "Region.ZoneInfoNode";
     static constexpr const char* kType = "ZoneInfoNode";

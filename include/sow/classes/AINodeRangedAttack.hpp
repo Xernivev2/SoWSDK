@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_CharacterType;
+}  // namespace db
+
 // AINodeRangedAttack
 //   size 0x358 (856 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
@@ -40,8 +44,8 @@ public:
     uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x1aadf3e, GOG 0x1acee62
     uint8 m_bLockTarget;                         // +0x2B4  derived
     //     Property LockTarget: its class's reader 0x1acccd4 stores here the bool its object's property record holds for it, Get(record, Hash("LockTarget"), default).
-    // +0x2B8  8 bytes moved at once, one field or several: read, Steam 0x1accde0, GOG 0x1aec360
-    uint8 _pad_02B5[0xB];
+    uint8 _pad_02B5[0x3];
+    db::Combat_CharacterType* m_pUnk02B8;        // +0x2B8  it leads to a Combat.CharacterType record: a record of the category Combat/CharacterType is stored in it, Steam 0x1accd70, GOG 0x1aec2f0; an address is stored in it, Steam 0x1accd70, GOG 0x1aec2f0
     float m_fUnk02C0;                            // +0x2C0  a float instruction uses it, Steam 0x1acc275, GOG 0x1aeb7f5
     uint8 _pad_02C4[0x4];
     Reference<AINodeBattleUnk0268View> m_refUnk02C8; // +0x2C8  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
@@ -59,6 +63,7 @@ public:
 static_assert(sizeof(AINodeRangedAttack) == 0x358, "AINodeRangedAttack size");
 static_assert(offsetof(AINodeRangedAttack, m_nUnk02B0) == 0x2B0, "AINodeRangedAttack::m_nUnk02B0");
 static_assert(offsetof(AINodeRangedAttack, m_bLockTarget) == 0x2B4, "AINodeRangedAttack::m_bLockTarget");
+static_assert(offsetof(AINodeRangedAttack, m_pUnk02B8) == 0x2B8, "AINodeRangedAttack::m_pUnk02B8");
 static_assert(offsetof(AINodeRangedAttack, m_fUnk02C0) == 0x2C0, "AINodeRangedAttack::m_fUnk02C0");
 static_assert(offsetof(AINodeRangedAttack, m_refUnk02C8) == 0x2C8, "AINodeRangedAttack::m_refUnk02C8");
 static_assert(offsetof(AINodeRangedAttack, m_fUnk02F0) == 0x2F0, "AINodeRangedAttack::m_fUnk02F0");

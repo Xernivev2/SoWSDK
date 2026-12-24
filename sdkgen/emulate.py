@@ -313,6 +313,9 @@ class Program(Emu):
                 self.give(_TLS + 8 * slot, 8, block)
             self.mem.update((block + i, ch) for i, ch in enumerate(data))
 
+    def put_bytes(self, addr: int, data: bytes) -> None:
+        self.mem.update((addr + i, ch) for i, ch in enumerate(data))
+
     def call(self, rva: int, limit: int = 1 << 20) -> None:
         """Run the function at `rva` to the return that ends it."""
         top = self.reg["rsp"] = _STACK

@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Weather_Context;
+}  // namespace db
+
 // AtmosphereLinear
 //   size 0x198 (408 bytes), concrete, ClassDef flags 0x2040
 //   parent: AtmosphereController; 45 virtual slots
@@ -42,14 +46,14 @@ public:
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x5c3d40, GOG 0x5932f0
     Reference<AtmosphereLinearUnk0160View> m_refUnk0140; // +0x140  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1c2f69a, GOG 0x1c4a6ca
     Reference<AtmosphereLinearUnk0160View> m_refUnk0168; // +0x168  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1c2f6b2, GOG 0x1c4a6e2
-    // +0x190  8 bytes moved at once, one field or several: read, Steam 0x7f8ab0, GOG 0x7f4830
-    uint8 _pad_0190[0x8];
+    db::Weather_Context* m_pUnk0190;             // +0x190  it leads to a Weather.Context record: a record of the category Weather/Contexts/Context is stored in it, Steam 0x1c2fc42, GOG 0x1c4ac72; an address is stored in it, Steam 0x1c2fc42, GOG 0x1c4ac72
 };
 static_assert(sizeof(AtmosphereLinear) == 0x198, "AtmosphereLinear size");
 static_assert(offsetof(AtmosphereLinear, m_pUnk0130) == 0x130, "AtmosphereLinear::m_pUnk0130");
 static_assert(offsetof(AtmosphereLinear, m_pUnk0138) == 0x138, "AtmosphereLinear::m_pUnk0138");
 static_assert(offsetof(AtmosphereLinear, m_refUnk0140) == 0x140, "AtmosphereLinear::m_refUnk0140");
 static_assert(offsetof(AtmosphereLinear, m_refUnk0168) == 0x168, "AtmosphereLinear::m_refUnk0168");
+static_assert(offsetof(AtmosphereLinear, m_pUnk0190) == 0x190, "AtmosphereLinear::m_pUnk0190");
 static_assert(offsetof(AtmosphereLinear::Unk0130View, m_pUnk96090) == 0x96090, "AtmosphereLinear::Unk0130View::m_pUnk96090");
 static_assert(offsetof(AtmosphereLinear::Unk0138View, m_pUnk0030) == 0x30, "AtmosphereLinear::Unk0138View::m_pUnk0030");
 

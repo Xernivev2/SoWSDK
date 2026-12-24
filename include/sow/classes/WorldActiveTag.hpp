@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct WorldActiveTag_Definition;
+}  // namespace db
+
 // WorldActiveTag
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -22,10 +26,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
-    uint64 m_nTagRecord;                         // +0x120  derived
-    //     Lua WorldActiveTag:GetTagRecord: this field is the method's only effect on self.
+    db::WorldActiveTag_Definition* m_pTagRecord; // +0x120  derived
+    //     Lua WorldActiveTag:GetTagRecord: this field is the method's only effect on self. Its type by its uses: an address is stored in it, Steam 0x7b7337, GOG 0x7b2117. It leads to a WorldActiveTag.Definition record: a record of the category WorldActiveTag/Definition is stored in it, Steam 0x7b7337, GOG 0x7b2117.
 };
 static_assert(sizeof(WorldActiveTag) == 0x128, "WorldActiveTag size");
-static_assert(offsetof(WorldActiveTag, m_nTagRecord) == 0x120, "WorldActiveTag::m_nTagRecord");
+static_assert(offsetof(WorldActiveTag, m_pTagRecord) == 0x120, "WorldActiveTag::m_pTagRecord");
 
 }  // namespace sow

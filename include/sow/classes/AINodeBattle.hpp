@@ -13,8 +13,11 @@ namespace sow {
 namespace db {
 struct AI_BattleNodeCapture;
 struct AI_BattleNodeSetup;
+struct AI_SpawnAmbientNodeTag;
 struct FortAssault_Side;
+struct Interface_BannerPendingData;
 struct Interface_NavMarkerType;
+struct Quest_JobList;
 }  // namespace db
 
 // AINodeBattle
@@ -180,11 +183,7 @@ public:
         uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
     };
     Unk0360View* m_pUnk0360;                     // +0x360  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
-    struct Unk0368View : ObjectView {
-        uint8 _pad_0000[0x20];
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk0368View* m_pUnk0368;                     // +0x368  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    db::AI_SpawnAmbientNodeTag* m_pUnk0368;      // +0x368  it leads to an AI.SpawnAmbientNodeTag record: a record of the category AI/SpawnAmbient/NodeTags is stored in it, Steam 0x528e49, GOG 0x45b6bd; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     uint32 m_nUnk0370;                           // +0x370  used as an integer, Steam 0xf3b5b2, GOG 0xf572a2
     uint8 _pad_0374[0x24];
     struct Unk0398View : ObjectView {
@@ -192,11 +191,7 @@ public:
         uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
     };
     Unk0398View* m_pUnk0398;                     // +0x398  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
-    struct Unk03A0View : ObjectView {
-        uint8 _pad_0000[0x20];
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk03A0View* m_pUnk03A0;                     // +0x3A0  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    db::AI_SpawnAmbientNodeTag* m_pUnk03A0;      // +0x3A0  it leads to an AI.SpawnAmbientNodeTag record: a record of the category AI/SpawnAmbient/NodeTags is stored in it, Steam 0x528e8d, GOG 0x45b701; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     uint32 m_nUnk03A8;                           // +0x3A8  used as an integer, Steam 0xf3b5b2, GOG 0xf572a2
     uint8 _pad_03AC[0x24];
     uint32 m_nUnk03D0;                           // +0x3D0  used as an integer, Steam 0xf3b651, GOG 0xf57341
@@ -231,15 +226,17 @@ public:
     uint8 _pad_055E[0x2];
     uint32 m_Unk0560;                            // +0x560  only moved: written, Steam 0x4a6308, GOG 0x64093c
     uint32 m_Unk0564;                            // +0x564  only moved: written, Steam 0x4a6311, GOG 0x640945
-    void* m_pUnk0568;                            // +0x568  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0568View : ObjectView {
+        DynArray<Bytes<0x38>> m_aUnk0000[2];     // +0x0  2 of them: the code has them indexed or built, as at Steam 0x77af28, GOG 0x7d408c; each: a list that grows: code frees it where it lies, Steam 0x769c13, GOG 0x76466b
+    };
+    Unk0568View* m_pUnk0568;                     // +0x568  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AINodeBattleUnk0570View* m_pUnk0570;         // +0x570  memory is reached through it, Steam 0x108178, GOG 0x166067
     // +0x570 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
     db::AI_BattleNodeSetup* m_pSetupRecord;      // +0x578  derived
-    //     Property SetupRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SetupRecord"), default). Its type by its uses: memory is reached through it, Steam 0x18bdb5, GOG 0x10d756. It leads to a AI.BattleNodeSetup record: a getter of its settings is handed it, Steam 0x4a7674, GOG 0x641a1c.
-    db::AI_BattleNodeCapture* m_pUnk0580;        // +0x580  it leads to a AI.BattleNodeCapture record: a getter of its settings is handed it, Steam 0x7b16fc, GOG 0x64007c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    //     Property SetupRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SetupRecord"), default). Its type by its uses: memory is reached through it, Steam 0x18bdb5, GOG 0x10d756. It leads to an AI.BattleNodeSetup record: a getter of its settings is handed it, Steam 0x4a7674, GOG 0x641a1c.
+    db::AI_BattleNodeCapture* m_pUnk0580;        // +0x580  it leads to an AI.BattleNodeCapture record: a getter of its settings is handed it, Steam 0x7b16fc, GOG 0x64007c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x580 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured (+1 more)
-    // +0x588  8 bytes moved at once, one field or several: written, Steam 0x528dba, GOG 0x45b62e
-    uint8 _pad_0588[0x8];
+    db::Quest_JobList* m_pUnk0588;               // +0x588  it leads to a Quest.JobList record: a record of the category Quest/Jobs/List is stored in it, Steam 0x528dba, GOG 0x45b62e; an address is stored in it, Steam 0x528dba, GOG 0x45b62e
     float m_fMaximumAmount;                      // +0x590  the setting AI.BattleNodeCapture.MaximumAmount fills it, Steam 0x528ee8, GOG 0x45b75c; a float instruction uses it, Steam 0x356a1e, GOG 0x45b75c
     // +0x590 r:f32: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
     float m_fCaptureAmount;                      // +0x594  derived
@@ -248,8 +245,8 @@ public:
     //     Lua AINodeBattle:GetCaptureLimit: this field is the method's only effect on self.
     int32 m_nCaptureNumber;                      // +0x59C  derived
     //     Lua AINodeBattle:GetCaptureNumber: this field is the method's only effect on self. Lua AINodeBattle:SetCaptureNumber: its method 0x7c83e0 stores its argument in this field. Property CaptureNumber: its class's reader 0x528d4c stores here the int its object's property record holds for it, Get(record, Hash("CaptureNumber"), default).
-    uint64 m_nPresentationBannerTextRecord;      // +0x5A0  derived
-    //     Property PresentationBannerTextRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("PresentationBannerTextRecord"), default).
+    db::Interface_BannerPendingData* m_pPresentationBannerTextRecord; // +0x5A0  derived
+    //     Property PresentationBannerTextRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("PresentationBannerTextRecord"), default). Its type by its uses: an address is stored in it, Steam 0x528eaf, GOG 0x45b723. It leads to an Interface.BannerPendingData record: a record of the category Interface/BannerPendingData is stored in it, Steam 0x528eaf, GOG 0x45b723.
     uint8 m_Unk05A8;                             // +0x5A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_nPaused;                             // +0x5A9  derived
     //     Lua AINodeBattle:GetPaused: this field is the method's only effect on self (through the leaf method 0x1b88ce8).
@@ -260,7 +257,7 @@ public:
     uint8 m_nUnk05AD;                            // +0x5AD  used as an integer, Steam 0x358a81, GOG 0x41a80c
     // +0x5AD r:i8/w:i8: Lua AINodeBattle:IsCaptured, AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber (+1 more)
     uint8 _pad_05AE[0x2];
-    db::Interface_NavMarkerType* m_pUnk05B0;     // +0x5B0  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x108894, GOG 0x19f5b4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_NavMarkerType* m_pUnk05B0;     // +0x5B0  it leads to an Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x108894, GOG 0x19f5b4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x5B0 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
     uint8 m_Unk05B8;                             // +0x5B8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk05B9;                             // +0x5B9  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
@@ -321,11 +318,12 @@ static_assert(offsetof(AINodeBattle, m_pUnk0568) == 0x568, "AINodeBattle::m_pUnk
 static_assert(offsetof(AINodeBattle, m_pUnk0570) == 0x570, "AINodeBattle::m_pUnk0570");
 static_assert(offsetof(AINodeBattle, m_pSetupRecord) == 0x578, "AINodeBattle::m_pSetupRecord");
 static_assert(offsetof(AINodeBattle, m_pUnk0580) == 0x580, "AINodeBattle::m_pUnk0580");
+static_assert(offsetof(AINodeBattle, m_pUnk0588) == 0x588, "AINodeBattle::m_pUnk0588");
 static_assert(offsetof(AINodeBattle, m_fMaximumAmount) == 0x590, "AINodeBattle::m_fMaximumAmount");
 static_assert(offsetof(AINodeBattle, m_fCaptureAmount) == 0x594, "AINodeBattle::m_fCaptureAmount");
 static_assert(offsetof(AINodeBattle, m_fCaptureLimit) == 0x598, "AINodeBattle::m_fCaptureLimit");
 static_assert(offsetof(AINodeBattle, m_nCaptureNumber) == 0x59C, "AINodeBattle::m_nCaptureNumber");
-static_assert(offsetof(AINodeBattle, m_nPresentationBannerTextRecord) == 0x5A0, "AINodeBattle::m_nPresentationBannerTextRecord");
+static_assert(offsetof(AINodeBattle, m_pPresentationBannerTextRecord) == 0x5A0, "AINodeBattle::m_pPresentationBannerTextRecord");
 static_assert(offsetof(AINodeBattle, m_Unk05A8) == 0x5A8, "AINodeBattle::m_Unk05A8");
 static_assert(offsetof(AINodeBattle, m_nPaused) == 0x5A9, "AINodeBattle::m_nPaused");
 static_assert(offsetof(AINodeBattle, m_bAutoAdvanceToNextNode) == 0x5AA, "AINodeBattle::m_bAutoAdvanceToNextNode");
@@ -341,8 +339,7 @@ static_assert(offsetof(AINodeBattle, m_bCaptureAllowed) == 0x5BC, "AINodeBattle:
 static_assert(offsetof(AINodeBattle::Unk0300View, m_Unk0020) == 0x20, "AINodeBattle::Unk0300View::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0338View, m_Unk0020) == 0x20, "AINodeBattle::Unk0338View::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0360View, m_Unk0020) == 0x20, "AINodeBattle::Unk0360View::m_Unk0020");
-static_assert(offsetof(AINodeBattle::Unk0368View, m_Unk0020) == 0x20, "AINodeBattle::Unk0368View::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0398View, m_Unk0020) == 0x20, "AINodeBattle::Unk0398View::m_Unk0020");
-static_assert(offsetof(AINodeBattle::Unk03A0View, m_Unk0020) == 0x20, "AINodeBattle::Unk03A0View::m_Unk0020");
+static_assert(offsetof(AINodeBattle::Unk0568View, m_aUnk0000) == 0x0, "AINodeBattle::Unk0568View::m_aUnk0000");
 
 }  // namespace sow

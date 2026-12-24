@@ -8,6 +8,8 @@
 namespace sow {
 
 namespace db {
+struct Combat_Prop;
+struct DOG_StateType;
 struct Quest_CannotTriggerReason;
 }  // namespace db
 
@@ -72,12 +74,12 @@ public:
     };
     Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x4b0233, GOG 0x588467
     db::Quest_CannotTriggerReason* m_pUnk01B8;   // +0x1B8  it leads to a Quest.CannotTriggerReason record: a getter of its settings is handed it, Steam 0xca40a0, GOG 0xc76c40; memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    uint64 m_Unk01C0;                            // +0x1C0  kind not proven: compared with zero, Steam 0x4afcf3, GOG 0x587f27
+    db::Combat_Prop* m_pUnk01C0;                 // +0x1C0  it leads to a Combat.Prop record: a record of the category Combat/Prop is stored in it, Steam 0x6d008ed, GOG 0x1a299c5; an address is stored in it, Steam 0x6d008ed, GOG 0x1a299c5
     Reference<CombatProp> m_refUnk01C8;          // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at its +0x20: memory is reached through it, Steam 0x56de95, GOG 0x4a7da1; a CombatProp: its method is called on it, Steam 0x56ddec, GOG 0x4a7cf8
     Reference<DynamicObjectGroup> m_refUnk01F0;  // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
-    uint64 m_Unk0218;                            // +0x218  kind not proven: compared, Steam 0x5aeaf7, GOG 0x589f6f
-    uint64 m_Unk0220;                            // +0x220  kind not proven: compared with zero, Steam 0x5bbe74, GOG 0x5af884
-    uint64 m_Unk0228;                            // +0x228  kind not proven: compared, Steam 0x5aeaf7, GOG 0x589f6f
+    db::DOG_StateType* m_pUnk0218;               // +0x218  it leads to a DOG.StateType record: a record of the category DynamicObjectGroup/StateType is stored in it, Steam 0x1a07884, GOG 0x1a2962c; an address is stored in it, Steam 0x1a07884, GOG 0x1a2962c
+    db::DOG_StateType* m_pUnk0220;               // +0x220  it leads to a DOG.StateType record: a record of the category DynamicObjectGroup/StateType is stored in it, Steam 0x1a07904, GOG 0x1a296ac; an address is stored in it, Steam 0x1a07904, GOG 0x1a296ac
+    db::DOG_StateType* m_pUnk0228;               // +0x228  it leads to a DOG.StateType record: a record of the category DynamicObjectGroup/StateType is stored in it, Steam 0x1a078bf, GOG 0x1a29667; an address is stored in it, Steam 0x1a078bf, GOG 0x1a29667
     uint8 m_Unk0230;                             // +0x230  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk0231;                             // +0x231  kind not proven: compared, Steam 0x185fe2, GOG 0x10a4d8
     uint8 m_Unk0232;                             // +0x232  kind not proven: compared, Steam 0x185fe2, GOG 0x10a4d8
@@ -100,12 +102,12 @@ static_assert(offsetof(QuestTrigger, m_pUnk01A0) == 0x1A0, "QuestTrigger::m_pUnk
 static_assert(offsetof(QuestTrigger, m_pUnk01A8) == 0x1A8, "QuestTrigger::m_pUnk01A8");
 static_assert(offsetof(QuestTrigger, m_pUnk01B0) == 0x1B0, "QuestTrigger::m_pUnk01B0");
 static_assert(offsetof(QuestTrigger, m_pUnk01B8) == 0x1B8, "QuestTrigger::m_pUnk01B8");
-static_assert(offsetof(QuestTrigger, m_Unk01C0) == 0x1C0, "QuestTrigger::m_Unk01C0");
+static_assert(offsetof(QuestTrigger, m_pUnk01C0) == 0x1C0, "QuestTrigger::m_pUnk01C0");
 static_assert(offsetof(QuestTrigger, m_refUnk01C8) == 0x1C8, "QuestTrigger::m_refUnk01C8");
 static_assert(offsetof(QuestTrigger, m_refUnk01F0) == 0x1F0, "QuestTrigger::m_refUnk01F0");
-static_assert(offsetof(QuestTrigger, m_Unk0218) == 0x218, "QuestTrigger::m_Unk0218");
-static_assert(offsetof(QuestTrigger, m_Unk0220) == 0x220, "QuestTrigger::m_Unk0220");
-static_assert(offsetof(QuestTrigger, m_Unk0228) == 0x228, "QuestTrigger::m_Unk0228");
+static_assert(offsetof(QuestTrigger, m_pUnk0218) == 0x218, "QuestTrigger::m_pUnk0218");
+static_assert(offsetof(QuestTrigger, m_pUnk0220) == 0x220, "QuestTrigger::m_pUnk0220");
+static_assert(offsetof(QuestTrigger, m_pUnk0228) == 0x228, "QuestTrigger::m_pUnk0228");
 static_assert(offsetof(QuestTrigger, m_Unk0230) == 0x230, "QuestTrigger::m_Unk0230");
 static_assert(offsetof(QuestTrigger, m_Unk0231) == 0x231, "QuestTrigger::m_Unk0231");
 static_assert(offsetof(QuestTrigger, m_Unk0232) == 0x232, "QuestTrigger::m_Unk0232");

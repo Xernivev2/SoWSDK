@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Region_PointOfInterest;
+}  // namespace db
+
 namespace engine {
 class CMaterialOverrideHandle;
 }  // namespace engine
@@ -35,8 +39,7 @@ public:
     Unk0150View* m_pUnk0150;                     // +0x150  memory is reached through it, Steam 0x1a25986, GOG 0x1a4754a
     void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1a25991, GOG 0x1a47555
     void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1a25aa6, GOG 0x1a4766a
-    // +0x168  8 bytes moved at once, one field or several: written, Steam 0x1a25d76, GOG 0x1a4793a
-    uint8 _pad_0168[0x8];
+    db::Region_PointOfInterest* m_pUnk0168;      // +0x168  it leads to a Region.PointOfInterest record: a record of the category Regions/PointOfInterest is stored in it, Steam 0x1a25d76, GOG 0x1a4793a; an address is stored in it, Steam 0x1a25d76, GOG 0x1a4793a
     uint32 m_Unk0170;                            // +0x170  only moved: written, Steam 0x115eeba, GOG 0x118b076
     uint32 m_Unk0174;                            // +0x174  only moved: written, Steam 0x115eeba, GOG 0x118b076
     struct Unk0178View : ObjectView {
@@ -68,6 +71,7 @@ static_assert(sizeof(WorldUIMapPointOfInterest) == 0x1B0, "WorldUIMapPointOfInte
 static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0150) == 0x150, "WorldUIMapPointOfInterest::m_pUnk0150");
 static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0158) == 0x158, "WorldUIMapPointOfInterest::m_pUnk0158");
 static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0160) == 0x160, "WorldUIMapPointOfInterest::m_pUnk0160");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0168) == 0x168, "WorldUIMapPointOfInterest::m_pUnk0168");
 static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk0170) == 0x170, "WorldUIMapPointOfInterest::m_Unk0170");
 static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk0174) == 0x174, "WorldUIMapPointOfInterest::m_Unk0174");
 static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0178) == 0x178, "WorldUIMapPointOfInterest::m_pUnk0178");

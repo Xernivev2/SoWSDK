@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // StreamingInstall.InstallChunk
+// in the game's category StreamingInstall/InstallChunk
 struct StreamingInstall_InstallChunk : Record {
     static constexpr const char* kPath = "StreamingInstall.InstallChunk";
     static constexpr const char* kType = "InstallChunk";
@@ -19,6 +20,7 @@ struct StreamingInstall_InstallChunk : Record {
 };
 
 // StreamingInstall.InstallGroup
+// in the game's category StreamingInstall/InstallGroup
 struct StreamingInstall_InstallGroup : Record {
     static constexpr const char* kPath = "StreamingInstall.InstallGroup";
     static constexpr const char* kType = "InstallGroup";
@@ -34,6 +36,7 @@ struct StreamingInstall_InstallGroup : Record {
 };
 
 // StreamingInstall.Shared
+// in the game's category StreamingInstall/Shared
 struct StreamingInstall_Shared : Record {
     static constexpr const char* kPath = "StreamingInstall.Shared";
     static constexpr const char* kType = "Shared";

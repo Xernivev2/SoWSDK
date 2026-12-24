@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Vegetation.Type
+// in the game's category Vegetation/Type
 struct Vegetation_Type : Record {
     static constexpr const char* kPath = "Vegetation.Type";
     static constexpr const char* kType = "Type";
@@ -47,6 +48,7 @@ struct Vegetation_Type : Record {
 };
 
 // Vegetation.TypeList
+// in the game's category Vegetation/TypeList
 struct Vegetation_TypeList : Record {
     static constexpr const char* kPath = "Vegetation.TypeList";
     static constexpr const char* kType = "TypeList";

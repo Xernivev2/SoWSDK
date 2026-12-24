@@ -31,7 +31,7 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    db::Interface_FrontEndWorld* m_pUnk0120;     // +0x120  it leads to a Interface.FrontEndWorld record: a getter of its settings is handed it, Steam 0x1d6eb40, GOG 0x1d886c0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Interface_FrontEndWorld* m_pUnk0120;     // +0x120  it leads to an Interface.FrontEndWorld record: a getter of its settings is handed it, Steam 0x1d6eb40, GOG 0x1d886c0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     engine::EngineMade_078_018* m_pUnk0128;      // +0x128  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a. It leads to an EngineMade_078_018, which the engine makes at each call (sow/engine/): the class's code stores one there.
     uint8 m_Unk0130;                             // +0x130  kind not proven: compared, Steam 0x1e64c6, GOG 0x22eb12
     uint8 _pad_0131[0x107];

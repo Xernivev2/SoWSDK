@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // BaseTypes.BezierCurve
+// in the game's category BaseTypes/BezierCurve
 struct BaseTypes_BezierCurve : Record {
     static constexpr const char* kPath = "BaseTypes.BezierCurve";
     static constexpr const char* kType = "BezierCurve";

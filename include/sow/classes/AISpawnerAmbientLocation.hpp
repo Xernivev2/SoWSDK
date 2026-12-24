@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SpawnAmbientLocation;
+}  // namespace db
+
 // AISpawnerAmbientLocation
 //   size 0x1C8 (456 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 49 virtual slots
@@ -32,27 +36,19 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua AISpawnerAmbientLocation:SetLocation; Steam 0x1ac3e68, Gog 0x1ae4d80
-    void SetLocation(void* pLocation) {
+    // Lua AISpawnerAmbientLocation:SetLocation; Steam 0x1ac3e68, Gog 0x1ae4d80; pLocation: of AI/SpawnAmbient/Locations
+    void SetLocation(db::AI_SpawnAmbientLocation* pLocation) {
         void* at = sow::Address(sow::ids::AISpawnerAmbientLocation::SetLocation);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::AISpawnerAmbientLocation::SetLocation);
         }
-        return reinterpret_cast<void (*)(AISpawnerAmbientLocation*, void*)>(at)(this, pLocation);
+        return reinterpret_cast<void (*)(AISpawnerAmbientLocation*, db::AI_SpawnAmbientLocation*)>(at)(this, pLocation);
     }
 
-    struct LocationView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    LocationView* m_pLocation;                   // +0x1C0  derived
-    //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68). Property Location: its class's reader 0x1ac3dd0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Location"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
+    db::AI_SpawnAmbientLocation* m_pLocation;    // +0x1C0  derived
+    //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68). Property Location: its class's reader 0x1ac3dd0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Location"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16. It leads to a record, which Lua looks up in AI/SpawnAmbient/Locations. It leads to an AI.SpawnAmbientLocation record: a record of the category AI/SpawnAmbient/Locations is stored in it, Steam 0x1ac3e1f, GOG 0x1ae4d37.
 };
 static_assert(sizeof(AISpawnerAmbientLocation) == 0x1C8, "AISpawnerAmbientLocation size");
 static_assert(offsetof(AISpawnerAmbientLocation, m_pLocation) == 0x1C0, "AISpawnerAmbientLocation::m_pLocation");
-static_assert(offsetof(AISpawnerAmbientLocation::LocationView, m_nUnk0001) == 0x1, "AISpawnerAmbientLocation::LocationView::m_nUnk0001");
-static_assert(offsetof(AISpawnerAmbientLocation::LocationView, m_pUnk0018) == 0x18, "AISpawnerAmbientLocation::LocationView::m_pUnk0018");
 
 }  // namespace sow

@@ -251,15 +251,15 @@ def _committed(build):
 
 
 def test_the_fields_of_both_builds():
-    """Measured 2026-12-23: 7,036 fields in 237 classes, none decided two ways and none on one build alone: 7,033 alike on
+    """Measured 2026-12-24: 7,092 fields in 238 classes, none decided two ways and none on one build alone: 7,089 alike on
     each, and three of which one build shows more. The controls of the whole reading: of some 24,900 functions,
     24 calls deep, 6 reach outside their class's exact size (which the walk does not know), the same six on both builds: three
     of the allocator's, handed an object to free, read the block's header before it, and three ask a GameBase for its class in
     a way not read; and what the 1,065 objects in place show of themselves (inner.py) lies within their class's size, all of it."""
     steam, gog = _committed("steam-1.21"), _committed("gog-1.21")
     r = fields.compare(steam, gog)
-    assert (r["alike"], r["fuller"], r["differ"], r["one"]) == (7033, ["AINodePatrol+0x2d8", "CPlayerObj+0x2d08", "CPlayerObj+0x2d0c"], [], [])
-    assert (steam["functions"], gog["functions"]) == (24950, 24913) and steam["cut"] == gog["cut"] == []
+    assert (r["alike"], r["fuller"], r["differ"], r["one"]) == (7089, ["AINodePatrol+0x2d8", "CPlayerObj+0x2d08", "CPlayerObj+0x2d0c"], [], [])
+    assert (steam["functions"], gog["functions"]) == (24985, 24947) and steam["cut"] == gog["cut"] == []
     assert (steam["in_place"], steam["spilled"]) == (gog["in_place"], gog["spilled"]) == (1065, [])
     header = {"offsets": ["-0x10", "-0x8"], "classes": 433}
     past = [header, {"offsets": ["0x12b"], "classes": 1}, header, header, {"offsets": ["0x12a", "0x138"], "classes": 1},
@@ -268,8 +268,8 @@ def test_the_fields_of_both_builds():
     docs = {"steam-1.21": steam, "gog-1.21": gog}
     got = fields.agreed(docs)
     assert (len(got), collections.Counter(x["kind"] for fs in got.values() for x in fs.values())) == \
-        (237, {"pointer": 3455, None: 2144, "float": 857, "integer": 408, "flag": 147, "double": 25})
-    assert sum(len(v) for v in fields.leads(docs).values()) == 137
+        (238, {"pointer": 3536, None: 2119, "float": 857, "integer": 408, "flag": 147, "double": 25})
+    assert sum(len(v) for v in fields.leads(docs).values()) == 85
 
 
 def test_what_the_second_audit_found():
@@ -324,7 +324,7 @@ SIZES = {"bool": 1, "uint8": 1, "uint16": 2, "uint32": 4, "int32": 4, "float": 4
 
 def test_the_named_members_have_the_types_their_uses_prove():
     """A blind control: every member another rule declares (the Lua bindings, the property getters, the tables
-    stored in place, a person's fact), against the type its uses prove on each build. None differs; the 48
+    stored in place, a person's fact), against the type its uses prove on each build. None differs; the 82
     whose type the uses gave (fields.retype) say so."""
     members, given = [], []
     for path in sorted(glob.glob(os.path.join(ROOT, "include", "sow", "classes", "*.hpp"))):
@@ -335,7 +335,7 @@ def test_the_named_members_have_the_types_their_uses_prove():
             if m:
                 members.append((os.path.basename(path)[:-4], m["type"], m["name"], int(m["off"], 16)))
                 given += [m["name"]] if "Its type by its uses" in evidence else []
-    assert len(given) == 48 and [n for n in given if not n.startswith("m_p")] == ["m_nIntervalMax", "m_nTickLength"]
+    assert len(given) == 82 and [n for n in given if not n.startswith("m_p")] == ["m_nIntervalMax", "m_nTickLength"]
     assert {"m_pTarget", "m_pTargetObject", "m_pActivationRecord", "m_pFaction", "m_pSpawnArea"} <= set(given)
     for build in ("steam-1.21", "gog-1.21"):
         rows = {c: fields._by_offset(fs) for c, fs in _committed(build)["classes"].items()}
@@ -351,13 +351,13 @@ def test_the_named_members_have_the_types_their_uses_prove():
                 same += 1
             else:
                 other.append(f"{cls}::{name}")
-        assert (same, other) == (359, []), build
+        assert (same, other) == (379, []), build
 
 
 def test_the_fields_in_the_headers():
     """A field no one named is one line of its class, its offset asserted, with what proves it on each build;
     the Lua methods that reach it keep their comment under it. A place only moved is a comment beside its padding
-    where no other rule declares it: 112 of the 137 (a reference has the places of its own: references.py). The fields a setting names are test_setnames.py's."""
+    where no other rule declares it: 81 of the 85 (a reference has the places of its own: references.py). The fields a setting names are test_setnames.py's."""
     with open(os.path.join(ROOT, "include", "sow", "classes", "BaseClass.hpp"), encoding="utf-8") as f:
         text = f.read()
     at = text.index("    db::Record* m_pUnk0050;")
@@ -373,15 +373,16 @@ def test_the_fields_in_the_headers():
             text = f.read()
         n += len(rx.findall(text))
         moved += len(re.findall(r"^    // \+0x[0-9A-F]+  [48] bytes moved at once, one field or several: ", text, re.M))
-    assert (n, moved) == (4205, 112)
+    assert (n, moved) == (4224, 81)
 
 
 @pytest.mark.parametrize("build, table", [("steam-1.21", "steam_table"), ("gog-1.21", "gog_table")])
 def test_the_fields_of_an_exe(build, table, request):
     """The committed fields, what the pointers among them lead to (pointers.json, roadmap 3.14) and the calls through the
     tables of the objects they reach (arguments.json's slot_calls and slot_params, 3.11) are what the generator reads from
-    the exe; so are the engine's interfaces and the members that hold one (engine.json, 3.19 and 3.20), which the same walks reach."""
-    from sdkgen import births, enginedoc, getters, pointed, references
+    the exe; so are the engine's interfaces and the members that hold one (engine.json, 3.19 and 3.20), which the same walks reach,
+    and the functions' parameters and results that are records of the database (3.21)."""
+    from sdkgen import births, categories, enginedoc, getters, pointed, recordparams, references
     from sdkgen.arguments import classdef_tables, read_slots
     from sdkgen.bindings import BindingReader
     from sdkgen.census import Census
@@ -389,7 +390,7 @@ def test_the_fields_of_an_exe(build, table, request):
     from sdkgen.luahelpers import HelperReader
     r = BindingReader(request.getfixturevalue(table))
     data = {}
-    for name in ("classes", "arguments", "pointers", "schemas", "savedwork"):
+    for name in ("classes", "arguments", "bindings", "pointers", "schemas", "savedwork", "database"):
         with open(os.path.join(ROOT, "data", build, name + ".json"), encoding="utf-8") as f:
             data[name] = json.load(f)
     classes, methods = data["classes"]["classes"], data["arguments"]["functions"]["functions"]
@@ -398,13 +399,24 @@ def test_the_fields_of_an_exe(build, table, request):
     def meets(walks):
         engines.append(enginedoc.know(r, FlowGraph(r), walks))
         return engines[0].known.walks
+    takes = getters.record_types(data["schemas"]["types"])
+    finds = categories.read(r, data["database"]["categories"], takes)
+    assert json.loads(json.dumps(categories.rows(finds))) == data["database"]["read_as"]
     got = fields.places_of(r, FlowGraph(r), HelperReader(r).stack.raises, classes, methods, tables_of(Census(r.pe, classdef_tables(classes))),
-                           getters.returns(data["schemas"]["types"]), getters.record_types(data["schemas"]["types"]),
-                           births.allocators(data["arguments"]["members"]["filled"], r.pe, r._block), meets)
+                           {**getters.returns(data["schemas"]["types"]), **finds.gives}, takes,
+                           births.allocators(data["arguments"]["members"]["filled"], r.pe, r._block), meets, finds.looks,
+                           recordparams.tells(data["arguments"]["bindings"], data["bindings"]["bindings"], classes, data["database"]["categories"]))
     assert got["beyond"] == {}, "no new object is used past the length asked for"
     pointers, also = pointed.read(got, fields.functions_of(classes, methods), references.tables_in(data["savedwork"]["references"]))
+    found, want = fields.read(got, classes, also), _committed(build)                # here, as the catalog has it: what follows walks more functions, which it counts
+    rest = ("functions", "cut", "past", "in_place", "spilled")
+    assert {k: found[k] for k in rest} == {k: want[k] for k in rest}
+    assert json.loads(json.dumps(found["classes"])) == want["classes"]
     names = ("references", "lists", "objects", "classes")
     assert {k: json.loads(json.dumps(pointers[k])) for k in names} == {k: data["pointers"][k] for k in names}
+    those = {*fields.functions_of(classes, methods), *(int(f["function"], 16) for f in (*data["arguments"]["functions"]["statics"], *data["arguments"]["said"]["functions"]))}
+    read = recordparams.read(got["inner"].reach.walks, those, takes, int(data["arguments"]["properties"]["machinery"]["lookup"], 16))
+    assert recordparams.rows(read, finds.gives) == data["arguments"]["records"]
     slots = json.loads(json.dumps(read_slots(r, classes, got["through"], pointed.leads_of(pointers, got["known"].owner))))
     assert slots["slot_calls"] == data["arguments"]["slot_calls"]
     assert slots["slot_params"] == data["arguments"]["slot_params"]
@@ -412,7 +424,3 @@ def test_the_fields_of_an_exe(build, table, request):
         whole = json.load(f)
     doc = json.loads(json.dumps(enginedoc.read(r, FlowGraph(r), engines[0], enginedoc.members_of(got, engines[0].known), got["through"])))
     assert doc == {k: v for k, v in whole.items() if k in doc} and {"root", "objects", "globals", "members", "control"} <= set(doc)
-    got, want = fields.read(got, classes, also), _committed(build)
-    rest = ("functions", "cut", "past", "in_place", "spilled")
-    assert {k: got[k] for k in rest} == {k: want[k] for k in rest}
-    assert json.loads(json.dumps(got["classes"])) == want["classes"]

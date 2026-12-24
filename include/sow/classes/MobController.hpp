@@ -8,6 +8,12 @@
 
 namespace sow {
 
+namespace db {
+struct Mob_Locator;
+struct Mob_MobMood;
+struct Record;
+}  // namespace db
+
 // MobController
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -43,21 +49,21 @@ public:
         }
         return reinterpret_cast<void (*)(MobController*, int32)>(at)(this, nArg1);
     }
-    // Lua MobController:AddMood; Steam 0x180c674, Gog 0x1834d9c
-    SOW_UNPROVEN_RESULT void AddMood(void* pMood) {
+    // Lua MobController:AddMood; Steam 0x180c674, Gog 0x1834d9c; pMood: of Mob/MobMood
+    SOW_UNPROVEN_RESULT void AddMood(db::Mob_MobMood* pMood) {
         void* at = sow::Address(sow::ids::MobController::AddMood);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::MobController::AddMood);
         }
-        return reinterpret_cast<void (*)(MobController*, void*)>(at)(this, pMood);
+        return reinterpret_cast<void (*)(MobController*, db::Mob_MobMood*)>(at)(this, pMood);
     }
-    // Lua MobController:AddMoodList; Steam 0x180c698, Gog 0x1834dc0
-    SOW_UNPROVEN_RESULT void AddMoodList(void* pMoodList) {
+    // Lua MobController:AddMoodList; Steam 0x180c698, Gog 0x1834dc0; pMoodList: of Mob/MobMood/List
+    SOW_UNPROVEN_RESULT void AddMoodList(db::Record* pMoodList) {
         void* at = sow::Address(sow::ids::MobController::AddMoodList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::MobController::AddMoodList);
         }
-        return reinterpret_cast<void (*)(MobController*, void*)>(at)(this, pMoodList);
+        return reinterpret_cast<void (*)(MobController*, db::Record*)>(at)(this, pMoodList);
     }
     // Lua MobController:ClearMoods; Steam 0x180c974, Gog 0x183509c
     SOW_UNPROVEN_RESULT void ClearMoods() {
@@ -75,13 +81,13 @@ public:
         }
         return reinterpret_cast<void (*)(MobController*)>(at)(this);
     }
-    // Lua MobController:RemoveMoodList; Steam 0x180e56c, Gog 0x1836c94
-    SOW_UNPROVEN_RESULT void RemoveMoodList(void* pMoodList) {
+    // Lua MobController:RemoveMoodList; Steam 0x180e56c, Gog 0x1836c94; pMoodList: of Mob/MobMood/List
+    SOW_UNPROVEN_RESULT void RemoveMoodList(db::Record* pMoodList) {
         void* at = sow::Address(sow::ids::MobController::RemoveMoodList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::MobController::RemoveMoodList);
         }
-        return reinterpret_cast<void (*)(MobController*, void*)>(at)(this, pMoodList);
+        return reinterpret_cast<void (*)(MobController*, db::Record*)>(at)(this, pMoodList);
     }
 
     DynArray<uint64> m_aUnk0120;                 // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x180ab20, GOG 0x1833414
@@ -107,8 +113,8 @@ public:
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x110661, GOG 0x16ee80
     uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x180dc28, GOG 0x1836350
     uint8 _pad_0144[0x4];
-    uint64 m_nLocator;                           // +0x148  derived
-    //     Property Locator: its class's reader 0x7a4e48 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Locator"), default).
+    db::Mob_Locator* m_pLocator;                 // +0x148  derived
+    //     Property Locator: its class's reader 0x7a4e48 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Locator"), default). Its type by its uses: an address is stored in it, Steam 0x7a4e67, GOG 0x79e62f. It leads to a Mob.Locator record: a record of the category Mob/Locator is stored in it, Steam 0x7a4e67, GOG 0x79e62f.
     uint8 m_bUnk0150;                            // +0x150  set to 1, Steam 0x180b976, GOG 0x183409e
     // +0x150 r:i8/w:i8: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:DeactivateMob
     // +0x158 r:i64/w:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed
@@ -119,7 +125,7 @@ static_assert(sizeof(MobController) == 0x160, "MobController size");
 static_assert(offsetof(MobController, m_aUnk0120) == 0x120, "MobController::m_aUnk0120");
 static_assert(offsetof(MobController, m_pUnk0138) == 0x138, "MobController::m_pUnk0138");
 static_assert(offsetof(MobController, m_nUnk0140) == 0x140, "MobController::m_nUnk0140");
-static_assert(offsetof(MobController, m_nLocator) == 0x148, "MobController::m_nLocator");
+static_assert(offsetof(MobController, m_pLocator) == 0x148, "MobController::m_pLocator");
 static_assert(offsetof(MobController, m_bUnk0150) == 0x150, "MobController::m_bUnk0150");
 static_assert(offsetof(MobController::Unk0138View, m_refUnk0000) == 0x0, "MobController::Unk0138View::m_refUnk0000");
 static_assert(offsetof(MobController::Unk0138View, m_fUnk0028) == 0x28, "MobController::Unk0138View::m_fUnk0028");

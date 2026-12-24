@@ -8,6 +8,11 @@
 
 namespace sow {
 
+namespace db {
+struct Camera_Transition;
+struct Tags;
+}  // namespace db
+
 class BaseClass;
 
 // WorldCameraController
@@ -92,9 +97,8 @@ public:
             float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x1a2dcb7, GOG 0x1a4f893
             uint16 m_Unk003C;                        // +0x3C  kind not proven: compared, Steam 0x187490e, GOG 0x189bcce
             uint16 m_Unk003E;                        // +0x3E  kind not proven: compared, Steam 0x1874965, GOG 0x189bd25
-            // +0x40: 8 bytes moved at once, one field or several: written, Steam 0x1a2dccc, GOG 0x1a4f8a8
-            // +0x48: 8 bytes moved at once, one field or several: written, Steam 0x1a2dcdd, GOG 0x1a4f8b9
-            uint8 _pad_0040[0x10];
+            db::Camera_Transition* m_pUnk0040;       // +0x40  it leads to a Camera.Transition record: a record of the category Camera/Transition is stored in it, Steam 0x1a2dccc, GOG 0x1a4f8a8; an address is stored in it, Steam 0x1a2dccc, GOG 0x1a4f8a8
+            db::Camera_Transition* m_pUnk0048;       // +0x48  it leads to a Camera.Transition record: a record of the category Camera/Transition is stored in it, Steam 0x1a2dcdd, GOG 0x1a4f8b9; an address is stored in it, Steam 0x1a2dcdd, GOG 0x1a4f8b9
             void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         };
         Unk0068Entry m_aUnk0068[10];             // +0x68  10 of them: the code has them indexed or built, as at Steam 0x187405c, GOG 0x189b41c
@@ -103,10 +107,10 @@ public:
         uint32 m_nUnk03E0;                       // +0x3E0  used as an integer, Steam 0x115826a, GOG 0x1197ebe
         uint8 _pad_03E4[0x44];
         uint32 m_nUnk0428;                       // +0x428  used as an integer, Steam 0x115826a, GOG 0x1197ebe
-        // +0x470: 8 bytes moved at once, one field or several: written, Steam 0x1a2dbf1, GOG 0x1a4f7cd
-        // +0x478: 8 bytes moved at once, one field or several: written, Steam 0x1a2dc12, GOG 0x1a4f7ee
-        // +0x480: 8 bytes moved at once, one field or several: written, Steam 0x1a2dc30, GOG 0x1a4f80c
-        uint8 _pad_042C[0x5C];
+        uint8 _pad_042C[0x44];
+        db::Tags* m_pUnk0470;                    // +0x470  it leads to a Tags record: a record of the category Tags is stored in it, Steam 0x1a2dbf1, GOG 0x1a4f7cd; an address is stored in it, Steam 0x1a2dbf1, GOG 0x1a4f7cd
+        db::Camera_Transition* m_pUnk0478;       // +0x478  it leads to a Camera.Transition record: a record of the category Camera/Transition is stored in it, Steam 0x1a2dc12, GOG 0x1a4f7ee; an address is stored in it, Steam 0x1a2dc12, GOG 0x1a4f7ee
+        db::Camera_Transition* m_pUnk0480;       // +0x480  it leads to a Camera.Transition record: a record of the category Camera/Transition is stored in it, Steam 0x1a2dc30, GOG 0x1a4f80c; an address is stored in it, Steam 0x1a2dc30, GOG 0x1a4f80c
         float m_fUnk0488;                        // +0x488  a float instruction uses it, Steam 0x18753f1, GOG 0x189c7b1
         float m_fUnk048C;                        // +0x48C  a float instruction uses it, Steam 0x18753ff, GOG 0x189c7bf
         float m_fUnk0490;                        // +0x490  a float instruction uses it, Steam 0x187540d, GOG 0x189c7cd
@@ -157,6 +161,9 @@ static_assert(offsetof(WorldCameraController::Unk0120View, m_aUnk0068) == 0x68, 
 static_assert(offsetof(WorldCameraController::Unk0120View, m_nUnk03D8) == 0x3D8, "WorldCameraController::Unk0120View::m_nUnk03D8");
 static_assert(offsetof(WorldCameraController::Unk0120View, m_nUnk03E0) == 0x3E0, "WorldCameraController::Unk0120View::m_nUnk03E0");
 static_assert(offsetof(WorldCameraController::Unk0120View, m_nUnk0428) == 0x428, "WorldCameraController::Unk0120View::m_nUnk0428");
+static_assert(offsetof(WorldCameraController::Unk0120View, m_pUnk0470) == 0x470, "WorldCameraController::Unk0120View::m_pUnk0470");
+static_assert(offsetof(WorldCameraController::Unk0120View, m_pUnk0478) == 0x478, "WorldCameraController::Unk0120View::m_pUnk0478");
+static_assert(offsetof(WorldCameraController::Unk0120View, m_pUnk0480) == 0x480, "WorldCameraController::Unk0120View::m_pUnk0480");
 static_assert(offsetof(WorldCameraController::Unk0120View, m_fUnk0488) == 0x488, "WorldCameraController::Unk0120View::m_fUnk0488");
 static_assert(offsetof(WorldCameraController::Unk0120View, m_fUnk048C) == 0x48C, "WorldCameraController::Unk0120View::m_fUnk048C");
 static_assert(offsetof(WorldCameraController::Unk0120View, m_fUnk0490) == 0x490, "WorldCameraController::Unk0120View::m_fUnk0490");
@@ -171,6 +178,8 @@ static_assert(offsetof(WorldCameraController::Unk0120View::Unk0068Entry, m_fUnk0
 static_assert(offsetof(WorldCameraController::Unk0120View::Unk0068Entry, m_fUnk0038) == 0x38, "WorldCameraController::Unk0120View::Unk0068Entry::m_fUnk0038");
 static_assert(offsetof(WorldCameraController::Unk0120View::Unk0068Entry, m_Unk003C) == 0x3C, "WorldCameraController::Unk0120View::Unk0068Entry::m_Unk003C");
 static_assert(offsetof(WorldCameraController::Unk0120View::Unk0068Entry, m_Unk003E) == 0x3E, "WorldCameraController::Unk0120View::Unk0068Entry::m_Unk003E");
+static_assert(offsetof(WorldCameraController::Unk0120View::Unk0068Entry, m_pUnk0040) == 0x40, "WorldCameraController::Unk0120View::Unk0068Entry::m_pUnk0040");
+static_assert(offsetof(WorldCameraController::Unk0120View::Unk0068Entry, m_pUnk0048) == 0x48, "WorldCameraController::Unk0120View::Unk0068Entry::m_pUnk0048");
 static_assert(offsetof(WorldCameraController::Unk0120View::Unk0068Entry, m_pUnk0050) == 0x50, "WorldCameraController::Unk0120View::Unk0068Entry::m_pUnk0050");
 static_assert(offsetof(WorldCameraController::Unk0128View, m_pUnk96090) == 0x96090, "WorldCameraController::Unk0128View::m_pUnk96090");
 static_assert(offsetof(WorldCameraController::Unk0130View, m_pUnk0018) == 0x18, "WorldCameraController::Unk0130View::m_pUnk0018");

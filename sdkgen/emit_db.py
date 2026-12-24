@@ -28,7 +28,8 @@ import collections
 import os
 import re
 import struct
-from typing import Callable, Dict, List, NamedTuple, Optional, Set, Tuple
+from types import MappingProxyType
+from typing import Callable, Dict, List, Mapping, NamedTuple, Optional, Set, Tuple
 
 from .database import CATEGORY, DATABASE, DESCRIPTOR, RECORD
 from .emit_enums import agreed, identifier
@@ -182,8 +183,8 @@ def bounds(s: Dict) -> str:
 class Writer:
     """The text of the structs. `hash_of` is the exe's hash of a name, `links` {a path: the struct a link to it gives}."""
 
-    def __init__(self, hash_of: Callable[[str], int], enums: Dict[str, Dict], links: Dict[str, str]):
-        self.hash_of, self.enums, self.links = hash_of, enums, links
+    def __init__(self, hash_of: Callable[[str], int], enums: Dict[str, Dict], links: Dict[str, str], holds: Mapping[str, List[str]] = MappingProxyType({})):
+        self.hash_of, self.enums, self.links, self.holds = hash_of, enums, links, holds
         self.held: Dict[Optional[str], Set[str]] = {None: set()}         # {a struct: its functions, its bases' too}
 
     def functions(self, s: Dict, name: str) -> List[str]:
@@ -231,6 +232,7 @@ class Writer:
         row = t.row
         out = ["", f"// {row['path']}" + (f" (type {row['name']})" if row["name"] != row["path"].split(".")[-1] else "")
                + (", held in place" if row["struct"] else ""),
+               *(f"// in the game's categor{'y' if len(of) == 1 else 'ies'} {', '.join(of)}" for of in [self.holds.get(key(row))] if of),
                f"struct {t.cpp} : {t.base or 'Record'} {{",
                f"    static constexpr const char* kPath = {text_literal(row['path'])};",
                f"    static constexpr const char* kType = {text_literal(row['name'])};"]
@@ -767,12 +769,16 @@ T* Find(const char* pName) noexcept {
 """
 
 
-def texts(cats: Dict[str, Dict], primary: str, hash_of: Callable[[str], int], classes: List[int], banner: str) -> Dict[str, str]:
-    """{a header's name in include/sow/db/: its text}."""
+def texts(cats: Dict[str, Dict], primary: str, hash_of: Callable[[str], int], classes: List[int], banner: str,
+          of: Mapping[str, Mapping] = MappingProxyType({})) -> Dict[str, str]:
+    """{a header's name in include/sow/db/: its text}. of: categories.types_of's, for the comment that says where a type's records lie."""
+    holds: Dict[str, List[str]] = {}
+    for c, by in sorted(of.items()):
+        holds.setdefault(by["type"], []).append(c)
     enums = {n: by[primary] for n, by in agreed(cats).items()}
     types = cats[primary]["schemas"]["types"]
     every = plan(types, held_types(types, cats[primary]["database"]["modules"]))
-    w = Writer(hash_of, enums, link_names(every))
+    w = Writer(hash_of, enums, link_names(every), holds)
     structs = {t.cpp: w.struct(t) for t in every}
     top = banner.rstrip("\n")
     out = {"record.hpp": record_text(classes, banner),

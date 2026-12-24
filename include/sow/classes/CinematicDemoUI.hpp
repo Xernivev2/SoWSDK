@@ -31,7 +31,7 @@ public:
     struct Unk0128Entry {
         uint32 m_Unk0000;                        // +0x0  only moved: written, Steam 0x1d772f7, GOG 0x1d90e77
         uint32 m_nUnk0004;                       // +0x4  used as an unsigned number, Steam 0x1d77e63, GOG 0x1d911f3
-        db::Interface_Movies_Events* m_pUnk0008; // +0x8  it leads to a Interface.Movies.Events (MovieBaseEvent) record: records of 5 types are read or stored there (Interface.Movies.Events.BossHealthEvent/MovieBossHealthEvent, Interface.Movies.Events.GameEvent/MovieGameEvent, Interface.Movies.Events.PresentationEvent/MoviePresentationEvent, Interface.Movies.Events.UIVideoElementEvent/UIVideoElementEvent, Interface.Movies.Events.WidgetHUDStateEvent/MovieWidgetHUDStateEvent), Steam 0x17fc7d4, GOG 0x18250ec; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_Movies_Events* m_pUnk0008; // +0x8  it leads to an Interface.Movies.Events (MovieBaseEvent) record: records of 5 types are read or stored there (Interface.Movies.Events.BossHealthEvent/MovieBossHealthEvent, Interface.Movies.Events.GameEvent/MovieGameEvent, Interface.Movies.Events.PresentationEvent/MoviePresentationEvent, Interface.Movies.Events.UIVideoElementEvent/UIVideoElementEvent, Interface.Movies.Events.WidgetHUDStateEvent/MovieWidgetHUDStateEvent), Steam 0x17fc7d4, GOG 0x18250ec; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     };
     DynArray<Unk0128Entry> m_aUnk0128;           // +0x128  a list that grows: what adds to one or frees it is handed this, Steam 0x1d77ec4, GOG 0x1d91254
 };

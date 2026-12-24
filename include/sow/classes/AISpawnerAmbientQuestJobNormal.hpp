@@ -9,6 +9,7 @@ namespace sow {
 
 namespace db {
 struct AI_SpawnAmbientAIType;
+struct Quest_Job;
 }  // namespace db
 
 // AISpawnerAmbientQuestJobNormal
@@ -31,13 +32,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AISpawnerAmbientBase
     SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, void* pArg5, void* pArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
-    uint64 m_nJob;                               // +0x1C0  derived
-    //     Lua AISpawnerAmbientQuestJobNormal:GetJob, AISpawnerAmbientQuestJobNormal:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default).
+    db::Quest_Job* m_pJob;                       // +0x1C0  derived
+    //     Lua AISpawnerAmbientQuestJobNormal:GetJob, AISpawnerAmbientQuestJobNormal:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default). Its type by its uses: an address is stored in it, Steam 0x6fbdbf, GOG 0x702e4f. It leads to a record, which Lua looks up in Quest/Jobs/Definition. It leads to a Quest.Job record: a record of the category Quest/Jobs/Definition is stored in it, Steam 0x6fbdbf, GOG 0x702e4f.
     db::AI_SpawnAmbientAIType* m_pAIType;        // +0x1C8  derived
-    //     Property AIType: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x1b3e17, GOG 0x10d756. It leads to a AI.SpawnAmbientAIType record: a getter of its settings is handed it, Steam 0x1b3c98, GOG 0x16e018.
+    //     Property AIType: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x1b3e17, GOG 0x10d756. It leads to an AI.SpawnAmbientAIType record: a getter of its settings is handed it, Steam 0x1b3c98, GOG 0x16e018.
 };
 static_assert(sizeof(AISpawnerAmbientQuestJobNormal) == 0x1D0, "AISpawnerAmbientQuestJobNormal size");
-static_assert(offsetof(AISpawnerAmbientQuestJobNormal, m_nJob) == 0x1C0, "AISpawnerAmbientQuestJobNormal::m_nJob");
+static_assert(offsetof(AISpawnerAmbientQuestJobNormal, m_pJob) == 0x1C0, "AISpawnerAmbientQuestJobNormal::m_pJob");
 static_assert(offsetof(AISpawnerAmbientQuestJobNormal, m_pAIType) == 0x1C8, "AISpawnerAmbientQuestJobNormal::m_pAIType");
 
 }  // namespace sow

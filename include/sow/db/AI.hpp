@@ -10,6 +10,7 @@
 namespace sow::db {
 
 // AI.Alertness.Level (type AlertnessLevel)
+// in the game's category AI/Alertness/Level
 struct AI_Alertness_Level : Record {
     static constexpr const char* kPath = "AI.Alertness.Level";
     static constexpr const char* kType = "AlertnessLevel";
@@ -38,6 +39,7 @@ struct AI_Alertness_Level : Record {
 };
 
 // AI.Alertness.Profile (type AlertnessProfile)
+// in the game's category AI/Alertness/Profile
 struct AI_Alertness_Profile : Record {
     static constexpr const char* kPath = "AI.Alertness.Profile";
     static constexpr const char* kType = "AlertnessProfile";
@@ -58,6 +60,7 @@ struct AI_Alertness_Profile : Record {
 };
 
 // AI.Alertness.TransitionPredicate (type AlertnessTransitionPredicate)
+// in the game's category AI/Alertness/TransitionPredicate
 struct AI_Alertness_TransitionPredicate : Record {
     static constexpr const char* kPath = "AI.Alertness.TransitionPredicate";
     static constexpr const char* kType = "AlertnessTransitionPredicate";
@@ -101,6 +104,7 @@ struct AI_BandMovementData : Record {
 };
 
 // AI.BandType
+// in the game's category AI/BandTypes
 struct AI_BandType : Record {
     static constexpr const char* kPath = "AI.BandType";
     static constexpr const char* kType = "BandType";
@@ -177,6 +181,7 @@ struct AI_BattleNodeCapture : Record {
 };
 
 // AI.BattleNodeSetup
+// in the game's category AI/BattleNodeSetup
 struct AI_BattleNodeSetup : Record {
     static constexpr const char* kPath = "AI.BattleNodeSetup";
     static constexpr const char* kType = "BattleNodeSetup";
@@ -247,6 +252,7 @@ struct AI_BuddySetup_TeleportToCatchUp : Record {
 };
 
 // AI.CharacterAttachmentSet
+// in the game's category AI/CharacterAttachmentSets
 struct AI_CharacterAttachmentSet : Record {
     static constexpr const char* kPath = "AI.CharacterAttachmentSet";
     static constexpr const char* kType = "CharacterAttachmentSet";
@@ -267,6 +273,7 @@ struct AI_CharacterAttachmentSet : Record {
 };
 
 // AI.CharacterTypes
+// in the game's category AI/CharacterTypes
 struct AI_CharacterTypes : Record {
     static constexpr const char* kPath = "AI.CharacterTypes";
     static constexpr const char* kType = "CharacterTypes";
@@ -401,6 +408,7 @@ struct AI_CharacterTypes : Record {
 };
 
 // AI.CircleAlly
+// in the game's category AI/CircleAlly
 struct AI_CircleAlly : Record {
     static constexpr const char* kPath = "AI.CircleAlly";
     static constexpr const char* kType = "CircleAlly";
@@ -421,6 +429,7 @@ struct AI_CircleAlly : Record {
 };
 
 // AI.CockpitSetup
+// in the game's category AI/CockpitSetup
 struct AI_CockpitSetup : Record {
     static constexpr const char* kPath = "AI.CockpitSetup";
     static constexpr const char* kType = "CockpitSetup";
@@ -501,6 +510,7 @@ struct AI_CombatSpacing : Record {
 };
 
 // AI.CombatThreat
+// in the game's category AI/CombatThreat
 struct AI_CombatThreat : Record {
     static constexpr const char* kPath = "AI.CombatThreat";
     static constexpr const char* kType = "CombatThreat";
@@ -544,6 +554,7 @@ struct AI_CombatThreatPicker : Record {
 };
 
 // AI.Constants
+// in the game's category AI/Constants
 struct AI_Constants : Record {
     static constexpr const char* kPath = "AI.Constants";
     static constexpr const char* kType = "Constants";
@@ -632,6 +643,7 @@ struct AI_Corpse : Record {
 };
 
 // AI.Count
+// in the game's category AI/Count
 struct AI_Count : Record {
     static constexpr const char* kPath = "AI.Count";
     static constexpr const char* kType = "Count";
@@ -644,6 +656,7 @@ struct AI_Count : Record {
 };
 
 // AI.Count.Configuration (type CountConfiguration)
+// in the game's category AI/Count/Configuration
 struct AI_Count_Configuration : Record {
     static constexpr const char* kPath = "AI.Count.Configuration";
     static constexpr const char* kType = "CountConfiguration";
@@ -685,6 +698,7 @@ struct AI_Count_MaxLODConfiguration : Record {
 };
 
 // AI.Count.PrioDefinition
+// in the game's category AI/Count/PrioDefinition
 struct AI_Count_PrioDefinition : Record {
     static constexpr const char* kPath = "AI.Count.PrioDefinition";
     static constexpr const char* kType = "PrioDefinition";
@@ -717,6 +731,7 @@ struct AI_Count_PrioDefinition : Record {
 };
 
 // AI.Count.PrioTokenDefinition
+// in the game's category AI/Count/PrioTokenDefinition
 struct AI_Count_PrioTokenDefinition : Record {
     static constexpr const char* kPath = "AI.Count.PrioTokenDefinition";
     static constexpr const char* kType = "PrioTokenDefinition";
@@ -739,6 +754,7 @@ struct AI_Count_PrioTokenDefinition : Record {
 };
 
 // AI.Detours
+// in the game's category AI/Detours
 struct AI_Detours : Record {
     static constexpr const char* kPath = "AI.Detours";
     static constexpr const char* kType = "Detours";
@@ -751,6 +767,7 @@ struct AI_Detours : Record {
 };
 
 // AI.DispatchConfig
+// in the game's category AI/DispatchConfig
 struct AI_DispatchConfig : Record {
     static constexpr const char* kPath = "AI.DispatchConfig";
     static constexpr const char* kType = "DispatchConfig";
@@ -779,6 +796,7 @@ struct AI_ExitCombatSpace : Record {
 };
 
 // AI.FindMount
+// in the game's category AI/FindMount
 struct AI_FindMount : Record {
     static constexpr const char* kPath = "AI.FindMount";
     static constexpr const char* kType = "FindMount";
@@ -794,6 +812,7 @@ struct AI_FindMount : Record {
 };
 
 // AI.FixedArcherSetup
+// in the game's category AI/FixedArcherSetup
 struct AI_FixedArcherSetup : Record {
     static constexpr const char* kPath = "AI.FixedArcherSetup";
     static constexpr const char* kType = "FixedArcherSetup";
@@ -818,6 +837,7 @@ struct AI_FixedArcherSetup : Record {
 };
 
 // AI.FlyingData
+// in the game's category AI/FlyingData
 struct AI_FlyingData : Record {
     static constexpr const char* kPath = "AI.FlyingData";
     static constexpr const char* kType = "FlyingData";
@@ -845,6 +865,7 @@ struct AI_FlyingData : Record {
 };
 
 // AI.FlyingMovementSet
+// in the game's category AI/FlyingMovementSet
 struct AI_FlyingMovementSet : Record {
     static constexpr const char* kPath = "AI.FlyingMovementSet";
     static constexpr const char* kType = "FlyingMovementSet";
@@ -906,6 +927,7 @@ struct AI_FlyingMovementSet : Record {
 };
 
 // AI.FlyingMovementSetVolume
+// in the game's category AI/FlyingMovementSetVolume
 struct AI_FlyingMovementSetVolume : Record {
     static constexpr const char* kPath = "AI.FlyingMovementSetVolume";
     static constexpr const char* kType = "FlyingMovementSetVolume";
@@ -978,6 +1000,7 @@ struct AI_Interpreter : Record {
 };
 
 // AI.Investigation
+// in the game's category AI/Investigation
 struct AI_Investigation : Record {
     static constexpr const char* kPath = "AI.Investigation";
     static constexpr const char* kType = "Investigation";
@@ -1007,6 +1030,7 @@ struct AI_Investigation : Record {
 };
 
 // AI.LeadPlayer
+// in the game's category AI/LeadPlayer
 struct AI_LeadPlayer : Record {
     static constexpr const char* kPath = "AI.LeadPlayer";
     static constexpr const char* kType = "LeadPlayer";
@@ -1057,6 +1081,7 @@ struct AI_Morale_Constants : Record {
 };
 
 // AI.Morale.FleeBlocker (type MoraleFleeBlocker)
+// in the game's category AI/Morale/FleeBlocker
 struct AI_Morale_FleeBlocker : Record {
     static constexpr const char* kPath = "AI.Morale.FleeBlocker";
     static constexpr const char* kType = "MoraleFleeBlocker";
@@ -1073,6 +1098,7 @@ struct AI_Morale_FleeBlocker : Record {
 };
 
 // AI.Morale.Modifier (type MoraleModifier)
+// in the game's category AI/Morale/Modifiers
 struct AI_Morale_Modifier : Record {
     static constexpr const char* kPath = "AI.Morale.Modifier";
     static constexpr const char* kType = "MoraleModifier";
@@ -1124,6 +1150,7 @@ struct AI_Morale_ModifierType : Record {
 };
 
 // AI.Morale.Override (type MoraleOverride)
+// in the game's category AI/Morale/Overrides
 struct AI_Morale_Override : Record {
     static constexpr const char* kPath = "AI.Morale.Override";
     static constexpr const char* kType = "MoraleOverride";
@@ -1158,6 +1185,7 @@ struct AI_Morale_Profile : Record {
 };
 
 // AI.Morale.Range (type MoraleRange)
+// in the game's category AI/Morale/Ranges
 struct AI_Morale_Range : Record {
     static constexpr const char* kPath = "AI.Morale.Range";
     static constexpr const char* kType = "MoraleRange";
@@ -1345,6 +1373,7 @@ struct AI_Observer : Record {
 };
 
 // AI.Perception
+// in the game's category AI/Perception
 struct AI_Perception : Record {
     static constexpr const char* kPath = "AI.Perception";
     static constexpr const char* kType = "Perception";
@@ -1384,6 +1413,7 @@ struct AI_Perception : Record {
 };
 
 // AI.Perception.Duration (type PerceptionDuration)
+// in the game's category AI/Perception/Duration
 struct AI_Perception_Duration : Record {
     static constexpr const char* kPath = "AI.Perception.Duration";
     static constexpr const char* kType = "PerceptionDuration";
@@ -1419,6 +1449,7 @@ struct AI_Perception_PerceptionWeatherMod : Record {
 };
 
 // AI.Perception.TargetOverrides (type PerceptionTargetOverride)
+// in the game's category AI/Perception/TargetOverrides
 struct AI_Perception_TargetOverrides : Record {
     static constexpr const char* kPath = "AI.Perception.TargetOverrides";
     static constexpr const char* kType = "PerceptionTargetOverride";
@@ -1427,12 +1458,14 @@ struct AI_Perception_TargetOverrides : Record {
 };
 
 // AI.Perception.TargetTypes (type PerceptionTargetType)
+// in the game's category AI/Perception/TargetTypes
 struct AI_Perception_TargetTypes : Record {
     static constexpr const char* kPath = "AI.Perception.TargetTypes";
     static constexpr const char* kType = "PerceptionTargetType";
 };
 
 // AI.Perception.Types (type PerceptionType)
+// in the game's category AI/Perception/Types
 struct AI_Perception_Types : Record {
     static constexpr const char* kPath = "AI.Perception.Types";
     static constexpr const char* kType = "PerceptionType";
@@ -1478,12 +1511,14 @@ struct AI_PerceptionPredicate : Record {
 };
 
 // AI.Planner.Context (type PlannerContext)
+// in the game's category AI/Planner/Context
 struct AI_Planner_Context : Record {
     static constexpr const char* kPath = "AI.Planner.Context";
     static constexpr const char* kType = "PlannerContext";
 };
 
 // AI.Planner.Step.Animate (type PlannerStepAnimate)
+// in the game's category AI/Planner/Steps/Animate
 struct AI_Planner_Step_Animate : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Animate";
     static constexpr const char* kType = "PlannerStepAnimate";
@@ -1492,12 +1527,14 @@ struct AI_Planner_Step_Animate : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.AssembleAtNode (type PlannerStepAssembleAtNode)
+// in the game's category AI/Planner/Steps/AssembleAtNode
 struct AI_Planner_Step_AssembleAtNode : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.AssembleAtNode";
     static constexpr const char* kType = "PlannerStepAssembleAtNode";
 };
 
 // AI.Planner.Step.Attack (type PlannerStepAttack)
+// in the game's category AI/Planner/Steps/Attack
 struct AI_Planner_Step_Attack : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Attack";
     static constexpr const char* kType = "PlannerStepAttack";
@@ -1512,12 +1549,14 @@ struct AI_Planner_Step_Attack : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.AttackPreview (type PlannerStepAttackPreview)
+// in the game's category AI/Planner/Steps/AttackPreview
 struct AI_Planner_Step_AttackPreview : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.AttackPreview";
     static constexpr const char* kType = "PlannerStepAttackPreview";
 };
 
 // AI.Planner.Step.Attract (type PlannerStepAttract)
+// in the game's category AI/Planner/Steps/Attract
 struct AI_Planner_Step_Attract : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Attract";
     static constexpr const char* kType = "PlannerStepAttract";
@@ -1528,6 +1567,7 @@ struct AI_Planner_Step_Attract : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.BaitAttract (type PlannerStepBaitAttract)
+// in the game's category AI/Planner/Steps/BaitAttract
 struct AI_Planner_Step_BaitAttract : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.BaitAttract";
     static constexpr const char* kType = "PlannerStepBaitAttract";
@@ -1540,6 +1580,7 @@ struct AI_Planner_Step_BaitAttract : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.BeckonWithTalk (type PlannerStepBeckonWithTalk)
+// in the game's category AI/Planner/Steps/BeckonWithTalk
 struct AI_Planner_Step_BeckonWithTalk : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.BeckonWithTalk";
     static constexpr const char* kType = "PlannerStepBeckonWithTalk";
@@ -1550,6 +1591,7 @@ struct AI_Planner_Step_BeckonWithTalk : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.CaptureBattleNode (type PlannerStepCaptureBattleNode)
+// in the game's category AI/Planner/Steps/CaptureBattleNode
 struct AI_Planner_Step_CaptureBattleNode : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.CaptureBattleNode";
     static constexpr const char* kType = "PlannerStepCaptureBattleNode";
@@ -1558,6 +1600,7 @@ struct AI_Planner_Step_CaptureBattleNode : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.CheerExitCombatSpaceSource (type PlannerStepCheerExitCombatSpaceSource)
+// in the game's category AI/Planner/Steps/CheerExitCombatSpaceSource
 struct AI_Planner_Step_CheerExitCombatSpaceSource : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.CheerExitCombatSpaceSource";
     static constexpr const char* kType = "PlannerStepCheerExitCombatSpaceSource";
@@ -1570,6 +1613,7 @@ struct AI_Planner_Step_CheerExitCombatSpaceSource : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.CircleAlly (type PlannerStepCircleAlly)
+// in the game's category AI/Planner/Steps/CircleAlly
 struct AI_Planner_Step_CircleAlly : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.CircleAlly";
     static constexpr const char* kType = "PlannerStepCircleAlly";
@@ -1578,6 +1622,7 @@ struct AI_Planner_Step_CircleAlly : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.CircleTarget (type PlannerStepCircleTarget)
+// in the game's category AI/Planner/Steps/CircleTarget
 struct AI_Planner_Step_CircleTarget : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.CircleTarget";
     static constexpr const char* kType = "PlannerStepCircleTarget";
@@ -1586,6 +1631,7 @@ struct AI_Planner_Step_CircleTarget : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.CombatRecoil (type PlannerStepCombatRecoil)
+// in the game's category AI/Planner/Steps/CombatRecoil
 struct AI_Planner_Step_CombatRecoil : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.CombatRecoil";
     static constexpr const char* kType = "PlannerStepCombatRecoil";
@@ -1594,12 +1640,14 @@ struct AI_Planner_Step_CombatRecoil : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.CombatState (type PlannerStepCombatState)
+// in the game's category AI/Planner/Steps/CombatState
 struct AI_Planner_Step_CombatState : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.CombatState";
     static constexpr const char* kType = "PlannerStepCombatState";
 };
 
 // AI.Planner.Step.CombatTaunt (type PlannerStepCombatTaunt)
+// in the game's category AI/Planner/Steps/CombatTaunt
 struct AI_Planner_Step_CombatTaunt : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.CombatTaunt";
     static constexpr const char* kType = "PlannerStepCombatTaunt";
@@ -1610,12 +1658,14 @@ struct AI_Planner_Step_CombatTaunt : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.CombatWeaponChange (type PlannerStepCombatWeaponChange)
+// in the game's category AI/Planner/Steps/CombatWeaponChange
 struct AI_Planner_Step_CombatWeaponChange : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.CombatWeaponChange";
     static constexpr const char* kType = "PlannerStepCombatWeaponChange";
 };
 
 // AI.Planner.Step.Cower (type PlannerStepCower)
+// in the game's category AI/Planner/Steps/Cower
 struct AI_Planner_Step_Cower : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Cower";
     static constexpr const char* kType = "PlannerStepCower";
@@ -1630,6 +1680,7 @@ struct AI_Planner_Step_Cower : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.DespawnOffscreen (type PlannerStepDespawnOffscreen)
+// in the game's category AI/Planner/Steps/DespawnOffscreen
 struct AI_Planner_Step_DespawnOffscreen : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.DespawnOffscreen";
     static constexpr const char* kType = "PlannerStepDespawnOffscreen";
@@ -1646,12 +1697,14 @@ struct AI_Planner_Step_DespawnOffscreen : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.ElevateTransientAlarm (type PlannerStepElevateTransientAlarm)
+// in the game's category AI/Planner/Steps/ElevateTransientAlarm
 struct AI_Planner_Step_ElevateTransientAlarm : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ElevateTransientAlarm";
     static constexpr const char* kType = "PlannerStepElevateTransientAlarm";
 };
 
 // AI.Planner.Step.ExitCombatSpace (type PlannerStepExitCombatSpace)
+// in the game's category AI/Planner/Steps/ExitCombatSpace
 struct AI_Planner_Step_ExitCombatSpace : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ExitCombatSpace";
     static constexpr const char* kType = "PlannerStepExitCombatSpace";
@@ -1662,6 +1715,7 @@ struct AI_Planner_Step_ExitCombatSpace : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.Fall (type PlannerStepFall)
+// in the game's category AI/Planner/Steps/Fall
 struct AI_Planner_Step_Fall : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Fall";
     static constexpr const char* kType = "PlannerStepFall";
@@ -1670,6 +1724,7 @@ struct AI_Planner_Step_Fall : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.FindAlertnessSource (type PlannerStepFindAlertnessSource)
+// in the game's category AI/Planner/Steps/FindAlertnessSource
 struct AI_Planner_Step_FindAlertnessSource : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.FindAlertnessSource";
     static constexpr const char* kType = "PlannerStepFindAlertnessSource";
@@ -1686,6 +1741,7 @@ struct AI_Planner_Step_FindAlertnessSource : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.FindPreceivedOpponent (type PlannerStepFindPreceivedOpponent)
+// in the game's category AI/Planner/Steps/FindPreceivedOpponent
 struct AI_Planner_Step_FindPreceivedOpponent : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.FindPreceivedOpponent";
     static constexpr const char* kType = "PlannerStepFindPreceivedOpponent";
@@ -1702,6 +1758,7 @@ struct AI_Planner_Step_FindPreceivedOpponent : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.Flee (type PlannerStepFlee)
+// in the game's category AI/Planner/Steps/Flee
 struct AI_Planner_Step_Flee : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Flee";
     static constexpr const char* kType = "PlannerStepFlee";
@@ -1724,6 +1781,7 @@ struct AI_Planner_Step_Flee : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.FleeAmbush (type PlannerStepFleeAmbush)
+// in the game's category AI/Planner/Steps/FleeAmbush
 struct AI_Planner_Step_FleeAmbush : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.FleeAmbush";
     static constexpr const char* kType = "PlannerStepFleeAmbush";
@@ -1754,6 +1812,7 @@ struct AI_Planner_Step_FleeAmbush : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.FollowLeader (type PlannerStepFollowLeader)
+// in the game's category AI/Planner/Steps/FollowLeader
 struct AI_Planner_Step_FollowLeader : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.FollowLeader";
     static constexpr const char* kType = "PlannerStepFollowLeader";
@@ -1764,6 +1823,7 @@ struct AI_Planner_Step_FollowLeader : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.FollowRoute (type PlannerStepFollowRoute)
+// in the game's category AI/Planner/Steps/FollowRoute
 struct AI_Planner_Step_FollowRoute : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.FollowRoute";
     static constexpr const char* kType = "PlannerStepFollowRoute";
@@ -1772,6 +1832,7 @@ struct AI_Planner_Step_FollowRoute : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.FollowWaitForBand (type PlannerStepFollowWaitForBand)
+// in the game's category AI/Planner/Steps/FollowWaitForBand
 struct AI_Planner_Step_FollowWaitForBand : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.FollowWaitForBand";
     static constexpr const char* kType = "PlannerStepFollowWaitForBand";
@@ -1783,6 +1844,7 @@ struct AI_Planner_Step_FollowWaitForBand : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.GiveUpOnPlayer (type PlannerStepGiveUpOnPlayer)
+// in the game's category AI/Planner/Steps/GiveUpOnPlayer
 struct AI_Planner_Step_GiveUpOnPlayer : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.GiveUpOnPlayer";
     static constexpr const char* kType = "PlannerStepGiveUpOnPlayer";
@@ -1795,6 +1857,7 @@ struct AI_Planner_Step_GiveUpOnPlayer : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.GoTo (type PlannerStepGoTo)
+// in the game's category AI/Planner/Steps/GoTo
 struct AI_Planner_Step_GoTo : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.GoTo";
     static constexpr const char* kType = "PlannerStepGoTo";
@@ -1805,6 +1868,7 @@ struct AI_Planner_Step_GoTo : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.GoToAndMount (type PlannerStepGoToAndMount)
+// in the game's category AI/Planner/Steps/GoToAndMount
 struct AI_Planner_Step_GoToAndMount : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.GoToAndMount";
     static constexpr const char* kType = "PlannerStepGoToAndMount";
@@ -1813,6 +1877,7 @@ struct AI_Planner_Step_GoToAndMount : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.GoToCircleAlly (type PlannerStepGoToCircleAlly)
+// in the game's category AI/Planner/Steps/GoToCircleAlly
 struct AI_Planner_Step_GoToCircleAlly : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.GoToCircleAlly";
     static constexpr const char* kType = "PlannerStepGoToCircleAlly";
@@ -1821,6 +1886,7 @@ struct AI_Planner_Step_GoToCircleAlly : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.GoToPreferredAttackPosition (type PlannerStepGoToPreferredAttackPosition)
+// in the game's category AI/Planner/Steps/GoToPreferredAttackPosition
 struct AI_Planner_Step_GoToPreferredAttackPosition : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.GoToPreferredAttackPosition";
     static constexpr const char* kType = "PlannerStepGoToPreferredAttackPosition";
@@ -1833,12 +1899,14 @@ struct AI_Planner_Step_GoToPreferredAttackPosition : AI_Planner_Step_SimpleBase 
 };
 
 // AI.Planner.Step.GoToRallyPoint (type PlannerStepGoToRallyPoint)
+// in the game's category AI/Planner/Steps/GoToRallyPoint
 struct AI_Planner_Step_GoToRallyPoint : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.GoToRallyPoint";
     static constexpr const char* kType = "PlannerStepGoToRallyPoint";
 };
 
 // AI.Planner.Step.Idle (type PlannerStepIdle)
+// in the game's category AI/Planner/Steps/Idle
 struct AI_Planner_Step_Idle : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Idle";
     static constexpr const char* kType = "PlannerStepIdle";
@@ -1855,6 +1923,7 @@ struct AI_Planner_Step_Idle : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.Investigate (type PlannerStepInvestigate)
+// in the game's category AI/Planner/Steps/Investigate
 struct AI_Planner_Step_Investigate : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Investigate";
     static constexpr const char* kType = "PlannerStepInvestigate";
@@ -1873,6 +1942,7 @@ struct AI_Planner_Step_Investigate : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.Investigating (type PlannerStepInvestigating)
+// in the game's category AI/Planner/Steps/Investigating
 struct AI_Planner_Step_Investigating : AI_Planner_Step_DecoratorBase {
     static constexpr const char* kPath = "AI.Planner.Step.Investigating";
     static constexpr const char* kType = "PlannerStepInvestigating";
@@ -1881,6 +1951,7 @@ struct AI_Planner_Step_Investigating : AI_Planner_Step_DecoratorBase {
 };
 
 // AI.Planner.Step.LeadPlayer (type PlannerStepLeadPlayer)
+// in the game's category AI/Planner/Steps/LeadPlayer
 struct AI_Planner_Step_LeadPlayer : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.LeadPlayer";
     static constexpr const char* kType = "PlannerStepLeadPlayer";
@@ -1891,6 +1962,7 @@ struct AI_Planner_Step_LeadPlayer : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.LeaveObstacle (type PlannerStepLeaveObstacle)
+// in the game's category AI/Planner/Steps/LeaveObstacle
 struct AI_Planner_Step_LeaveObstacle : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.LeaveObstacle";
     static constexpr const char* kType = "PlannerStepLeaveObstacle";
@@ -1899,6 +1971,7 @@ struct AI_Planner_Step_LeaveObstacle : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.MenaceTask (type PlannerStepMenaceTask)
+// in the game's category AI/Planner/Steps/MenaceTask
 struct AI_Planner_Step_MenaceTask : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.MenaceTask";
     static constexpr const char* kType = "PlannerStepMenaceTask";
@@ -1911,12 +1984,14 @@ struct AI_Planner_Step_MenaceTask : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.Mounted (type PlannerStepMounted)
+// in the game's category AI/Planner/Steps/Mounted
 struct AI_Planner_Step_Mounted : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Mounted";
     static constexpr const char* kType = "PlannerStepMounted";
 };
 
 // AI.Planner.Step.MoveTowardSpawner (type PlannerStepMoveTowardSpawner)
+// in the game's category AI/Planner/Steps/MoveTowardSpawner
 struct AI_Planner_Step_MoveTowardSpawner : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.MoveTowardSpawner";
     static constexpr const char* kType = "PlannerStepMoveTowardSpawner";
@@ -1927,6 +2002,7 @@ struct AI_Planner_Step_MoveTowardSpawner : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.NodeAnimate (type PlannerStepNodeAnimate)
+// in the game's category AI/Planner/Steps/NodeAnimate
 struct AI_Planner_Step_NodeAnimate : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.NodeAnimate";
     static constexpr const char* kType = "PlannerStepNodeAnimate";
@@ -1935,6 +2011,7 @@ struct AI_Planner_Step_NodeAnimate : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.Patrol (type PlannerStepPatrol)
+// in the game's category AI/Planner/Steps/Patrol
 struct AI_Planner_Step_Patrol : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Patrol";
     static constexpr const char* kType = "PlannerStepPatrol";
@@ -1947,12 +2024,14 @@ struct AI_Planner_Step_Patrol : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.PerformSyncAction (type PlannerStepPerformSyncAction)
+// in the game's category AI/Planner/Steps/PerformSyncAction
 struct AI_Planner_Step_PerformSyncAction : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.PerformSyncAction";
     static constexpr const char* kType = "PlannerStepPerformSyncAction";
 };
 
 // AI.Planner.Step.PresentationIdle (type PlannerStepPresentationIdle)
+// in the game's category AI/Planner/Steps/PresentationIdle
 struct AI_Planner_Step_PresentationIdle : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.PresentationIdle";
     static constexpr const char* kType = "PlannerStepPresentationIdle";
@@ -1963,6 +2042,7 @@ struct AI_Planner_Step_PresentationIdle : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.Priority (type PlannerStepPriority)
+// in the game's category AI/Planner/Steps/Priority
 struct AI_Planner_Step_Priority : AI_Planner_Step {
     static constexpr const char* kPath = "AI.Planner.Step.Priority";
     static constexpr const char* kType = "PlannerStepPriority";
@@ -1979,6 +2059,7 @@ struct AI_Planner_Step_Priority : AI_Planner_Step {
 };
 
 // AI.Planner.Step.ReactToAlertnessChange (type PlannerStepReactToAlertnessChange)
+// in the game's category AI/Planner/Steps/ReactToAlertnessChange
 struct AI_Planner_Step_ReactToAlertnessChange : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReactToAlertnessChange";
     static constexpr const char* kType = "PlannerStepReactToAlertnessChange";
@@ -1996,6 +2077,7 @@ struct AI_Planner_Step_ReactToAlertnessChange : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.ReactToAreaAlarmLevelChange (type PlannerStepReactToAreaAlarmLevelChange)
+// in the game's category AI/Planner/Steps/ReactToAreaAlarmLevelChange
 struct AI_Planner_Step_ReactToAreaAlarmLevelChange : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReactToAreaAlarmLevelChange";
     static constexpr const char* kType = "PlannerStepReactToAreaAlarmLevelChange";
@@ -2010,6 +2092,7 @@ struct AI_Planner_Step_ReactToAreaAlarmLevelChange : AI_Planner_Step_SimpleBase 
 };
 
 // AI.Planner.Step.ReactToDeadBodyInvestigation (type PlannerStepReactToDeadBodyInvestigation)
+// in the game's category AI/Planner/Steps/ReactToDeadBodyInvestigation
 struct AI_Planner_Step_ReactToDeadBodyInvestigation : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReactToDeadBodyInvestigation";
     static constexpr const char* kType = "PlannerStepReactToDeadBodyInvestigation";
@@ -2020,6 +2103,7 @@ struct AI_Planner_Step_ReactToDeadBodyInvestigation : AI_Planner_Step_SimpleBase
 };
 
 // AI.Planner.Step.ReactToGlimpsed (type PlannerStepReactToGlimpsed)
+// in the game's category AI/Planner/Steps/ReactToGlimpsed
 struct AI_Planner_Step_ReactToGlimpsed : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReactToGlimpsed";
     static constexpr const char* kType = "PlannerStepReactToGlimpsed";
@@ -2030,6 +2114,7 @@ struct AI_Planner_Step_ReactToGlimpsed : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.ReactToKnownDeadBody (type PlannerStepReactToKnownDeadBody)
+// in the game's category AI/Planner/Steps/ReactToKnownDeadBody
 struct AI_Planner_Step_ReactToKnownDeadBody : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReactToKnownDeadBody";
     static constexpr const char* kType = "PlannerStepReactToKnownDeadBody";
@@ -2042,6 +2127,7 @@ struct AI_Planner_Step_ReactToKnownDeadBody : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.ReactToMoraleModifier (type PlannerStepReactToMoraleModifier)
+// in the game's category AI/Planner/Steps/ReactToMoraleModifier
 struct AI_Planner_Step_ReactToMoraleModifier : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReactToMoraleModifier";
     static constexpr const char* kType = "PlannerStepReactToMoraleModifier";
@@ -2050,6 +2136,7 @@ struct AI_Planner_Step_ReactToMoraleModifier : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.Retreat (type PlannerStepRetreat)
+// in the game's category AI/Planner/Steps/Retreat
 struct AI_Planner_Step_Retreat : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.Retreat";
     static constexpr const char* kType = "PlannerStepRetreat";
@@ -2066,6 +2153,7 @@ struct AI_Planner_Step_Retreat : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.RetreatIdle (type PlannerStepRetreatIdle)
+// in the game's category AI/Planner/Steps/RetreatIdle
 struct AI_Planner_Step_RetreatIdle : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.RetreatIdle";
     static constexpr const char* kType = "PlannerStepRetreatIdle";
@@ -2078,6 +2166,7 @@ struct AI_Planner_Step_RetreatIdle : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.RetreatToDistance (type PlannerStepRetreatToDistance)
+// in the game's category AI/Planner/Steps/RetreatToDistance
 struct AI_Planner_Step_RetreatToDistance : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.RetreatToDistance";
     static constexpr const char* kType = "PlannerStepRetreatToDistance";
@@ -2090,6 +2179,7 @@ struct AI_Planner_Step_RetreatToDistance : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.ReturnToBandLeader (type PlannerStepReturnToBandLeader)
+// in the game's category AI/Planner/Steps/ReturnToBandLeader
 struct AI_Planner_Step_ReturnToBandLeader : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReturnToBandLeader";
     static constexpr const char* kType = "PlannerStepReturnToBandLeader";
@@ -2098,6 +2188,7 @@ struct AI_Planner_Step_ReturnToBandLeader : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.ReturnToBattleNode (type PlannerStepReturnToBattleNode)
+// in the game's category AI/Planner/Steps/ReturnToBattleNode
 struct AI_Planner_Step_ReturnToBattleNode : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReturnToBattleNode";
     static constexpr const char* kType = "PlannerStepReturnToBattleNode";
@@ -2108,6 +2199,7 @@ struct AI_Planner_Step_ReturnToBattleNode : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.ReturnToConfinementNode (type PlannerStepReturnToConfinementNode)
+// in the game's category AI/Planner/Steps/ReturnToConfinementNode
 struct AI_Planner_Step_ReturnToConfinementNode : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReturnToConfinementNode";
     static constexpr const char* kType = "PlannerStepReturnToConfinementNode";
@@ -2118,12 +2210,14 @@ struct AI_Planner_Step_ReturnToConfinementNode : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.ReturnToPursuitConstraint (type PlannerStepReturnToPursuitConstraint)
+// in the game's category AI/Planner/Steps/ReturnToPursuitConstraint
 struct AI_Planner_Step_ReturnToPursuitConstraint : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.ReturnToPursuitConstraint";
     static constexpr const char* kType = "PlannerStepReturnToPursuitConstraint";
 };
 
 // AI.Planner.Step.TauntOpponentNonAttackable (type PlannerStepTauntOpponentNonAttackable)
+// in the game's category AI/Planner/Steps/TauntOpponentNonAttackable
 struct AI_Planner_Step_TauntOpponentNonAttackable : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.TauntOpponentNonAttackable";
     static constexpr const char* kType = "PlannerStepTauntOpponentNonAttackable";
@@ -2134,12 +2228,14 @@ struct AI_Planner_Step_TauntOpponentNonAttackable : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.TraitCatalystReaction (type PlannerStepTraitCatalystReaction)
+// in the game's category AI/Planner/Steps/TraitCatalystReaction
 struct AI_Planner_Step_TraitCatalystReaction : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.TraitCatalystReaction";
     static constexpr const char* kType = "PlannerStepTraitCatalystReaction";
 };
 
 // AI.Planner.Step.UseAttackNode (type PlannerStepUseAttackNode)
+// in the game's category AI/Planner/Steps/UseAttackNode
 struct AI_Planner_Step_UseAttackNode : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.UseAttackNode";
     static constexpr const char* kType = "PlannerStepUseAttackNode";
@@ -2154,6 +2250,7 @@ struct AI_Planner_Step_UseAttackNode : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.UseFixedArcherNode (type PlannerStepUseFixedArcherNode)
+// in the game's category AI/Planner/Steps/UseFixedArcherNode
 struct AI_Planner_Step_UseFixedArcherNode : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.UseFixedArcherNode";
     static constexpr const char* kType = "PlannerStepUseFixedArcherNode";
@@ -2164,6 +2261,7 @@ struct AI_Planner_Step_UseFixedArcherNode : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.UseWorkNode (type PlannerStepUseWorkNode)
+// in the game's category AI/Planner/Steps/UseWorkNode
 struct AI_Planner_Step_UseWorkNode : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.UseWorkNode";
     static constexpr const char* kType = "PlannerStepUseWorkNode";
@@ -2172,6 +2270,7 @@ struct AI_Planner_Step_UseWorkNode : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.WargChaseTarget (type PlannerStepWargChaseTarget)
+// in the game's category AI/Planner/Steps/WargChaseTarget
 struct AI_Planner_Step_WargChaseTarget : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.WargChaseTarget";
     static constexpr const char* kType = "PlannerStepWargChaseTarget";
@@ -2189,6 +2288,7 @@ struct AI_Planner_Step_WargChaseTarget : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Step.WargCircleTarget (type PlannerStepWargCircleTarget)
+// in the game's category AI/Planner/Steps/WargCircleTarget
 struct AI_Planner_Step_WargCircleTarget : AI_Planner_Step_SimpleBase {
     static constexpr const char* kPath = "AI.Planner.Step.WargCircleTarget";
     static constexpr const char* kType = "PlannerStepWargCircleTarget";
@@ -2198,6 +2298,7 @@ struct AI_Planner_Step_WargCircleTarget : AI_Planner_Step_SimpleBase {
 };
 
 // AI.Planner.Tree (type PlannerTree)
+// in the game's category AI/Planner/Trees
 struct AI_Planner_Tree : Record {
     static constexpr const char* kPath = "AI.Planner.Tree";
     static constexpr const char* kType = "PlannerTree";
@@ -2207,6 +2308,7 @@ struct AI_Planner_Tree : Record {
 };
 
 // AI.Posture
+// in the game's category AI/Posture
 struct AI_Posture : Record {
     static constexpr const char* kPath = "AI.Posture";
     static constexpr const char* kType = "Posture";
@@ -2221,12 +2323,14 @@ struct AI_PusuitConstraint : Record {
 };
 
 // AI.RestrictedTag
+// in the game's category AI/RestrictedTag
 struct AI_RestrictedTag : Record {
     static constexpr const char* kPath = "AI.RestrictedTag";
     static constexpr const char* kType = "RestrictedTag";
 };
 
 // AI.Restrictions
+// in the game's category AI/Restrictions
 struct AI_Restrictions : Record {
     static constexpr const char* kPath = "AI.Restrictions";
     static constexpr const char* kType = "Restrictions";
@@ -2255,6 +2359,7 @@ struct AI_ScenarioCategory : Record {
 };
 
 // AI.SensorSets
+// in the game's category AI/SensorSets
 struct AI_SensorSets : Record {
     static constexpr const char* kPath = "AI.SensorSets";
     static constexpr const char* kType = "SensorSets";
@@ -2270,6 +2375,7 @@ struct AI_SensorSets : Record {
 };
 
 // AI.Service
+// in the game's category AI/Services
 struct AI_Service : Record {
     static constexpr const char* kPath = "AI.Service";
     static constexpr const char* kType = "Service";
@@ -2286,6 +2392,7 @@ struct AI_Service : Record {
 };
 
 // AI.Service.ExtraData.CanChaseTarget (type ServiceExtraDataCanChaseTarget)
+// in the game's category AI/Services/ExtraData/CanChaseTarget
 struct AI_Service_ExtraData_CanChaseTarget : AI_Service_ExtraData {
     static constexpr const char* kPath = "AI.Service.ExtraData.CanChaseTarget";
     static constexpr const char* kType = "ServiceExtraDataCanChaseTarget";
@@ -2294,6 +2401,7 @@ struct AI_Service_ExtraData_CanChaseTarget : AI_Service_ExtraData {
 };
 
 // AI.Service.ExtraData.CloseQuarters (type ServiceExtraDataCloseQuarters)
+// in the game's category AI/Services/ExtraData/CloseQuarters
 struct AI_Service_ExtraData_CloseQuarters : AI_Service_ExtraData {
     static constexpr const char* kPath = "AI.Service.ExtraData.CloseQuarters";
     static constexpr const char* kType = "ServiceExtraDataCloseQuarters";
@@ -2305,6 +2413,7 @@ struct AI_Service_ExtraData_CloseQuarters : AI_Service_ExtraData {
 };
 
 // AI.Service.ExtraData.MoveTowardSpawner (type ServiceExtraDataMoveTowardSpawner)
+// in the game's category AI/Services/ExtraData/MoveTowardSpawner
 struct AI_Service_ExtraData_MoveTowardSpawner : AI_Service_ExtraData {
     static constexpr const char* kPath = "AI.Service.ExtraData.MoveTowardSpawner";
     static constexpr const char* kType = "ServiceExtraDataMoveTowardSpawner";
@@ -2315,6 +2424,7 @@ struct AI_Service_ExtraData_MoveTowardSpawner : AI_Service_ExtraData {
 };
 
 // AI.Service.ExtraData.TraitTracker (type ServiceExtraDataTraitTracker)
+// in the game's category AI/Services/ExtraData/TraitTracker
 struct AI_Service_ExtraData_TraitTracker : AI_Service_ExtraData {
     static constexpr const char* kPath = "AI.Service.ExtraData.TraitTracker";
     static constexpr const char* kType = "ServiceExtraDataTraitTracker";
@@ -2325,6 +2435,7 @@ struct AI_Service_ExtraData_TraitTracker : AI_Service_ExtraData {
 };
 
 // AI.ServiceSet
+// in the game's category AI/ServiceSets
 struct AI_ServiceSet : Record {
     static constexpr const char* kPath = "AI.ServiceSet";
     static constexpr const char* kType = "ServiceSet";
@@ -2536,6 +2647,7 @@ struct AI_Simulation_RecoilPool : Record {
 };
 
 // AI.SmartObjectPicker
+// in the game's category AI/SmartObjectPicker
 struct AI_SmartObjectPicker : Record {
     static constexpr const char* kPath = "AI.SmartObjectPicker";
     static constexpr const char* kType = "SmartObjectPicker";
@@ -2556,6 +2668,7 @@ struct AI_SmartObjectPicker : Record {
 };
 
 // AI.SmartObjectPredicate
+// in the game's category AI/SmartObjectPredicate
 struct AI_SmartObjectPredicate : Record {
     static constexpr const char* kPath = "AI.SmartObjectPredicate";
     static constexpr const char* kType = "SmartObjectPredicate";
@@ -2604,6 +2717,7 @@ struct AI_SmartObjectPredicate : Record {
 };
 
 // AI.SmartObjects
+// in the game's category AI/SmartObjects
 struct AI_SmartObjects : Record {
     static constexpr const char* kPath = "AI.SmartObjects";
     static constexpr const char* kType = "SmartObjects";
@@ -2664,6 +2778,7 @@ struct AI_SmartObjects : Record {
 };
 
 // AI.SpawnAmbientAIType
+// in the game's category AI/SpawnAmbient/AITypes
 struct AI_SpawnAmbientAIType : Record {
     static constexpr const char* kPath = "AI.SpawnAmbientAIType";
     static constexpr const char* kType = "SpawnAmbientAIType";
@@ -2701,6 +2816,7 @@ struct AI_SpawnAmbientAIType : Record {
 };
 
 // AI.SpawnAmbientAlarmArea
+// in the game's category AI/SpawnAmbient/AlarmAreas
 struct AI_SpawnAmbientAlarmArea : Record {
     static constexpr const char* kPath = "AI.SpawnAmbientAlarmArea";
     static constexpr const char* kType = "SpawnAmbientAlarmArea";
@@ -2717,6 +2833,7 @@ struct AI_SpawnAmbientAlarmArea : Record {
 };
 
 // AI.SpawnAmbientAlarmLevel
+// in the game's category AI/SpawnAmbient/AlarmLevels
 struct AI_SpawnAmbientAlarmLevel : Record {
     static constexpr const char* kPath = "AI.SpawnAmbientAlarmLevel";
     static constexpr const char* kType = "SpawnAmbientAlarmLevel";
@@ -2734,6 +2851,7 @@ struct AI_SpawnAmbientAlarmLevelList : Record {
 };
 
 // AI.SpawnAmbientArea
+// in the game's category AI/SpawnAmbient/Areas
 struct AI_SpawnAmbientArea : Record {
     static constexpr const char* kPath = "AI.SpawnAmbientArea";
     static constexpr const char* kType = "SpawnAmbientArea";
@@ -2752,6 +2870,7 @@ struct AI_SpawnAmbientArea : Record {
 };
 
 // AI.SpawnAmbientLocation
+// in the game's category AI/SpawnAmbient/Locations
 struct AI_SpawnAmbientLocation : Record {
     static constexpr const char* kPath = "AI.SpawnAmbientLocation";
     static constexpr const char* kType = "SpawnAmbientLocation";
@@ -2820,12 +2939,14 @@ struct AI_SpawnAmbientLocationTag : Record {
 };
 
 // AI.SpawnAmbientNodeTag
+// in the game's category AI/SpawnAmbient/NodeTags
 struct AI_SpawnAmbientNodeTag : Record {
     static constexpr const char* kPath = "AI.SpawnAmbientNodeTag";
     static constexpr const char* kType = "SpawnAmbientNodeTag";
 };
 
 // AI.SpawnAmbientPredicate
+// in the game's category AI/SpawnAmbient/Predicates
 struct AI_SpawnAmbientPredicate : Record {
     static constexpr const char* kPath = "AI.SpawnAmbientPredicate";
     static constexpr const char* kType = "SpawnAmbientPredicate";
@@ -2839,6 +2960,7 @@ struct AI_SpawnAmbientPredicate : Record {
 };
 
 // AI.SpawnAmbientRemoval
+// in the game's category AI/SpawnAmbient/Removal
 struct AI_SpawnAmbientRemoval : Record {
     static constexpr const char* kPath = "AI.SpawnAmbientRemoval";
     static constexpr const char* kType = "SpawnAmbientRemoval";
@@ -2952,6 +3074,7 @@ struct AI_SpawnScenarioSetup : Record {
 };
 
 // AI.SpawnVolume
+// in the game's category AI/SpawnAmbient/SpawnVolume
 struct AI_SpawnVolume : Record {
     static constexpr const char* kPath = "AI.SpawnVolume";
     static constexpr const char* kType = "SpawnVolume";
@@ -2972,6 +3095,7 @@ struct AI_SpawnVolume : Record {
 };
 
 // AI.Stimuli
+// in the game's category AI/Stimuli
 struct AI_Stimuli : Record {
     static constexpr const char* kPath = "AI.Stimuli";
     static constexpr const char* kType = "Stimuli";
@@ -3021,6 +3145,7 @@ struct AI_StimulusGroup : Record {
 };
 
 // AI.Talk
+// in the game's category AI/Talk
 struct AI_Talk : Record {
     static constexpr const char* kPath = "AI.Talk";
     static constexpr const char* kType = "Talk";
@@ -3086,6 +3211,7 @@ struct AI_Talk_LinkParameters : Record {
 };
 
 // AI.TargetSelectSets
+// in the game's category AI/TargetSelectSets
 struct AI_TargetSelectSets : Record {
     static constexpr const char* kPath = "AI.TargetSelectSets";
     static constexpr const char* kType = "TargetSelectSets";
@@ -3098,6 +3224,7 @@ struct AI_TargetSelectSets : Record {
 };
 
 // AI.TargetSelects
+// in the game's category AI/TargetSelects
 struct AI_TargetSelects : Record {
     static constexpr const char* kPath = "AI.TargetSelects";
     static constexpr const char* kType = "TargetSelects";
@@ -3149,6 +3276,7 @@ struct AI_TargetSelects_Validation_OpponentNonAttackable : AI_TargetSelects_Vali
 };
 
 // AI.Template
+// in the game's category AI/Templates
 struct AI_Template : Record {
     static constexpr const char* kPath = "AI.Template";
     static constexpr const char* kType = "Template";
@@ -3167,6 +3295,7 @@ struct AI_Template : Record {
 };
 
 // AI.TemplateFilter
+// in the game's category AI/TemplateFilters
 struct AI_TemplateFilter : Record {
     static constexpr const char* kPath = "AI.TemplateFilter";
     static constexpr const char* kType = "TemplateFilter";

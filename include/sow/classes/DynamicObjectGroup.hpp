@@ -10,7 +10,13 @@
 namespace sow {
 
 namespace db {
+struct DOG_PlacementID;
+struct DOG_ScriptID;
 struct DOG_Setup;
+struct DOG_StateType;
+struct DOG_Tag;
+struct DOG_VisGroup;
+struct Record;
 }  // namespace db
 
 class QuestTrigger;
@@ -36,20 +42,20 @@ public:
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
     // Lua DynamicObjectGroup:GetStateRecord; Steam 0x5ae10c, Gog 0x589450
-    void* GetStateRecord() {
+    db::Record* GetStateRecord() {
         void* at = sow::Address(sow::ids::DynamicObjectGroup::GetStateRecord);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::DynamicObjectGroup::GetStateRecord);
         }
-        return reinterpret_cast<void* (*)(DynamicObjectGroup*)>(at)(this);
+        return reinterpret_cast<db::Record* (*)(DynamicObjectGroup*)>(at)(this);
     }
-    // Lua DynamicObjectGroup:Script_SetState; Steam 0x5adf0c, Gog 0x589370
-    SOW_UNPROVEN_RESULT void Script_SetState(void* pArg1) {
+    // Lua DynamicObjectGroup:Script_SetState; Steam 0x5adf0c, Gog 0x589370; pStateType: of DynamicObjectGroup/StateType
+    SOW_UNPROVEN_RESULT void Script_SetState(db::DOG_StateType* pStateType) {
         void* at = sow::Address(sow::ids::DynamicObjectGroup::Script_SetState);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::DynamicObjectGroup::Script_SetState);
         }
-        return reinterpret_cast<void (*)(DynamicObjectGroup*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(DynamicObjectGroup*, db::DOG_StateType*)>(at)(this, pStateType);
     }
     // Lua DynamicObjectGroup:SetDOGVisible; Steam 0x1a49f94, Gog 0x1a6b970
     SOW_UNPROVEN_RESULT void SetDOGVisible(bool bDOGVisible) {
@@ -68,26 +74,13 @@ public:
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x5bce5e, GOG 0x5affde
     db::DOG_Setup* m_pUnk0130;                   // +0x130  it leads to a DOG.Setup record: a getter of its settings is handed it, Steam 0x5adb5c, GOG 0x588fc0; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     // +0x130 r:i64: Lua DynamicObjectGroup:Script_SetState
-    struct ScriptIDView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    ScriptIDView* m_pScriptID;                   // +0x138  derived
-    //     Lua DynamicObjectGroup:GetScriptID: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
-    uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0x5ada3b, GOG 0x112575f
-    uint64 m_Unk0148;                            // +0x148  kind not proven: compared with zero, Steam 0x5ada31, GOG 0x112574e
-    // +0x150  8 bytes moved at once, one field or several: written, Steam 0x5ad9bd, GOG 0x588e21
-    uint8 _pad_0150[0x8];
-    struct Unk0158View : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
-    uint64 m_Unk0160;                            // +0x160  kind not proven: compared with zero, Steam 0x5b0290, GOG 0x4ab420
+    db::DOG_ScriptID* m_pScriptID;               // +0x138  derived
+    //     Lua DynamicObjectGroup:GetScriptID: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16. It leads to a DOG.ScriptID record: a record of the category DynamicObjectGroup/ScriptID is stored in it, Steam 0x5ad95d, GOG 0x588dc1.
+    db::DOG_ScriptID* m_pUnk0140;                // +0x140  it leads to a DOG.ScriptID record: a record of the category DynamicObjectGroup/ScriptID is stored in it, Steam 0x5ad97d, GOG 0x588de1; an address is stored in it, Steam 0x5ad97d, GOG 0x588de1
+    db::DOG_PlacementID* m_pUnk0148;             // +0x148  it leads to a DOG.PlacementID record: a record of the category DynamicObjectGroup/PlacementID is stored in it, Steam 0x5ad99d, GOG 0x588e01; an address is stored in it, Steam 0x5ad99d, GOG 0x588e01
+    db::DOG_VisGroup* m_pUnk0150;                // +0x150  it leads to a DOG.VisGroup record: a record of the category DynamicObjectGroup/VisGroup is stored in it, Steam 0x5ad9bd, GOG 0x588e21; an address is stored in it, Steam 0x5ad9bd, GOG 0x588e21
+    db::DOG_Tag* m_pUnk0158;                     // +0x158  it leads to a DOG.Tag record: a record of the category DynamicObjectGroup/Tag is stored in it, Steam 0x5ad9dd, GOG 0x588e41; memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x5adf19, GOG 0x58937d
     // +0x160 w:i64: Lua DynamicObjectGroup:Script_SetState
     using Unk0188View = DynamicObjectGroupUnk0188View;
     Reference<DynamicObjectGroupUnk0188View> m_refUnk0168; // +0x168  a reference: the table of one lies in it, its type's function Steam 0x7cc460, GOG 0x7c88f0; what it leads to, at its +0x20: Lua DynamicObjectGroup:GetStateRecord: a pointer they read and reach the fields of its view through.
@@ -119,10 +112,11 @@ static_assert(offsetof(DynamicObjectGroup, m_pUnk0120) == 0x120, "DynamicObjectG
 static_assert(offsetof(DynamicObjectGroup, m_pUnk0128) == 0x128, "DynamicObjectGroup::m_pUnk0128");
 static_assert(offsetof(DynamicObjectGroup, m_pUnk0130) == 0x130, "DynamicObjectGroup::m_pUnk0130");
 static_assert(offsetof(DynamicObjectGroup, m_pScriptID) == 0x138, "DynamicObjectGroup::m_pScriptID");
-static_assert(offsetof(DynamicObjectGroup, m_Unk0140) == 0x140, "DynamicObjectGroup::m_Unk0140");
-static_assert(offsetof(DynamicObjectGroup, m_Unk0148) == 0x148, "DynamicObjectGroup::m_Unk0148");
+static_assert(offsetof(DynamicObjectGroup, m_pUnk0140) == 0x140, "DynamicObjectGroup::m_pUnk0140");
+static_assert(offsetof(DynamicObjectGroup, m_pUnk0148) == 0x148, "DynamicObjectGroup::m_pUnk0148");
+static_assert(offsetof(DynamicObjectGroup, m_pUnk0150) == 0x150, "DynamicObjectGroup::m_pUnk0150");
 static_assert(offsetof(DynamicObjectGroup, m_pUnk0158) == 0x158, "DynamicObjectGroup::m_pUnk0158");
-static_assert(offsetof(DynamicObjectGroup, m_Unk0160) == 0x160, "DynamicObjectGroup::m_Unk0160");
+static_assert(offsetof(DynamicObjectGroup, m_pUnk0160) == 0x160, "DynamicObjectGroup::m_pUnk0160");
 static_assert(offsetof(DynamicObjectGroup, m_refUnk0168) == 0x168, "DynamicObjectGroup::m_refUnk0168");
 static_assert(offsetof(DynamicObjectGroup, m_aUnk0190) == 0x190, "DynamicObjectGroup::m_aUnk0190");
 static_assert(offsetof(DynamicObjectGroup, m_refUnk01A8) == 0x1A8, "DynamicObjectGroup::m_refUnk01A8");
@@ -138,9 +132,5 @@ static_assert(offsetof(DynamicObjectGroup, m_Unk0230) == 0x230, "DynamicObjectGr
 static_assert(offsetof(DynamicObjectGroup, m_nUnk0231) == 0x231, "DynamicObjectGroup::m_nUnk0231");
 static_assert(offsetof(DynamicObjectGroup, m_Unk0232) == 0x232, "DynamicObjectGroup::m_Unk0232");
 static_assert(offsetof(DynamicObjectGroup::Unk0120View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0120View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroup::ScriptIDView, m_nUnk0001) == 0x1, "DynamicObjectGroup::ScriptIDView::m_nUnk0001");
-static_assert(offsetof(DynamicObjectGroup::ScriptIDView, m_pUnk0018) == 0x18, "DynamicObjectGroup::ScriptIDView::m_pUnk0018");
-static_assert(offsetof(DynamicObjectGroup::Unk0158View, m_nUnk0001) == 0x1, "DynamicObjectGroup::Unk0158View::m_nUnk0001");
-static_assert(offsetof(DynamicObjectGroup::Unk0158View, m_pUnk0018) == 0x18, "DynamicObjectGroup::Unk0158View::m_pUnk0018");
 
 }  // namespace sow

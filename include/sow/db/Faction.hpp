@@ -10,6 +10,7 @@
 namespace sow::db {
 
 // Faction.AmbushAutoTrigger
+// in the game's category Faction/Ambush/AutoTrigger
 struct Faction_AmbushAutoTrigger : Record {
     static constexpr const char* kPath = "Faction.AmbushAutoTrigger";
     static constexpr const char* kType = "AmbushAutoTrigger";
@@ -20,6 +21,7 @@ struct Faction_AmbushAutoTrigger : Record {
 };
 
 // Faction.AmbushChance
+// in the game's category Faction/Ambush/Chance
 struct Faction_AmbushChance : Record {
     static constexpr const char* kPath = "Faction.AmbushChance";
     static constexpr const char* kType = "AmbushChance";
@@ -41,6 +43,7 @@ struct Faction_AmbushCharacterPredicate : Record {
 };
 
 // Faction.AmbushDefinition
+// in the game's category Faction/Ambush/Definition
 struct Faction_AmbushDefinition : Record {
     static constexpr const char* kPath = "Faction.AmbushDefinition";
     static constexpr const char* kType = "AmbushDefinition";
@@ -95,6 +98,7 @@ struct Faction_AmbushDefinition : Record {
 };
 
 // Faction.AmbushResult
+// in the game's category Faction/Ambush/Result
 struct Faction_AmbushResult : Record {
     static constexpr const char* kPath = "Faction.AmbushResult";
     static constexpr const char* kType = "AmbushResult";
@@ -162,6 +166,7 @@ struct Faction_AmbushSetup : Record {
 };
 
 // Faction.AmbushTimedTrigger
+// in the game's category Faction/Ambush/TimedTrigger
 struct Faction_AmbushTimedTrigger : Record {
     static constexpr const char* kPath = "Faction.AmbushTimedTrigger";
     static constexpr const char* kType = "AmbushTimedTrigger";
@@ -214,6 +219,7 @@ struct Faction_AppearanceTagSetup : Record {
 };
 
 // Faction.AreaOwnershipTransform
+// in the game's category Faction/AreaOwnershipTransform
 struct Faction_AreaOwnershipTransform : Record {
     static constexpr const char* kPath = "Faction.AreaOwnershipTransform";
     static constexpr const char* kType = "AreaOwnershipTransform";
@@ -249,6 +255,7 @@ struct Faction_BannerSetup : Record {
 };
 
 // Faction.Builder
+// in the game's category Faction/FactionMemberBuilder
 struct Faction_Builder : Record {
     static constexpr const char* kPath = "Faction.Builder";
     static constexpr const char* kType = "Builder";
@@ -343,6 +350,7 @@ struct Faction_BundleEntryOptionList : Record {
 };
 
 // Faction.BundlePicker
+// in the game's category Faction/Bundle/Picker
 struct Faction_BundlePicker : Record {
     static constexpr const char* kPath = "Faction.BundlePicker";
     static constexpr const char* kType = "BundlePicker";
@@ -352,6 +360,7 @@ struct Faction_BundlePicker : Record {
 };
 
 // Faction.BundlePredicate
+// in the game's category Faction/Bundle/Predicate
 struct Faction_BundlePredicate : Record {
     static constexpr const char* kPath = "Faction.BundlePredicate";
     static constexpr const char* kType = "BundlePredicate";
@@ -389,6 +398,7 @@ struct Faction_BundlePredicate : Record {
 };
 
 // Faction.BundleVolume
+// in the game's category Faction/Bundle/Volume
 struct Faction_BundleVolume : Record {
     static constexpr const char* kPath = "Faction.BundleVolume";
     static constexpr const char* kType = "BundleVolume";
@@ -419,6 +429,7 @@ struct Faction_CombatTreePicker : Record {
 };
 
 // Faction.Contract
+// in the game's category Faction/Contracts/Contract
 struct Faction_Contract : Record {
     static constexpr const char* kPath = "Faction.Contract";
     static constexpr const char* kType = "Contract";
@@ -455,6 +466,7 @@ struct Faction_Contract : Record {
 };
 
 // Faction.ContractFailureReason
+// in the game's category Faction/Contracts/Failure
 struct Faction_ContractFailureReason : Record {
     static constexpr const char* kPath = "Faction.ContractFailureReason";
     static constexpr const char* kType = "ContractFailureReason";
@@ -523,6 +535,7 @@ struct Faction_ContractWarningEntry : Record {
 };
 
 // Faction.Definition
+// in the game's category Faction/Definition
 struct Faction_Definition : Record {
     static constexpr const char* kPath = "Faction.Definition";
     static constexpr const char* kType = "Definition";
@@ -744,6 +757,7 @@ struct Faction_DynamicWeight : Record {
 };
 
 // Faction.Event
+// in the game's category Faction/Events/Events
 struct Faction_Event : Record {
     static constexpr const char* kPath = "Faction.Event";
     static constexpr const char* kType = "Event";
@@ -983,6 +997,7 @@ struct Faction_EventReplayList : Record {
 };
 
 // Faction.EventReplayModelPresentation
+// in the game's category Faction/Events/Replay/Presentation
 struct Faction_EventReplayModelPresentation : Record {
     static constexpr const char* kPath = "Faction.EventReplayModelPresentation";
     static constexpr const char* kType = "EventReplayModelPresentation";
@@ -1236,6 +1251,7 @@ struct Faction_EventSetup : Record {
 };
 
 // Faction.EventToast
+// in the game's category Faction/Events/Toast
 struct Faction_EventToast : Record {
     static constexpr const char* kPath = "Faction.EventToast";
     static constexpr const char* kType = "EventToast";
@@ -1283,6 +1299,7 @@ struct Faction_FlairList : Record {
 };
 
 // Faction.FlairType
+// in the game's category Faction/Flair/Types
 struct Faction_FlairType : Record {
     static constexpr const char* kPath = "Faction.FlairType";
     static constexpr const char* kType = "FlairType";
@@ -1303,6 +1320,7 @@ struct Faction_FleeSetup : Record {
 };
 
 // Faction.FortAssaultGroup
+// in the game's category Faction/FortAssault/Group
 struct Faction_FortAssaultGroup : Record {
     static constexpr const char* kPath = "Faction.FortAssaultGroup";
     static constexpr const char* kType = "FortAssaultGroup";
@@ -1337,6 +1355,7 @@ struct Faction_FortAssaultGroupSetup : Record {
 };
 
 // Faction.FortAssaultSlot
+// in the game's category Faction/FortAssault/Slot
 struct Faction_FortAssaultSlot : Record {
     static constexpr const char* kPath = "Faction.FortAssaultSlot";
     static constexpr const char* kType = "FortAssaultSlot";
@@ -1365,6 +1384,7 @@ struct Faction_FortTraitSetup : Record {
 };
 
 // Faction.FortUpgradeDefinition
+// in the game's category Faction/FortUpgrade/Definitions
 struct Faction_FortUpgradeDefinition : Record {
     static constexpr const char* kPath = "Faction.FortUpgradeDefinition";
     static constexpr const char* kType = "FortUpgradeDefinition";
@@ -1382,6 +1402,7 @@ struct Faction_FortUpgradeDefinitionList : Record {
 };
 
 // Faction.FortUpgradeGroup
+// in the game's category Faction/FortUpgrade/Group
 struct Faction_FortUpgradeGroup : Record {
     static constexpr const char* kPath = "Faction.FortUpgradeGroup";
     static constexpr const char* kType = "FortUpgradeGroup";
@@ -1457,6 +1478,7 @@ struct Faction_FortUpgradeSequence : Record {
 };
 
 // Faction.FortUpgradeTransform
+// in the game's category Faction/FortUpgrade/Transforms
 struct Faction_FortUpgradeTransform : Record {
     static constexpr const char* kPath = "Faction.FortUpgradeTransform";
     static constexpr const char* kType = "FortUpgradeTransform";
@@ -1472,6 +1494,7 @@ struct Faction_FortUpgradeTransform : Record {
 };
 
 // Faction.FortUpgradeType
+// in the game's category Faction/FortUpgrade/Types
 struct Faction_FortUpgradeType : Record {
     static constexpr const char* kPath = "Faction.FortUpgradeType";
     static constexpr const char* kType = "FortUpgradeType";
@@ -1480,6 +1503,7 @@ struct Faction_FortUpgradeType : Record {
 };
 
 // Faction.Global
+// in the game's category Faction/Global
 struct Faction_Global : Record {
     static constexpr const char* kPath = "Faction.Global";
     static constexpr const char* kType = "Global";
@@ -1511,6 +1535,7 @@ struct Faction_Global : Record {
 };
 
 // Faction.GruntTrait
+// in the game's category Faction/Grunt/Trait
 struct Faction_GruntTrait : Record {
     static constexpr const char* kPath = "Faction.GruntTrait";
     static constexpr const char* kType = "GruntTrait";
@@ -1876,6 +1901,7 @@ struct Faction_HierarchyMemberStatePredicate : Record {
 };
 
 // Faction.HierarchyMenuSetup
+// in the game's category Faction/HierarchyMenu/Setup
 struct Faction_HierarchyMenuSetup : Record {
     static constexpr const char* kPath = "Faction.HierarchyMenuSetup";
     static constexpr const char* kType = "HierarchyMenuSetup";
@@ -2253,6 +2279,7 @@ struct Faction_HierarchyReplaySettings : Record {
 };
 
 // Faction.HierarchyTutorial
+// in the game's category Faction/HierarchyTutorial
 struct Faction_HierarchyTutorial : Record {
     static constexpr const char* kPath = "Faction.HierarchyTutorial";
     static constexpr const char* kType = "HierarchyTutorial";
@@ -2523,6 +2550,7 @@ struct Faction_HierarchyTutorialPredicate : Record {
 };
 
 // Faction.HierarchyTutorialState
+// in the game's category Faction/HierarchyTutorialState
 struct Faction_HierarchyTutorialState : Record {
     static constexpr const char* kPath = "Faction.HierarchyTutorialState";
     static constexpr const char* kType = "HierarchyTutorialState";
@@ -2571,6 +2599,7 @@ struct Faction_HierarchyTutorialState : Record {
 };
 
 // Faction.HierarchyUIAnim
+// in the game's category Faction/HierarchyMenu/Animations/Animation
 struct Faction_HierarchyUIAnim : Record {
     static constexpr const char* kPath = "Faction.HierarchyUIAnim";
     static constexpr const char* kType = "HierarchyUIAnim";
@@ -2697,6 +2726,7 @@ struct Faction_JobItemGiver : Record {
 };
 
 // Faction.LocationList
+// in the game's category Faction/LocationLists
 struct Faction_LocationList : Record {
     static constexpr const char* kPath = "Faction.LocationList";
     static constexpr const char* kType = "LocationList";
@@ -2706,6 +2736,7 @@ struct Faction_LocationList : Record {
 };
 
 // Faction.LootILvl
+// in the game's category Faction/Loot/ILvl
 struct Faction_LootILvl : Record {
     static constexpr const char* kPath = "Faction.LootILvl";
     static constexpr const char* kType = "LootILvl";
@@ -2729,6 +2760,7 @@ struct Faction_LootILvl : Record {
 };
 
 // Faction.LootNemesisGear
+// in the game's category Faction/Loot/NemesisGear
 struct Faction_LootNemesisGear : Record {
     static constexpr const char* kPath = "Faction.LootNemesisGear";
     static constexpr const char* kType = "LootNemesisGear";
@@ -2765,6 +2797,7 @@ struct Faction_LootNemesisGear : Record {
 };
 
 // Faction.LootNemesisGearArt
+// in the game's category Faction/Loot/NemesisGearArt
 struct Faction_LootNemesisGearArt : Record {
     static constexpr const char* kPath = "Faction.LootNemesisGearArt";
     static constexpr const char* kType = "LootNemesisGearArt";
@@ -2790,6 +2823,7 @@ struct Faction_LootNemesisGearArtList : Record {
 };
 
 // Faction.LootNemesisGearDescription
+// in the game's category Faction/Loot/NemesisGearDescription
 struct Faction_LootNemesisGearDescription : Record {
     static constexpr const char* kPath = "Faction.LootNemesisGearDescription";
     static constexpr const char* kType = "LootNemesisGearDescription";
@@ -2835,6 +2869,7 @@ struct Faction_LootNemesisGearTagList : Record {
 };
 
 // Faction.LootNemesisGearUpgradeTier
+// in the game's category Faction/Loot/NemesisGearUpgradeTier
 struct Faction_LootNemesisGearUpgradeTier : Record {
     static constexpr const char* kPath = "Faction.LootNemesisGearUpgradeTier";
     static constexpr const char* kType = "LootNemesisGearUpgradeTier";
@@ -2914,6 +2949,7 @@ struct Faction_LootRarity : Record {
 };
 
 // Faction.LootRaritySetup
+// in the game's category Faction/Loot/RaritySetup
 struct Faction_LootRaritySetup : Record {
     static constexpr const char* kPath = "Faction.LootRaritySetup";
     static constexpr const char* kType = "LootRaritySetup";
@@ -2955,6 +2991,7 @@ struct Faction_LootResource : Record {
 };
 
 // Faction.LootSetup
+// in the game's category Faction/Loot/Setup
 struct Faction_LootSetup : Record {
     static constexpr const char* kPath = "Faction.LootSetup";
     static constexpr const char* kType = "LootSetup";
@@ -3018,6 +3055,7 @@ struct Faction_LootTable : Record {
 };
 
 // Faction.LootTag
+// in the game's category Faction/Loot/Tag
 struct Faction_LootTag : Record {
     static constexpr const char* kPath = "Faction.LootTag";
     static constexpr const char* kType = "LootTag";
@@ -3036,6 +3074,7 @@ struct Faction_LootTagWeight : Record {
 };
 
 // Faction.LootType
+// in the game's category Faction/Loot/Type
 struct Faction_LootType : Record {
     static constexpr const char* kPath = "Faction.LootType";
     static constexpr const char* kType = "LootType";
@@ -3050,6 +3089,7 @@ struct Faction_LootType : Record {
 };
 
 // Faction.MemberCountFilter
+// in the game's category Faction/CountFilters
 struct Faction_MemberCountFilter : Record {
     static constexpr const char* kPath = "Faction.MemberCountFilter";
     static constexpr const char* kType = "MemberCountFilter";
@@ -3135,6 +3175,7 @@ struct Faction_MoneywallUI : Record {
 };
 
 // Faction.Monument
+// in the game's category Faction/Monuments
 struct Faction_Monument : Record {
     static constexpr const char* kPath = "Faction.Monument";
     static constexpr const char* kType = "Monument";
@@ -3153,6 +3194,7 @@ struct Faction_MonumentSetup : Record {
 };
 
 // Faction.NameTable
+// in the game's category Faction/NameTable
 struct Faction_NameTable : Record {
     static constexpr const char* kPath = "Faction.NameTable";
     static constexpr const char* kType = "NameTable";
@@ -3162,6 +3204,7 @@ struct Faction_NameTable : Record {
 };
 
 // Faction.OutpostItemGiver
+// in the game's category Faction/Outposts/ItemGiver
 struct Faction_OutpostItemGiver : Record {
     static constexpr const char* kPath = "Faction.OutpostItemGiver";
     static constexpr const char* kType = "OutpostItemGiver";
@@ -3231,6 +3274,7 @@ struct Faction_PISPredicate : Record {
 };
 
 // Faction.Personality
+// in the game's category Faction/Personalities
 struct Faction_Personality : Record {
     static constexpr const char* kPath = "Faction.Personality";
     static constexpr const char* kType = "Personality";
@@ -3281,6 +3325,7 @@ struct Faction_PlayerBasedXPLevelAward : Record {
 };
 
 // Faction.Pool
+// in the game's category Faction/Pool
 struct Faction_Pool : Record {
     static constexpr const char* kPath = "Faction.Pool";
     static constexpr const char* kType = "Pool";
@@ -3301,6 +3346,7 @@ struct Faction_Pool : Record {
 };
 
 // Faction.PortraitState
+// in the game's category Faction/PortraitState
 struct Faction_PortraitState : Record {
     static constexpr const char* kPath = "Faction.PortraitState";
     static constexpr const char* kType = "PortraitState";
@@ -3346,6 +3392,7 @@ struct Faction_PropAnimList : Record {
 };
 
 // Faction.PropAnimPicker
+// in the game's category Faction/Prop/AnimPickers
 struct Faction_PropAnimPicker : Record {
     static constexpr const char* kPath = "Faction.PropAnimPicker";
     static constexpr const char* kType = "PropAnimPicker";
@@ -3407,6 +3454,7 @@ struct Faction_PurposeEvent : Record {
 };
 
 // Faction.PurposeList
+// in the game's category Faction/Purpose/Lists
 struct Faction_PurposeList : Record {
     static constexpr const char* kPath = "Faction.PurposeList";
     static constexpr const char* kType = "PurposeList";
@@ -3471,6 +3519,7 @@ struct Faction_RelationshipType : Record {
 };
 
 // Faction.Resurrection
+// in the game's category Faction/Resurrection
 struct Faction_Resurrection : Record {
     static constexpr const char* kPath = "Faction.Resurrection";
     static constexpr const char* kType = "Resurrection";
@@ -3526,12 +3575,14 @@ struct Faction_ResurrectionTable : Record {
 };
 
 // Faction.RevengeType
+// in the game's category Faction/RevengeType
 struct Faction_RevengeType : Record {
     static constexpr const char* kPath = "Faction.RevengeType";
     static constexpr const char* kType = "RevengeType";
 };
 
 // Faction.Reward
+// in the game's category Faction/Rewards/Definitions
 struct Faction_Reward : Record {
     static constexpr const char* kPath = "Faction.Reward";
     static constexpr const char* kType = "Reward";
@@ -3701,6 +3752,7 @@ struct Faction_RewardXPLevel : Record {
 };
 
 // Faction.RewardXPLevelSetup
+// in the game's category Faction/Rewards/XPLevelSetup
 struct Faction_RewardXPLevelSetup : Record {
     static constexpr const char* kPath = "Faction.RewardXPLevelSetup";
     static constexpr const char* kType = "RewardXPLevelSetup";
@@ -3786,12 +3838,14 @@ struct Faction_Role : Record {
 };
 
 // Faction.RoleGroup
+// in the game's category Faction/Roles/Groups
 struct Faction_RoleGroup : Record {
     static constexpr const char* kPath = "Faction.RoleGroup";
     static constexpr const char* kType = "RoleGroup";
 };
 
 // Faction.RoleList
+// in the game's category Faction/Predicates/RoleLists
 struct Faction_RoleList : Record {
     static constexpr const char* kPath = "Faction.RoleList";
     static constexpr const char* kType = "RoleList";
@@ -3801,6 +3855,7 @@ struct Faction_RoleList : Record {
 };
 
 // Faction.Row
+// in the game's category Faction/Rows
 struct Faction_Row : Record {
     static constexpr const char* kPath = "Faction.Row";
     static constexpr const char* kType = "Row";
@@ -3903,6 +3958,7 @@ struct Faction_Row : Record {
 };
 
 // Faction.RowRank
+// in the game's category Faction/RowRanks
 struct Faction_RowRank : Record {
     static constexpr const char* kPath = "Faction.RowRank";
     static constexpr const char* kType = "RowRank";
@@ -4115,6 +4171,7 @@ struct Faction_SimEventCreationData : Record {
 };
 
 // Faction.SimEventGauntlet
+// in the game's category Faction/SimEvent/Gauntlet
 struct Faction_SimEventGauntlet : Record {
     static constexpr const char* kPath = "Faction.SimEventGauntlet";
     static constexpr const char* kType = "SimEventGauntlet";
@@ -4128,6 +4185,7 @@ struct Faction_SimEventGauntlet : Record {
 };
 
 // Faction.SimEventGauntletTier
+// in the game's category Faction/SimEvent/GauntletTier
 struct Faction_SimEventGauntletTier : Record {
     static constexpr const char* kPath = "Faction.SimEventGauntletTier";
     static constexpr const char* kType = "SimEventGauntletTier";
@@ -4266,6 +4324,7 @@ struct Faction_SimEventParticipant : Record {
 };
 
 // Faction.SimEventPicker
+// in the game's category Faction/Events/SimEventPicker
 struct Faction_SimEventPicker : Record {
     static constexpr const char* kPath = "Faction.SimEventPicker";
     static constexpr const char* kType = "SimEventPicker";
@@ -4321,6 +4380,7 @@ struct Faction_SimEventQuestSetup : Record {
 };
 
 // Faction.SimEventResultType
+// in the game's category Faction/Events/SimEventResultTypePicker
 struct Faction_SimEventResultType : Record {
     static constexpr const char* kPath = "Faction.SimEventResultType";
     static constexpr const char* kType = "SimEventResultType";
@@ -4346,6 +4406,7 @@ struct Faction_SimEventResultTypePicker : Record {
 };
 
 // Faction.SimEventSequence
+// in the game's category Faction/SimEvent/Sequence
 struct Faction_SimEventSequence : Record {
     static constexpr const char* kPath = "Faction.SimEventSequence";
     static constexpr const char* kType = "SimEventSequence";
@@ -4363,6 +4424,7 @@ struct Faction_SimEventSequence : Record {
 };
 
 // Faction.SimEventSequenceGroup
+// in the game's category Faction/SimEvent/SequenceGroup
 struct Faction_SimEventSequenceGroup : Record {
     static constexpr const char* kPath = "Faction.SimEventSequenceGroup";
     static constexpr const char* kType = "SimEventSequenceGroup";
@@ -4385,6 +4447,7 @@ struct Faction_SimEventSequenceGroup : Record {
 };
 
 // Faction.SimEventSequenceItem
+// in the game's category Faction/SimEvent/SequenceItem
 struct Faction_SimEventSequenceItem : Record {
     static constexpr const char* kPath = "Faction.SimEventSequenceItem";
     static constexpr const char* kType = "SimEventSequenceItem";
@@ -4500,6 +4563,7 @@ struct Faction_TimedSimEvent : Record {
 };
 
 // Faction.Trait
+// in the game's category Faction/Traits/Definitions
 struct Faction_Trait : Record {
     static constexpr const char* kPath = "Faction.Trait";
     static constexpr const char* kType = "Trait";
@@ -4951,6 +5015,7 @@ struct Faction_TraitDisplaySequence : Record {
 };
 
 // Faction.TraitExclusion
+// in the game's category Faction/Traits/Exclusion
 struct Faction_TraitExclusion : Record {
     static constexpr const char* kPath = "Faction.TraitExclusion";
     static constexpr const char* kType = "TraitExclusion";
@@ -4978,6 +5043,7 @@ struct Faction_TraitList : Record {
 };
 
 // Faction.TraitMarker
+// in the game's category Faction/Traits/Marker
 struct Faction_TraitMarker : Record {
     static constexpr const char* kPath = "Faction.TraitMarker";
     static constexpr const char* kType = "TraitMarker";
@@ -5031,6 +5097,7 @@ struct Faction_TraitMarkerListRaw : Record {
 };
 
 // Faction.TraitMarkerRarity
+// in the game's category Faction/Traits/MarkerRarity
 struct Faction_TraitMarkerRarity : Record {
     static constexpr const char* kPath = "Faction.TraitMarkerRarity";
     static constexpr const char* kType = "TraitMarkerRarity";
@@ -5049,6 +5116,7 @@ struct Faction_TraitMarkerRarity : Record {
 };
 
 // Faction.TraitPicker
+// in the game's category Faction/Traits/Picker
 struct Faction_TraitPicker : Record {
     static constexpr const char* kPath = "Faction.TraitPicker";
     static constexpr const char* kType = "TraitPicker";
@@ -5082,6 +5150,7 @@ struct Faction_TraitPickerGroup : Record {
 };
 
 // Faction.TraitPickerLevelRemap
+// in the game's category Faction/Traits/PickerLevelRemap
 struct Faction_TraitPickerLevelRemap : Record {
     static constexpr const char* kPath = "Faction.TraitPickerLevelRemap";
     static constexpr const char* kType = "TraitPickerLevelRemap";
@@ -5141,6 +5210,7 @@ struct Faction_TraitSetup : Record {
 };
 
 // Faction.TraitSpawnerHijack
+// in the game's category Faction/Traits/SpawnerHijack
 struct Faction_TraitSpawnerHijack : Record {
     static constexpr const char* kPath = "Faction.TraitSpawnerHijack";
     static constexpr const char* kType = "TraitSpawnerHijack";
@@ -5188,6 +5258,7 @@ struct Faction_TraitSummonReinforcements : Record {
 };
 
 // Faction.TraitTransform
+// in the game's category Faction/Traits/Transforms
 struct Faction_TraitTransform : Record {
     static constexpr const char* kPath = "Faction.TraitTransform";
     static constexpr const char* kType = "TraitTransform";
@@ -5201,6 +5272,7 @@ struct Faction_TraitTransform : Record {
 };
 
 // Faction.TraitUIGroup
+// in the game's category Faction/Traits/UIGroups
 struct Faction_TraitUIGroup : Record {
     static constexpr const char* kPath = "Faction.TraitUIGroup";
     static constexpr const char* kType = "TraitUIGroup";
@@ -5229,6 +5301,7 @@ struct Faction_TraitUIGroup : Record {
 };
 
 // Faction.TraitUIHeader
+// in the game's category Faction/Traits/UIHeaders
 struct Faction_TraitUIHeader : Record {
     static constexpr const char* kPath = "Faction.TraitUIHeader";
     static constexpr const char* kType = "TraitUIHeader";
@@ -5239,6 +5312,7 @@ struct Faction_TraitUIHeader : Record {
 };
 
 // Faction.Transform
+// in the game's category Faction/Transforms
 struct Faction_Transform : Record {
     static constexpr const char* kPath = "Faction.Transform";
     static constexpr const char* kType = "Transform";
@@ -5248,6 +5322,7 @@ struct Faction_Transform : Record {
 };
 
 // Faction.Tribe
+// in the game's category Faction/Tribes/Definitions
 struct Faction_Tribe : Record {
     static constexpr const char* kPath = "Faction.Tribe";
     static constexpr const char* kType = "Tribe";
@@ -5284,6 +5359,7 @@ struct Faction_Tribe : Record {
 };
 
 // Faction.TribeList
+// in the game's category Faction/Tribes/Lists
 struct Faction_TribeList : Record {
     static constexpr const char* kPath = "Faction.TribeList";
     static constexpr const char* kType = "TribeList";
@@ -5293,6 +5369,7 @@ struct Faction_TribeList : Record {
 };
 
 // Faction.UIConfiguration
+// in the game's category Faction/UIConfiguration
 struct Faction_UIConfiguration : Record {
     static constexpr const char* kPath = "Faction.UIConfiguration";
     static constexpr const char* kType = "UIConfiguration";

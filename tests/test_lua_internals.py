@@ -324,7 +324,7 @@ def derive(x: Exe) -> Dict[str, List[int]]:
     d["`lua_tolstring` core"] = [tcore]
 
     # the struct fetch: its pair filler, the table reader behind it, lua_gettable, the record lookup
-    sf = H(fetch["void*"]["helper"])
+    sf = H(fetch["db::Record*"]["helper"])
     filler = x.callees(sf)[0]
     x.find(filler, r"and dword ptr \[rcx\], 0", r"and dword ptr \[rcx \+ 4\], 0", gap=1)
     d["struct pair filler (struct fetch)"] = [filler]

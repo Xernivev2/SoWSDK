@@ -9,6 +9,10 @@
 
 namespace sow {
 
+namespace db {
+struct AudioHook_Key;
+}  // namespace db
+
 // Sound
 //   size 0x180 (384 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -26,18 +30,17 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua Sound:SendAudioHookKey; Steam 0x116d7c4, Gog 0x11a4a54
-    SOW_UNPROVEN_RESULT void SendAudioHookKey(void* pArg1) {
+    // Lua Sound:SendAudioHookKey; Steam 0x116d7c4, Gog 0x11a4a54; pKey: of AudioHooks/Keys
+    SOW_UNPROVEN_RESULT void SendAudioHookKey(db::AudioHook_Key* pKey) {
         void* at = sow::Address(sow::ids::Sound::SendAudioHookKey);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Sound::SendAudioHookKey);
         }
-        return reinterpret_cast<void (*)(Sound*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Sound*, db::AudioHook_Key*)>(at)(this, pKey);
     }
 
-    // +0x120  8 bytes moved at once, one field or several: written, Steam 0x782fe3, GOG 0x77c1c7
-    // +0x128  8 bytes moved at once, one field or several: written, Steam 0x783003, GOG 0x77c1e7
-    uint8 _pad_0120[0x10];
+    db::AudioHook_Key* m_pUnk0120;               // +0x120  it leads to an AudioHook.Key record: a record of the category AudioHooks/Keys is stored in it, Steam 0x782fe3, GOG 0x77c1c7; an address is stored in it, Steam 0x782fe3, GOG 0x77c1c7
+    db::AudioHook_Key* m_pUnk0128;               // +0x128  it leads to an AudioHook.Key record: a record of the category AudioHooks/Keys is stored in it, Steam 0x783003, GOG 0x77c1e7; an address is stored in it, Steam 0x783003, GOG 0x77c1e7
     float m_fOuterRadius;                        // +0x130  derived
     //     Property OuterRadius: its class's reader 0x782fb4 stores here the float its object's property record holds for it, Get(record, Hash("OuterRadius"), default).
     uint8 m_bApplyOcclusion;                     // +0x134  derived
@@ -69,6 +72,8 @@ public:
     uint8 _pad_0179[0x7];
 };
 static_assert(sizeof(Sound) == 0x180, "Sound size");
+static_assert(offsetof(Sound, m_pUnk0120) == 0x120, "Sound::m_pUnk0120");
+static_assert(offsetof(Sound, m_pUnk0128) == 0x128, "Sound::m_pUnk0128");
 static_assert(offsetof(Sound, m_fOuterRadius) == 0x130, "Sound::m_fOuterRadius");
 static_assert(offsetof(Sound, m_bApplyOcclusion) == 0x134, "Sound::m_bApplyOcclusion");
 static_assert(offsetof(Sound, m_bNeedsPositionUpdates) == 0x135, "Sound::m_bNeedsPositionUpdates");

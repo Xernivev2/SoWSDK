@@ -763,7 +763,7 @@ def test_lists_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
     """A list the function fills (step 3, measured 2026-12-18): AINodeAttract:GetUsers hands
     0x1ACEC0C the address of a frame area in rdx and pushes the area as a list; NPC:GetFollowers
     hands 0x1A8C900 the same, with its Lua argument in r8. The area's address is a pointer
-    parameter by the call site's own value; nothing reads either result."""
+    parameter by the call site's own value; nothing reads either result. The Lua argument is a record of the database (3.21)."""
     from conftest import argflow_classes
     from sdkgen.arguments import read_functions
     names = ["AINodeAttract:GetUsers", "NPC:GetFollowers"]
@@ -772,7 +772,7 @@ def test_lists_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
     filled = "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     assert [(f["name"], f["function"], f["params"], f["status"], f["proofs"]) for f in got["functions"]] == [
         ("AINodeAttract::GetUsers", "0x1acec0c", [("void*", "pArg1")], "result", [filled]),
-        ("NPC::GetFollowers", "0x1a8c900", [("void*", "pArg1"), ("void*", "pArg2")], "result", [filled])]
+        ("NPC::GetFollowers", "0x1a8c900", [("void*", "pArg1"), ("db::Record*", "pArg2")], "result", [filled])]
 
 
 def test_returned_paths_of_the_steam_exe(steam_flow, steam_table, steam_vtables):

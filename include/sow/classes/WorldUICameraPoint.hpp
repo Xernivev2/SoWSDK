@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // WorldUICameraPoint
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -27,12 +31,12 @@ public:
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1a46ca0, GOG 0x1a6867c
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a46cab, GOG 0x1a68687
-    // +0x130  8 bytes moved at once, one field or several: written, Steam 0x1a46dff, GOG 0x1a687db
-    uint8 _pad_0130[0x8];
+    db::Record* m_pUnk0130;                      // +0x130  it leads to a record: only records are stored in it, those of the category Faction/HierarchyMenu/Cameras/Tags, Steam 0x1a46dff, GOG 0x1a687db; an address is stored in it, Steam 0x1a46dff, GOG 0x1a687db
 };
 static_assert(sizeof(WorldUICameraPoint) == 0x138, "WorldUICameraPoint size");
 static_assert(offsetof(WorldUICameraPoint, m_pUnk0120) == 0x120, "WorldUICameraPoint::m_pUnk0120");
 static_assert(offsetof(WorldUICameraPoint, m_pUnk0128) == 0x128, "WorldUICameraPoint::m_pUnk0128");
+static_assert(offsetof(WorldUICameraPoint, m_pUnk0130) == 0x130, "WorldUICameraPoint::m_pUnk0130");
 static_assert(offsetof(WorldUICameraPoint::Unk0120View, m_pUnk0008) == 0x8, "WorldUICameraPoint::Unk0120View::m_pUnk0008");
 
 }  // namespace sow

@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Client.ClientFXBudget
+// in the game's category Client/ClientFXBudget
 struct Client_ClientFXBudget : Record {
     static constexpr const char* kPath = "Client.ClientFXBudget";
     static constexpr const char* kType = "ClientFXBudget";
@@ -29,6 +30,7 @@ struct Client_ClientFXBudget : Record {
 };
 
 // Client.ClientFXList
+// in the game's category Client/ClientFXList
 struct Client_ClientFXList : Record {
     static constexpr const char* kPath = "Client.ClientFXList";
     static constexpr const char* kType = "ClientFXList";
@@ -38,6 +40,7 @@ struct Client_ClientFXList : Record {
 };
 
 // Client.ClientFXSequence
+// in the game's category Client/ClientFXSequence
 struct Client_ClientFXSequence : Record {
     static constexpr const char* kPath = "Client.ClientFXSequence";
     static constexpr const char* kType = "ClientFXSequence";
@@ -78,6 +81,7 @@ struct Client_ClientFXSequence : Record {
 };
 
 // Client.DepthOfFieldSettings
+// in the game's category Client/DepthOfFieldSettings
 struct Client_DepthOfFieldSettings : Record {
     static constexpr const char* kPath = "Client.DepthOfFieldSettings";
     static constexpr const char* kType = "DepthOfFieldSettings";
@@ -96,6 +100,7 @@ struct Client_DepthOfFieldSettings : Record {
 };
 
 // Client.GroupedGPUParticleFX
+// in the game's category Client/GroupedGPUParticleFX
 struct Client_GroupedGPUParticleFX : Record {
     static constexpr const char* kPath = "Client.GroupedGPUParticleFX";
     static constexpr const char* kType = "GroupedGPUParticleFX";
@@ -109,6 +114,7 @@ struct Client_GroupedGPUParticleFX : Record {
 };
 
 // Client.MotionBlurSettings
+// in the game's category Client/MotionBlurSettings
 struct Client_MotionBlurSettings : Record {
     static constexpr const char* kPath = "Client.MotionBlurSettings";
     static constexpr const char* kType = "MotionBlurSettings";
@@ -131,6 +137,7 @@ struct Client_PlayerCamera : Record {
 };
 
 // Client.PlayerMovement
+// in the game's category Client/PlayerMovement
 struct Client_PlayerMovement : Record {
     static constexpr const char* kPath = "Client.PlayerMovement";
     static constexpr const char* kType = "PlayerMovement";
@@ -206,6 +213,7 @@ struct Client_PlayerMovement : Record {
 };
 
 // Client.Shared
+// in the game's category Client/Shared
 struct Client_Shared : Record {
     static constexpr const char* kPath = "Client.Shared";
     static constexpr const char* kType = "Shared";
@@ -276,6 +284,7 @@ struct Client_SplashMovies : Record {
 };
 
 // Client.VisionMode
+// in the game's category Client/VisionMode
 struct Client_VisionMode : Record {
     static constexpr const char* kPath = "Client.VisionMode";
     static constexpr const char* kType = "VisionMode";

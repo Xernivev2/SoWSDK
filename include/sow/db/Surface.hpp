@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Surface.AnimImpact
+// in the game's category Surfaces/AnimImpacts
 struct Surface_AnimImpact : Record {
     static constexpr const char* kPath = "Surface.AnimImpact";
     static constexpr const char* kType = "AnimImpact";
@@ -36,6 +37,7 @@ struct Surface_Impact : Record {
 };
 
 // Surface.Surface
+// in the game's category Surfaces/Surfaces
 struct Surface_Surface : Record {
     static constexpr const char* kPath = "Surface.Surface";
     static constexpr const char* kType = "Surface";
@@ -76,6 +78,7 @@ struct Surface_Surface : Record {
 };
 
 // Surface.SurfaceFXType
+// in the game's category Surfaces/SurfaceFXType
 struct Surface_SurfaceFXType : Record {
     static constexpr const char* kPath = "Surface.SurfaceFXType";
     static constexpr const char* kType = "SurfaceFXType";

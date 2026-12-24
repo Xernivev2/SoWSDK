@@ -148,6 +148,7 @@ class Res:
         self.unknown = set()             # why a return's stack is not known
         self.ret_uses = collections.defaultdict(set)   # (call, register) -> how the handler uses it
         self.handed = set()              # (site, callee, global, path, inner): a call handed what a global holds
+        self.categories = {}             # an argument that is a record -> the globals that hold the category it is looked up in
 
 
 class ArgFlow(Values, Callees, Slots):
@@ -1063,6 +1064,8 @@ class ArgFlow(Values, Callees, Slots):
                             ct, fam = self.value_of(t)       # as wide as the register it returns in
                             result = (fam, ("arg", x, ct, (), 16 if fam == "xmm0" else 8, ()))
                             res.fetch.setdefault(x, (f"{t:#x}", kd, ct))
+                            if "category" in (self.helper(t) or {}):
+                                res.categories.setdefault(x, set()).add(self.looked_in(st.get(self.helper(t)["category"])))
                 handled = True
             elif kd == "shared" or (eff is not None and len(eff) == 1 and eff[0] < 0 and kd not in ("push", "raises")):
                 if depth < self.max_depth:
@@ -1316,6 +1319,16 @@ class ArgFlow(Values, Callees, Slots):
             return None
         return one
 
+    @staticmethod
+    def looked_in(v) -> Optional[str]:
+        """The global whose value a record fetch (luaforms.record_fetch) is given as the category, None where it is given another."""
+        return f"{v[1]:#x}" if v and v[0] == "gp" and v[2:] == ((), 0) else None
+
+    @staticmethod
+    def one_of(globals_: Set[Optional[str]]) -> Optional[str]:
+        """The one every path gives, None for two or for one not known."""
+        return next(iter(globals_)) if len(globals_) == 1 else None
+
     def push_record(self, t, st) -> Dict:
         """What a call that pushes one slot pushes: a push helper's value register, Lua type and C
         type (and, for an object push, the script class named in its string); another callee's
@@ -1435,6 +1448,8 @@ class ArgFlow(Values, Callees, Slots):
                 s = {"status": "lost"}
             if k in res.fetch:
                 s["fetch"] = res.fetch[k]
+                if k in res.categories:
+                    s["category"] = self.one_of(res.categories[k])
             args[k] = s
         return {"lua_args": nargs, "self_arg": res.self_arg, "args": args, "flows": res.flows,
                 "lost": sorted(res.lost), "premise": sorted(res.premise), "moved": moved,

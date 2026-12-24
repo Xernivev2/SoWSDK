@@ -15,6 +15,7 @@ struct AI_BandTypeData : Record {
 };
 
 // AI.Planner.Step (type PlannerStep)
+// in the game's category AI/Planner/Steps
 struct AI_Planner_Step : Record {
     static constexpr const char* kPath = "AI.Planner.Step";
     static constexpr const char* kType = "PlannerStep";
@@ -39,6 +40,7 @@ struct AI_Planner_Step_DecoratorBase : AI_Planner_Step {
 };
 
 // AI.Service.ExtraData (type ServiceExtraData)
+// in the game's category AI/Services/ExtraData
 struct AI_Service_ExtraData : Record {
     static constexpr const char* kPath = "AI.Service.ExtraData";
     static constexpr const char* kType = "ServiceExtraData";
@@ -492,6 +494,7 @@ struct ShellOptions : BaseNode {
 };
 
 // DemoSequence.Attribute
+// in the game's category DemoSequence/Attribute
 struct DemoSequence_Attribute : Record {
     static constexpr const char* kPath = "DemoSequence.Attribute";
     static constexpr const char* kType = "Attribute";
@@ -516,12 +519,14 @@ struct Interface_BaseTimelineEvent : Record {
 };
 
 // Interface.ElementSequence
+// in the game's category Interface/ElementSequence
 struct Interface_ElementSequence : Record {
     static constexpr const char* kPath = "Interface.ElementSequence";
     static constexpr const char* kType = "ElementSequence";
 };
 
 // Interface.HUD.Widget (type HUDWidget)
+// in the game's category Interface/HUD/Widget
 struct Interface_HUD_Widget : Record {
     static constexpr const char* kPath = "Interface.HUD.Widget";
     static constexpr const char* kType = "HUDWidget";
@@ -550,6 +555,7 @@ struct Interface_HUD_Widget : Record {
 };
 
 // Interface.HUD.Widget.Event (type HUDEventWidget)
+// in the game's category Interface/HUD/Widget/Events
 struct Interface_HUD_Widget_Event : Interface_HUD_Widget {
     static constexpr const char* kPath = "Interface.HUD.Widget.Event";
     static constexpr const char* kType = "HUDEventWidget";
@@ -596,6 +602,7 @@ struct Interface_HUD_Widget_Event_Selected : Interface_HUD_Widget_Event {
 };
 
 // Interface.Menu.MenuComponent
+// in the game's category Interface/Menu/MenuComponent
 struct Interface_Menu_MenuComponent : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuComponent";
     static constexpr const char* kType = "MenuComponent";
@@ -642,6 +649,7 @@ struct Interface_Menu_MenuComponent : Record {
 };
 
 // Interface.Menu.MenuLayer
+// in the game's category Interface/Menu/MenuLayer
 struct Interface_Menu_MenuLayer : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuLayer";
     static constexpr const char* kType = "MenuLayer";
@@ -709,6 +717,7 @@ struct Interface_Menu_MenuLayer : Record {
 };
 
 // Interface.Menu.MenuSelection.Action (type MenuSelectionAction)
+// in the game's category Interface/Menu/MenuSelection/Action
 struct Interface_Menu_MenuSelection_Action : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Action";
     static constexpr const char* kType = "MenuSelectionAction";
@@ -721,6 +730,7 @@ struct Interface_Menu_MenuSelection_Action_Menu_LayerData : Record {
 };
 
 // Interface.Menu.MenuSelection.Predicate (type MenuSelectionPredicate)
+// in the game's category Interface/Menu/MenuSelection/Predicate
 struct Interface_Menu_MenuSelection_Predicate : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuSelection.Predicate";
     static constexpr const char* kType = "MenuSelectionPredicate";
@@ -752,6 +762,7 @@ struct Interface_Menu_MenuSelection_Predicate : Record {
 };
 
 // Interface.Menu.MenuWidget (type MenuLayerWidget)
+// in the game's category Interface/Menu/MenuWidget
 struct Interface_Menu_MenuWidget : Record {
     static constexpr const char* kPath = "Interface.Menu.MenuWidget";
     static constexpr const char* kType = "MenuLayerWidget";

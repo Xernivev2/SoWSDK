@@ -344,6 +344,7 @@ struct WorldUI_FactionMemberPosPredicate : Record {
 };
 
 // WorldUI.FactionMemberPredicate
+// in the game's category Faction/World/Predicates/FactionMember/Member
 struct WorldUI_FactionMemberPredicate : Record {
     static constexpr const char* kPath = "WorldUI.FactionMemberPredicate";
     static constexpr const char* kType = "FactionMemberPredicate";

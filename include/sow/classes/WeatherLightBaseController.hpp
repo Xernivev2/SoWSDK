@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // WeatherLightBaseController
 //   size 0x148 (328 bytes), concrete, ClassDef flags 0x40
 //   parent: GameBase; 35 virtual slots
@@ -26,10 +30,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     DynArray<void*> m_aUnk0120;                  // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x1c29e78, GOG 0x1c44ea8
-    // +0x138  8 bytes moved at once, one field or several: written, Steam 0x1c2bfb4, GOG 0x1c46fe4
-    uint8 _pad_0138[0x10];
+    db::Record* m_pUnk0138;                      // +0x138  it leads to a record: only records are stored in it, those of the category Weather/Lighting/Base, Steam 0x1c2bfb4, GOG 0x1c46fe4; an address is stored in it, Steam 0x1c2bfb4, GOG 0x1c46fe4
+    uint8 _pad_0140[0x8];
 };
 static_assert(sizeof(WeatherLightBaseController) == 0x148, "WeatherLightBaseController size");
 static_assert(offsetof(WeatherLightBaseController, m_aUnk0120) == 0x120, "WeatherLightBaseController::m_aUnk0120");
+static_assert(offsetof(WeatherLightBaseController, m_pUnk0138) == 0x138, "WeatherLightBaseController::m_pUnk0138");
 
 }  // namespace sow

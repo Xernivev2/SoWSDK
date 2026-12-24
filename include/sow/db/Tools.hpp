@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Tools.ModelPacker
+// in the game's category Tools/ModelPacker
 struct Tools_ModelPacker : Record {
     static constexpr const char* kPath = "Tools.ModelPacker";
     static constexpr const char* kType = "ModelPacker";
@@ -18,6 +19,7 @@ struct Tools_ModelPacker : Record {
 };
 
 // Tools.PrefabEnvironmentRemapping.Environment
+// in the game's category Tools/PrefabEnvironmentRemapping/Environment
 struct Tools_PrefabEnvironmentRemapping_Environment : Record {
     static constexpr const char* kPath = "Tools.PrefabEnvironmentRemapping.Environment";
     static constexpr const char* kType = "Environment";
@@ -26,6 +28,7 @@ struct Tools_PrefabEnvironmentRemapping_Environment : Record {
 };
 
 // Tools.PrefabEnvironmentRemapping.MaterialMapping
+// in the game's category Tools/PrefabEnvironmentRemapping/MaterialMapping
 struct Tools_PrefabEnvironmentRemapping_MaterialMapping : Record {
     static constexpr const char* kPath = "Tools.PrefabEnvironmentRemapping.MaterialMapping";
     static constexpr const char* kType = "MaterialMapping";
@@ -37,6 +40,7 @@ struct Tools_PrefabEnvironmentRemapping_MaterialMapping : Record {
 };
 
 // Tools.ShellShaderRemapping
+// in the game's category Tools/ShellShaderRemapping
 struct Tools_ShellShaderRemapping : Record {
     static constexpr const char* kPath = "Tools.ShellShaderRemapping";
     static constexpr const char* kType = "ShellShaderRemapping";

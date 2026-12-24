@@ -47,7 +47,7 @@ public:
     }
 
     db::AI_SpawnAmbientAIType* m_pAIType;        // +0x1C0  derived
-    //     Property AIType: its class's reader 0x6f013a0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x101317, GOG 0x10d756. It leads to a AI.SpawnAmbientAIType record: a getter of its settings is handed it, Steam 0x102e2c, GOG 0x16e018.
+    //     Property AIType: its class's reader 0x6f013a0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x101317, GOG 0x10d756. It leads to an AI.SpawnAmbientAIType record: a getter of its settings is handed it, Steam 0x102e2c, GOG 0x16e018.
     db::Faction_Definition* m_pUnk01C8;          // +0x1C8  a captain's faction: with +0x1D0 the key the game finds the captain by, Steam 0x1ac4a18, GOG 0x1ae593c
     uint32 m_nUnk01D0;                           // +0x1D0  a captain's number in its faction's pool: with +0x1C8 the key the game finds the captain by, Steam 0x1ac4a18, GOG 0x1ae593c; used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
     uint8 _pad_01D4[0x4];

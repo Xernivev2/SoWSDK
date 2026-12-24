@@ -5,19 +5,26 @@
 
 #include "sow/address.hpp"
 
+namespace sow {
+namespace db {
+struct Combat_Attack;
+struct Combat_Category;
+}  // namespace db
+}
+
 // Lua's static CombatManager functions (roadmap 3.10): each the one engine function its handler calls with
 // every Lua argument, named and typed by it and called through the running build's address of it
 // (roadmap 2.4: sow::Init first). One whose return type is unproven is declared void, marked; calling
 // it warns.
 namespace sow::script::CombatManager {
 
-// Lua CombatManager:DoesAttackUseCategory; Steam 0x27745c, Gog 0x2b14a0
-inline bool DoesAttackUseCategory(void* pArg1, void* pArg2) {
+// Lua CombatManager:DoesAttackUseCategory; Steam 0x27745c, Gog 0x2b14a0; pAttack: of Combat/Attack; pCategory: of Combat/Category
+inline bool DoesAttackUseCategory(db::Combat_Attack* pAttack, db::Combat_Category* pCategory) {
     void* at = sow::Address(sow::ids::CombatManager::DoesAttackUseCategory);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::CombatManager::DoesAttackUseCategory);
     }
-    return reinterpret_cast<bool (*)(void*, void*)>(at)(pArg1, pArg2);
+    return reinterpret_cast<bool (*)(db::Combat_Attack*, db::Combat_Category*)>(at)(pAttack, pCategory);
 }
 
 }  // namespace sow::script::CombatManager

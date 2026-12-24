@@ -213,7 +213,7 @@ NAMED, CONFIRMED_ = 161, 66
 
 def test_the_headers_have_the_named_functions():
     with open(os.path.join(ROOT, "include", "sow", "saved.hpp"), encoding="utf-8") as f:
-        assert "    SOW_UNPROVEN_RESULT void EquipFortUpgrade(void* pArg1, void* pArg2) {\n        void* at = sow::Address(sow::ids::FactionMgr::EquipFortUpgrade);\n" in f.read()
+        assert "    SOW_UNPROVEN_RESULT void EquipFortUpgrade(void* pArg1, db::Faction_FortUpgradeDefinition* pFortUpgradeDefinition) {\n        void* at = sow::Address(sow::ids::FactionMgr::EquipFortUpgrade);\n" in f.read()
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         derived = f.read()
     assert "## Functions the exe's own texts name (66 confirmed, 95 leads)\n" in derived

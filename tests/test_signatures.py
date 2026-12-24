@@ -403,7 +403,7 @@ def test_the_named_slots_signatures():
     # roadmap 1.5's limits, closed by the implementations' own code: the spawn areas' r8 is a bool
     # (NPC's implementation tests r8b); three slots return nothing; seven bools return only 0 or 1
     g = by[("CCharacter", "SetSpawnArea")]
-    assert (g["status"], g["params"]) == ("proven", [("void*", "pArg1"), ("bool", "bArg2")])
+    assert (g["status"], g["params"]) == ("proven", [("db::Record*", "pArg1"), ("bool", "bArg2")])
     assert g["proofs"] == ["parameter 2 (r8, the constant 1 at CCharacter:SetSpawnArea): every implementation "
                            "that reads it (1) uses it as bool"]
     assert (g["ret"], g["reasons"]) == ("void", [])

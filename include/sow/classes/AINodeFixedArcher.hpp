@@ -11,6 +11,9 @@ namespace sow {
 
 namespace db {
 struct AI_FixedArcherSetup;
+struct AI_SmartObjectPicker;
+struct AI_SmartObjects;
+struct Combat_CharacterType;
 }  // namespace db
 
 // AINodeFixedArcher
@@ -28,8 +31,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_023(void* pArg1) override;  // slot 0x23, declared on AINodeAbstract
-    void SetSmartObject(void* pSmartObject) override;  // slot 0x25, declared on AINodeAbstract
-    void SetSmartObjectPicker(void* pSmartObjectPicker) override;  // slot 0x26, declared on AINodeAbstract
+    void SetSmartObject(db::AI_SmartObjects* pSmartObject) override;  // slot 0x25, declared on AINodeAbstract
+    void SetSmartObjectPicker(db::AI_SmartObjectPicker* pSmartObjectPicker) override;  // slot 0x26, declared on AINodeAbstract
     SOW_UNNAMED_SLOT float Unk_02C() override;  // slot 0x2C, declared on AINodeAbstract
     SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AINodeAbstract
@@ -51,13 +54,13 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua AINodeFixedArcher:SetSetupRecord; Steam 0x7500b4, Gog 0x74cacc
-    SOW_UNPROVEN_RESULT void SetSetupRecord(void* pSetupRecord) {
+    // Lua AINodeFixedArcher:SetSetupRecord; Steam 0x7500b4, Gog 0x74cacc; pSetupRecord: of AI/FixedArcherSetup
+    SOW_UNPROVEN_RESULT void SetSetupRecord(db::AI_FixedArcherSetup* pSetupRecord) {
         void* at = sow::Address(sow::ids::AINodeFixedArcher::SetSetupRecord);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::AINodeFixedArcher::SetSetupRecord);
         }
-        return reinterpret_cast<void (*)(AINodeFixedArcher*, void*)>(at)(this, pSetupRecord);
+        return reinterpret_cast<void (*)(AINodeFixedArcher*, db::AI_FixedArcherSetup*)>(at)(this, pSetupRecord);
     }
 
     uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x11f193, GOG 0x137f43
@@ -90,9 +93,8 @@ public:
     float m_fUnk0374;                            // +0x374  a float instruction uses it, Steam 0x257bc9, GOG 0x113b09
     float m_fUnk0378;                            // +0x378  a float instruction uses it, Steam 0x257bc4, GOG 0x113b04
     float m_fUnk037C;                            // +0x37C  a float instruction uses it, Steam 0x257bcd, GOG 0x113b0d
-    // +0x380  8 bytes moved at once, one field or several: read, Steam 0x4a3f8e, GOG 0x54b7b6
-    uint8 _pad_0380[0x8];
-    db::AI_FixedArcherSetup* m_pUnk0388;         // +0x388  it leads to a AI.FixedArcherSetup record: a getter of its settings is handed it, Steam 0x460a40, GOG 0x45b4a4; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::Combat_CharacterType* m_pUnk0380;        // +0x380  it leads to a Combat.CharacterType record: a record of the category Combat/CharacterType is stored in it, Steam 0x5286df, GOG 0x45af37; an address is stored in it, Steam 0x5286df, GOG 0x45af37
+    db::AI_FixedArcherSetup* m_pUnk0388;         // +0x388  it leads to an AI.FixedArcherSetup record: a getter of its settings is handed it, Steam 0x460a40, GOG 0x45b4a4; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x388 r:i64/w:i64: Lua AINodeFixedArcher:SetSetupRecord
     uint8 _pad_0390[0x8];
 };
@@ -121,6 +123,7 @@ static_assert(offsetof(AINodeFixedArcher, m_fUnk0370) == 0x370, "AINodeFixedArch
 static_assert(offsetof(AINodeFixedArcher, m_fUnk0374) == 0x374, "AINodeFixedArcher::m_fUnk0374");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk0378) == 0x378, "AINodeFixedArcher::m_fUnk0378");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk037C) == 0x37C, "AINodeFixedArcher::m_fUnk037C");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk0380) == 0x380, "AINodeFixedArcher::m_pUnk0380");
 static_assert(offsetof(AINodeFixedArcher, m_pUnk0388) == 0x388, "AINodeFixedArcher::m_pUnk0388");
 
 }  // namespace sow

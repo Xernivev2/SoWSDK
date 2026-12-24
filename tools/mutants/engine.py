@@ -29,7 +29,7 @@ m("the frame does not hold it", OW, "                left[FRAME, to[2]] = it\n",
 m("an address handed on is lost", OW, "                rec.born.setdefault((to[0], (0,), about(guards | to[4], to[0], ())), set()).add(it[0])\n", "                pass\n", P, TB)
 m("what it returns is not where it left it", OW, "else {\"rax\": to} if self.itself(t, maker.into) else {}\n", "else {}\n", P, TB)
 m("a member handed on is made here", OW, "to[1:4] == ((), 0, 8)):\n            to = None", "True):\n            to = None", P, TB)
-m("the i-th parameter is the first", OW, "v[:4] == (i, (), 0, 8) for v, _g in rets)", "v[:4] == (0, (), 0, 8) for v, _g in rets)", P, TB)
+m("the i-th parameter is the first", OW, "return v is not None and v[:4] == (i, (), 0, 8)\n", "return v is not None and v[:4] == (0, (), 0, 8)\n", P, TB)
 
 # -- what a jump through a pointer may take (slotparams.py)
 m("a jump that leaves a register unset takes the stack", "sdkgen/slotparams.py", "            stack = stack and (unset is None or unset > 5) ", "            stack = stack ", "takes_no_stack", "tests/test_slotparams.py")

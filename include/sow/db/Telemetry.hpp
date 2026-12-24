@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Telemetry.Settings
+// in the game's category Telemetry/Settings
 struct Telemetry_Settings : Record {
     static constexpr const char* kPath = "Telemetry.Settings";
     static constexpr const char* kType = "Settings";

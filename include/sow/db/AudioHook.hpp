@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // AudioHook.Action
+// in the game's category AudioHooks/Actions
 struct AudioHook_Action : Record {
     static constexpr const char* kPath = "AudioHook.Action";
     static constexpr const char* kType = "Action";
@@ -65,6 +66,7 @@ struct AudioHook_Action : Record {
 };
 
 // AudioHook.Character
+// in the game's category AudioHooks/Characters
 struct AudioHook_Character : Record {
     static constexpr const char* kPath = "AudioHook.Character";
     static constexpr const char* kType = "Character";
@@ -82,6 +84,7 @@ struct AudioHook_Character : Record {
 };
 
 // AudioHook.Condition
+// in the game's category AudioHooks/Conditions
 struct AudioHook_Condition : Record {
     static constexpr const char* kPath = "AudioHook.Condition";
     static constexpr const char* kType = "Condition";
@@ -98,6 +101,7 @@ struct AudioHook_Condition : Record {
 };
 
 // AudioHook.Conversation
+// in the game's category AudioHooks/Conversations
 struct AudioHook_Conversation : Record {
     static constexpr const char* kPath = "AudioHook.Conversation";
     static constexpr const char* kType = "Conversation";
@@ -145,6 +149,7 @@ struct AudioHook_EventPlaybackInfo : Record {
 };
 
 // AudioHook.GameCondition
+// in the game's category AudioHooks/GameConditions
 struct AudioHook_GameCondition : Record {
     static constexpr const char* kPath = "AudioHook.GameCondition";
     static constexpr const char* kType = "GameCondition";
@@ -166,6 +171,7 @@ struct AudioHook_GameCondition : Record {
 };
 
 // AudioHook.Hook
+// in the game's category AudioHooks/Hooks
 struct AudioHook_Hook : Record {
     static constexpr const char* kPath = "AudioHook.Hook";
     static constexpr const char* kType = "Hook";
@@ -178,6 +184,7 @@ struct AudioHook_Hook : Record {
 };
 
 // AudioHook.Key
+// in the game's category AudioHooks/Keys
 struct AudioHook_Key : Record {
     static constexpr const char* kPath = "AudioHook.Key";
     static constexpr const char* kType = "Key";
@@ -187,6 +194,7 @@ struct AudioHook_Key : Record {
 };
 
 // AudioHook.List
+// in the game's category AudioHooks/List
 struct AudioHook_List : Record {
     static constexpr const char* kPath = "AudioHook.List";
     static constexpr const char* kType = "List";
@@ -377,6 +385,7 @@ struct AudioHook_List : Record {
 };
 
 // AudioHook.MixState
+// in the game's category AudioHooks/MixStates
 struct AudioHook_MixState : Record {
     static constexpr const char* kPath = "AudioHook.MixState";
     static constexpr const char* kType = "MixState";
@@ -391,6 +400,7 @@ struct AudioHook_MixState : Record {
 };
 
 // AudioHook.Variable
+// in the game's category AudioHooks/Variables
 struct AudioHook_Variable : Record {
     static constexpr const char* kPath = "AudioHook.Variable";
     static constexpr const char* kType = "Variable";
@@ -401,6 +411,7 @@ struct AudioHook_Variable : Record {
 };
 
 // AudioHook.VariableCondition
+// in the game's category AudioHooks/VariableConditions
 struct AudioHook_VariableCondition : Record {
     static constexpr const char* kPath = "AudioHook.VariableCondition";
     static constexpr const char* kType = "VariableCondition";

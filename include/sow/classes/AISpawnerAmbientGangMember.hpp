@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SpawnAmbientAIType;
+}  // namespace db
+
 class AISpawnerAmbientBase;
 class NPC;
 
@@ -68,8 +72,8 @@ public:
     uint32 m_nUnk01F0;                           // +0x1F0  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
     // +0x1F0 r:i32/w:i32: Lua AISpawnerAmbientGangMember:GetGangSize, AISpawnerAmbientGangMember:SetGangLeader
     uint8 _pad_01F4[0x4];
-    uint64 m_nAIType;                            // +0x1F8  derived
-    //     Property AIType: its class's reader 0x1ac5684 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default).
+    db::AI_SpawnAmbientAIType* m_pAIType;        // +0x1F8  derived
+    //     Property AIType: its class's reader 0x1ac5684 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: an address is stored in it, Steam 0x1ac56d6, GOG 0x1ae65fa. It leads to an AI.SpawnAmbientAIType record: a record of the category AI/SpawnAmbient/AITypes is stored in it, Steam 0x1ac56d6, GOG 0x1ae65fa.
     uint8 m_bCanSpawnWithoutTrait;               // +0x200  derived
     //     Property CanSpawnWithoutGangLeaderTrait: its class's reader 0x1ac5684 stores here the bool its object's property record holds for it, Get(record, Hash("CanSpawnWithoutGangLeaderTrait"), default). The game's own name: 0x1ac5114 prints a message quoting `m_bCanSpawnWithoutTrait == false` only where this byte is zero.
     uint8 m_bCanSpawnBeforeGangLeader;           // +0x201  derived
@@ -79,7 +83,7 @@ public:
 static_assert(sizeof(AISpawnerAmbientGangMember) == 0x208, "AISpawnerAmbientGangMember size");
 static_assert(offsetof(AISpawnerAmbientGangMember, m_refUnk01C0) == 0x1C0, "AISpawnerAmbientGangMember::m_refUnk01C0");
 static_assert(offsetof(AISpawnerAmbientGangMember, m_nUnk01F0) == 0x1F0, "AISpawnerAmbientGangMember::m_nUnk01F0");
-static_assert(offsetof(AISpawnerAmbientGangMember, m_nAIType) == 0x1F8, "AISpawnerAmbientGangMember::m_nAIType");
+static_assert(offsetof(AISpawnerAmbientGangMember, m_pAIType) == 0x1F8, "AISpawnerAmbientGangMember::m_pAIType");
 static_assert(offsetof(AISpawnerAmbientGangMember, m_bCanSpawnWithoutTrait) == 0x200, "AISpawnerAmbientGangMember::m_bCanSpawnWithoutTrait");
 static_assert(offsetof(AISpawnerAmbientGangMember, m_bCanSpawnBeforeGangLeader) == 0x201, "AISpawnerAmbientGangMember::m_bCanSpawnBeforeGangLeader");
 

@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 class BaseClass;
 
 // Group
@@ -29,13 +33,13 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua Group:GetFilteredObjectsWithTag; Steam 0x1c032d0, Gog 0x1c209d4
-    SOW_UNPROVEN_RESULT void GetFilteredObjectsWithTag(void* pArg1, const char* pszArg2, void* pArg3) {
+    // Lua Group:GetFilteredObjectsWithTag; Steam 0x1c032d0, Gog 0x1c209d4; pArg3: of ScriptGroupFilter
+    SOW_UNPROVEN_RESULT void GetFilteredObjectsWithTag(void* pArg1, const char* pszArg2, db::Record* pArg3) {
         void* at = sow::Address(sow::ids::Group::GetFilteredObjectsWithTag);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Group::GetFilteredObjectsWithTag);
         }
-        return reinterpret_cast<void (*)(Group*, void*, const char*, void*)>(at)(this, pArg1, pszArg2, pArg3);
+        return reinterpret_cast<void (*)(Group*, void*, const char*, db::Record*)>(at)(this, pArg1, pszArg2, pArg3);
     }
     // Lua Group:GetGroup; Steam 0x4a5658, Gog 0x54ac70
     SOW_UNPROVEN_RESULT void GetGroup(void* pArg1) {
@@ -64,7 +68,7 @@ public:
 
     // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, an
     // address not every build has, or a name a virtual along this class's line has:
-    //   void GetFilteredGroup(void* pArg1, void* pArg2, uint64 nArg3); (unproven)  Lua Group:GetFilteredGroup; Steam 0x1c03258, Gog 0x1c2095c
+    //   void GetFilteredGroup(void* pArg1, db::Record* pArg2, uint64 nArg3); (unproven)  Lua Group:GetFilteredGroup; Steam 0x1c03258, Gog 0x1c2095c
 
     DynArray<Reference<BaseClass>> m_aUnk0120;   // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x115464, GOG 0x5c776c
     // +0x120 ptr/r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)

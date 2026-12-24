@@ -8,6 +8,7 @@
 namespace sow {
 
 namespace db {
+struct Record;
 struct Weather_AreaFXData;
 }  // namespace db
 
@@ -34,8 +35,7 @@ public:
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
     uint64 m_Unk0128;                            // +0x128  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
-    // +0x130  8 bytes moved at once, one field or several: written, Steam 0x1c2b949, GOG 0x1c46979
-    uint8 _pad_0130[0x8];
+    db::Record* m_pUnk0130;                      // +0x130  it leads to a record: only records are stored in it, those of the category Weather/FX/Area, Steam 0x1c2b949, GOG 0x1c46979; an address is stored in it, Steam 0x1c2b949, GOG 0x1c46979
     db::Weather_AreaFXData* m_pUnk0138;          // +0x138  it leads to a Weather.AreaFXData (WeatherAreaFXData) record: a getter of its settings is handed it, Steam 0x705748, GOG 0x70d27c; memory is reached through it, Steam 0x1a5b29, GOG 0x10d756
     uint8 _pad_0140[0x8];
     uint8 m_Unk0148;                             // +0x148  kind not proven: compared, Steam 0x705202, GOG 0x70cd36
@@ -45,6 +45,7 @@ public:
 static_assert(sizeof(WeatherAreaFXController) == 0x150, "WeatherAreaFXController size");
 static_assert(offsetof(WeatherAreaFXController, m_pUnk0120) == 0x120, "WeatherAreaFXController::m_pUnk0120");
 static_assert(offsetof(WeatherAreaFXController, m_Unk0128) == 0x128, "WeatherAreaFXController::m_Unk0128");
+static_assert(offsetof(WeatherAreaFXController, m_pUnk0130) == 0x130, "WeatherAreaFXController::m_pUnk0130");
 static_assert(offsetof(WeatherAreaFXController, m_pUnk0138) == 0x138, "WeatherAreaFXController::m_pUnk0138");
 static_assert(offsetof(WeatherAreaFXController, m_Unk0148) == 0x148, "WeatherAreaFXController::m_Unk0148");
 static_assert(offsetof(WeatherAreaFXController, m_nUnk014C) == 0x14C, "WeatherAreaFXController::m_nUnk014C");

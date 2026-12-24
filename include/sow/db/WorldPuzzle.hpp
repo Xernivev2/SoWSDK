@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // WorldPuzzle.Door
+// in the game's category WorldPuzzle/Door
 struct WorldPuzzle_Door : Record {
     static constexpr const char* kPath = "WorldPuzzle.Door";
     static constexpr const char* kType = "Door";
@@ -35,6 +36,7 @@ struct WorldPuzzle_Door : Record {
 };
 
 // WorldPuzzle.DoorPiece
+// in the game's category WorldPuzzle/DoorPiece
 struct WorldPuzzle_DoorPiece : Record {
     static constexpr const char* kPath = "WorldPuzzle.DoorPiece";
     static constexpr const char* kType = "DoorPiece";
@@ -45,6 +47,7 @@ struct WorldPuzzle_DoorPiece : Record {
 };
 
 // WorldPuzzle.Focus
+// in the game's category WorldPuzzle/Focus
 struct WorldPuzzle_Focus : Record {
     static constexpr const char* kPath = "WorldPuzzle.Focus";
     static constexpr const char* kType = "Focus";
@@ -90,6 +93,7 @@ struct WorldPuzzle_Focus : Record {
 };
 
 // WorldPuzzle.Perspective
+// in the game's category WorldPuzzle/Perspective
 struct WorldPuzzle_Perspective : Record {
     static constexpr const char* kPath = "WorldPuzzle.Perspective";
     static constexpr const char* kType = "Perspective";
@@ -136,6 +140,7 @@ struct WorldPuzzle_Perspective : Record {
 };
 
 // WorldPuzzle.Rumble
+// in the game's category WorldPuzzle/Rumble
 struct WorldPuzzle_Rumble : Record {
     static constexpr const char* kPath = "WorldPuzzle.Rumble";
     static constexpr const char* kType = "Rumble";
@@ -149,6 +154,7 @@ struct WorldPuzzle_Rumble : Record {
 };
 
 // WorldPuzzle.SeeingStone
+// in the game's category WorldPuzzle/SeeingStone
 struct WorldPuzzle_SeeingStone : Record {
     static constexpr const char* kPath = "WorldPuzzle.SeeingStone";
     static constexpr const char* kType = "SeeingStone";
@@ -209,6 +215,7 @@ struct WorldPuzzle_SeeingStone : Record {
 };
 
 // WorldPuzzle.Shared
+// in the game's category WorldPuzzle/Shared
 struct WorldPuzzle_Shared : Record {
     static constexpr const char* kPath = "WorldPuzzle.Shared";
     static constexpr const char* kType = "Shared";

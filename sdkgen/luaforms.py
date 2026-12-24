@@ -21,6 +21,8 @@ Steam and GOG 1.21 (2026-12-15); docs/lua-internals.md has the functions involve
   slot as 16 bytes built on their own stack (`mov dword [tmp], tag`, then `movups` to the
   top); luahelpers' walk records those as tag stores too (direct_tag).
 - Four push forms, each a rule below: an object, a record, a list and a format.
+- One fetch form: a record. Lua holds a record as a reference, two hashes: the record's name's and its category's. The struct fetch
+  reads them and has the category it is given in rdx searched for the first: it returns a loaded record of that category, or null.
 
 Every rule says only what its checks establish; a helper no rule matches keeps null
 fields.
@@ -32,12 +34,14 @@ from typing import Dict, FrozenSet, List, Optional
 
 from capstone.x86 import X86_OP_MEM, X86_OP_REG
 
+from .database import finds_record
 from .emulate import Emu, EmuError
 from .luastack import REGISTRY_INDEX
 from .vtables import _norm
 from .vtables import mnemonic as _mn
 
 L = ("L",)
+RECORD = "db::Record*"                 # a loaded record of the game's database (sow/db/)
 TAGS = tuple(range(-1, 16))           # -1: no value at the index
 GLOBALS_INDEX = 0xFFFFD8EE            # -10002
 _LA, _TOP, _STACK = 0x100000, 0x200100, 0x300000
@@ -413,11 +417,25 @@ def record_push(hr, fn: int) -> Optional[Dict]:
     nums = [v[1] for _s, _k, v in sorted(w.values) if v and v[0] == "imm"]
     if tags[:4] != [3, 2, 3, 2] or nums[:2] != [0x3F800000, 0x40000000]:
         return None
-    out = {"tag": 5, "lua_type": lua_type(hr, [5]), "c_type": "void*", "register": "rdx", "form": "record"}
+    out = {"tag": 5, "lua_type": lua_type(hr, [5]), "c_type": RECORD, "register": "rdx", "form": "record"}
     mt = _metatable(hr, inner)
     if mt:
         out["metatable"] = mt
     return out
+
+
+def record_fetch(hr, fn: int) -> Optional[Dict]:
+    """A record fetch: (L, a category in rdx). A callee fills a buffer from the Lua value (the reference record_push leaves), and what is
+    returned is the record of the category that a second finds by it (database.finds_record runs it)."""
+    calls = _calls(hr, fn)
+    if len(calls) != 2:
+        return None
+    (_s0, fill, _t0, a0), (_s1, find, _t1, a1) = calls
+    buffer = a0.get("rcx")
+    if fill is None or find is None or a0.get("rdx") != L or not buffer or buffer[0] != "frame" or a1.get("rcx") != buffer \
+            or a1.get("rdx") != ("in", "rdx") or {r[0] for r in hr.walk(fn).rets} != {("ret", find)} or not finds_record(hr.pe, find):
+        return None
+    return {"c_type": RECORD, "form": "record", "category": "rdx"}
 
 
 def list_push(hr, fn: int) -> Optional[Dict]:

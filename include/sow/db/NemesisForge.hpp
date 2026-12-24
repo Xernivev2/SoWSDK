@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // NemesisForge.FirebirdFactionPersonality
+// in the game's category NemesisForge/FirebirdFactionPersonality
 struct NemesisForge_FirebirdFactionPersonality : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdFactionPersonality";
     static constexpr const char* kType = "FirebirdFactionPersonality";
@@ -17,6 +18,7 @@ struct NemesisForge_FirebirdFactionPersonality : Record {
 };
 
 // NemesisForge.FirebirdFactionRole
+// in the game's category NemesisForge/FirebirdFactionRole
 struct NemesisForge_FirebirdFactionRole : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdFactionRole";
     static constexpr const char* kType = "FirebirdFactionRole";
@@ -25,6 +27,7 @@ struct NemesisForge_FirebirdFactionRole : Record {
 };
 
 // NemesisForge.FirebirdFactionTrait
+// in the game's category NemesisForge/FirebirdFactionTrait
 struct NemesisForge_FirebirdFactionTrait : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdFactionTrait";
     static constexpr const char* kType = "FirebirdFactionTrait";
@@ -33,6 +36,7 @@ struct NemesisForge_FirebirdFactionTrait : Record {
 };
 
 // NemesisForge.FirebirdModelScarType
+// in the game's category NemesisForge/FirebirdModelScarType
 struct NemesisForge_FirebirdModelScarType : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdModelScarType";
     static constexpr const char* kType = "FirebirdModelScarType";
@@ -41,6 +45,7 @@ struct NemesisForge_FirebirdModelScarType : Record {
 };
 
 // NemesisForge.FirebirdSimpleModel
+// in the game's category NemesisForge/FirebirdSimpleModel
 struct NemesisForge_FirebirdSimpleModel : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdSimpleModel";
     static constexpr const char* kType = "FirebirdSimpleModel";
@@ -83,12 +88,14 @@ struct NemesisForge_FirebirdSimpleModel : Record {
 };
 
 // NemesisForge.FirebirdSimpleModelColorId
+// in the game's category NemesisForge/FirebirdSimpleModelColorId
 struct NemesisForge_FirebirdSimpleModelColorId : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdSimpleModelColorId";
     static constexpr const char* kType = "FirebirdSimpleModelColorId";
 };
 
 // NemesisForge.FirebirdSimpleModelColorSetup
+// in the game's category NemesisForge/FirebirdSimpleModelColorSetup
 struct NemesisForge_FirebirdSimpleModelColorSetup : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdSimpleModelColorSetup";
     static constexpr const char* kType = "FirebirdSimpleModelColorSetup";
@@ -98,6 +105,7 @@ struct NemesisForge_FirebirdSimpleModelColorSetup : Record {
 };
 
 // NemesisForge.FirebirdSimpleModelHead
+// in the game's category NemesisForge/FirebirdSimpleModelHead
 struct NemesisForge_FirebirdSimpleModelHead : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdSimpleModelHead";
     static constexpr const char* kType = "FirebirdSimpleModelHead";
@@ -111,6 +119,7 @@ struct NemesisForge_FirebirdSimpleModelHead : Record {
 };
 
 // NemesisForge.FirebirdSimpleModelPiece
+// in the game's category NemesisForge/FirebirdSimpleModelPiece
 struct NemesisForge_FirebirdSimpleModelPiece : Record {
     static constexpr const char* kPath = "NemesisForge.FirebirdSimpleModelPiece";
     static constexpr const char* kType = "FirebirdSimpleModelPiece";

@@ -65,7 +65,7 @@ public:
     uint32 m_Unk015C;                            // +0x15C  only moved: written, Steam 0x71ab3e, GOG 0x71e61a
     uint32 m_Unk0160;                            // +0x160  only moved: written, Steam 0x71ab4a, GOG 0x71e626
     uint8 _pad_0164[0x4];
-    db::AI_SpawnVolume* m_pUnk0168;              // +0x168  it leads to a AI.SpawnVolume record: a getter of its settings is handed it, Steam 0x71ae78, GOG 0x71e954; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::AI_SpawnVolume* m_pUnk0168;              // +0x168  it leads to an AI.SpawnVolume record: a getter of its settings is handed it, Steam 0x71ae78, GOG 0x71e954; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x71ac15, GOG 0x71e6f1
     // +0x170 w:f32: Lua AISpawnVolume:Reset
     float m_fFrontBackPadding;                   // +0x174  the setting AI.SpawnVolume.FrontBackPadding fills it, Steam 0x71ab0d, GOG 0x71e5e9; a float instruction uses it, Steam 0x71ab0d, GOG 0x71e5e9

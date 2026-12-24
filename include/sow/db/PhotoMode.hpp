@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // PhotoMode.ApertureSet
+// in the game's category PhotoMode/ApertureSet
 struct PhotoMode_ApertureSet : Record {
     static constexpr const char* kPath = "PhotoMode.ApertureSet";
     static constexpr const char* kType = "ApertureSet";
@@ -24,6 +25,7 @@ struct PhotoMode_ApertureSet : Record {
 };
 
 // PhotoMode.ElementSet
+// in the game's category PhotoMode/ElementSet
 struct PhotoMode_ElementSet : Record {
     static constexpr const char* kPath = "PhotoMode.ElementSet";
     static constexpr const char* kType = "ElementSet";
@@ -49,6 +51,7 @@ struct PhotoMode_ElementSet : Record {
 };
 
 // PhotoMode.FacialAnimSet
+// in the game's category PhotoMode/FacialAnimSet
 struct PhotoMode_FacialAnimSet : Record {
     static constexpr const char* kPath = "PhotoMode.FacialAnimSet";
     static constexpr const char* kType = "FacialAnimSet";
@@ -60,6 +63,7 @@ struct PhotoMode_FacialAnimSet : Record {
 };
 
 // PhotoMode.FacialAnimSetPicker
+// in the game's category PhotoMode/FacialAnimSetPicker
 struct PhotoMode_FacialAnimSetPicker : Record {
     static constexpr const char* kPath = "PhotoMode.FacialAnimSetPicker";
     static constexpr const char* kType = "FacialAnimSetPicker";
@@ -69,6 +73,7 @@ struct PhotoMode_FacialAnimSetPicker : Record {
 };
 
 // PhotoMode.HideCharacterSet
+// in the game's category PhotoMode/HideCharacterSet
 struct PhotoMode_HideCharacterSet : Record {
     static constexpr const char* kPath = "PhotoMode.HideCharacterSet";
     static constexpr const char* kType = "HideCharacterSet";
@@ -78,6 +83,7 @@ struct PhotoMode_HideCharacterSet : Record {
 };
 
 // PhotoMode.MaterialParam
+// in the game's category PhotoMode/MaterialParam
 struct PhotoMode_MaterialParam : Record {
     static constexpr const char* kPath = "PhotoMode.MaterialParam";
     static constexpr const char* kType = "MaterialParam";
@@ -104,6 +110,7 @@ struct PhotoMode_MaterialParam : Record {
 };
 
 // PhotoMode.MaterialSet
+// in the game's category PhotoMode/MaterialSet
 struct PhotoMode_MaterialSet : Record {
     static constexpr const char* kPath = "PhotoMode.MaterialSet";
     static constexpr const char* kType = "MaterialSet";
@@ -127,6 +134,7 @@ struct PhotoMode_MaterialSet : Record {
 };
 
 // PhotoMode.Settings
+// in the game's category PhotoMode/Settings
 struct PhotoMode_Settings : Record {
     static constexpr const char* kPath = "PhotoMode.Settings";
     static constexpr const char* kType = "Settings";
@@ -322,6 +330,7 @@ struct PhotoMode_Settings : Record {
 };
 
 // PhotoMode.SpringValue
+// in the game's category PhotoMode/SpringValue
 struct PhotoMode_SpringValue : Record {
     static constexpr const char* kPath = "PhotoMode.SpringValue";
     static constexpr const char* kType = "SpringValue";

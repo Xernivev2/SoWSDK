@@ -9,12 +9,14 @@
 namespace sow::db {
 
 // Cinematic.Locator
+// in the game's category Cinematic/Locator
 struct Cinematic_Locator : Record {
     static constexpr const char* kPath = "Cinematic.Locator";
     static constexpr const char* kType = "Locator";
 };
 
 // Cinematic.VertexAnimDefinition
+// in the game's category Cinematic/VertexAnimDefinition
 struct Cinematic_VertexAnimDefinition : Record {
     static constexpr const char* kPath = "Cinematic.VertexAnimDefinition";
     static constexpr const char* kType = "VertexAnimDefinition";
@@ -26,12 +28,14 @@ struct Cinematic_VertexAnimDefinition : Record {
 };
 
 // Cinematic.VertexAnimMaterialID
+// in the game's category Cinematic/VertexAnimMaterialID
 struct Cinematic_VertexAnimMaterialID : Record {
     static constexpr const char* kPath = "Cinematic.VertexAnimMaterialID";
     static constexpr const char* kType = "VertexAnimMaterialID";
 };
 
 // Cinematic.VertexAnimMaterialSet
+// in the game's category Cinematic/VertexAnimMaterialSet
 struct Cinematic_VertexAnimMaterialSet : Record {
     static constexpr const char* kPath = "Cinematic.VertexAnimMaterialSet";
     static constexpr const char* kType = "VertexAnimMaterialSet";

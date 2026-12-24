@@ -32,6 +32,7 @@ struct NativeLife_Contact : Record {
 };
 
 // NativeLife.Definition
+// in the game's category NativeLife/Definition
 struct NativeLife_Definition : Record {
     static constexpr const char* kPath = "NativeLife.Definition";
     static constexpr const char* kType = "Definition";
@@ -74,6 +75,7 @@ struct NativeLife_Event : Record {
 };
 
 // NativeLife.GlobalConstants
+// in the game's category NativeLife/GlobalData
 struct NativeLife_GlobalConstants : Record {
     static constexpr const char* kPath = "NativeLife.GlobalConstants";
     static constexpr const char* kType = "GlobalConstants";

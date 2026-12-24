@@ -81,6 +81,7 @@ struct Fire_FireIgnitionType : Record {
 };
 
 // Fire.FireMaterial
+// in the game's category Fire/FireMaterial
 struct Fire_FireMaterial : Record {
     static constexpr const char* kPath = "Fire.FireMaterial";
     static constexpr const char* kType = "FireMaterial";
@@ -92,6 +93,7 @@ struct Fire_FireMaterial : Record {
 };
 
 // Fire.FireProp
+// in the game's category Fire/FireProp
 struct Fire_FireProp : Record {
     static constexpr const char* kPath = "Fire.FireProp";
     static constexpr const char* kType = "FireProp";
@@ -123,6 +125,7 @@ struct Fire_FireStreamAttachFX : Record {
 };
 
 // Fire.FireStreamFX
+// in the game's category Fire/FireStreamFX
 struct Fire_FireStreamFX : Record {
     static constexpr const char* kPath = "Fire.FireStreamFX";
     static constexpr const char* kType = "FireStreamFX";
@@ -165,6 +168,7 @@ struct Fire_FireStreamFX : Record {
 };
 
 // Fire.GlobalConstants
+// in the game's category Fire/GlobalConstants
 struct Fire_GlobalConstants : Record {
     static constexpr const char* kPath = "Fire.GlobalConstants";
     static constexpr const char* kType = "GlobalConstants";

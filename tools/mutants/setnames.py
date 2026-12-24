@@ -73,9 +73,9 @@ n("and m, 0 is something else", '''or m == "and" and src.imm == 0
 n("or m, -1 is something else", 'or m == "or" and not ~src.imm & (1 << 8 * ops[0].size) - 1', "", _CONST, OW)
 n("a count is a constant", "if src is None or src.type != X86_OP_REG or m not in MOVES | COPIES and ROWS.match(m) is None:\n            return SET",
   "if src is None or src.type != X86_OP_REG or m not in MOVES | COPIES and ROWS.match(m) is None:\n            return None", _CONST, OW)
-n("a default hides the setting", "if isinstance(one[0], tuple) and one[0][0] == SETTING and other[0] in (NUM, CONST, IMAGE):", "if False:", _DEFAULT, OW)
-n("another setting is a default", "if isinstance(one[0], tuple) and one[0][0] == SETTING and other[0] in (NUM, CONST, IMAGE):",
-  "if isinstance(one[0], tuple) and one[0][0] == SETTING:", _DEFAULT, OW)
+n("a default hides the setting", "if isinstance(one[0], tuple) and one[0][0] in (SETTING, KEPT) and other[0] in (NUM, CONST, IMAGE):", "if False:", _DEFAULT, OW)
+n("another setting is a default", "if isinstance(one[0], tuple) and one[0][0] in (SETTING, KEPT) and other[0] in (NUM, CONST, IMAGE):",
+  "if isinstance(one[0], tuple) and one[0][0] in (SETTING, KEPT):", _DEFAULT, OW)
 n("a float parameter is not known", '((GIVEN, 4 + i), (), 0, 4, NONE) for i in range(4)', '((GIVEN, 4 + i), (), 0, 4, NONE) for i in range(0)', _CALL, OW)
 n("a callee is told nothing", "tell = tuple(told(vals.get(r)) for r in", "tell = tuple(None for r in", _CALL, OW)
 n("a function between forgets its caller's", "says = tuple((tell[v[1]] if tell else None) if", "says = tuple(None if", _CALL, OW)

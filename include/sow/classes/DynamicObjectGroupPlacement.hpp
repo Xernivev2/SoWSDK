@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct DOG_PlacementID;
+}  // namespace db
+
 // DynamicObjectGroupPlacement
 //   size 0x140 (320 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -28,13 +32,7 @@ public:
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x19fd154, GOG 0x7f185e
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a47523, GOG 0x7f1869
-    struct Unk0130View : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    db::DOG_PlacementID* m_pUnk0130;             // +0x130  it leads to a DOG.PlacementID record: a record of the category DynamicObjectGroup/PlacementID is stored in it, Steam 0x1a4760d, GOG 0x1a68fe9; memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     uint8 m_Unk0138;                             // +0x138  only moved: set to 0, Steam 0x1a4759a, GOG 0x1a68f76
     uint8 _pad_0139[0x7];
 };
@@ -44,7 +42,5 @@ static_assert(offsetof(DynamicObjectGroupPlacement, m_pUnk0128) == 0x128, "Dynam
 static_assert(offsetof(DynamicObjectGroupPlacement, m_pUnk0130) == 0x130, "DynamicObjectGroupPlacement::m_pUnk0130");
 static_assert(offsetof(DynamicObjectGroupPlacement, m_Unk0138) == 0x138, "DynamicObjectGroupPlacement::m_Unk0138");
 static_assert(offsetof(DynamicObjectGroupPlacement::Unk0120View, m_pUnk0008) == 0x8, "DynamicObjectGroupPlacement::Unk0120View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupPlacement::Unk0130View, m_nUnk0001) == 0x1, "DynamicObjectGroupPlacement::Unk0130View::m_nUnk0001");
-static_assert(offsetof(DynamicObjectGroupPlacement::Unk0130View, m_pUnk0018) == 0x18, "DynamicObjectGroupPlacement::Unk0130View::m_pUnk0018");
 
 }  // namespace sow

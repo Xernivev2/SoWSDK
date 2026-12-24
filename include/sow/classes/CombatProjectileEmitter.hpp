@@ -9,6 +9,11 @@
 
 namespace sow {
 
+namespace db {
+struct Inventory_Item;
+struct Record;
+}  // namespace db
+
 class BaseClass;
 
 // CombatProjectileEmitter
@@ -42,10 +47,10 @@ public:
     //     The methods of CombatProjectileEmitter store 0x1fac298 (second, 43 slots) here.
     Reference<CCharacterCombatView> m_refUnk0128; // +0x128  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x148 r:i64: Lua CombatProjectileEmitter:FireProjectile
-    uint64 m_nDefaultItem;                       // +0x150  derived
-    //     Property DefaultItem: its class's reader 0x1a4ef3c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("DefaultItem"), default).
-    uint64 m_nItemOverride;                      // +0x158  derived
-    //     Lua CombatProjectileEmitter:SetItemOverride: this field is the method's only effect on self.
+    db::Inventory_Item* m_pDefaultItem;          // +0x150  derived
+    //     Property DefaultItem: its class's reader 0x1a4ef3c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("DefaultItem"), default). Its type by its uses: an address is stored in it, Steam 0x1a4efd2, GOG 0x1a709b6. It leads to an Inventory.Item record: a record of the category Inventory/Items is stored in it, Steam 0x1a4efd2, GOG 0x1a709b6.
+    db::Record* m_pItemOverride;                 // +0x158  derived
+    //     Lua CombatProjectileEmitter:SetItemOverride: this field is the method's only effect on self. It leads to a record, which Lua looks up in Inventory/Items.
     Reference<BaseClass> m_refUnk0160;           // +0x160  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     // +0x180 r:i64: Lua CombatProjectileEmitter:FireProjectile
     float m_fUnk0188;                            // +0x188  a float instruction uses it, Steam 0x6d9bfa0, GOG 0x1a708a2
@@ -63,8 +68,8 @@ public:
 static_assert(sizeof(CombatProjectileEmitter) == 0x1A0, "CombatProjectileEmitter size");
 static_assert(offsetof(CombatProjectileEmitter, m_pTable0120) == 0x120, "CombatProjectileEmitter::m_pTable0120");
 static_assert(offsetof(CombatProjectileEmitter, m_refUnk0128) == 0x128, "CombatProjectileEmitter::m_refUnk0128");
-static_assert(offsetof(CombatProjectileEmitter, m_nDefaultItem) == 0x150, "CombatProjectileEmitter::m_nDefaultItem");
-static_assert(offsetof(CombatProjectileEmitter, m_nItemOverride) == 0x158, "CombatProjectileEmitter::m_nItemOverride");
+static_assert(offsetof(CombatProjectileEmitter, m_pDefaultItem) == 0x150, "CombatProjectileEmitter::m_pDefaultItem");
+static_assert(offsetof(CombatProjectileEmitter, m_pItemOverride) == 0x158, "CombatProjectileEmitter::m_pItemOverride");
 static_assert(offsetof(CombatProjectileEmitter, m_refUnk0160) == 0x160, "CombatProjectileEmitter::m_refUnk0160");
 static_assert(offsetof(CombatProjectileEmitter, m_fUnk0188) == 0x188, "CombatProjectileEmitter::m_fUnk0188");
 static_assert(offsetof(CombatProjectileEmitter, m_fUnk018C) == 0x18C, "CombatProjectileEmitter::m_fUnk018C");

@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Presentation.AISpawnPredicate
+// in the game's category Presentation/Predicates/AISpawn
 struct Presentation_AISpawnPredicate : Record {
     static constexpr const char* kPath = "Presentation.AISpawnPredicate";
     static constexpr const char* kType = "AISpawnPredicate";
@@ -63,6 +64,7 @@ struct Presentation_ActorDistance : Record {
 };
 
 // Presentation.ActorID
+// in the game's category Presentation/ActorID
 struct Presentation_ActorID : Record {
     static constexpr const char* kPath = "Presentation.ActorID";
     static constexpr const char* kType = "ActorID";
@@ -89,6 +91,7 @@ struct Presentation_ActorSpatial : Record {
 };
 
 // Presentation.AdvanceHook
+// in the game's category Presentation/AdvanceHook
 struct Presentation_AdvanceHook : Record {
     static constexpr const char* kPath = "Presentation.AdvanceHook";
     static constexpr const char* kType = "AdvanceHook";
@@ -99,6 +102,7 @@ struct Presentation_AdvanceHook : Record {
 };
 
 // Presentation.BoneMirror
+// in the game's category Presentation/BoneMirror
 struct Presentation_BoneMirror : Record {
     static constexpr const char* kPath = "Presentation.BoneMirror";
     static constexpr const char* kType = "BoneMirror";
@@ -121,6 +125,7 @@ struct Presentation_Bool : Record {
 };
 
 // Presentation.BundleList
+// in the game's category Presentation/Bundles/List
 struct Presentation_BundleList : Record {
     static constexpr const char* kPath = "Presentation.BundleList";
     static constexpr const char* kType = "BundleList";
@@ -133,6 +138,7 @@ struct Presentation_BundleList : Record {
 };
 
 // Presentation.BundlePicker
+// in the game's category Presentation/Bundles/Picker
 struct Presentation_BundlePicker : Record {
     static constexpr const char* kPath = "Presentation.BundlePicker";
     static constexpr const char* kType = "BundlePicker";
@@ -147,6 +153,7 @@ struct Presentation_BundlePicker : Record {
 };
 
 // Presentation.BundleReserves
+// in the game's category Presentation/Bundles/Reserves
 struct Presentation_BundleReserves : Record {
     static constexpr const char* kPath = "Presentation.BundleReserves";
     static constexpr const char* kType = "BundleReserves";
@@ -156,6 +163,7 @@ struct Presentation_BundleReserves : Record {
 };
 
 // Presentation.BundleSettings
+// in the game's category Presentation/Bundles/Settings
 struct Presentation_BundleSettings : Record {
     static constexpr const char* kPath = "Presentation.BundleSettings";
     static constexpr const char* kType = "BundleSettings";
@@ -189,6 +197,7 @@ struct Presentation_BundleTable : Record {
 };
 
 // Presentation.Bundles
+// in the game's category Presentation/Bundles/Bundles
 struct Presentation_Bundles : Record {
     static constexpr const char* kPath = "Presentation.Bundles";
     static constexpr const char* kType = "Bundles";
@@ -198,6 +207,7 @@ struct Presentation_Bundles : Record {
 };
 
 // Presentation.CameraPool
+// in the game's category Presentation/CameraPool
 struct Presentation_CameraPool : Record {
     static constexpr const char* kPath = "Presentation.CameraPool";
     static constexpr const char* kType = "CameraPool";
@@ -259,6 +269,7 @@ struct Presentation_CameraVariant : Record {
 };
 
 // Presentation.CameraVariantPicker
+// in the game's category Presentation/CameraVariantPicker
 struct Presentation_CameraVariantPicker : Record {
     static constexpr const char* kPath = "Presentation.CameraVariantPicker";
     static constexpr const char* kType = "CameraVariantPicker";
@@ -268,6 +279,7 @@ struct Presentation_CameraVariantPicker : Record {
 };
 
 // Presentation.Cooldown
+// in the game's category Presentation/Cooldowns
 struct Presentation_Cooldown : Record {
     static constexpr const char* kPath = "Presentation.Cooldown";
     static constexpr const char* kType = "Cooldown";
@@ -278,6 +290,7 @@ struct Presentation_Cooldown : Record {
 };
 
 // Presentation.Element
+// in the game's category Presentation/Elements
 struct Presentation_Element : Record {
     static constexpr const char* kPath = "Presentation.Element";
     static constexpr const char* kType = "Element";
@@ -484,6 +497,7 @@ struct Presentation_Element : Record {
 };
 
 // Presentation.Event
+// in the game's category Presentation/Events
 struct Presentation_Event : Record {
     static constexpr const char* kPath = "Presentation.Event";
     static constexpr const char* kType = "Event";
@@ -541,6 +555,7 @@ struct Presentation_Event : Record {
 };
 
 // Presentation.EyeTracking
+// in the game's category Presentation/EyeTracking
 struct Presentation_EyeTracking : Record {
     static constexpr const char* kPath = "Presentation.EyeTracking";
     static constexpr const char* kType = "EyeTracking";
@@ -621,6 +636,7 @@ struct Presentation_GameDataEvalList : Record {
 };
 
 // Presentation.Hiding
+// in the game's category Presentation/Hiding
 struct Presentation_Hiding : Record {
     static constexpr const char* kPath = "Presentation.Hiding";
     static constexpr const char* kType = "Hiding";
@@ -861,6 +877,7 @@ struct Presentation_PreSequenceData : Record {
 };
 
 // Presentation.PriorityEntry
+// in the game's category Presentation/Priority/Entry
 struct Presentation_PriorityEntry : Record {
     static constexpr const char* kPath = "Presentation.PriorityEntry";
     static constexpr const char* kType = "PriorityEntry";
@@ -869,6 +886,7 @@ struct Presentation_PriorityEntry : Record {
 };
 
 // Presentation.PriorityMap
+// in the game's category Presentation/Priority/Map
 struct Presentation_PriorityMap : Record {
     static constexpr const char* kPath = "Presentation.PriorityMap";
     static constexpr const char* kType = "PriorityMap";
@@ -878,6 +896,7 @@ struct Presentation_PriorityMap : Record {
 };
 
 // Presentation.Relay
+// in the game's category Presentation/Relays
 struct Presentation_Relay : Record {
     static constexpr const char* kPath = "Presentation.Relay";
     static constexpr const char* kType = "Relay";
@@ -894,12 +913,14 @@ struct Presentation_Relay : Record {
 };
 
 // Presentation.ScriptKey
+// in the game's category Presentation/ScriptKey
 struct Presentation_ScriptKey : Record {
     static constexpr const char* kPath = "Presentation.ScriptKey";
     static constexpr const char* kType = "ScriptKey";
 };
 
 // Presentation.ScriptKeyList
+// in the game's category Presentation/ScriptKey/Lists
 struct Presentation_ScriptKeyList : Record {
     static constexpr const char* kPath = "Presentation.ScriptKeyList";
     static constexpr const char* kType = "ScriptKeyList";
@@ -971,6 +992,7 @@ struct Presentation_SequencePredicate : Record {
 };
 
 // Presentation.Settings
+// in the game's category Presentation/Settings
 struct Presentation_Settings : Record {
     static constexpr const char* kPath = "Presentation.Settings";
     static constexpr const char* kType = "Settings";
@@ -1069,6 +1091,7 @@ struct Presentation_TargetSettings : Record {
 };
 
 // Presentation.Ticket
+// in the game's category Presentation/Tickets
 struct Presentation_Ticket : Record {
     static constexpr const char* kPath = "Presentation.Ticket";
     static constexpr const char* kType = "Ticket";
@@ -1095,6 +1118,7 @@ struct Presentation_VisionModePredicate : Record {
 };
 
 // Presentation.WorldFrame
+// in the game's category Presentation/WorldFrame
 struct Presentation_WorldFrame : Record {
     static constexpr const char* kPath = "Presentation.WorldFrame";
     static constexpr const char* kType = "WorldFrame";

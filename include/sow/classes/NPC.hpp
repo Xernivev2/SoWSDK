@@ -17,20 +17,35 @@ namespace sow {
 namespace db {
 struct AI_Alertness_Level;
 struct AI_Alertness_Profile;
+struct AI_BandType;
+struct AI_CircleAlly;
 struct AI_DispatchConfig;
+struct AI_Investigation;
 struct AI_LeadPlayer;
+struct AI_Morale_Modifier;
 struct AI_Morale_Profile;
+struct AI_Morale_Range;
+struct AI_Perception;
 struct AI_Perception_PerceptionWeatherMod;
+struct AI_Posture;
+struct AI_SensorSets;
+struct AI_SmartObjectPicker;
+struct AI_SmartObjects;
+struct AI_SpawnAmbientNodeTag;
 struct AI_Talk;
 struct AI_TargetSelectSets;
 struct AI_Template;
 struct AudioHook_Key;
+struct Character_Alignments;
 struct Combat_TargetInfighting;
 struct Combat_TranslationScaling;
 struct Inventory_Item;
 struct PathSystem_ConnectionGeneration;
 struct PathSystem_DynamicOffMeshLinkType;
 struct PathSystem_MoveStates;
+struct PathSystem_OffMeshCapabilitySet;
+struct Quest_Quest;
+struct Record;
 }  // namespace db
 
 class AINodeAbstract;
@@ -81,21 +96,21 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:AddNodeTag; Steam 0x500084, Gog 0x22f1d4
-    SOW_UNPROVEN_RESULT void AddNodeTag(void* pNodeTag) {
+    // Lua NPC:AddNodeTag; Steam 0x500084, Gog 0x22f1d4; pNodeTag: of AI/SpawnAmbient/NodeTags
+    SOW_UNPROVEN_RESULT void AddNodeTag(db::AI_SpawnAmbientNodeTag* pNodeTag) {
         void* at = sow::Address(sow::ids::NPC::AddNodeTag);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AddNodeTag);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pNodeTag);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SpawnAmbientNodeTag*)>(at)(this, pNodeTag);
     }
-    // Lua NPC:AddSensorSet; Steam 0x1a8a9d4, Gog 0x1aac130
-    SOW_UNPROVEN_RESULT void AddSensorSet(void* pSensorSet) {
+    // Lua NPC:AddSensorSet; Steam 0x1a8a9d4, Gog 0x1aac130; pSensorSet: of AI/SensorSets
+    SOW_UNPROVEN_RESULT void AddSensorSet(db::AI_SensorSets* pSensorSet) {
         void* at = sow::Address(sow::ids::NPC::AddSensorSet);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AddSensorSet);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pSensorSet);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SensorSets*)>(at)(this, pSensorSet);
     }
     // Lua NPC:AllowMoveTowardSpawner; Steam 0x1a8a9f8, Gog 0x1aac154
     SOW_UNPROVEN_RESULT void AllowMoveTowardSpawner(bool bMoveTowardSpawner) {
@@ -105,53 +120,53 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*, bool)>(at)(this, bMoveTowardSpawner);
     }
-    // Lua NPC:AmbientAnimateSmartObject; Steam 0x1a8aa20, Gog 0x1aac17c
-    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObject(void* pArg1) {
+    // Lua NPC:AmbientAnimateSmartObject; Steam 0x1a8aa20, Gog 0x1aac17c; pSmartObjects: of AI/SmartObjects
+    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObject(db::AI_SmartObjects* pSmartObjects) {
         void* at = sow::Address(sow::ids::NPC::AmbientAnimateSmartObject);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AmbientAnimateSmartObject);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjects*)>(at)(this, pSmartObjects);
     }
-    // Lua NPC:AmbientAnimateSmartObjectPicker; Steam 0x1a8aa64, Gog 0x1aac1c0
-    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectPicker(void* pArg1) {
+    // Lua NPC:AmbientAnimateSmartObjectPicker; Steam 0x1a8aa64, Gog 0x1aac1c0; pSmartObjectPicker: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectPicker(db::AI_SmartObjectPicker* pSmartObjectPicker) {
         void* at = sow::Address(sow::ids::NPC::AmbientAnimateSmartObjectPicker);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AmbientAnimateSmartObjectPicker);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjectPicker*)>(at)(this, pSmartObjectPicker);
     }
-    // Lua NPC:AmbientAnimateSmartObjectPickerLooping; Steam 0x1a8aaa8, Gog 0x1aac204
-    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectPickerLooping(void* pArg1, float fArg2) {
+    // Lua NPC:AmbientAnimateSmartObjectPickerLooping; Steam 0x1a8aaa8, Gog 0x1aac204; pSmartObjectPicker: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectPickerLooping(db::AI_SmartObjectPicker* pSmartObjectPicker, float fArg2) {
         void* at = sow::Address(sow::ids::NPC::AmbientAnimateSmartObjectPickerLooping);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AmbientAnimateSmartObjectPickerLooping);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, float)>(at)(this, pArg1, fArg2);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjectPicker*, float)>(at)(this, pSmartObjectPicker, fArg2);
     }
-    // Lua NPC:AmbientAnimateSmartObjectPickerWithTarget; Steam 0x1a8ab00, Gog 0x1aac25c
-    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectPickerWithTarget(void* pArg1, GameBase* pArg2) {
+    // Lua NPC:AmbientAnimateSmartObjectPickerWithTarget; Steam 0x1a8ab00, Gog 0x1aac25c; pSmartObjectPicker: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectPickerWithTarget(db::AI_SmartObjectPicker* pSmartObjectPicker, GameBase* pArg2) {
         void* at = sow::Address(sow::ids::NPC::AmbientAnimateSmartObjectPickerWithTarget);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AmbientAnimateSmartObjectPickerWithTarget);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, GameBase*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjectPicker*, GameBase*)>(at)(this, pSmartObjectPicker, pArg2);
     }
-    // Lua NPC:AmbientAnimateSmartObjectPickerWithTargetLooping; Steam 0x1a8ab5c, Gog 0x1aac2b8
-    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectPickerWithTargetLooping(void* pArg1, GameBase* pArg2, float fArg3) {
+    // Lua NPC:AmbientAnimateSmartObjectPickerWithTargetLooping; Steam 0x1a8ab5c, Gog 0x1aac2b8; pSmartObjectPicker: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectPickerWithTargetLooping(db::AI_SmartObjectPicker* pSmartObjectPicker, GameBase* pArg2, float fArg3) {
         void* at = sow::Address(sow::ids::NPC::AmbientAnimateSmartObjectPickerWithTargetLooping);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AmbientAnimateSmartObjectPickerWithTargetLooping);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, GameBase*, float)>(at)(this, pArg1, pArg2, fArg3);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjectPicker*, GameBase*, float)>(at)(this, pSmartObjectPicker, pArg2, fArg3);
     }
-    // Lua NPC:AmbientAnimateSmartObjectWithTarget; Steam 0x1a8abcc, Gog 0x1aac328
-    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectWithTarget(void* pArg1, GameBase* pArg2) {
+    // Lua NPC:AmbientAnimateSmartObjectWithTarget; Steam 0x1a8abcc, Gog 0x1aac328; pSmartObjects: of AI/SmartObjects
+    SOW_UNPROVEN_RESULT void AmbientAnimateSmartObjectWithTarget(db::AI_SmartObjects* pSmartObjects, GameBase* pArg2) {
         void* at = sow::Address(sow::ids::NPC::AmbientAnimateSmartObjectWithTarget);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AmbientAnimateSmartObjectWithTarget);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, GameBase*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjects*, GameBase*)>(at)(this, pSmartObjects, pArg2);
     }
     // Lua NPC:AnimateClear; Steam 0x757f50, Gog 0x79d860
     SOW_UNPROVEN_RESULT void AnimateClear(bool bArg1) {
@@ -169,61 +184,61 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:AnimateSmartObject; Steam 0x1a8ac48, Gog 0x1aac3a4
-    SOW_UNPROVEN_RESULT void AnimateSmartObject(void* pArg1) {
+    // Lua NPC:AnimateSmartObject; Steam 0x1a8ac48, Gog 0x1aac3a4; pSmartObjects: of AI/SmartObjects
+    SOW_UNPROVEN_RESULT void AnimateSmartObject(db::AI_SmartObjects* pSmartObjects) {
         void* at = sow::Address(sow::ids::NPC::AnimateSmartObject);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AnimateSmartObject);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjects*)>(at)(this, pSmartObjects);
     }
-    // Lua NPC:AnimateSmartObjectPicker; Steam 0x757d6c, Gog 0x79d67c
-    SOW_UNPROVEN_RESULT void AnimateSmartObjectPicker(void* pArg1) {
+    // Lua NPC:AnimateSmartObjectPicker; Steam 0x757d6c, Gog 0x79d67c; pSmartObjectPicker: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void AnimateSmartObjectPicker(db::AI_SmartObjectPicker* pSmartObjectPicker) {
         void* at = sow::Address(sow::ids::NPC::AnimateSmartObjectPicker);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AnimateSmartObjectPicker);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjectPicker*)>(at)(this, pSmartObjectPicker);
     }
-    // Lua NPC:AnimateSmartObjectPickerLooping; Steam 0x1a8ac8c, Gog 0x1aac3e8
-    SOW_UNPROVEN_RESULT void AnimateSmartObjectPickerLooping(void* pArg1, float fArg2) {
+    // Lua NPC:AnimateSmartObjectPickerLooping; Steam 0x1a8ac8c, Gog 0x1aac3e8; pSmartObjectPicker: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void AnimateSmartObjectPickerLooping(db::AI_SmartObjectPicker* pSmartObjectPicker, float fArg2) {
         void* at = sow::Address(sow::ids::NPC::AnimateSmartObjectPickerLooping);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AnimateSmartObjectPickerLooping);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, float)>(at)(this, pArg1, fArg2);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjectPicker*, float)>(at)(this, pSmartObjectPicker, fArg2);
     }
-    // Lua NPC:AnimateSmartObjectPickerWithTarget; Steam 0x1a8ace4, Gog 0x1aac440
-    SOW_UNPROVEN_RESULT void AnimateSmartObjectPickerWithTarget(void* pArg1, GameBase* pArg2) {
+    // Lua NPC:AnimateSmartObjectPickerWithTarget; Steam 0x1a8ace4, Gog 0x1aac440; pSmartObjectPicker: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void AnimateSmartObjectPickerWithTarget(db::AI_SmartObjectPicker* pSmartObjectPicker, GameBase* pArg2) {
         void* at = sow::Address(sow::ids::NPC::AnimateSmartObjectPickerWithTarget);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AnimateSmartObjectPickerWithTarget);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, GameBase*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjectPicker*, GameBase*)>(at)(this, pSmartObjectPicker, pArg2);
     }
-    // Lua NPC:AnimateSmartObjectPickerWithTargetLooping; Steam 0x1a8ad40, Gog 0x1aac49c
-    SOW_UNPROVEN_RESULT void AnimateSmartObjectPickerWithTargetLooping(void* pArg1, GameBase* pArg2, float fArg3) {
+    // Lua NPC:AnimateSmartObjectPickerWithTargetLooping; Steam 0x1a8ad40, Gog 0x1aac49c; pSmartObjectPicker: of AI/SmartObjectPicker
+    SOW_UNPROVEN_RESULT void AnimateSmartObjectPickerWithTargetLooping(db::AI_SmartObjectPicker* pSmartObjectPicker, GameBase* pArg2, float fArg3) {
         void* at = sow::Address(sow::ids::NPC::AnimateSmartObjectPickerWithTargetLooping);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AnimateSmartObjectPickerWithTargetLooping);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, GameBase*, float)>(at)(this, pArg1, pArg2, fArg3);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjectPicker*, GameBase*, float)>(at)(this, pSmartObjectPicker, pArg2, fArg3);
     }
-    // Lua NPC:AnimateSmartObjectWithTarget; Steam 0x1a8ae68, Gog 0x1aac5c4
-    SOW_UNPROVEN_RESULT void AnimateSmartObjectWithTarget(void* pArg1, GameBase* pArg2) {
+    // Lua NPC:AnimateSmartObjectWithTarget; Steam 0x1a8ae68, Gog 0x1aac5c4; pSmartObjects: of AI/SmartObjects
+    SOW_UNPROVEN_RESULT void AnimateSmartObjectWithTarget(db::AI_SmartObjects* pSmartObjects, GameBase* pArg2) {
         void* at = sow::Address(sow::ids::NPC::AnimateSmartObjectWithTarget);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::AnimateSmartObjectWithTarget);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, GameBase*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SmartObjects*, GameBase*)>(at)(this, pSmartObjects, pArg2);
     }
-    // Lua NPC:ApplyMoraleModifier; Steam 0x1a8b368, Gog 0x1aacac4
-    SOW_UNPROVEN_RESULT void ApplyMoraleModifier(void* pArg1, CCharacter* pArg2) {
+    // Lua NPC:ApplyMoraleModifier; Steam 0x1a8b368, Gog 0x1aacac4; pMoraleModifier: of AI/Morale/Modifiers
+    SOW_UNPROVEN_RESULT void ApplyMoraleModifier(db::AI_Morale_Modifier* pMoraleModifier, CCharacter* pArg2) {
         void* at = sow::Address(sow::ids::NPC::ApplyMoraleModifier);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::ApplyMoraleModifier);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, CCharacter*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, db::AI_Morale_Modifier*, CCharacter*)>(at)(this, pMoraleModifier, pArg2);
     }
     // Lua NPC:AssignNode; Steam 0x690220, Gog 0x4c9724
     SOW_UNPROVEN_RESULT void AssignNode(AINodeAbstract* pArg1) {
@@ -249,21 +264,21 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:CircleAlly; Steam 0x1a8b45c, Gog 0x1aacbb8
-    SOW_UNPROVEN_RESULT void CircleAlly(CCharacter* pArg1, void* pArg2) {
+    // Lua NPC:CircleAlly; Steam 0x1a8b45c, Gog 0x1aacbb8; pCircleAlly: of AI/CircleAlly
+    SOW_UNPROVEN_RESULT void CircleAlly(CCharacter* pArg1, db::AI_CircleAlly* pCircleAlly) {
         void* at = sow::Address(sow::ids::NPC::CircleAlly);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::CircleAlly);
         }
-        return reinterpret_cast<void (*)(NPC*, CCharacter*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, CCharacter*, db::AI_CircleAlly*)>(at)(this, pArg1, pCircleAlly);
     }
-    // Lua NPC:CircleMidPoint; Steam 0x1a8b498, Gog 0x1aacbf4
-    SOW_UNPROVEN_RESULT void CircleMidPoint(CCharacter* pArg1, CCharacter* pArg2, void* pArg3) {
+    // Lua NPC:CircleMidPoint; Steam 0x1a8b498, Gog 0x1aacbf4; pCircleAlly: of AI/CircleAlly
+    SOW_UNPROVEN_RESULT void CircleMidPoint(CCharacter* pArg1, CCharacter* pArg2, db::AI_CircleAlly* pCircleAlly) {
         void* at = sow::Address(sow::ids::NPC::CircleMidPoint);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::CircleMidPoint);
         }
-        return reinterpret_cast<void (*)(NPC*, CCharacter*, CCharacter*, void*)>(at)(this, pArg1, pArg2, pArg3);
+        return reinterpret_cast<void (*)(NPC*, CCharacter*, CCharacter*, db::AI_CircleAlly*)>(at)(this, pArg1, pArg2, pCircleAlly);
     }
     // Lua NPC:ClearCircleAlly; Steam 0x1a8b5ac, Gog 0x1aacd08
     SOW_UNPROVEN_RESULT void ClearCircleAlly() {
@@ -466,20 +481,20 @@ public:
         return reinterpret_cast<void (*)(NPC*, CCharacter*, AINodeFlee*)>(at)(this, pArg1, pArg2);
     }
     // Lua NPC:GetAlertness; Steam 0x190f70, Gog 0x1fd5f0
-    void* GetAlertness() {
+    db::Record* GetAlertness() {
         void* at = sow::Address(sow::ids::NPC::GetAlertness);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::GetAlertness);
         }
-        return reinterpret_cast<void* (*)(NPC*)>(at)(this);
+        return reinterpret_cast<db::Record* (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:GetFollowers; Steam 0x1a8c900, Gog 0x1aae05c
-    SOW_UNPROVEN_RESULT void GetFollowers(void* pArg1, void* pArg2) {
+    // Lua NPC:GetFollowers; Steam 0x1a8c900, Gog 0x1aae05c; pBandType: of AI/BandTypes
+    SOW_UNPROVEN_RESULT void GetFollowers(void* pArg1, db::AI_BandType* pBandType) {
         void* at = sow::Address(sow::ids::NPC::GetFollowers);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::GetFollowers);
         }
-        return reinterpret_cast<void (*)(NPC*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, void*, db::AI_BandType*)>(at)(this, pArg1, pBandType);
     }
     // Lua NPC:GetJobBattleNode; Steam 0x1a8c924, Gog 0x1aae080
     BaseClass* GetJobBattleNode() {
@@ -529,13 +544,13 @@ public:
         }
         return reinterpret_cast<bool (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:HasNodeTag; Steam 0x1a8ce40, Gog 0x1aae59c
-    bool HasNodeTag(void* pNodeTag) {
+    // Lua NPC:HasNodeTag; Steam 0x1a8ce40, Gog 0x1aae59c; pNodeTag: of AI/SpawnAmbient/NodeTags
+    bool HasNodeTag(db::AI_SpawnAmbientNodeTag* pNodeTag) {
         void* at = sow::Address(sow::ids::NPC::HasNodeTag);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::HasNodeTag);
         }
-        return reinterpret_cast<bool (*)(NPC*, void*)>(at)(this, pNodeTag);
+        return reinterpret_cast<bool (*)(NPC*, db::AI_SpawnAmbientNodeTag*)>(at)(this, pNodeTag);
     }
     // Lua NPC:HidePiece; Steam 0x1a8ce98, Gog 0x1aae5f4
     SOW_UNPROVEN_RESULT void HidePiece(const char* pszArg1, bool bArg2) {
@@ -577,21 +592,21 @@ public:
         }
         return reinterpret_cast<bool (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:IsMoraleInRange; Steam 0x1a8d294, Gog 0x1aaea08
-    bool IsMoraleInRange(void* pMoraleInRange) {
+    // Lua NPC:IsMoraleInRange; Steam 0x1a8d294, Gog 0x1aaea08; pMoraleInRange: of AI/Morale/Ranges
+    bool IsMoraleInRange(db::AI_Morale_Range* pMoraleInRange) {
         void* at = sow::Address(sow::ids::NPC::IsMoraleInRange);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::IsMoraleInRange);
         }
-        return reinterpret_cast<bool (*)(NPC*, void*)>(at)(this, pMoraleInRange);
+        return reinterpret_cast<bool (*)(NPC*, db::AI_Morale_Range*)>(at)(this, pMoraleInRange);
     }
-    // Lua NPC:IsPresetFactionMember; Steam 0x19b6b78, Gog 0x19daac8
-    bool IsPresetFactionMember(void* pPresetFactionMember) {
+    // Lua NPC:IsPresetFactionMember; Steam 0x19b6b78, Gog 0x19daac8; pPresetFactionMember: of Faction/PresetMembers
+    bool IsPresetFactionMember(db::Record* pPresetFactionMember) {
         void* at = sow::Address(sow::ids::NPC::IsPresetFactionMember);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::IsPresetFactionMember);
         }
-        return reinterpret_cast<bool (*)(NPC*, void*)>(at)(this, pPresetFactionMember);
+        return reinterpret_cast<bool (*)(NPC*, db::Record*)>(at)(this, pPresetFactionMember);
     }
     // Lua NPC:IsRetreating; Steam 0x2f9ba0, Gog 0x13b5d0
     bool IsRetreating() {
@@ -601,13 +616,13 @@ public:
         }
         return reinterpret_cast<bool (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:LeadPlayer; Steam 0x1a8d2c8, Gog 0x1aaea3c
-    SOW_UNPROVEN_RESULT void LeadPlayer(AINodeAbstract* pArg1, void* pArg2) {
+    // Lua NPC:LeadPlayer; Steam 0x1a8d2c8, Gog 0x1aaea3c; pLeadPlayer: of AI/LeadPlayer
+    SOW_UNPROVEN_RESULT void LeadPlayer(AINodeAbstract* pArg1, db::AI_LeadPlayer* pLeadPlayer) {
         void* at = sow::Address(sow::ids::NPC::LeadPlayer);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::LeadPlayer);
         }
-        return reinterpret_cast<void (*)(NPC*, AINodeAbstract*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, AINodeAbstract*, db::AI_LeadPlayer*)>(at)(this, pArg1, pLeadPlayer);
     }
     // Lua NPC:Menace; Steam 0x1a8d3c8, Gog 0x1aaeb60
     SOW_UNPROVEN_RESULT void Menace(AINodeMenacePlace* pArg1, const char* pszArg2) {
@@ -705,13 +720,13 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:RemoveNodeTag; Steam 0x7bc94c, Gog 0x7b8a1c
-    SOW_UNPROVEN_RESULT void RemoveNodeTag(void* pNodeTag) {
+    // Lua NPC:RemoveNodeTag; Steam 0x7bc94c, Gog 0x7b8a1c; pNodeTag: of AI/SpawnAmbient/NodeTags
+    SOW_UNPROVEN_RESULT void RemoveNodeTag(db::AI_SpawnAmbientNodeTag* pNodeTag) {
         void* at = sow::Address(sow::ids::NPC::RemoveNodeTag);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::RemoveNodeTag);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pNodeTag);
+        return reinterpret_cast<void (*)(NPC*, db::AI_SpawnAmbientNodeTag*)>(at)(this, pNodeTag);
     }
     // Lua NPC:ResetAlignment; Steam 0x7d722c, Gog 0x7d3c58
     SOW_UNPROVEN_RESULT void ResetAlignment() {
@@ -753,37 +768,37 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:Search; Steam 0x1a8d9a4, Gog 0x1aaf13c
-    SOW_UNPROVEN_RESULT void Search(GameBase* pArg1, void* pArg2) {
+    // Lua NPC:Search; Steam 0x1a8d9a4, Gog 0x1aaf13c; pInvestigation: of AI/Investigation
+    SOW_UNPROVEN_RESULT void Search(GameBase* pArg1, db::AI_Investigation* pInvestigation) {
         void* at = sow::Address(sow::ids::NPC::Search);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::Search);
         }
-        return reinterpret_cast<void (*)(NPC*, GameBase*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, GameBase*, db::AI_Investigation*)>(at)(this, pArg1, pInvestigation);
     }
-    // Lua NPC:SearchNear; Steam 0x1a8da74, Gog 0x1aaf20c
-    SOW_UNPROVEN_RESULT void SearchNear(GameBase* pArg1, GameBase* pArg2, void* pArg3) {
+    // Lua NPC:SearchNear; Steam 0x1a8da74, Gog 0x1aaf20c; pInvestigation: of AI/Investigation
+    SOW_UNPROVEN_RESULT void SearchNear(GameBase* pArg1, GameBase* pArg2, db::AI_Investigation* pInvestigation) {
         void* at = sow::Address(sow::ids::NPC::SearchNear);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SearchNear);
         }
-        return reinterpret_cast<void (*)(NPC*, GameBase*, GameBase*, void*)>(at)(this, pArg1, pArg2, pArg3);
+        return reinterpret_cast<void (*)(NPC*, GameBase*, GameBase*, db::AI_Investigation*)>(at)(this, pArg1, pArg2, pInvestigation);
     }
-    // Lua NPC:SetAlertnessProfile; Steam 0x4ffb3c, Gog 0x2301d4
-    SOW_UNPROVEN_RESULT void SetAlertnessProfile(void* pAlertnessProfile) {
+    // Lua NPC:SetAlertnessProfile; Steam 0x4ffb3c, Gog 0x2301d4; pAlertnessProfile: of AI/Alertness/Profile
+    SOW_UNPROVEN_RESULT void SetAlertnessProfile(db::AI_Alertness_Profile* pAlertnessProfile) {
         void* at = sow::Address(sow::ids::NPC::SetAlertnessProfile);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SetAlertnessProfile);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pAlertnessProfile);
+        return reinterpret_cast<void (*)(NPC*, db::AI_Alertness_Profile*)>(at)(this, pAlertnessProfile);
     }
-    // Lua NPC:SetAlignment; Steam 0x7d2ed4, Gog 0x7cfe04
-    SOW_UNPROVEN_RESULT void SetAlignment(void* pAlignment) {
+    // Lua NPC:SetAlignment; Steam 0x7d2ed4, Gog 0x7cfe04; pAlignment: of Character/Alignments
+    SOW_UNPROVEN_RESULT void SetAlignment(db::Character_Alignments* pAlignment) {
         void* at = sow::Address(sow::ids::NPC::SetAlignment);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SetAlignment);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pAlignment);
+        return reinterpret_cast<void (*)(NPC*, db::Character_Alignments*)>(at)(this, pAlignment);
     }
     // Lua NPC:SetAmbientMovementSpeed; Steam 0x1a8db54, Gog 0x1aaf2ec
     SOW_UNPROVEN_RESULT void SetAmbientMovementSpeed(const char* pszAmbientMovementSpeed) {
@@ -825,13 +840,13 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*, bool)>(at)(this, bDispatchedOnBrandActivation);
     }
-    // Lua NPC:SetFollowLeader; Steam 0x1a8dd04, Gog 0x1aaf49c
-    SOW_UNPROVEN_RESULT void SetFollowLeader(CCharacter* pArg1, void* pArg2) {
+    // Lua NPC:SetFollowLeader; Steam 0x1a8dd04, Gog 0x1aaf49c; pBandType: of AI/BandTypes
+    SOW_UNPROVEN_RESULT void SetFollowLeader(CCharacter* pArg1, db::AI_BandType* pBandType) {
         void* at = sow::Address(sow::ids::NPC::SetFollowLeader);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SetFollowLeader);
         }
-        return reinterpret_cast<void (*)(NPC*, CCharacter*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(NPC*, CCharacter*, db::AI_BandType*)>(at)(this, pArg1, pBandType);
     }
     // Lua NPC:SetInvestigateDeadBodies; Steam 0x1a8dd90, Gog 0x1aaf528
     SOW_UNPROVEN_RESULT void SetInvestigateDeadBodies(bool bInvestigateDeadBodies) {
@@ -849,13 +864,13 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*, bool)>(at)(this, bMandatoryNodeTags);
     }
-    // Lua NPC:SetMorale; Steam 0x1a8ddd0, Gog 0x1aaf568
-    SOW_UNPROVEN_RESULT void SetMorale(void* pMorale) {
+    // Lua NPC:SetMorale; Steam 0x1a8ddd0, Gog 0x1aaf568; pMorale: of AI/Morale/Ranges
+    SOW_UNPROVEN_RESULT void SetMorale(db::AI_Morale_Range* pMorale) {
         void* at = sow::Address(sow::ids::NPC::SetMorale);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SetMorale);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pMorale);
+        return reinterpret_cast<void (*)(NPC*, db::AI_Morale_Range*)>(at)(this, pMorale);
     }
     // Lua NPC:SetNeverSimulate; Steam 0x1a8de04, Gog 0x1aaf59c
     SOW_UNPROVEN_RESULT void SetNeverSimulate(bool bNeverSimulate) {
@@ -865,37 +880,37 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*, bool)>(at)(this, bNeverSimulate);
     }
-    // Lua NPC:SetOffMeshCapabilities; Steam 0x4fef5c, Gog 0x720c58
-    SOW_UNPROVEN_RESULT void SetOffMeshCapabilities(void* pOffMeshCapabilities) {
+    // Lua NPC:SetOffMeshCapabilities; Steam 0x4fef5c, Gog 0x720c58; pOffMeshCapabilities: of PathSystem/OffMeshCapabilitySets
+    SOW_UNPROVEN_RESULT void SetOffMeshCapabilities(db::PathSystem_OffMeshCapabilitySet* pOffMeshCapabilities) {
         void* at = sow::Address(sow::ids::NPC::SetOffMeshCapabilities);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SetOffMeshCapabilities);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pOffMeshCapabilities);
+        return reinterpret_cast<void (*)(NPC*, db::PathSystem_OffMeshCapabilitySet*)>(at)(this, pOffMeshCapabilities);
     }
-    // Lua NPC:SetPerceptionOverride; Steam 0x1a8de20, Gog 0x1aaf5b8
-    SOW_UNPROVEN_RESULT void SetPerceptionOverride(void* pPerceptionOverride) {
+    // Lua NPC:SetPerceptionOverride; Steam 0x1a8de20, Gog 0x1aaf5b8; pPerceptionOverride: of AI/Perception
+    SOW_UNPROVEN_RESULT void SetPerceptionOverride(db::AI_Perception* pPerceptionOverride) {
         void* at = sow::Address(sow::ids::NPC::SetPerceptionOverride);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SetPerceptionOverride);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pPerceptionOverride);
+        return reinterpret_cast<void (*)(NPC*, db::AI_Perception*)>(at)(this, pPerceptionOverride);
     }
-    // Lua NPC:SetPursuitConstraint; Steam 0x1a8de44, Gog 0x1aaf5dc
-    SOW_UNPROVEN_RESULT void SetPursuitConstraint(void* pPursuitConstraint) {
+    // Lua NPC:SetPursuitConstraint; Steam 0x1a8de44, Gog 0x1aaf5dc; pPursuitConstraint: of AI/PursuitConstraint
+    SOW_UNPROVEN_RESULT void SetPursuitConstraint(db::Record* pPursuitConstraint) {
         void* at = sow::Address(sow::ids::NPC::SetPursuitConstraint);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SetPursuitConstraint);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pPursuitConstraint);
+        return reinterpret_cast<void (*)(NPC*, db::Record*)>(at)(this, pPursuitConstraint);
     }
-    // Lua NPC:SetQuestAssociation; Steam 0x1a8de74, Gog 0x1aaf60c
-    SOW_UNPROVEN_RESULT void SetQuestAssociation(void* pQuestAssociation) {
+    // Lua NPC:SetQuestAssociation; Steam 0x1a8de74, Gog 0x1aaf60c; pQuestAssociation: of Quest/Quests
+    SOW_UNPROVEN_RESULT void SetQuestAssociation(db::Quest_Quest* pQuestAssociation) {
         void* at = sow::Address(sow::ids::NPC::SetQuestAssociation);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::SetQuestAssociation);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pQuestAssociation);
+        return reinterpret_cast<void (*)(NPC*, db::Quest_Quest*)>(at)(this, pQuestAssociation);
     }
     // Lua NPC:SetRouteSuspension; Steam 0x1a8de98, Gog 0x1aaf630
     SOW_UNPROVEN_RESULT void SetRouteSuspension(bool bRouteSuspension) {
@@ -961,13 +976,13 @@ public:
         }
         return reinterpret_cast<void (*)(NPC*)>(at)(this);
     }
-    // Lua NPC:TalkToPlayer; Steam 0x1a8e038, Gog 0x1aaf7d0
-    SOW_UNPROVEN_RESULT void TalkToPlayer(void* pArg1) {
+    // Lua NPC:TalkToPlayer; Steam 0x1a8e038, Gog 0x1aaf7d0; pTalk: of AI/Talk
+    SOW_UNPROVEN_RESULT void TalkToPlayer(db::AI_Talk* pTalk) {
         void* at = sow::Address(sow::ids::NPC::TalkToPlayer);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::NPC::TalkToPlayer);
         }
-        return reinterpret_cast<void (*)(NPC*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(NPC*, db::AI_Talk*)>(at)(this, pTalk);
     }
     // Lua NPC:TeleportToNode; Steam 0x1a8e064, Gog 0x1aaf7fc
     SOW_UNPROVEN_RESULT void TeleportToNode(AINodeAbstract* pArg1) {
@@ -1064,7 +1079,7 @@ public:
         float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x11bb23, GOG 0x1366fb
         float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x11bb29, GOG 0x136701
         float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x11bb2f, GOG 0x136707
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Record* m_pUnk0048;                  // +0x48  it leads to a record: only records are stored in it, those of the category AI/PursuitConstraint, Steam 0x1ad750a, GOG 0x1af6ace; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         Reference<void> m_refUnk0050;            // +0x50  a reference: the table of one lies in it, its type's function Steam 0x6c8210, GOG 0x6ca210; what it leads to, at its +0x20: memory is reached through it, Steam 0x11b779, GOG 0x1367f5
         uint8 m_Unk0078;                         // +0x78  kind not proven: compared with zero, Steam 0x4431e1, GOG 0x2e508d
         uint8 m_Unk0079;                         // +0x79  kind not proven: compared with zero, Steam 0x11b4cc, GOG 0x136a6c
@@ -1374,45 +1389,45 @@ public:
         uint32 m_nUnk0000;                       // +0x0  used as an integer, Steam 0x497fde, GOG 0x2d4b12
         uint8 _pad_0004[0x4];
         struct Unk0008Entry {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x49cddf, GOG 0x5051bf
-            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10ebb02, GOG 0x1129a44
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x49d5bf, GOG 0x4dca87
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x49d5ca, GOG 0x4dca92
         };
-        Unk0008Entry m_aUnk0008[1];              // +0x8  1 of them: the code has them indexed or built, as at Steam 0x49cba2, GOG 0x504f82
+        Unk0008Entry m_aUnk0008[1];              // +0x8  1 of them: the code has them indexed or built, as at Steam 0x49cba2, GOG 0x4dca72
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x49d5bf, GOG 0x4dca87
         void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x49d5ca, GOG 0x4dca92
         struct Unk0028Entry {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x49cdd3, GOG 0x5051b3
-            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10ebb27, GOG 0x1129a69
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x49d60f, GOG 0x4dcad7
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x49d61a, GOG 0x4dcae2
         };
-        Unk0028Entry m_aUnk0028[1];              // +0x28  1 of them: the code has them indexed or built, as at Steam 0x49cbc2, GOG 0x504fa2
+        Unk0028Entry m_aUnk0028[1];              // +0x28  1 of them: the code has them indexed or built, as at Steam 0x49cbc2, GOG 0x4dcac2
         void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x49d60f, GOG 0x4dcad7
         void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x49d61a, GOG 0x4dcae2
         struct Unk0048Entry {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x49cdc7, GOG 0x5051a7
-            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10ebb4c, GOG 0x1129a8e
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x49d65f, GOG 0x4dcb27
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x49d66a, GOG 0x4dcb32
         };
-        Unk0048Entry m_aUnk0048[1];              // +0x48  1 of them: the code has them indexed or built, as at Steam 0x49cbe2, GOG 0x504fc2
+        Unk0048Entry m_aUnk0048[1];              // +0x48  1 of them: the code has them indexed or built, as at Steam 0x49cbe2, GOG 0x4dcb12
         void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x49d65f, GOG 0x4dcb27
         void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x49d66a, GOG 0x4dcb32
         struct Unk0068Entry {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x49cdbb, GOG 0x50519b
-            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10ebb71, GOG 0x1129ab3
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x49d6af, GOG 0x4dcb77
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x49d6ba, GOG 0x4dcb82
         };
-        Unk0068Entry m_aUnk0068[1];              // +0x68  1 of them: the code has them indexed or built, as at Steam 0x49cc02, GOG 0x504fe2
+        Unk0068Entry m_aUnk0068[1];              // +0x68  1 of them: the code has them indexed or built, as at Steam 0x49cc02, GOG 0x4dcb62
         void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x49d6af, GOG 0x4dcb77
         void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x49d6ba, GOG 0x4dcb82
         struct Unk0088Entry {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x49cdaf, GOG 0x50518f
-            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10ebb96, GOG 0x1129ad8
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x49d6ff, GOG 0x4dcbc7
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x49d70a, GOG 0x4dcbd2
         };
-        Unk0088Entry m_aUnk0088[1];              // +0x88  1 of them: the code has them indexed or built, as at Steam 0x49cc28, GOG 0x505008
+        Unk0088Entry m_aUnk0088[1];              // +0x88  1 of them: the code has them indexed or built, as at Steam 0x49cc28, GOG 0x4dcbb2
         void* m_pUnk0098;                        // +0x98  memory is reached through it, Steam 0x49d6ff, GOG 0x4dcbc7
         void* m_pUnk00A0;                        // +0xA0  memory is reached through it, Steam 0x49d70a, GOG 0x4dcbd2
         struct Unk00A8Entry {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x49cda3, GOG 0x505183
-            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10ebbbb, GOG 0x1129afd
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x49d74f, GOG 0x4dcc17
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x49d75a, GOG 0x4dcc22
         };
-        Unk00A8Entry m_aUnk00A8[1];              // +0xA8  1 of them: the code has them indexed or built, as at Steam 0x49cc4e, GOG 0x50502e
+        Unk00A8Entry m_aUnk00A8[1];              // +0xA8  1 of them: the code has them indexed or built, as at Steam 0x49cc4e, GOG 0x4dcc02
         void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x49d74f, GOG 0x4dcc17
         void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x49d75a, GOG 0x4dcc22
         void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x49d777, GOG 0x4dcc3f
@@ -1575,8 +1590,9 @@ public:
         uint8 m_Unk04C8;                         // +0x4C8  only moved: set to 0, Steam 0x45f8f4, GOG 0x18ed1c
         uint8 _pad_04C9[0x5];
         uint8 m_Unk04CE;                         // +0x4CE  kind not proven: compared, Steam 0x115afee, GOG 0x118a596
-        // +0x4D0: Lua NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities; 8 bytes moved at once, one field or several: read, Steam 0x4468a9, GOG 0x2d31c9
-        uint8 _pad_04CF[0x19];
+        uint8 _pad_04CF[0x1];
+        db::PathSystem_OffMeshCapabilitySet* m_pUnk04D0; // +0x4D0  it leads to a PathSystem.OffMeshCapabilitySet record: a record of the category PathSystem/OffMeshCapabilitySets is stored in it, Steam 0x4fef7a, GOG 0x720c76; an address is stored in it, Steam 0x4fef7a, GOG 0x720c76
+        uint8 _pad_04D8[0x10];
         uint8 m_Unk04E8;                         // +0x4E8  only moved: set to 0, Steam 0x45f91f, GOG 0x18ed47
         uint8 _pad_04E9[0x1F];
         Reference<BaseClass> m_refUnk0508;       // +0x508  a reference: the table of one lies in it, its type's function Steam 0x7f6020, GOG 0x7f1da0; what it leads to, at its +0x20: memory is reached through it, Steam 0x2d98e8, GOG 0x4197cd
@@ -1627,8 +1643,8 @@ public:
         Reference<CCharacterCombatView> m_refUnk06E0; // +0x6E0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760
         uint8 _pad_0708[0x10];
         Reference<CCharacter> m_refUnk0718;      // +0x718  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020; what it leads to, at its +0x20: kind not proven: compared, Steam 0x3f52c2, GOG 0x2dc08a
-        // +0x740: Lua NPC:CircleAlly, NPC:CircleMidPoint, NPC:ClearCircleAlly, NPC:ClearCircleMidPoint; 8 bytes moved at once, one field or several: written, Steam 0x1a8b48a, GOG 0x1aacbe6
-        uint8 _pad_0740[0x28];
+        db::AI_CircleAlly* m_pUnk0740;           // +0x740  it leads to an AI.CircleAlly record: a record of the category AI/CircleAlly is stored in it, Steam 0x1a8b48a, GOG 0x1aacbe6; an address is stored in it, Steam 0x1a8b48a, GOG 0x1aacbe6
+        uint8 _pad_0748[0x20];
         uint8 m_Unk0768;                         // +0x768  only moved: set to 0, Steam 0x45f545, GOG 0x18e96d
         uint8 _pad_0769[0xF];
         uint8 m_Unk0778;                         // +0x778  only moved: set to 0, Steam 0x45f54c, GOG 0x18e974
@@ -1639,7 +1655,7 @@ public:
         uint8 m_bUnk07A4;                        // +0x7A4  set to 1, Steam 0x45fa5f, GOG 0x18ee87
         uint8 _pad_07A5[0x3];
         db::AI_DispatchConfig* m_pDisptachConfig; // +0x7A8  derived
-        //     Lua NPC:SetDisptachConfig: it stores its argument here and nothing else through the member. It leads to a AI.DispatchConfig record: the setting AI.CharacterTypes.DispatchConfig is stored in it, Steam 0x3f5426, GOG 0x5168fa.
+        //     Lua NPC:SetDisptachConfig: it stores its argument here and nothing else through the member. It leads to an AI.DispatchConfig record: the setting AI.CharacterTypes.DispatchConfig is stored in it, Steam 0x3f5426, GOG 0x5168fa.
         Reference<CCharacterCombatView> m_refUnk07B0; // +0x7B0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x18d310, GOG 0x1f98c4
         uint8 m_Unk07D8;                         // +0x7D8  only moved: set to 0, Steam 0x45fa73, GOG 0x18ee9b
         uint8 _pad_07D9[0x3];
@@ -1726,11 +1742,11 @@ public:
         uint8 m_bInvestigateDeadBodies;          // +0xBD2  derived
         //     Lua NPC:SetInvestigateDeadBodies: its method 0x1a8dd90 stores its argument in this field.
         uint8 _pad_0BD3[0x5];
-        void* m_pQuestAssociation;               // +0xBD8  derived
-        //     Lua NPC:SetQuestAssociation: its method 0x1a8de74 stores its argument in this field.
+        db::Quest_Quest* m_pQuestAssociation;    // +0xBD8  derived
+        //     Lua NPC:SetQuestAssociation: its method 0x1a8de74 stores its argument in this field. It leads to a Quest.Quest record: a record of the category Quest/Quests is stored in it, Steam 0x1a8de8b, GOG 0x1aaf623.
         // +0xBE0: 8 bytes moved at once, one field or several: read, Steam 0x2f7cab, GOG 0x1343ff
-        // +0xBE8: 8 bytes moved at once, one field or several: read, Steam 0x2f6338, GOG 0x135a98
-        uint8 _pad_0BE0[0x10];
+        uint8 _pad_0BE0[0x8];
+        db::AI_Posture* m_pUnk0BE8;              // +0xBE8  it leads to an AI.Posture record: a record of the category AI/Posture is stored in it, Steam 0x1615da, GOG 0x19331f; an address is stored in it, Steam 0x1615da, GOG 0x19331f
         uint8 m_Unk0BF0;                         // +0xBF0  kind not proven: compared, Steam 0x114b6d6, GOG 0x118c752
         uint8 _pad_0BF1[0x2];
         uint8 m_Unk0BF3;                         // +0xBF3  only moved: set to 0, Steam 0x360804, GOG 0x41b120
@@ -1747,8 +1763,8 @@ public:
         float m_fUnk0C38;                        // +0xC38  a float instruction uses it, Steam 0x1a8da0f, GOG 0x1aaf1a7
         float m_fUnk0C3C;                        // +0xC3C  a float instruction uses it, Steam 0x1a8da27, GOG 0x1aaf1bf
         float m_fUnk0C40;                        // +0xC40  a float instruction uses it, Steam 0x1a8da1e, GOG 0x1aaf1b6
-        // +0xC48: Lua NPC:Search, NPC:SearchNear; 8 bytes moved at once, one field or several: written, Steam 0x1a8da37, GOG 0x1aaf1cf
-        uint8 _pad_0C44[0xC];
+        uint8 _pad_0C44[0x4];
+        db::AI_Investigation* m_pUnk0C48;        // +0xC48  it leads to an AI.Investigation record: a record of the category AI/Investigation is stored in it, Steam 0x1a8da37, GOG 0x1aaf1cf; an address is stored in it, Steam 0x1a8da37, GOG 0x1aaf1cf
         Reference<BaseClass> m_refUnk0C50;       // +0xC50  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0
         uint8 _pad_0C78[0x18];
         Reference<AINodeUsableAbstractUnk0228View> m_refUnk0C90; // +0xC90  a reference: the table of one lies in it, its type's function Steam 0x7f63a0, GOG 0x7f2120
@@ -1764,10 +1780,11 @@ public:
         uint8 _pad_0CCB[0x1];
         uint32 m_Unk0CCC;                        // +0xCCC  kind not proven: compared, Steam 0x758018, GOG 0x79d928
         float m_fUnk0CD0;                        // +0xCD0  a float instruction uses it, Steam 0x1aa16ce, GOG 0x1ac261a
-        // +0xCD8: 8 bytes moved at once, one field or several: written, Steam 0xf0dca, GOG 0x523f3e
-        // +0xCE0: 8 bytes moved at once, one field or several: written, Steam 0xf0dd2, GOG 0x523f46
+        uint8 _pad_0CD4[0x4];
+        void* m_pUnk0CD8;                        // +0xCD8  an address is stored in it, Steam 0x757ee5, GOG 0x79d7f5
+        void* m_pUnk0CE0;                        // +0xCE0  an address is stored in it, Steam 0x757eec, GOG 0x79d7fc
         // +0xCE8: 8 bytes moved at once, one field or several: written, Steam 0xf0dde, GOG 0x523f52
-        uint8 _pad_0CD4[0x1C];
+        uint8 _pad_0CE8[0x8];
         Reference<CCharacterCombatView> m_refUnk0CF0; // +0xCF0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: kind not proven: compared, Steam 0x11cda6, GOG 0x331292
         uint32 m_Unk0D18;                        // +0xD18  only moved: written, Steam 0xf0def, GOG 0x523f63
         uint8 m_Unk0D1C;                         // +0xD1C  kind not proven: set to 1, Steam 0x757f39, GOG 0x79d849
@@ -1785,9 +1802,10 @@ public:
         uint32 m_Unk0D3C;                        // +0xD3C  only moved: written, Steam 0xf0dbd, GOG 0x18d328
         float m_fUnk0D40;                        // +0xD40  a float instruction uses it, Steam 0xf0d67, GOG 0x523edb
         // +0xD48: 8 bytes moved at once, one field or several: written, Steam 0xf0dca, GOG 0x523f3e
-        // +0xD50: 8 bytes moved at once, one field or several: written, Steam 0xf0d51, GOG 0x523ec5
+        uint8 _pad_0D44[0xC];
+        void* m_pUnk0D50;                        // +0xD50  an address is stored in it, Steam 0xf0d51, GOG 0x523ec5
         // +0xD58: 8 bytes moved at once, one field or several: written, Steam 0xf0dde, GOG 0x523f52
-        uint8 _pad_0D44[0x1C];
+        uint8 _pad_0D58[0x8];
         Reference<CCharacterCombatView> m_refUnk0D60; // +0xD60  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: kind not proven: compared, Steam 0x115403c, GOG 0x1186514
         uint32 m_Unk0D88;                        // +0xD88  only moved: written, Steam 0xf0def, GOG 0x523f63
         uint8 m_Unk0D8C;                         // +0xD8C  kind not proven: set to 1, Steam 0xf0d8f, GOG 0x523f03
@@ -1884,7 +1902,7 @@ public:
         uint32 m_nUnk0078;                       // +0x78  used as an unsigned number, Steam 0x49a615, GOG 0x2d7f05
         uint8 _pad_007C[0x4];
         DynArray<Bytes<0x138>> m_aUnk0080;       // +0x80  a list that grows: what adds to one or frees it is handed this, Steam 0x49de1c, GOG 0x4db598
-        db::AI_Perception_PerceptionWeatherMod* m_pUnk0098; // +0x98  it leads to a AI.Perception.PerceptionWeatherMod (PerceptionWeatherModifier) record: a getter of its settings is handed it, Steam 0x49a334, GOG 0x2d7c24; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::AI_Perception_PerceptionWeatherMod* m_pUnk0098; // +0x98  it leads to an AI.Perception.PerceptionWeatherMod (PerceptionWeatherModifier) record: a getter of its settings is handed it, Steam 0x49a334, GOG 0x2d7c24; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         // +0xA0: 8 bytes moved at once, one field or several: read, Steam 0x3f893d, GOG 0x2d961d
         uint8 _pad_00A0[0x8];
         void* m_pPerceptionOverride;             // +0xA8  derived
@@ -2159,7 +2177,7 @@ public:
     struct Unk2D08View : ObjectView {
         // 0xA8 bytes, as built by Steam 0x49c428, GOG 0x504bfc
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0xffc60, GOG 0x136f5b
-        db::AI_Morale_Profile* m_pMoraleProfile; // +0x8  the setting AI.CharacterTypes.MoraleProfile fills it, a record of type AI.Morale.Profile, Steam 0x49df1b, GOG 0x4dac27; it leads to a AI.Morale.Profile (MoraleProfile) record: a getter of its settings is handed it, Steam 0xfffe0, GOG 0x4c9d90; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::AI_Morale_Profile* m_pMoraleProfile; // +0x8  the setting AI.CharacterTypes.MoraleProfile fills it, a record of type AI.Morale.Profile, Steam 0x49df1b, GOG 0x4dac27; it leads to an AI.Morale.Profile (MoraleProfile) record: a getter of its settings is handed it, Steam 0xfffe0, GOG 0x4c9d90; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x49df63, GOG 0x4dac6f
         uint8 _pad_0010[0x8];
         float m_fUnk0018;                        // +0x18  a float instruction uses it, Steam 0x2ae2c0, GOG 0x136ea4
@@ -2201,7 +2219,7 @@ public:
     struct Unk2D18View : ObjectView {
         // 0x738 bytes, as built by Steam 0x49c2c4, GOG 0x504a98
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10f918, GOG 0x13b5df
-        db::AI_Alertness_Profile* m_pUnk0008;    // +0x8  it leads to a AI.Alertness.Profile (AlertnessProfile) record: a getter of its settings is handed it, Steam 0x6a175c, GOG 0x69e828; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::AI_Alertness_Profile* m_pUnk0008;    // +0x8  it leads to an AI.Alertness.Profile (AlertnessProfile) record: a getter of its settings is handed it, Steam 0x6a175c, GOG 0x69e828; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         struct Unk0010Entry {
             uint8 m_Unk0000;                         // +0x0  kind not proven: compared with zero, Steam 0x11cd42, GOG 0x33122e
             uint8 _pad_0001[0xF];
@@ -2211,7 +2229,7 @@ public:
             uint32 m_Unk0040;                        // +0x40  only moved: written, Steam 0x11cd70, GOG 0x33125c
             uint8 _pad_0044[0x4];
         };
-        Unk0010Entry m_aUnk0010[20];             // +0x10  20 of them: the code has them indexed or built, as at Steam 0x49c2ec, GOG 0x504ac0
+        Unk0010Entry m_aUnk0010[20];             // +0x10  20 of them: the code has them indexed or built, as at Steam 0x49c2ec, GOG 0x4da870
         struct Unk05B0Entry {
             Reference<CCharacterCombatView> m_refUnk0000; // +0x0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d8e0, GOG 0x1f9f74
             float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x11cd10, GOG 0x3311fc
@@ -2222,7 +2240,7 @@ public:
         Unk05B0Entry m_aUnk05B0[5];              // +0x5B0  5 of them: the code has them indexed or built, as at Steam 0x49c306, GOG 0x4da84c
         float m_fUnk06C8;                        // +0x6C8  a float instruction uses it, Steam 0x6e0a1a, GOG 0x6d80ea
         uint8 _pad_06CC[0x4];
-        db::AI_Alertness_Level* m_pUnk06D0;      // +0x6D0  it leads to a AI.Alertness.Level (AlertnessLevel) record: a getter of its settings is handed it, Steam 0x498f80, GOG 0x2d686c; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+        db::AI_Alertness_Level* m_pUnk06D0;      // +0x6D0  it leads to an AI.Alertness.Level (AlertnessLevel) record: a getter of its settings is handed it, Steam 0x498f80, GOG 0x2d686c; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
         // +0x6D8: 8 bytes moved at once, one field or several: written, Steam 0x6e0995, GOG 0x6d8065
         uint8 _pad_06D8[0x8];
         uint64 m_Unk06E0;                        // +0x6E0  kind not proven: compared with zero, Steam 0x498edf, GOG 0x2d67cb
@@ -2246,7 +2264,7 @@ public:
     struct Unk2D20View : ObjectView {
         // 0xC0 bytes, as built by Steam 0x460550, GOG 0x2dd5c4
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x18d81c, GOG 0x1f9eb0
-        db::AI_Talk* m_pUnk0008;                 // +0x8  it leads to a AI.Talk record: a getter of its settings is handed it, Steam 0x1ad9df0, GOG 0x1af93a8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::AI_Talk* m_pUnk0008;                 // +0x8  it leads to an AI.Talk record: a getter of its settings is handed it, Steam 0x1ad9df0, GOG 0x1af93a8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4d6a89, GOG 0x4fcb89
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4d6aad, GOG 0x4fcbad
         uint8 _pad_0020[0x8];
@@ -2319,7 +2337,7 @@ public:
     struct Unk2D30View : ObjectView {
         // 0xF8 bytes, as built by Steam 0x49c0b4, GOG 0x5048c0
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x11adf2, GOG 0x12e9b0
-        db::AI_LeadPlayer* m_pUnk0008;           // +0x8  it leads to a AI.LeadPlayer record: a getter of its settings is handed it, Steam 0xf40f00, GOG 0xf5cc60; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::AI_LeadPlayer* m_pUnk0008;           // +0x8  it leads to an AI.LeadPlayer record: a getter of its settings is handed it, Steam 0xf40f00, GOG 0xf5cc60; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         Reference<BaseClass> m_refUnk0010;       // +0x10  a reference: the table of one lies in it, its type's function Steam 0x7f6020, GOG 0x7f1da0; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
         uint32 m_nUnk0038;                       // +0x38  used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
         uint32 m_nUnk003C;                       // +0x3C  used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
@@ -2440,7 +2458,7 @@ public:
     uint8 _pad_2DF8[0x58];
     uint64 m_Unk2E50;                            // +0x2E50  kind not proven: compared with zero, Steam 0x4a17c5, GOG 0x4d8191
     uint8 _pad_2E58[0x10];
-    db::AI_Template* m_pUnk2E68;                 // +0x2E68  it leads to a AI.Template record: a getter of its settings is handed it, Steam 0x3fa938, GOG 0x5714a4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::AI_Template* m_pUnk2E68;                 // +0x2E68  it leads to an AI.Template record: a getter of its settings is handed it, Steam 0x3fa938, GOG 0x5714a4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 m_Unk2E70;                             // +0x2E70  kind not proven: compared with zero, Steam 0x4a1c54, GOG 0x4d85f4
     uint8 m_Unk2E71;                             // +0x2E71  kind not proven: compared with zero, Steam 0x2f9510, GOG 0x1335b8
     uint8 m_Unk2E72;                             // +0x2E72  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
@@ -2527,7 +2545,7 @@ public:
     uint32 m_nUnk3160;                           // +0x3160  used as an integer, Steam 0x1a8b3b2, GOG 0x1aacb0e
     uint8 _pad_3164[0x4];
     struct Unk3168Entry {
-        db::Inventory_Item* m_pUnk0000;          // +0x0  it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x7da240, GOG 0x7d68c4; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Inventory_Item* m_pUnk0000;          // +0x0  it leads to an Inventory.Item record: a getter of its settings is handed it, Steam 0x7da240, GOG 0x7d68c4; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 m_Unk0008;                         // +0x8  kind not proven: compared, Steam 0x2f6398, GOG 0x135a00
         uint8 _pad_0009[0x7];
     };
@@ -3014,6 +3032,7 @@ static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0478) == 0x478, "NPC::Unk2CE8Vi
 static_assert(offsetof(NPC::Unk2CE8View, m_refUnk04A0) == 0x4A0, "NPC::Unk2CE8View::m_refUnk04A0");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk04C8) == 0x4C8, "NPC::Unk2CE8View::m_Unk04C8");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk04CE) == 0x4CE, "NPC::Unk2CE8View::m_Unk04CE");
+static_assert(offsetof(NPC::Unk2CE8View, m_pUnk04D0) == 0x4D0, "NPC::Unk2CE8View::m_pUnk04D0");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk04E8) == 0x4E8, "NPC::Unk2CE8View::m_Unk04E8");
 static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0508) == 0x508, "NPC::Unk2CE8View::m_refUnk0508");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0538) == 0x538, "NPC::Unk2CE8View::m_Unk0538");
@@ -3047,6 +3066,7 @@ static_assert(offsetof(NPC::Unk2CE8View, m_Unk06D0) == 0x6D0, "NPC::Unk2CE8View:
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk06D4) == 0x6D4, "NPC::Unk2CE8View::m_Unk06D4");
 static_assert(offsetof(NPC::Unk2CE8View, m_refUnk06E0) == 0x6E0, "NPC::Unk2CE8View::m_refUnk06E0");
 static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0718) == 0x718, "NPC::Unk2CE8View::m_refUnk0718");
+static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0740) == 0x740, "NPC::Unk2CE8View::m_pUnk0740");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0768) == 0x768, "NPC::Unk2CE8View::m_Unk0768");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0778) == 0x778, "NPC::Unk2CE8View::m_Unk0778");
 static_assert(offsetof(NPC::Unk2CE8View, m_pRemovalPolicy) == 0x788, "NPC::Unk2CE8View::m_pRemovalPolicy");
@@ -3108,6 +3128,7 @@ static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0BA8) == 0xBA8, "NPC::Unk2CE8Vi
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0BD0) == 0xBD0, "NPC::Unk2CE8View::m_Unk0BD0");
 static_assert(offsetof(NPC::Unk2CE8View, m_bInvestigateDeadBodies) == 0xBD2, "NPC::Unk2CE8View::m_bInvestigateDeadBodies");
 static_assert(offsetof(NPC::Unk2CE8View, m_pQuestAssociation) == 0xBD8, "NPC::Unk2CE8View::m_pQuestAssociation");
+static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0BE8) == 0xBE8, "NPC::Unk2CE8View::m_pUnk0BE8");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0BF0) == 0xBF0, "NPC::Unk2CE8View::m_Unk0BF0");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0BF3) == 0xBF3, "NPC::Unk2CE8View::m_Unk0BF3");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0BF4) == 0xBF4, "NPC::Unk2CE8View::m_Unk0BF4");
@@ -3120,6 +3141,7 @@ static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0C10) == 0xC10, "NPC::Unk2CE8Vi
 static_assert(offsetof(NPC::Unk2CE8View, m_fUnk0C38) == 0xC38, "NPC::Unk2CE8View::m_fUnk0C38");
 static_assert(offsetof(NPC::Unk2CE8View, m_fUnk0C3C) == 0xC3C, "NPC::Unk2CE8View::m_fUnk0C3C");
 static_assert(offsetof(NPC::Unk2CE8View, m_fUnk0C40) == 0xC40, "NPC::Unk2CE8View::m_fUnk0C40");
+static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0C48) == 0xC48, "NPC::Unk2CE8View::m_pUnk0C48");
 static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0C50) == 0xC50, "NPC::Unk2CE8View::m_refUnk0C50");
 static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0C90) == 0xC90, "NPC::Unk2CE8View::m_refUnk0C90");
 static_assert(offsetof(NPC::Unk2CE8View, m_nUnk0CB8) == 0xCB8, "NPC::Unk2CE8View::m_nUnk0CB8");
@@ -3130,6 +3152,8 @@ static_assert(offsetof(NPC::Unk2CE8View, m_Unk0CC9) == 0xCC9, "NPC::Unk2CE8View:
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0CCA) == 0xCCA, "NPC::Unk2CE8View::m_Unk0CCA");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0CCC) == 0xCCC, "NPC::Unk2CE8View::m_Unk0CCC");
 static_assert(offsetof(NPC::Unk2CE8View, m_fUnk0CD0) == 0xCD0, "NPC::Unk2CE8View::m_fUnk0CD0");
+static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0CD8) == 0xCD8, "NPC::Unk2CE8View::m_pUnk0CD8");
+static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0CE0) == 0xCE0, "NPC::Unk2CE8View::m_pUnk0CE0");
 static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0CF0) == 0xCF0, "NPC::Unk2CE8View::m_refUnk0CF0");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0D18) == 0xD18, "NPC::Unk2CE8View::m_Unk0D18");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0D1C) == 0xD1C, "NPC::Unk2CE8View::m_Unk0D1C");
@@ -3142,6 +3166,7 @@ static_assert(offsetof(NPC::Unk2CE8View, m_Unk0D39) == 0xD39, "NPC::Unk2CE8View:
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0D3A) == 0xD3A, "NPC::Unk2CE8View::m_Unk0D3A");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0D3C) == 0xD3C, "NPC::Unk2CE8View::m_Unk0D3C");
 static_assert(offsetof(NPC::Unk2CE8View, m_fUnk0D40) == 0xD40, "NPC::Unk2CE8View::m_fUnk0D40");
+static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0D50) == 0xD50, "NPC::Unk2CE8View::m_pUnk0D50");
 static_assert(offsetof(NPC::Unk2CE8View, m_refUnk0D60) == 0xD60, "NPC::Unk2CE8View::m_refUnk0D60");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0D88) == 0xD88, "NPC::Unk2CE8View::m_Unk0D88");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0D8C) == 0xD8C, "NPC::Unk2CE8View::m_Unk0D8C");

@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // PerspectivePuzzle.Puzzle
+// in the game's category PerspectivePuzzle/Puzzle
 struct PerspectivePuzzle_Puzzle : Record {
     static constexpr const char* kPath = "PerspectivePuzzle.Puzzle";
     static constexpr const char* kType = "Puzzle";
@@ -31,6 +32,7 @@ struct PerspectivePuzzle_Puzzle : Record {
 };
 
 // PerspectivePuzzle.Shared
+// in the game's category PerspectivePuzzle/Shared
 struct PerspectivePuzzle_Shared : Record {
     static constexpr const char* kPath = "PerspectivePuzzle.Shared";
     static constexpr const char* kType = "Shared";

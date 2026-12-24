@@ -45,8 +45,8 @@ public:
     float m_fReactivationTime;                   // +0x240  derived
     //     Property ReactivationTime: its class's reader 0x3600c8 stores here the float its object's property record holds for it, Get(record, Hash("ReactivationTime"), default).
     uint8 _pad_0244[0x4];
-    db::AI_SmartObjects* m_pUnk0248;             // +0x248  it leads to a AI.SmartObjects record: a getter of its settings is handed it, Steam 0x4a3478, GOG 0x54c2b8; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-    db::AI_SmartObjectPicker* m_pUnk0250;        // +0x250  it leads to a AI.SmartObjectPicker record: a getter of its settings is handed it, Steam 0x70ceac, GOG 0x712874; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::AI_SmartObjects* m_pUnk0248;             // +0x248  it leads to an AI.SmartObjects record: a getter of its settings is handed it, Steam 0x4a3478, GOG 0x54c2b8; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::AI_SmartObjectPicker* m_pUnk0250;        // +0x250  it leads to an AI.SmartObjectPicker record: a getter of its settings is handed it, Steam 0x70ceac, GOG 0x712874; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     Reference<AINodeSmartObjectUnk0278View> m_refUnk0258; // +0x258  a reference: the table of one lies in it, its type's function Steam 0x7f6030, GOG 0x7f1db0; what it leads to, at its +0x20: memory is reached through it, Steam 0x111e660, GOG 0x115c53a
     uint8 m_Unk0280;                             // +0x280  kind not proven: compared with zero, Steam 0x120128, GOG 0x139be0
     uint8 _pad_0281[0x7];

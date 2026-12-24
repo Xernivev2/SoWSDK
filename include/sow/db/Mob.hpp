@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Mob.Locator
+// in the game's category Mob/Locator
 struct Mob_Locator : Record {
     static constexpr const char* kPath = "Mob.Locator";
     static constexpr const char* kType = "Locator";
@@ -44,6 +45,7 @@ struct Mob_MobColor : Record {
 };
 
 // Mob.MobDefinition
+// in the game's category Mob/MobDefinition
 struct Mob_MobDefinition : Record {
     static constexpr const char* kPath = "Mob.MobDefinition";
     static constexpr const char* kType = "MobDefinition";
@@ -72,6 +74,7 @@ struct Mob_MobMember : Record {
 };
 
 // Mob.MobMood
+// in the game's category Mob/MobMood
 struct Mob_MobMood : Record {
     static constexpr const char* kPath = "Mob.MobMood";
     static constexpr const char* kType = "MobMood";

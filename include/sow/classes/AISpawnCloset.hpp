@@ -10,7 +10,10 @@
 namespace sow {
 
 namespace db {
+struct AI_SmartObjects;
+struct FortAssault_Side;
 struct Record;
+struct ReferencedAssets_Animation;
 }  // namespace db
 
 class NPC;
@@ -36,13 +39,13 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua AISpawnCloset:SetFortAssaultSide; Steam 0x1ab6e6c, Gog 0x1ad7d84
-    SOW_UNPROVEN_RESULT void SetFortAssaultSide(void* pFortAssaultSide) {
+    // Lua AISpawnCloset:SetFortAssaultSide; Steam 0x1ab6e6c, Gog 0x1ad7d84; pFortAssaultSide: of FortAssault/Side
+    SOW_UNPROVEN_RESULT void SetFortAssaultSide(db::FortAssault_Side* pFortAssaultSide) {
         void* at = sow::Address(sow::ids::AISpawnCloset::SetFortAssaultSide);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::AISpawnCloset::SetFortAssaultSide);
         }
-        return reinterpret_cast<void (*)(AISpawnCloset*, void*)>(at)(this, pFortAssaultSide);
+        return reinterpret_cast<void (*)(AISpawnCloset*, db::FortAssault_Side*)>(at)(this, pFortAssaultSide);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
@@ -61,24 +64,17 @@ public:
     Reference<Prop> m_refUnk0170;                // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5b90, GOG 0x7f1910; what it leads to, at its +0x20: memory is reached through it, Steam 0x1139a8, GOG 0x1623ee; a Prop: its method is called on it, Steam 0x6d38ec, GOG 0x6d285c
     DynArray<Reference<void>> m_aUnk0198;        // +0x198  a list that grows: what adds to one or frees it is handed this, Steam 0x1ab5868, GOG 0x1ad6780
     uint8 _pad_01B0[0x8];
-    uint64 m_nOpenAnimation;                     // +0x1B8  derived
-    //     Property OpenAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("OpenAnimation"), default).
-    uint64 m_nCloseAnimation;                    // +0x1C0  derived
-    //     Property CloseAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("CloseAnimation"), default).
+    db::ReferencedAssets_Animation* m_pOpenAnimation; // +0x1B8  derived
+    //     Property OpenAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("OpenAnimation"), default). Its type by its uses: an address is stored in it, Steam 0x1ab6c7a, GOG 0x1ad7b92. It leads to a ReferencedAssets.Animation record: a record of the category ReferencedAssets/Animation is stored in it, Steam 0x1ab6c7a, GOG 0x1ad7b92.
+    db::ReferencedAssets_Animation* m_pCloseAnimation; // +0x1C0  derived
+    //     Property CloseAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("CloseAnimation"), default). Its type by its uses: an address is stored in it, Steam 0x1ab6c91, GOG 0x1ad7ba9. It leads to a ReferencedAssets.Animation record: a record of the category ReferencedAssets/Animation is stored in it, Steam 0x1ab6c91, GOG 0x1ad7ba9.
     DynArray<db::Record*> m_aUnk01C8;            // +0x1C8  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     DynArray<db::Record*> m_aUnk01E0;            // +0x1E0  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
-    struct FortAssaultSideView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    FortAssaultSideView* m_pFortAssaultSide;     // +0x1F8  derived
-    //     Lua AISpawnCloset:SetFortAssaultSide: its method 0x1ab6e6c stores its argument in this field. Property FortAssaultSide: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default). Its type by its uses: memory is reached through it, Steam 0x167f24, GOG 0x18bb50.
-    uint64 m_nFortAssaultTag;                    // +0x200  derived
-    //     Property FortAssaultTag: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default).
-    // +0x208  8 bytes moved at once, one field or several: written, Steam 0x1ab6cc4, GOG 0x1ad7bdc
-    uint8 _pad_0208[0x8];
+    db::FortAssault_Side* m_pFortAssaultSide;    // +0x1F8  derived
+    //     Lua AISpawnCloset:SetFortAssaultSide: its method 0x1ab6e6c stores its argument in this field. Property FortAssaultSide: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default). Its type by its uses: memory is reached through it, Steam 0x167f24, GOG 0x18bb50. It leads to a record, which Lua looks up in FortAssault/Side. It leads to a FortAssault.Side record: a record of the category FortAssault/Side is stored in it, Steam 0x1ab6e21, GOG 0x1ad7d39.
+    db::FortAssault_Side* m_pFortAssaultTag;     // +0x200  derived
+    //     Property FortAssaultTag: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default). Its type by its uses: an address is stored in it, Steam 0x1ab6e38, GOG 0x1ad7d50. It leads to a FortAssault.Side record: a record of the category FortAssault/Side is stored in it, Steam 0x1ab6e38, GOG 0x1ad7d50.
+    db::AI_SmartObjects* m_pUnk0208;             // +0x208  it leads to an AI.SmartObjects record: a record of the category AI/SmartObjects is stored in it, Steam 0x1ab6cc4, GOG 0x1ad7bdc; an address is stored in it, Steam 0x1ab6cc4, GOG 0x1ad7bdc
     DynArray<Reference<NPC>> m_aUnk0210;         // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x1ab5bd4, GOG 0x1ad6aec
     uint8 _pad_0228[0x4];
     uint32 m_nUnk022C;                           // +0x22C  used as an unsigned number, Steam 0x6819ca, GOG 0x6c1f7a
@@ -106,12 +102,13 @@ static_assert(offsetof(AISpawnCloset, m_Unk0140) == 0x140, "AISpawnCloset::m_Unk
 static_assert(offsetof(AISpawnCloset, m_refUnk0148) == 0x148, "AISpawnCloset::m_refUnk0148");
 static_assert(offsetof(AISpawnCloset, m_refUnk0170) == 0x170, "AISpawnCloset::m_refUnk0170");
 static_assert(offsetof(AISpawnCloset, m_aUnk0198) == 0x198, "AISpawnCloset::m_aUnk0198");
-static_assert(offsetof(AISpawnCloset, m_nOpenAnimation) == 0x1B8, "AISpawnCloset::m_nOpenAnimation");
-static_assert(offsetof(AISpawnCloset, m_nCloseAnimation) == 0x1C0, "AISpawnCloset::m_nCloseAnimation");
+static_assert(offsetof(AISpawnCloset, m_pOpenAnimation) == 0x1B8, "AISpawnCloset::m_pOpenAnimation");
+static_assert(offsetof(AISpawnCloset, m_pCloseAnimation) == 0x1C0, "AISpawnCloset::m_pCloseAnimation");
 static_assert(offsetof(AISpawnCloset, m_aUnk01C8) == 0x1C8, "AISpawnCloset::m_aUnk01C8");
 static_assert(offsetof(AISpawnCloset, m_aUnk01E0) == 0x1E0, "AISpawnCloset::m_aUnk01E0");
 static_assert(offsetof(AISpawnCloset, m_pFortAssaultSide) == 0x1F8, "AISpawnCloset::m_pFortAssaultSide");
-static_assert(offsetof(AISpawnCloset, m_nFortAssaultTag) == 0x200, "AISpawnCloset::m_nFortAssaultTag");
+static_assert(offsetof(AISpawnCloset, m_pFortAssaultTag) == 0x200, "AISpawnCloset::m_pFortAssaultTag");
+static_assert(offsetof(AISpawnCloset, m_pUnk0208) == 0x208, "AISpawnCloset::m_pUnk0208");
 static_assert(offsetof(AISpawnCloset, m_aUnk0210) == 0x210, "AISpawnCloset::m_aUnk0210");
 static_assert(offsetof(AISpawnCloset, m_nUnk022C) == 0x22C, "AISpawnCloset::m_nUnk022C");
 static_assert(offsetof(AISpawnCloset, m_fTimeBetweenSpawns) == 0x230, "AISpawnCloset::m_fTimeBetweenSpawns");
@@ -123,7 +120,5 @@ static_assert(offsetof(AISpawnCloset, m_fUnk0244) == 0x244, "AISpawnCloset::m_fU
 static_assert(offsetof(AISpawnCloset, m_nMaxAIAtOnce) == 0x248, "AISpawnCloset::m_nMaxAIAtOnce");
 static_assert(offsetof(AISpawnCloset, m_bCanSpawnWithoutTemplate) == 0x24C, "AISpawnCloset::m_bCanSpawnWithoutTemplate");
 static_assert(offsetof(AISpawnCloset::Unk0130View, m_pUnk0008) == 0x8, "AISpawnCloset::Unk0130View::m_pUnk0008");
-static_assert(offsetof(AISpawnCloset::FortAssaultSideView, m_nUnk0001) == 0x1, "AISpawnCloset::FortAssaultSideView::m_nUnk0001");
-static_assert(offsetof(AISpawnCloset::FortAssaultSideView, m_pUnk0018) == 0x18, "AISpawnCloset::FortAssaultSideView::m_pUnk0018");
 
 }  // namespace sow

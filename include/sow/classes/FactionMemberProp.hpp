@@ -27,6 +27,7 @@
 namespace sow {
 
 namespace db {
+struct Character_RenderID;
 struct Model;
 }  // namespace db
 
@@ -62,13 +63,13 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua FactionMemberProp:SetRenderID; Steam 0x1a4d394, Gog 0x1a6ed78
-    SOW_UNPROVEN_RESULT void SetRenderID(void* pRenderID) {
+    // Lua FactionMemberProp:SetRenderID; Steam 0x1a4d394, Gog 0x1a6ed78; pRenderID: of Character/RenderIDs/IDs
+    SOW_UNPROVEN_RESULT void SetRenderID(db::Character_RenderID* pRenderID) {
         void* at = sow::Address(sow::ids::FactionMemberProp::SetRenderID);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::FactionMemberProp::SetRenderID);
         }
-        return reinterpret_cast<void (*)(FactionMemberProp*, void*)>(at)(this, pRenderID);
+        return reinterpret_cast<void (*)(FactionMemberProp*, db::Character_RenderID*)>(at)(this, pRenderID);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

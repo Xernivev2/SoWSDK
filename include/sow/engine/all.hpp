@@ -6,6 +6,7 @@
 // Every interface of the engine (roadmap 3.19).
 #include "sow/engine/CMaterialOverrideHandle.hpp"
 #include "sow/engine/Engine.hpp"
+#include "sow/engine/EngineMade_008_017.hpp"
 #include "sow/engine/EngineMade_008_02F.hpp"
 #include "sow/engine/EngineMade_008_030.hpp"
 #include "sow/engine/EngineMade_008_031.hpp"

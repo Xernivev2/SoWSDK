@@ -21,6 +21,7 @@ struct Collisions_CapsuleDims : Record {
 };
 
 // Collisions.CollisionProperty
+// in the game's category Collisions/CollisionProperty
 struct Collisions_CollisionProperty : Record {
     static constexpr const char* kPath = "Collisions.CollisionProperty";
     static constexpr const char* kType = "CollisionProperty";

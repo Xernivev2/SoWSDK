@@ -8,6 +8,12 @@
 
 namespace sow {
 
+namespace db {
+struct DOG_StateType;
+struct DOG_Tag;
+struct DOG_TagList;
+}  // namespace db
+
 class DynamicObjectGroup;
 
 // DOGTagOverrideVolume
@@ -37,29 +43,29 @@ public:
         }
         return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*)>(at)(this, pArg1);
     }
-    // Lua DOGTagOverrideVolume:GetDOGsWithTag; Steam 0x1a47374, Gog 0x1a68d50
-    SOW_UNPROVEN_RESULT void GetDOGsWithTag(void* pArg1, void* pArg2) {
+    // Lua DOGTagOverrideVolume:GetDOGsWithTag; Steam 0x1a47374, Gog 0x1a68d50; pTag: of DynamicObjectGroup/Tag
+    SOW_UNPROVEN_RESULT void GetDOGsWithTag(void* pArg1, db::DOG_Tag* pTag) {
         void* at = sow::Address(sow::ids::DOGTagOverrideVolume::GetDOGsWithTag);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::DOGTagOverrideVolume::GetDOGsWithTag);
         }
-        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*, db::DOG_Tag*)>(at)(this, pArg1, pTag);
     }
-    // Lua DOGTagOverrideVolume:SetDOGsWithTag; Steam 0x1a47410, Gog 0x1a68dec
-    SOW_UNPROVEN_RESULT void SetDOGsWithTag(void* pArg1, void* pArg2) {
+    // Lua DOGTagOverrideVolume:SetDOGsWithTag; Steam 0x1a47410, Gog 0x1a68dec; pTag: of DynamicObjectGroup/Tag; pStateType: of DynamicObjectGroup/StateType
+    SOW_UNPROVEN_RESULT void SetDOGsWithTag(db::DOG_Tag* pTag, db::DOG_StateType* pStateType) {
         void* at = sow::Address(sow::ids::DOGTagOverrideVolume::SetDOGsWithTag);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::DOGTagOverrideVolume::SetDOGsWithTag);
         }
-        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, db::DOG_Tag*, db::DOG_StateType*)>(at)(this, pTag, pStateType);
     }
-    // Lua DOGTagOverrideVolume:SetDOGsWithTagList; Steam 0x1a47488, Gog 0x1a68e64
-    SOW_UNPROVEN_RESULT void SetDOGsWithTagList(void* pArg1, void* pArg2) {
+    // Lua DOGTagOverrideVolume:SetDOGsWithTagList; Steam 0x1a47488, Gog 0x1a68e64; pTagList: of DynamicObjectGroup/TagList; pStateType: of DynamicObjectGroup/StateType
+    SOW_UNPROVEN_RESULT void SetDOGsWithTagList(db::DOG_TagList* pTagList, db::DOG_StateType* pStateType) {
         void* at = sow::Address(sow::ids::DOGTagOverrideVolume::SetDOGsWithTagList);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::DOGTagOverrideVolume::SetDOGsWithTagList);
         }
-        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, db::DOG_TagList*, db::DOG_StateType*)>(at)(this, pTagList, pStateType);
     }
 
     struct Unk0120View : ObjectView {

@@ -47,7 +47,7 @@ public:
         return reinterpret_cast<void (*)(Movie*)>(at)(this);
     }
 
-    db::Interface_Movies* m_pUnk0120;            // +0x120  it leads to a Interface.Movies record: a getter of its settings is handed it, Steam 0x3301e8, GOG 0x6b1708; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::Interface_Movies* m_pUnk0120;            // +0x120  it leads to an Interface.Movies record: a getter of its settings is handed it, Steam 0x3301e8, GOG 0x6b1708; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x120 r:i64: Lua Movie:Cache, Movie:Play
     uint8 m_Unk0128;                             // +0x128  kind not proven: compared, Steam 0x1a13593, GOG 0x1a352d3
     // +0x128 w:i8: Lua Movie:Play

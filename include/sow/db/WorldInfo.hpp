@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // WorldInfo.CinematicSection
+// in the game's category WorldInfo/CinematicSection
 struct WorldInfo_CinematicSection : Record {
     static constexpr const char* kPath = "WorldInfo.CinematicSection";
     static constexpr const char* kType = "CinematicSection";
@@ -32,6 +33,7 @@ struct WorldInfo_CinematicSection : Record {
 };
 
 // WorldInfo.WorldInfo
+// in the game's category WorldInfo
 struct WorldInfo_WorldInfo : Record {
     static constexpr const char* kPath = "WorldInfo.WorldInfo";
     static constexpr const char* kType = "WorldInfo";

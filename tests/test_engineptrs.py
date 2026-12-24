@@ -82,4 +82,4 @@ def test_the_headers_say_so():
     with open(os.path.join(ROOT, "data", "steam-1.21", "derived.md"), encoding="utf-8") as f:
         derived = f.read()
     assert "## The engine's objects the classes hold (27 members)\n" in derived and "\n- CCharacter.m_pUnk29A8 +0x29A8: engine::CMaterialOverrideHandle*\n" in derived
-    assert "## What the pointers point to (11334 fields of 1130 kinds of object)\n" in derived, "none of an object the engine's own class declares"
+    assert "## What the pointers point to (11374 fields of 1129 kinds of object)\n" in derived, "none of an object the engine's own class declares"

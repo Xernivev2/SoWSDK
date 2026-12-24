@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // HighlightReel.Definition
+// in the game's category HighlightReel/Definitions
 struct HighlightReel_Definition : Record {
     static constexpr const char* kPath = "HighlightReel.Definition";
     static constexpr const char* kType = "Definition";
@@ -39,6 +40,7 @@ struct HighlightReel_Definition : Record {
 };
 
 // HighlightReel.Predicate
+// in the game's category HighlightReel/Predicates
 struct HighlightReel_Predicate : Record {
     static constexpr const char* kPath = "HighlightReel.Predicate";
     static constexpr const char* kType = "Predicate";
@@ -60,6 +62,7 @@ struct HighlightReel_Predicate : Record {
 };
 
 // HighlightReel.Settings
+// in the game's category HighlightReel/Settings
 struct HighlightReel_Settings : Record {
     static constexpr const char* kPath = "HighlightReel.Settings";
     static constexpr const char* kType = "Settings";

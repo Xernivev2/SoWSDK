@@ -16,6 +16,7 @@ from sdkgen import luaforms as lf
 from sdkgen import luahelpers as lh
 from sdkgen.emulate import Emu, EmuError
 from sdkgen.insns import Decoder
+from test_database import BY_HASH
 
 BASE = 0x140000000
 H = bytes.fromhex
@@ -39,6 +40,9 @@ def asm(at, *parts):
 SLOT_OF = H("488b4148" "4863d2" "48c1e204" "4801d0" "483b4150")     # rax = top + 16 * idx; cmp rax, base
 PRED_TABLE, PRED_NIL, NOT_PRED, RAISER, NORET, GATE, TEMP_PUSH, SLOT_PRED = (
     0x1000, 0x1100, 0x1200, 0x1300, 0x1380, 0x1400, 0x1600, 0x1700)
+FILL, SEARCH, FETCH = 0x1800, 0x1840, 0x1880          # and the fetches that are none, 0x40 apart from FETCH on
+NO_FETCH = {"another's category": ("4889D3", "4C89C3"), "another buffer": ("4889DA488D4C2440", "4889DA488D4C2430"),
+            "what the search returns is lost": ("4883C4205BC3", "31C04883C4205BC3"), "not the Lua state": ("4889CA", "4C89CA")}
 
 
 def _gate():
@@ -51,8 +55,19 @@ def _gate():
     return body + INT3 * (0x50 - len(body)) + asm(GATE + 0x50, ("call", RAISER), ("jmp", GATE + 0x33))
 
 
+def _fetch(at, old="", new="", find=SEARCH):
+    """rax = find(fill(&pair, L), the category in rdx)"""
+    a, b = "53" "4883EC20" "4889D3" "4889CA" "488D4C2440", "4889DA" "488D4C2440"
+    return asm(at, H(a.replace(old, new) if old else a), ("call", FILL), H(b.replace(old, new) if old else b), ("call", find),
+               H("4883C4205BC3".replace(old, new) if old else "4883C4205BC3"))
+
+
 def _functions():
     return {
+        # a record fetch: a reference filled, and what a search of a category finds by it (tests/test_database.py)
+        FILL: H("832100" "83610400" "4889C8") + RET, SEARCH: H(BY_HASH), FETCH: _fetch(FETCH),
+        **{FETCH + 0x40 * (k + 1): _fetch(FETCH + 0x40 * (k + 1), *x) for k, x in enumerate(NO_FETCH.values())},
+        FETCH + 0x40 * (len(NO_FETCH) + 1): _fetch(FETCH + 0x40 * (len(NO_FETCH) + 1), find=FILL),
         # 1 for a table or a struct (5, 12), else 0; 0 when the index has no slot
         PRED_TABLE: SLOT_OF + H("720f" "8b00" "83e00f" "83f805" "7408" "83f80c" "7403" "31c0") + RET
         + H("b801000000") + RET,
@@ -84,6 +99,9 @@ class _PE:
     def read(self, rva, n):
         lo = rva - 0x1000
         return bytes(self.code[lo:lo + n]) if 0 <= lo < len(self.code) else b""
+
+    def is_exec(self, rva):
+        return 0 <= rva - 0x1000 < len(self.code)
 
     def function_of(self, rva):
         """Each synthetic function is one span, as .pdata gives it."""
@@ -146,6 +164,15 @@ def test_a_gate_keeps_the_tags_of_the_returning_paths(synthetic):
 def test_a_slot_built_on_the_stack_is_a_push(synthetic):
     """lua_createtable's shape: the tag stored into a stack temporary, copied whole to the top."""
     assert lf.direct_tag(synthetic, TEMP_PUSH) == 5
+
+
+def test_a_record_fetch(synthetic):
+    """(L, a category in rdx): it returns the category's record that the reference it reads from L names, by a function that finds each record of a
+    made-up category. Not one of another category, by another buffer, nor where it returns something else or reads something else than L."""
+    assert lf.record_fetch(synthetic, FETCH) == {"c_type": "db::Record*", "form": "record", "category": "rdx"}
+    for k, why in enumerate([*NO_FETCH, "what it calls finds nothing"]):
+        assert lf.record_fetch(synthetic, FETCH + 0x40 * (k + 1)) is None, why
+    assert lf.record_fetch(synthetic, FILL) is lf.record_fetch(synthetic, GATE) is None
 
 
 def test_the_emulator_refuses_what_it_was_not_given(synthetic):
@@ -217,7 +244,7 @@ def test_push_forms(steam_forms):
     hr = steam_forms
     for fn in (0x4FDF5C, 0x79FC30, 0x4079FC):        # three copies of the object push
         assert lf.push_form(hr, fn) == OBJECT, hex(fn)
-    assert lf.push_form(hr, 0x4FFC8C) == {"tag": 5, "lua_type": "table", "c_type": "void*", "register": "rdx",
+    assert lf.push_form(hr, 0x4FFC8C) == {"tag": 5, "lua_type": "table", "c_type": "db::Record*", "register": "rdx",
                                           "form": "record", "metatable": "WBRecordMT"}
     assert lf.push_form(hr, 0x115D200) == {
         "tag": None, "tags": [5, 12], "lua_type": "table or struct", "c_type": "void*", "register": "rdx",

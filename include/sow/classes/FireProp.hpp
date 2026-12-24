@@ -9,6 +9,7 @@
 namespace sow {
 
 namespace db {
+struct Character_RenderIDSetup;
 struct Fire_FireProp;
 }  // namespace db
 
@@ -63,13 +64,13 @@ public:
         }
         return reinterpret_cast<void (*)(FireProp*)>(at)(this);
     }
-    // Lua FireProp:SetRenderIDSetup; Steam 0x1a46974, Gog 0x1a68350
-    SOW_UNPROVEN_RESULT void SetRenderIDSetup(void* pRenderIDSetup) {
+    // Lua FireProp:SetRenderIDSetup; Steam 0x1a46974, Gog 0x1a68350; pRenderIDSetup: of Character/RenderIDs/Setup
+    SOW_UNPROVEN_RESULT void SetRenderIDSetup(db::Character_RenderIDSetup* pRenderIDSetup) {
         void* at = sow::Address(sow::ids::FireProp::SetRenderIDSetup);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::FireProp::SetRenderIDSetup);
         }
-        return reinterpret_cast<void (*)(FireProp*, void*)>(at)(this, pRenderIDSetup);
+        return reinterpret_cast<void (*)(FireProp*, db::Character_RenderIDSetup*)>(at)(this, pRenderIDSetup);
     }
 
     db::Fire_FireProp* m_pUnk0130;               // +0x130  it leads to a Fire.FireProp record: a getter of its settings is handed it, Steam 0x52a63c, GOG 0x5c0c94; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756

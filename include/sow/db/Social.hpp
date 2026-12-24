@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Social.AsyncPlayData
+// in the game's category Social/AsyncPlayData
 struct Social_AsyncPlayData : Record {
     static constexpr const char* kPath = "Social.AsyncPlayData";
     static constexpr const char* kType = "AsyncPlayData";
@@ -19,6 +20,7 @@ struct Social_AsyncPlayData : Record {
 };
 
 // Social.CloudServices
+// in the game's category Social/CloudServices
 struct Social_CloudServices : Record {
     static constexpr const char* kPath = "Social.CloudServices";
     static constexpr const char* kType = "CloudServices";
@@ -101,6 +103,7 @@ struct Social_GiftItem : Record {
 };
 
 // Social.GiftSave
+// in the game's category Social/Gifts/Save
 struct Social_GiftSave : Record {
     static constexpr const char* kPath = "Social.GiftSave";
     static constexpr const char* kType = "GiftSave";
@@ -133,6 +136,7 @@ struct Social_GiftSave : Record {
 };
 
 // Social.Gifts
+// in the game's category Social/Gifts
 struct Social_Gifts : Record {
     static constexpr const char* kPath = "Social.Gifts";
     static constexpr const char* kType = "Gifts";
@@ -172,6 +176,7 @@ struct Social_WBIDPlatform : Record {
 };
 
 // Social.WBIDURLs
+// in the game's category Social/WBIDURLs
 struct Social_WBIDURLs : Record {
     static constexpr const char* kPath = "Social.WBIDURLs";
     static constexpr const char* kType = "WBIDURLs";

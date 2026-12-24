@@ -10,12 +10,12 @@ import re
 import pytest
 
 from made_records import RECORD
-from sdkgen import arrays, emit_cpp, fields, pointed, recordtypes, setnames
+from sdkgen import arrays, categories, emit_cpp, fields, pointed, recordtypes, setnames
 from sdkgen.cppcheck import compile_check, find_vcvars
 from sdkgen.facts import Member, parse_type
 from sdkgen.flowgraph import FlowGraph
 from sdkgen.getters import record_types
-from sdkgen.recordtypes import Types, annotate, mark, report, said, shown, structs
+from sdkgen.recordtypes import ANY, Types, annotate, leads, mark, report, said, shown, stored, structs
 from sdkgen.setnames import declared
 from tests.test_objwalk import DIES, HANDS, ISKIND, PASS, SHIFTS, TAKES, _class, _reader
 from tests.test_objwalk import walks  # noqa: F401  (a fixture)
@@ -62,7 +62,8 @@ LINKS = [{"name": "Hit", "type": "record", "to": "combat.HIT"}, {"name": "Any", 
 SCHEMA = {"types": [kind("Combat.Base"), kind("Combat.Hit", "Combat.Base/Base"), kind("Combat.Low", "Combat.Hit/Hit"), kind("Combat.Side", "Combat.Base/Base"), kind("Combat.Hit", name="Blow"), kind("Alone"),
                     kind("Setup", settings=LINKS)]}
 TYPES = Types(SCHEMA["types"])
-SETTINGS = declared({"steam-1.21": SCHEMA, "gog-1.21": SCHEMA})
+SETTINGS = {**declared({"steam-1.21": SCHEMA, "gog-1.21": SCHEMA}),
+            **categories.as_settings(["All/Lows", "All/Hits", "All/Blows", "All/Else"], {"All/Lows": {"type": "Combat.Low/Low"}, "All/Hits": {"type": "Combat.Hit/Hit"}, "All/Blows": {"type": "Combat.Hit/Blow"}})}
 
 
 def place(off, *uses):
@@ -102,13 +103,24 @@ def test_the_types_and_their_lines():
 
 
 def test_what_a_places_uses_show():
-    """Read: a getter of the type, the lowest address of several; filled: by a setting that declares a type the exe has. A
-    text that names a record leads to none, and like any other store says that more is stored there than is known."""
+    """Read: a getter of the type, the lowest address of several; filled: by a setting that declares a type the exe has, or a record of a category
+    of a known type. One whose type is not known is a record all the same; a text that names one is none, and like any other store says that more is stored
+    there than records."""
     uses = [[u, 8, "0x1", at] for u, at in ((HIT, "0x900"), (HIT, "0x1000"), (HIT, "0xa00"), (FILL, "0x7"), ("load", "0x9"), ("null", "0x9"))]
     read, filled = {"Combat.Hit/Hit": "0x900"}, {"Combat.Hit/Hit": ("Setup.Hit", "0x7")}
-    assert shown(uses, SETTINGS, TYPES) == (read, filled, False)
-    for more in ("set", "set Setup.Lost", "set Setup.Text", "set Setup.Free", "set Not.Declared"):
-        assert shown(uses + [[more, 8, "0x1", "0x8"]], SETTINGS, TYPES) == (read, filled, True), more
+    assert shown(uses, SETTINGS, TYPES) == (read, filled, False, {"Setup.Hit": "0x7"}, False)
+    for more in ("set", "set Setup.Text", "set Not.Declared", "set [Not/Declared]"):
+        assert shown(uses + [[more, 8, "0x1", "0x8"]], SETTINGS, TYPES) == (read, filled, True, {"Setup.Hit": "0x7"}, True), more
+    for more in ("Setup.Lost", "Setup.Free", "[All/Else]"):
+        assert shown(uses + [["set " + more, 8, "0x1", "0x8"]], SETTINGS, TYPES) == (read, filled, True, {"Setup.Hit": "0x7", more: "0x8"}, False), more
+    got = shown([["set [All/Lows]", 8, "0x1", "0x8"]], SETTINGS, TYPES)
+    assert got == ({}, {"Combat.Low/Low": ("[All/Lows]", "0x8")}, False, {"[All/Lows]": "0x8"}, False)
+
+
+def test_what_a_setting_or_a_category_leads_to():
+    assert {k: leads(SETTINGS[k], TYPES) for k in ("Setup.Hit", "Setup.Lost", "Setup.Text", "Setup.Free", "[All/Lows]", "[All/Else]")} == {
+        "Setup.Hit": "Combat.Hit/Hit", "Setup.Lost": None, "Setup.Text": None, "Setup.Free": None, "[All/Lows]": "Combat.Low/Low", "[All/Else]": None}
+    assert leads({}, TYPES) is None and stored("[All/Lows]") == "those of the category All/Lows" and stored("Setup.Hit") == "that of the setting Setup.Hit"
 
 
 def test_a_pointer_takes_the_lowest_type():
@@ -139,6 +151,27 @@ def test_a_setting_shows_a_type_where_nothing_else_is_stored():
     ways = {b: {"C+0x8": [POINTER, count(0, f)]} for b, f in SEARCH.items()}                     # a record all the same: the search is handed it
     got, refused, _both = marked({("C", 8): more}, {("C", 8): more}, {"C+0x8": [("C", 8)]}, behind=ways)
     assert (got["C", 8]["type"], refused) == (None, [])
+
+
+def test_records_of_a_category_say_their_type():
+    """As a setting's does: the lowest type of the two where they lie on one line, the category named as what shows it."""
+    lows, hits = ("set [All/Lows]", "0x7"), ("set [All/Hits]", "0x9")
+    got = marked({("C", 8): [lows, hits]}, {("C", 8): [hits, lows]})[0]["C", 8]
+    assert got == {"type": "Combat.Low/Low", "struct": "Combat_Low", "how": "a record of the category All/Lows is stored in it", "at": dict.fromkeys(BUILDS, "0x7"), "setting": "[All/Lows]"}
+
+
+def test_where_only_records_are_stored_it_leads_to_one():
+    """Of no type where one's is not known; on both builds, with nothing else stored there, over any of its bytes. One that is no pointer stays what it is."""
+    alone, more = [("set [All/Else]", "0x7"), (FILL, "0x5")], [("set [All/Else]", "0x7"), ("set", "0x9")]
+    got, refused, both = marked({("C", 8): alone}, {("C", 8): alone})
+    assert got == {("C", 8): {"type": None, "struct": "Record", "how": "only records are stored in it, that of the setting Setup.Hit and those of the category All/Else",
+                              "at": dict.fromkeys(BUILDS, "0x5"), "setting": None}} and (refused, both) == ([], 0)
+    for steam, gog in ((alone, more), (more, alone), (alone, [("load", "0x1")])):
+        assert marked({("C", 8): steam}, {("C", 8): gog})[0] == {}
+    copy = {("C", 8): alone, ("C", 0): [("set", "0x9", 16)]}
+    assert marked(copy, copy, kinds=(None, "pointer"))[0] == {} and marked({("C", 8): alone}, {("C", 8): alone}, kinds=["integer"])[0] == {}
+    assert marked({("C", 8): [*alone, (LOW, "0x1")]}, {("C", 8): [*alone, (LOW, "0x1")]})[0]["C", 8]["type"] == "Combat.Low/Low", "a getter says more"
+    assert marked({("C", 8): alone}, {("C", 8): alone}, barred=[("C", 8)]) == ({}, ["C+0x8: it leads to an object"], 0)
 
 
 def test_a_copy_of_several_fields_is_another_store():
@@ -218,6 +251,7 @@ def test_what_is_said_of_it():
     assert said(READ) == "it leads to a Combat.Hit record: a getter of its settings is handed it, Steam 0x12, GOG 0x34"
     assert said(FILLED) == "it leads to a Combat.Hit (Blow) record: the setting Setup.Hit is stored in it, Steam 0x5"
     assert said(ASKED) == "it leads to a record: the game's search for a setting is handed it, Steam 0x25"
+    assert said({**READ, "type": "AI.Actions/Actions"}).startswith("it leads to an AI.Actions record: ")
 
 
 def test_a_field_is_declared_so():
@@ -246,10 +280,16 @@ def member(name, off, typ="ptr", status="MEASURED", **more):
 
 
 def test_a_member_another_rule_names_takes_the_type():
-    ms = [member("m_pHit", 8), member("m_nHit", 8, "uint64"), member("m_pElse", 0x10), member("m_pLead", 8, status="LEAD")]
-    assert annotate({("C", 8): READ, ("D", 0x10): READ}, {"C": ms}) == 1
-    assert [(m.type, m.cpp_type) for m in ms] == [("record:Combat_Hit", "db::Combat_Hit*"), ("uint64", "uint64"), ("ptr", "void*"), ("ptr", "void*")]
+    ms = [member("m_pHit", 8), member("m_nHit", 8, "uint64"), member("m_pElse", 0x10), member("m_pLead", 8, status="LEAD"), member("m_pAny", 8, "record:Record"),
+          member("m_pLow", 8, "record:Combat_Low")]
+    assert annotate({("C", 8): READ, ("D", 0x10): READ}, {"C": ms}) == 2
+    assert [(m.type, m.cpp_type) for m in ms] == [("record:Combat_Hit", "db::Combat_Hit*"), ("uint64", "uint64"), ("ptr", "void*"), ("ptr", "void*"),
+                                                  ("record:Combat_Hit", "db::Combat_Hit*"), ("record:Combat_Low", "db::Combat_Low*")]
     assert ms[0].evidence == f"Why. I{said(READ)[1:]}." and ms[1].evidence == "Why."
+    known, looked = member("m_pA", 8, f"record:{ANY}"), member("m_pB", 8, f"record:{ANY}")
+    known.evidence, looked.evidence = "Why. It leads to a record.", "Why. It leads to a record, which Lua looks up in Hits."
+    assert annotate({("C", 8): READ}, {"C": [known, looked]}) == 2 and known.evidence == ms[0].evidence, "said once"
+    assert looked.evidence == f"Why. It leads to a record, which Lua looks up in Hits. I{said(READ)[1:]}."
 
 
 def test_a_field_an_accessor_names_behind_a_pointer_takes_the_type():
@@ -264,6 +304,7 @@ def test_a_field_an_accessor_names_behind_a_pointer_takes_the_type():
 def test_the_header_declares_the_records_it_leads_to():
     ms = [member("m_pB", 8, "record:Combat_Hit"), member("m_pA", 0x10, "record:Alone"), member("m_pC", 0x18, "record:Alone"), member("m_p", 0x20)]
     assert structs(ms) == ["namespace db {", "struct Alone;", "struct Combat_Hit;", "}  // namespace db", ""] and structs(ms[3:]) == []
+    assert structs(ms[:1], ["db::Alone*", "float", "db::Combat_Hit*"]) == structs((), ["db::Combat_Hit*", "db::Alone*"]) == structs(ms)
     one = member("m_aB", 8, "record:Alone")
     one.type, one.cpp_type = "list", "DynArray<db::Record*>"
     assert structs([one]) == ["namespace db {", "struct Record;", "}  // namespace db", ""]
@@ -296,7 +337,9 @@ def found():
     objects = pointed.together(behind)
     size = {c["name"]: c["size"] for c in read_data("classes")[BUILDS[0]]["classes"]}
     rows = {**fields.agreed(read_data("fields")), **{n: pointed.past(o, size) for n, o in objects.items()}}
-    types, settings = Types(schemas[BUILDS[0]]["types"]), declared(schemas)
+    types, bases = Types(schemas[BUILDS[0]]["types"]), read_data("database")
+    names = sorted(bases[BUILDS[0]]["categories"])
+    settings = {**declared(schemas), **categories.as_settings(names, categories.types_of(names, {b: d["read_as"] for b, d in bases.items()}, types)[0])}
     search = {b: d["properties"]["machinery"]["lookup"] for b, d in read_data("arguments").items()}
     assert search == {"steam-1.21": "0x25180c", "gog-1.21": "0x10d754"}
     of_class = {at for o in objects.values() if o["is"] for at in o["pointers"]}
@@ -309,18 +352,20 @@ def test_the_builds_show_the_same_types(found):
     each = []
     for b in BUILDS:
         got = {(k, r["offset"]): shown(r["uses"], settings, types) for k, rs in docs[b].items() for r in rs}
-        each.append({at: (sorted(read), sorted((t, s) for t, (s, _at) in filled.items()), other) for at, (read, filled, other) in got.items() if read or filled})
-    assert each[0] == each[1] and len(each[0]) == 410
+        each.append({at: (sorted(s.read), sorted((t, k) for t, (k, _at) in s.filled.items()), s.other, sorted(s.records), s.more) for at, s in got.items() if s.read or s.records})
+    assert each[0] == each[1] and len(each[0]) == 554
 
 
 def test_the_pointers_to_records(found):
-    """404; eight that settings fill hold something else too; CONTROL: at 84 a getter and a setting both show a type, and
+    """525; sixteen that settings or categories fill may hold something else too; CONTROL: at 132 a getter and a setting both show a type, and
     their types share a line."""
     _objects, _docs, types, _settings, (got, refused, both) = found
-    assert (len(got), both) == (404, 84)
-    assert [r.partition(": a setting leads to a record, but")[0] for r in refused] == ["AnimatedCameraAnchor+0x1f0+0x8", "CWorldUICharacter+0x740+0x518", "NPC+0x2EC0", "NPC+0x2EC8", "NPC+0x2EE8", "NPC+0x2EF0", "NPC+0x2d18+0x6E8", "Quest+0x318"]
-    kinds = collections.Counter(r["how"].split(" ", 1)[0] if r["how"].startswith("records") else r["how"].partition(" setting")[0] for r in got.values())
-    assert kinds == {"a getter of its": 252, "the": 131, "the game's search for a": 20, "records": 1}
+    assert (len(got), both) == (525, 132)
+    assert [r.partition(": a setting leads to a record, but")[0] for r in refused] == [
+        "AnimatedCameraAnchor+0x1f0+0x8", "CCharacter+0x2138", "CCharacter+0x2B28", "CWorldUICharacter+0x740+0x518", "DynamicObjectGroup+0x160", "DynamicObjectGroupBrush+0x1C8",
+        "NPC+0x2EC0", "NPC+0x2EC8", "NPC+0x2EE8", "NPC+0x2EF0", "NPC+0x2ce8+0xCD8", "NPC+0x2ce8+0xCE0", "NPC+0x2ce8+0xD50", "NPC+0x2cf0+0xA8", "NPC+0x2d18+0x6E8", "Quest+0x318"]
+    kinds = collections.Counter(re.match("records|only records|a record of the category|.*?(?= setting)", r["how"])[0] for r in got.values())
+    assert kinds == {"a getter of its": 252, "the": 131, "a record of the category": 107, "only records": 21, "the game's search for a": 13, "records": 1}
     several = [at for at, r in got.items() if r["how"].startswith("records")]
     assert several == [("CinematicDemoUI+0x128", 8)] and got[several[0]]["type"] == "Interface.Movies.Events/MovieBaseEvent"
     assert got["BaseClass", 0x50]["struct"] == "Record" and got["CombatProjectile", 0x318]["type"] == "Inventory.RangedWeaponData/RangedWeaponData"
@@ -334,7 +379,7 @@ def test_control_an_object_so_typed_is_laid_out_as_a_record(found):
     layout = {(RECORD[k], w) for k, w in width.items()}
     behind = [o for o in objects.values() if any(at in got for at in o["pointers"])]
     assert all({(off, r["width"]) for off, r in o["fields"].items()} <= layout and all(at in got for at in o["pointers"]) for o in behind)
-    assert len(behind) == 145
+    assert len(behind) == 165
     assert sum({(off, r["width"]) for off, r in o["fields"].items()} <= layout for o in objects.values()) < len(objects) / 2, "a layout of anything"
 
 
@@ -346,19 +391,22 @@ def _headers():
 
 
 def test_the_members_in_the_headers(found):
-    """Each pointer is declared as one to its record's struct, which its header declares, one in an array's element there, one that is a list's element in the list's type."""
+    """Each pointer is declared as one to its record's struct, which its header declares, one in an array's element there, one that is an array's or a list's element in its type."""
     text, rows = dict(_headers()), arrays.agreed(read_data("fields"))
     for n, s in text.items():
         used = set(re.findall(r"^ +(?:DynArray<)?db::(\w+)\*>? m_\w+(?:\[\d+\])?;", s, re.M))
         head = re.search(r"^namespace db \{\n((?:struct \w+;\n)+)\}  // namespace db$", s, re.M)
-        assert used == set(re.findall(r"struct (\w+);", head[1]) if head else ()), n
-    assert sum(len(re.findall(r"^ +db::\w+\* m_\w+;", s, re.M)) for s in text.values()) == 399
+        assert used <= set(re.findall(r"struct (\w+);", head[1]) if head else ()), n        # its functions' are test_recordparams.py's
+    assert sum(len(re.findall(r"^ +db::\w+\* m_\w+;", s, re.M)) for s in text.values()) == 528
     assert re.search(r"^    db::Record\* m_pUnk0050; +// \+0x50  it leads to a record: the game's search for a setting is handed it, "
                      r"Steam 0x25180c, GOG 0x10d754;", text["BaseClass.hpp"], re.M)
     for (cls, off), r in found[4][0].items():
         if "+" not in cls:
             struct = "Faction_Definition" if (cls, off) == ("CCharacter", 0x2708) else r["struct"]      # half of a captain's key (savedptrs.py)
             where, row = text[f"{cls}.hpp"], next((r for r in rows.get(cls, ()) if r.at <= off < r.end), None)
+            if row is not None and row.stride == 8:
+                assert re.search(rf"^    db::{struct}\* m_aUnk{row.at:04X}\[{row.count}\]; +// \+0x{row.at:X}  ", where, re.M), (cls, off)
+                continue
             if row is not None:
                 where, off = where.split(f"    struct Unk{row.at:04X}Entry {{\n")[1].split("\n    };\n")[0].replace("\n    ", "\n"), off - row.at
             assert re.search(rf"^    db::{struct}\* m_\w+; +// \+0x{off:X}  ", where, re.M), (cls, off)

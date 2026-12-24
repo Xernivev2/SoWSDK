@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Interface_MapPathSettings;
+}  // namespace db
+
 // MapPath
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x20
 //   parent: GameBase; 35 virtual slots
@@ -37,14 +41,15 @@ public:
 
     uint8 m_bEnabled;                            // +0x120  derived
     //     Lua MapPath:GetEnabled: this field is the method's only effect on self. Property StartEnabled: its class's reader 0x182e898 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
-    // +0x128  8 bytes moved at once, one field or several: read, Steam 0x182e8e1, GOG 0x18570b1
-    uint8 _pad_0121[0xF];
+    uint8 _pad_0121[0x7];
+    db::Interface_MapPathSettings* m_pUnk0128;   // +0x128  it leads to an Interface.MapPathSettings record: a record of the category Interface/MapPathSettings is stored in it, Steam 0x182e8d3, GOG 0x18570a3; an address is stored in it, Steam 0x182e8d3, GOG 0x18570a3
     uint32 m_Unk0130;                            // +0x130  kind not proven: compared, Steam 0x182e696, GOG 0x1856e66
     // +0x130 r:i32: Lua MapPath:SetEnabled
     uint8 _pad_0134[0x4];
 };
 static_assert(sizeof(MapPath) == 0x138, "MapPath size");
 static_assert(offsetof(MapPath, m_bEnabled) == 0x120, "MapPath::m_bEnabled");
+static_assert(offsetof(MapPath, m_pUnk0128) == 0x128, "MapPath::m_pUnk0128");
 static_assert(offsetof(MapPath, m_Unk0130) == 0x130, "MapPath::m_Unk0130");
 
 }  // namespace sow

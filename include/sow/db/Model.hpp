@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Model.AnimPropSettings
+// in the game's category Model/AnimProp/Settings
 struct Model_AnimPropSettings : Record {
     static constexpr const char* kPath = "Model.AnimPropSettings";
     static constexpr const char* kType = "AnimPropSettings";
@@ -67,6 +68,7 @@ struct Model_MaterialSet : Record {
 };
 
 // Model.SimpleModel
+// in the game's category Model/SimpleModel
 struct Model_SimpleModel : Record {
     static constexpr const char* kPath = "Model.SimpleModel";
     static constexpr const char* kType = "SimpleModel";
@@ -127,6 +129,7 @@ struct Model_SimpleModel : Record {
 };
 
 // Model.SimpleModelArmorSet
+// in the game's category Model/SimpleModelArmorSet
 struct Model_SimpleModelArmorSet : Record {
     static constexpr const char* kPath = "Model.SimpleModelArmorSet";
     static constexpr const char* kType = "SimpleModelArmorSet";
@@ -166,6 +169,7 @@ struct Model_SimpleModelColorSetup : Record {
 };
 
 // Model.SimpleModelHead
+// in the game's category Model/SimpleModelHeads
 struct Model_SimpleModelHead : Record {
     static constexpr const char* kPath = "Model.SimpleModelHead";
     static constexpr const char* kType = "SimpleModelHead";
@@ -188,6 +192,7 @@ struct Model_SimpleModelHead : Record {
 };
 
 // Model.SimpleModelPiece
+// in the game's category Model/SimpleModelPieces
 struct Model_SimpleModelPiece : Record {
     static constexpr const char* kPath = "Model.SimpleModelPiece";
     static constexpr const char* kType = "SimpleModelPiece";

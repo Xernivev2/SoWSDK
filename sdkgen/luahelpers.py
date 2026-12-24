@@ -598,7 +598,7 @@ class HelperReader:
                     out["lua_type"] = luaforms.lua_type(self, tags)
                     if len(tags) == 1:
                         out["tag"] = min(tags)
-                return out
+                return {**out, **(luaforms.record_fetch(self, fn) or {})}
         if self.stack.effect(fn) == frozenset({1}):
             out = {"kind": "push", "tag": None, "lua_type": None, "c_type": None,
                    "register": None, "through_calls": True}

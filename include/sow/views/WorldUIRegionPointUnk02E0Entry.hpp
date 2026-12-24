@@ -7,8 +7,8 @@
 
 namespace sow {
 
-// What 2 lists hold (roadmap 3.18):
-//   CinemaPlayerUnk0170View::m_aUnk0018, WorldUIRegionPoint::m_aUnk02E0
+// What 3 lists hold (roadmap 3.18):
+//   CinemaPlayerUnk0170View::m_aUnk0018, WorldUIFactionHierarchy::Unk02E0View::m_aUnk0018, WorldUIRegionPoint::m_aUnk02E0
 struct WorldUIRegionPointUnk02E0Entry {
     uint32 m_Unk0000;                        // +0x0  only moved: read, Steam 0x7ae9b8, GOG 0x7a9458
     uint8 _pad_0004[0x104];

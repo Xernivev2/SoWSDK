@@ -226,7 +226,7 @@ def test_the_records_a_list_holds():
     have = [*four(0x20), *four(0x40), *four(0x60)]
     all_of({"Prop": have}, found, objects, types=TYPED)
     assert [m.cpp_type for m in have] == ["DynArray<db::Record*>", "DynArray<db::A_B*>", "DynArray<db::Record*>"]
-    assert have[1].evidence.endswith("; of an element, it leads to a A.B record: a getter of its settings is handed it, Steam 0x11, GOG 0x12")
+    assert have[1].evidence.endswith("; of an element, it leads to an A.B record: a getter of its settings is handed it, Steam 0x11, GOG 0x12")
 
 
 class TYPED:

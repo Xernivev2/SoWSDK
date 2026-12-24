@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // WorldActiveTag.Definition
+// in the game's category WorldActiveTag/Definition
 struct WorldActiveTag_Definition : Record {
     static constexpr const char* kPath = "WorldActiveTag.Definition";
     static constexpr const char* kType = "Definition";

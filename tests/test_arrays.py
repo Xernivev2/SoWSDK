@@ -322,7 +322,7 @@ def test_the_arrays_of_both_builds(data):
     """All alike."""
     got = {n: arrays.agreed(docs) for n, docs in data.items()}
     assert {n: arrays.differ(docs) for n, docs in data.items()} == {"fields": [], "pointers": []}
-    assert {n: (sum(map(len, rows.values())), len(rows)) for n, rows in got.items()} == {"fields": (47, 32), "pointers": (46, 22)}
+    assert {n: (sum(map(len, rows.values())), len(rows)) for n, rows in got.items()} == {"fields": (51, 34), "pointers": (55, 28)}
     assert {Row(0x120, 30, 0x18)} == set(got["fields"]["CombatListener"]) and {Row(0x2F50, 22, 0x18)} == set(got["fields"]["NPC"])
 
 
@@ -362,7 +362,7 @@ def test_the_headers_declare_them():
     assert "        Reference<LightBase> m_refUnk0000; " in light and "    Unk0120Entry m_aUnk0120[4]; " in light
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         text = f.read()
-    assert "## Arrays in place (77)" in text and "- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<AINodeSmartObjectUnk0278View>>[22], 0x18 bytes each\n" in text and "elements of 0x" not in text
+    assert "## Arrays in place (90)" in text and "- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<AINodeSmartObjectUnk0278View>>[22], 0x18 bytes each\n" in text and "elements of 0x" not in text
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")

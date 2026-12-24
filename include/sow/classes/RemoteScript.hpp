@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct RemoteScript;
+}  // namespace db
+
 // RemoteScript
 //   size 0x140 (320 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -27,12 +31,8 @@ public:
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x6055c2, GOG 0x67b1b2
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x6055cd, GOG 0x67b1bd
-    struct ActivationRecordView : ObjectView {
-        uint8 _pad_0000[0x4];
-        uint32 m_Unk0004;                        // +0x4  kind not proven: compared, Steam 0x605a96, GOG 0x67b686
-    };
-    ActivationRecordView* m_pActivationRecord;   // +0x130  derived
-    //     Property ActivationRecord: its class's reader 0x60572c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ActivationRecord"), default). Its type by its uses: memory is reached through it, Steam 0x6055dc, GOG 0x67b1cc.
+    db::RemoteScript* m_pActivationRecord;       // +0x130  derived
+    //     Property ActivationRecord: its class's reader 0x60572c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ActivationRecord"), default). Its type by its uses: memory is reached through it, Steam 0x6055dc, GOG 0x67b1cc. It leads to a RemoteScript (DBRemoteScript) record: a record of the category RemoteScript is stored in it, Steam 0x60575b, GOG 0x67b34b.
     int32 m_nPriority;                           // +0x138  derived
     //     Property Priority: its class's reader 0x60572c stores here the int its object's property record holds for it, Get(record, Hash("Priority"), default).
     uint32 m_Unk013C;                            // +0x13C  kind not proven: compared with zero, Steam 0x605a3c, GOG 0x67b62c
@@ -44,6 +44,5 @@ static_assert(offsetof(RemoteScript, m_pActivationRecord) == 0x130, "RemoteScrip
 static_assert(offsetof(RemoteScript, m_nPriority) == 0x138, "RemoteScript::m_nPriority");
 static_assert(offsetof(RemoteScript, m_Unk013C) == 0x13C, "RemoteScript::m_Unk013C");
 static_assert(offsetof(RemoteScript::Unk0120View, m_pUnk0008) == 0x8, "RemoteScript::Unk0120View::m_pUnk0008");
-static_assert(offsetof(RemoteScript::ActivationRecordView, m_Unk0004) == 0x4, "RemoteScript::ActivationRecordView::m_Unk0004");
 
 }  // namespace sow

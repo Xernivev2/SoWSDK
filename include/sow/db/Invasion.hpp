@@ -22,6 +22,7 @@ struct Invasion_DisplayNodeMatchPreview : Record {
 };
 
 // Invasion.DisplayNodeRanking
+// in the game's category Invasion/DisplayNodeRankings
 struct Invasion_DisplayNodeRanking : Record {
     static constexpr const char* kPath = "Invasion.DisplayNodeRanking";
     static constexpr const char* kType = "DisplayNodeRanking";
@@ -33,6 +34,7 @@ struct Invasion_DisplayNodeRanking : Record {
 };
 
 // Invasion.DisplayNodeResults
+// in the game's category Invasion/DisplayNodeResults
 struct Invasion_DisplayNodeResults : Record {
     static constexpr const char* kPath = "Invasion.DisplayNodeResults";
     static constexpr const char* kType = "DisplayNodeResults";
@@ -83,6 +85,7 @@ struct Invasion_DisplayNodeResults : Record {
 };
 
 // Invasion.DisplayNodeStats
+// in the game's category Invasion/DisplayNodeStats
 struct Invasion_DisplayNodeStats : Record {
     static constexpr const char* kPath = "Invasion.DisplayNodeStats";
     static constexpr const char* kType = "DisplayNodeStats";
@@ -96,6 +99,7 @@ struct Invasion_DisplayNodeStats : Record {
 };
 
 // Invasion.DisplayNodeVendettaPreview
+// in the game's category Invasion/DisplayNodeVendettaPreview
 struct Invasion_DisplayNodeVendettaPreview : Record {
     static constexpr const char* kPath = "Invasion.DisplayNodeVendettaPreview";
     static constexpr const char* kType = "DisplayNodeVendettaPreview";
@@ -114,6 +118,7 @@ struct Invasion_DisplayNodeVendettaPreview : Record {
 };
 
 // Invasion.DisplayStat
+// in the game's category Invasion/DisplayStats
 struct Invasion_DisplayStat : Record {
     static constexpr const char* kPath = "Invasion.DisplayStat";
     static constexpr const char* kType = "DisplayStat";
@@ -184,6 +189,7 @@ struct Invasion_FailCondition : Record {
 };
 
 // Invasion.Mode
+// in the game's category Invasion/Modes
 struct Invasion_Mode : Record {
     static constexpr const char* kPath = "Invasion.Mode";
     static constexpr const char* kType = "Mode";
@@ -273,6 +279,7 @@ struct Invasion_Objective : Record {
 };
 
 // Invasion.Region
+// in the game's category Invasion/Regions
 struct Invasion_Region : Record {
     static constexpr const char* kPath = "Invasion.Region";
     static constexpr const char* kType = "Region";
@@ -316,6 +323,7 @@ struct Invasion_Reward : Record {
 };
 
 // Invasion.Settings
+// in the game's category Invasion/Settings
 struct Invasion_Settings : Record {
     static constexpr const char* kPath = "Invasion.Settings";
     static constexpr const char* kType = "Settings";
@@ -356,6 +364,7 @@ struct Invasion_Settings : Record {
 };
 
 // Invasion.TraitResultTriggers
+// in the game's category Invasion/TraitResultTriggers
 struct Invasion_TraitResultTriggers : Record {
     static constexpr const char* kPath = "Invasion.TraitResultTriggers";
     static constexpr const char* kType = "TraitResultTriggers";

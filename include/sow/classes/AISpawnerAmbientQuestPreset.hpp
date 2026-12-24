@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // AISpawnerAmbientQuestPreset
 //   size 0x1C8 (456 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 49 virtual slots
@@ -27,10 +31,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
     SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
 
-    uint64 m_nQuestPresetMember;                 // +0x1C0  derived
-    //     Property QuestPresetMember: its class's reader 0x1ac1e4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestPresetMember"), default).
+    db::Record* m_pQuestPresetMember;            // +0x1C0  derived
+    //     Property QuestPresetMember: its class's reader 0x1ac1e4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestPresetMember"), default). Its type by its uses: an address is stored in it, Steam 0x1ac1e9b, GOG 0x1ae2db3. It leads to a record: only records are stored in it, those of the category Faction/PresetMembers, Steam 0x1ac1e9b, GOG 0x1ae2db3.
 };
 static_assert(sizeof(AISpawnerAmbientQuestPreset) == 0x1C8, "AISpawnerAmbientQuestPreset size");
-static_assert(offsetof(AISpawnerAmbientQuestPreset, m_nQuestPresetMember) == 0x1C0, "AISpawnerAmbientQuestPreset::m_nQuestPresetMember");
+static_assert(offsetof(AISpawnerAmbientQuestPreset, m_pQuestPresetMember) == 0x1C0, "AISpawnerAmbientQuestPreset::m_pQuestPresetMember");
 
 }  // namespace sow

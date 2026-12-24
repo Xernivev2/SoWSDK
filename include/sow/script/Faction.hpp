@@ -5,37 +5,46 @@
 
 #include "sow/address.hpp"
 
+namespace sow {
+namespace db {
+struct Faction_Definition;
+struct Faction_Event;
+struct Faction_Trait;
+struct Record;
+}  // namespace db
+}
+
 // Lua's static Faction functions (roadmap 3.10): each the one engine function its handler calls with
 // every Lua argument, named and typed by it and called through the running build's address of it
 // (roadmap 2.4: sow::Init first). One whose return type is unproven is declared void, marked; calling
 // it warns.
 namespace sow::script::Faction {
 
-// Lua Faction:ForceRemoveAllSimEvents; Steam 0x1d86c00, Gog 0x1d9ffa4
-SOW_UNPROVEN_RESULT inline void ForceRemoveAllSimEvents(void* pArg1) {
+// Lua Faction:ForceRemoveAllSimEvents; Steam 0x1d86c00, Gog 0x1d9ffa4; pDefinition: of Faction/Definition
+SOW_UNPROVEN_RESULT inline void ForceRemoveAllSimEvents(db::Faction_Definition* pDefinition) {
     void* at = sow::Address(sow::ids::Faction::ForceRemoveAllSimEvents);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::Faction::ForceRemoveAllSimEvents);
     }
-    return reinterpret_cast<void (*)(void*)>(at)(pArg1);
+    return reinterpret_cast<void (*)(db::Faction_Definition*)>(at)(pDefinition);
 }
 
-// Lua Faction:IsEventOnEventList; Steam 0x723ddc, Gog 0x722ce4
-inline bool IsEventOnEventList(void* pArg1, void* pArg2) {
+// Lua Faction:IsEventOnEventList; Steam 0x723ddc, Gog 0x722ce4; pArg1: of Faction/Events/EventLists; pEvent: of Faction/Events/Events
+inline bool IsEventOnEventList(db::Record* pArg1, db::Faction_Event* pEvent) {
     void* at = sow::Address(sow::ids::Faction::IsEventOnEventList);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::Faction::IsEventOnEventList);
     }
-    return reinterpret_cast<bool (*)(void*, void*)>(at)(pArg1, pArg2);
+    return reinterpret_cast<bool (*)(db::Record*, db::Faction_Event*)>(at)(pArg1, pEvent);
 }
 
-// Lua Faction:IsTraitOnTraitList; Steam 0x4b3788, Gog 0x59b618
-inline bool IsTraitOnTraitList(void* pArg1, void* pArg2) {
+// Lua Faction:IsTraitOnTraitList; Steam 0x4b3788, Gog 0x59b618; pArg1: of Faction/Predicates/TraitLists; pTrait: of Faction/Traits/Definitions
+inline bool IsTraitOnTraitList(db::Record* pArg1, db::Faction_Trait* pTrait) {
     void* at = sow::Address(sow::ids::Faction::IsTraitOnTraitList);
     if (at == nullptr) {
         sow::detail::Unavailable(sow::ids::Faction::IsTraitOnTraitList);
     }
-    return reinterpret_cast<bool (*)(void*, void*)>(at)(pArg1, pArg2);
+    return reinterpret_cast<bool (*)(db::Record*, db::Faction_Trait*)>(at)(pArg1, pTrait);
 }
 
 // not declared: a signature not proven, or an address not every build has:

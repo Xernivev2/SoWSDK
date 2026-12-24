@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Cheat.CheatOrder
+// in the game's category Interface/Cheat/Order
 struct Cheat_CheatOrder : Record {
     static constexpr const char* kPath = "Cheat.CheatOrder";
     static constexpr const char* kType = "CheatOrder";

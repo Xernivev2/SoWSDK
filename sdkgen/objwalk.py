@@ -30,6 +30,10 @@ Models.Bundle`, a setting as wide as the store (an int's or an enum's lowest byt
 Where two paths meet, a setting on one and a constant on the other are the setting and its default. `set` by a function
 that puts nothing in what rcx leads to but constants and the same places of what rdx leads to is told apart, `set copy
 0x12` (its address): what lay there in an object of the same type, where the function writes the whole of one (growing.py).
+
+CATEGORIES (roadmap 3.21). The database's records lie in arrays, one of each category, whose address the game keeps in a global of its own.
+What a function finds in the array of a category's, itself or through one that looks there for it (`looks`: categories.py), is a record of
+that category wherever it is stored or handed on, as a setting's value is: `set [Quest/Quests]`.
 """
 
 from __future__ import annotations
@@ -43,6 +47,7 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from . import arrays, growing
 from .argvalues import compare_use, flags_read
+from .database import CATEGORY as LAID, RECORD
 from .imports import slot_of
 from .registers import VOLATILE, clobbers
 from .vtables import _norm, mnemonic
@@ -77,9 +82,11 @@ ROWS = re.compile(r"(?:rep\w* )?(?:movs|stos|lods|scas|cmps)[bwdq]$|prefetch")  
 # stands under), a field's number with a constant added (TAG, the field's object, its offset), a number of the image's
 # own read-only data, a setting's value (SETTING, its name), what the function was handed in xmm<i> (GIVEN, 4 + i), and how far the end of a row of
 # elements is from its start, two addresses side by side (SPAN, the first's place, 0), the high half of that times a number (SPAN, the place, the number),
-# or such a number itself (SPAN, None, it): on the way to how many elements there are (`_span`)
+# or such a number itself (SPAN, None, it): on the way to how many elements there are (`_span`), and a category of the database (KEPT, its name),
+# whose records are values (SETTING, "[its name]"), and what the function a tail jump goes to returns, handed a parameter of this one's
+# as its first (ENDS, that function, the parameter's number)
 FRAME, NUM, IMAGE, SLOT, TRUTH, TAG = "frame", "num", "image", "slot", "truth", "tag"
-CONST, SETTING, GIVEN, SPAN, ASKED = "const", "setting", "given", "span", "asked"
+CONST, SETTING, GIVEN, SPAN, ASKED, KEPT, ENDS = "const", "setting", "given", "span", "asked", "kept", "ends"
 SET = "set"                       # the use of storing what is no constant; "set X": the setting X; within a walk "set <i>": the
                                   # function's own parameter i (0 to 3 in the integer registers, 4 to 7 in xmm0 to xmm3)
 OWN = "own "                      # the use of storing a parameter's own value, by its number: an address where it was given one
@@ -116,6 +123,22 @@ class Maker(NamedTuple):
     at: int
     into: Optional[int] = None
     back: bool = True
+
+
+class Looks(NamedTuple):
+    """How the code finds records (categories.py). kept: {a global: the category it holds}; finders: {a function that returns a record of a category's, or
+    null: (the number of its parameter, the way from there to where that category's records lie)}."""
+    kept: Mapping[int, str] = types.MappingProxyType({})
+    finders: Mapping[int, Tuple[int, Tuple]] = types.MappingProxyType({})
+
+
+def record_of(category: str) -> Tuple:
+    """A record of the category, which one is not known."""
+    return (SETTING, f"[{category}]"), (), 0, 8, NONE
+
+
+def is_record(v: Optional[Tuple]) -> bool:
+    return v is not None and isinstance(v[0], tuple) and v[0][0] == SETTING and v[0][1].startswith("[")
 
 
 class Walk:
@@ -241,7 +264,7 @@ def meet(a: Dict, ga: FrozenSet, b: Dict, gb: FrozenSet) -> Tuple[Dict, FrozenSe
             out[k] = x[:4] + (x[4] | (ga - g),)
         else:
             for one, other in ((x, y), (y, x)):
-                if isinstance(one[0], tuple) and one[0][0] == SETTING and other[0] in (NUM, CONST, IMAGE):
+                if isinstance(one[0], tuple) and one[0][0] in (SETTING, KEPT) and other[0] in (NUM, CONST, IMAGE):
                     out[k] = one
     return out, g
 
@@ -269,8 +292,8 @@ class ObjWalks:
 
     def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset(), settings=types.MappingProxyType({}),
                  indexed=lambda _t: None, built=lambda _t: False, news: FrozenSet[int] = frozenset(),
-                 makers: Mapping[int, Maker] = types.MappingProxyType({})):
-        self.indexed, self.built, self.news, self.makers = indexed, built, news, makers
+                 makers: Mapping[int, Maker] = types.MappingProxyType({}), looks: Looks = Looks()):
+        self.indexed, self.built, self.news, self.makers, self.looks = indexed, built, news, makers, looks
         self._doing: Set[int] = set()
         self._reader, self._still = reader, None
         self.pe, self.fg, self.ends, self.records = reader.pe, fg, ends, records
@@ -291,12 +314,18 @@ class ObjWalks:
             self._doing.discard(fn)
         return self.walks[fn]
 
-    def itself(self, fn: int, i: int = 0) -> bool:
-        """A call of fn returns its first parameter (or the i-th on) as it came: a constructor does. PREMISE: none calls itself, through others or not."""
-        if fn in self._doing or not self.pe.is_exec(fn):
+    def itself(self, fn: int, i: int = 0, through: Tuple[int, ...] = ()) -> bool:
+        """A call of fn returns its first parameter (or the i-th on) as it came: a constructor does. PREMISE: none calls itself, through others or not.
+        through: the functions whose jumps at their ends led to it."""
+        if fn in self._doing or fn in through or not self.pe.is_exec(fn):
             return False
+
+        def it(v) -> bool:
+            if v is not None and isinstance(v[0], tuple) and v[0][0] == ENDS:
+                return v[0][2] == i and self.itself(v[0][1], 0, (*through, fn))
+            return v is not None and v[:4] == (i, (), 0, 8)
         rets = self.walk(fn).returns
-        return bool(rets) and all(v is not None and v[:4] == (i, (), 0, 8) for v, _g in rets)
+        return bool(rets) and all(it(v) for v, _g in rets)
 
     def _ours(self, fn: int) -> bool:
         """It is no jump through an import slot, to another module's function: memset clears the memory of some objects before they are built."""
@@ -497,6 +526,7 @@ class ObjWalks:
                     if t is None:
                         self._through(insn, ops[0], at, m == "jmp", vals, guards, out)
                     elif not (m == "jmp" and self.fg.local(t, prim)):
+                        self._goes_to(t, at, vals, out)
                         given = tuple(v if of_object(v := vals.get(r)) and len(v[1]) <= DEEP else None for r in PARAMS)
                         if any(given):
                             held = frozenset().union(*(about(guards | v[4], v[0], v[1]) for v in given if v))
@@ -507,6 +537,8 @@ class ObjWalks:
                         left = self._left(insn, ops, t, vals, guards, out)
                         self._after_call(t, vals)
                         vals.update(left)
+                    elif not self.fg.local(t, prim) if t is not None else ops[0].type == X86_OP_MEM:
+                        self._ends_in(insn, ops, t, vals, guards, out)
                 elif m == "ret":
                     out.returns.append((vals.get("rax"), guards))
                 elif not m.startswith("j"):
@@ -572,6 +604,15 @@ class ObjWalks:
             where = v[0], v[1][:-1], about(guards | v[4] | this[4], v[0], v[1][:-1])
             rec.through.setdefault(where, set()).add((v[1][-1] // 8, at, insn.size, tail))
 
+    def _ends_in(self, insn, ops, t: Optional[int], vals: Dict, guards: FrozenSet, rec: Walk):
+        """A tail jump: fn returns what the function it goes to does, which `itself` asks where a call would leave nothing known.
+        (`jmp rax` is a switch's.)"""
+        value, this = self._left(insn, ops, t, vals, guards, rec).get("rax"), vals.get("rcx")
+        rec.returns.append(((((ENDS, t, this[0]), (), 0, 8, NONE) if value is None and t is not None and own(this) else value), guards))
+
+    def _goes_to(self, t: int, at: int, vals: Dict, rec: Walk):
+        """A call of t at `at`, or a jump to it, for a reader that asks what it is handed."""
+
     def _left(self, insn, ops, t: Optional[int], vals: Dict, guards: FrozenSet, rec: Walk) -> Dict:
         """What a call leaves, by register: an object's answer, a setting's value, or an array's element, taken for the first."""
         first = self._arrayed(insn, t, vals, guards, rec) if t is not None else None
@@ -603,7 +644,28 @@ class ObjWalks:
         if t in self.settings:
             name, where, width = self.settings[t]
             return {where: ((SETTING, name), (), 0, width, NONE)}
+        if t in self.looks.finders:
+            found = self._found(vals, *self.looks.finders[t])
+            return {"rax": found} if found is not None else {}
         return self._moved_on(t, vals, guards, rec)
+
+    def _records(self, v: Optional[Tuple]) -> bool:
+        """The address of a category's first record, or of any."""
+        return is_record(v)
+
+    def _found(self, vals: Dict, i: int, way: Tuple) -> Optional[Tuple]:
+        """The record a call finds where the way from its parameter i leads."""
+        v = vals.get(PARAMS[i])
+        for d in way:
+            v = None if v is None else vals.get((FRAME, v[2] + d)) if v[0] == FRAME else self._read(v, d, 8)
+        return v if self._records(v) else None
+
+    @staticmethod
+    def _read(v: Tuple, disp: int, size: int) -> Optional[Tuple]:
+        """What lies `disp` bytes past the address v, in an object or in a category."""
+        if of_object(v):
+            return step(v, disp, size) if v[3] == 8 and len(v[1]) < FAR else None
+        return record_of(v[0][1]) if isinstance(v[0], tuple) and v[0][0] == KEPT and (disp, size) == (LAID["first_record"], 8) else None
 
     def _arrayed(self, insn, t: int, vals: Dict, guards: FrozenSet, rec: Walk) -> Optional[Tuple]:
         """Note the array in place a call is handed: one it indexes, whose first element is returned, or one it builds or destroys,
@@ -1012,6 +1074,11 @@ class ObjWalks:
         dst, src = ops[0], ops[1] if len(ops) == 2 else None
         if m in ("sbb", "and") and src is not None and src.type == X86_OP_REG and dst.size == src.size == 8:
             return self._unless_null(m, self._reg(insn, dst.reg), self._reg(insn, src.reg), vals)
+        if m in ("add", "lea") and src is not None and dst.size == 8:
+            for r in (dst.reg, src.reg) if m == "add" and src.type == X86_OP_REG else (src.mem.base, src.mem.index) if m == "lea" and src.mem.index else ():
+                v = vals.get(self._reg(insn, r))
+                if self._records(v) and (m == "add" or not src.mem.disp):
+                    return v                            # another of the category's, by its number
         if m in ("dec", "inc", "add", "sub"):
             by = 1 if m in ("dec", "inc") else src.imm if src is not None and src.type == X86_OP_IMM else None
             return self._moved(vals.get(self._reg(insn, dst.reg)), -by if m in ("dec", "sub") else by, dst.size) if by is not None else None
@@ -1031,7 +1098,10 @@ class ObjWalks:
             if v is not None:
                 return v
             if src.type == X86_OP_MEM and src.mem.base == X86_REG_RIP and not src.mem.index:
-                at = self.pe.section_of(insn.address - self.base + insn.size + src.mem.disp)
+                at = insn.address - self.base + insn.size + src.mem.disp
+                if at in self.looks.kept and m == "mov" and src.size == 8:
+                    return (KEPT, self.looks.kept[at]), (), 0, 8, NONE
+                at = self.pe.section_of(at)
                 return (CONST, (), 0, src.size, NONE) if at is not None and not at.writable else None
         if m not in MOVES:
             return None
@@ -1047,8 +1117,8 @@ class ObjWalks:
         if src.type != X86_OP_MEM or src.mem.index or not src.mem.base:
             return None
         v = vals.get(self._reg(insn, src.mem.base))
-        if of_object(v):
-            return step(v, src.mem.disp, src.size) if v[3] == 8 and len(v[1]) < FAR else None
+        if v is not None and v[0] != FRAME:
+            return self._read(v, src.mem.disp, src.size)
         slot = self._place(insn, src, vals)
         return vals.get(slot) if slot is not None and src.size == 8 and m == "mov" else None
 
@@ -1070,6 +1140,8 @@ class ObjWalks:
             return None
         if v[0] == NUM:
             return num(v[2] + by) if size >= 4 else None
+        if is_record(v):
+            return v if by % RECORD["size"] == 0 and size == 8 else None        # the next one
         if isinstance(v[0], tuple):
             return v[:2] + (v[2] + by,) + v[3:] if v[0][0] in (SLOT, TAG) and size == 4 else None
         if of_object(v) and v[1] and not v[2] and v[3] <= 4 and size == 4:
@@ -1219,10 +1291,11 @@ class Reach:
         v = tell[int(own)] if tell else None
         return f"{SET} {v[1]}" if v is not None and fits(v[2], size) else SET
 
-    def read(self, fn: int, cls, size, given: Tuple = (((), 0, 8), None, None, None)) -> Reached:
-        """What fn does with an object of the class cls it runs on (size(class): its exact size). `given`: what its parameters are, and the objects it makes."""
+    def read(self, fn: int, cls, size, given: Tuple = (((), 0, 8), None, None, None), tell: Tuple = ()) -> Reached:
+        """What fn does with an object of the class cls it runs on (size(class): its exact size). `given`: what its parameters are, and the objects it makes;
+        `tell`: what their values are, by position as in "set <i>" (`told`), () where nothing says it."""
         out = Reached()
-        first = (fn, given, cls, NONE, (), ())
+        first = (fn, given, cls, NONE, tell, ())
         seen, layer = {first}, [first]
         for n in range(self.depth):
             self.deepest = max(self.deepest, n if layer else 0)

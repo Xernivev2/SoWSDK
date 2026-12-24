@@ -28,6 +28,7 @@ namespace sow {
 namespace db {
 struct Model;
 struct Props;
+struct ReferencedAssets_Animation;
 }  // namespace db
 
 class BaseClass;
@@ -59,21 +60,21 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua Prop:Animate; Steam 0x6d38ec, Gog 0x6d285c
-    SOW_UNPROVEN_RESULT void Animate(void* pArg1) {
+    // Lua Prop:Animate; Steam 0x6d38ec, Gog 0x6d285c; pAnimation: of ReferencedAssets/Animation
+    SOW_UNPROVEN_RESULT void Animate(db::ReferencedAssets_Animation* pAnimation) {
         void* at = sow::Address(sow::ids::Prop::Animate);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Prop::Animate);
         }
-        return reinterpret_cast<void (*)(Prop*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Prop*, db::ReferencedAssets_Animation*)>(at)(this, pAnimation);
     }
-    // Lua Prop:AnimateLoop; Steam 0x6d37f8, Gog 0x6d2768
-    SOW_UNPROVEN_RESULT void AnimateLoop(void* pArg1) {
+    // Lua Prop:AnimateLoop; Steam 0x6d37f8, Gog 0x6d2768; pAnimation: of ReferencedAssets/Animation
+    SOW_UNPROVEN_RESULT void AnimateLoop(db::ReferencedAssets_Animation* pAnimation) {
         void* at = sow::Address(sow::ids::Prop::AnimateLoop);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::Prop::AnimateLoop);
         }
-        return reinterpret_cast<void (*)(Prop*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(Prop*, db::ReferencedAssets_Animation*)>(at)(this, pAnimation);
     }
     // Lua Prop:AnimateLoopStop; Steam 0x1a56368, Gog 0x1a77d4c
     SOW_UNPROVEN_RESULT void AnimateLoopStop() {

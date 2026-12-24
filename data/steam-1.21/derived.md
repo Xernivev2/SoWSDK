@@ -87,8 +87,8 @@ Not named, with reasons (0):
 | Class | Slot | Signature | Status | Proven by | Reasons |
 | --- | --- | --- | --- | --- | --- |
 | AINodeAbstract | 0x24 | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
-| AINodeAbstract | 0x25 | `void SetSmartObject(void* pSmartObject)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
-| AINodeAbstract | 0x26 | `void SetSmartObjectPicker(void* pSmartObjectPicker)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| AINodeAbstract | 0x25 | `void SetSmartObject(db::AI_SmartObjects* pSmartObject)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| AINodeAbstract | 0x26 | `void SetSmartObjectPicker(db::AI_SmartObjectPicker* pSmartObjectPicker)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | AINodeAbstract | 0x28 | `void ClearReactivationTimer()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | AINodeAbstract | 0x29 | `void SetSelectionPriority(int32 nSelectionPriority)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | AINodeAbstract | 0x2A | `void ClearSelectionPriority()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
@@ -112,24 +112,24 @@ Not named, with reasons (0):
 | CCharacter | 0x40 | `void SetMotionBlurToDefaults(float fArg1)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x41 | `void SetDepthOfField(float fArg1, bool bArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7, float fArg8)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x42 | `void SetDepthOfFieldToDefaults(float fArg1)` | proven | result: every implementation (1) returns nothing | - |
-| CCharacter | 0x4F | `void ClearMount(void* pMount)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| CCharacter | 0x4F | `void ClearMount(db::Combat_MountData* pMount)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
 | CCharacter | 0x51 | `void AddBrand()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x52 | `void RemoveBrand()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x58 | `void ApplyCommandSet(const char* pszCommandSet)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x59 | `void ReleaseCommandSet(const char* pszCommandSet)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x5A | `void ShowHUD(bool bHUD)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x5B | `void CinematicHUD(bool bArg1)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
-| CCharacter | 0x61 | `void TutorialGameplayShow(void* pArg1)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x61 | `void TutorialGameplayShow(db::Interface_Tutorial_Gameplay* pTutorialGameplay)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x62 | `void TutorialGameplayHide()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
-| CCharacter | 0x63 | `void TutorialPausingShow(void* pArg1)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x63 | `void TutorialPausingShow(db::Interface_Tutorial_Pausing* pTutorialPausing)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x64 | `void TutorialPausingHide()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x65 | `void AllowInterrogationTarget(bool bInterrogationTarget)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
-| CCharacter | 0x66 | `void IncrementDynamicChallenge(void* pArg1, void* pArg2, int32 nArg3)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
-| CCharacter | 0x67 | `void SetCombatHintEnabled(void* pArg1, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
-| CCharacter | 0x68 | `void ResetCombatHint(void* pCombatHint)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x66 | `void IncrementDynamicChallenge(db::Quest_DynamicChallenge* pDynamicChallenge, db::Quest_DynamicChallengeGoal* pDynamicChallengeGoal, int32 nArg3)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x67 | `void SetCombatHintEnabled(db::Combat_Hint* pHint, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x68 | `void ResetCombatHint(db::Combat_Hint* pCombatHint)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x69 | `void ResetCombatHints(bool bArg1, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
-| CCharacter | 0x6A | `void SetSpawnArea(void* pArg1, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share; parameter 2 (r8, the constant 1 at CCharacter:SetSpawnArea): every implementation that reads it (1) uses it as bool | - |
-| CCharacter | 0x6B | `void SetSpawnAlarmArea(void* pArg1, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share; parameter 2 (r8, the constant 1 at CCharacter:SetSpawnAlarmArea): every implementation that reads it (1) uses it as bool | - |
+| CCharacter | 0x6A | `void SetSpawnArea(db::AI_SpawnAmbientArea* pSpawnAmbientArea, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share; parameter 2 (r8, the constant 1 at CCharacter:SetSpawnArea): every implementation that reads it (1) uses it as bool | - |
+| CCharacter | 0x6B | `void SetSpawnAlarmArea(db::AI_SpawnAmbientAlarmArea* pSpawnAmbientAlarmArea, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share; parameter 2 (r8, the constant 1 at CCharacter:SetSpawnAlarmArea): every implementation that reads it (1) uses it as bool | - |
 | CCharacter | 0x6D | `void TeleportToObject(GameBase* pArg1)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
 | CCharacter | 0x6E | `void TeleportToPoint(float fArg1, float fArg2, float fArg3)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
 | CCharacter | 0x84 | `void SetCheckpointRespawnObject(GameBase* pCheckpointRespawnObject)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
@@ -339,7 +339,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacter | 0x36 | `void Unk_036(void* pArg1, uint32 nArg2, uint32 nArg3, uint8 nArg4, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x37 | `void Unk_037(void* pArg1, void* pArg2, void* pArg3, uint8 nArg4, uint8 nArg5, uint32 nArg6)` | proven | 1 of 2 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x38 | `void Unk_038(uint8 nArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
-| CCharacter | 0x39 | `void Unk_039(void* pArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
+| CCharacter | 0x39 | `void Unk_039(db::Client_VisionMode* pVisionMode, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x3C | `void Unk_03C(void* pArg1, bool bArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x3D | `void Unk_03D(...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | CCharacter | 0x3E | `void Unk_03E()` | result | not proven: callers use the result, which proves no type | whole: no implementation may read another |
@@ -359,8 +359,8 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacter | 0x53 | `void Unk_053(void* pArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more; a position between is read by none |
 | CCharacter | 0x54 | `void Unk_054()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x55 | `float Unk_055()` | proven | an implementation returns a float in xmm0 | whole: no implementation may read another |
-| CCharacter | 0x56 | `void Unk_056(uint64 nArg1, void* pArg2, void* pArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6, uint64 nArg7)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| CCharacter | 0x57 | `void Unk_057(uint64 nArg1, void* pArg2, uint64 nArg3, void* pArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| CCharacter | 0x56 | `void Unk_056(db::Combat_Node* pNode, db::Combat_Attack* pAttack, void* pArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6, uint64 nArg7)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| CCharacter | 0x57 | `void Unk_057(db::Combat_Node* pNode, db::Combat_Attack* pAttack, uint64 nArg3, void* pArg4)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x5C | `void Unk_05C()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x5D | `void Unk_05D()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | CCharacter | 0x5E | `void Unk_05E()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
@@ -383,7 +383,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacter | 0x7C | `void Unk_07C()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x7D | `void Unk_07D()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | CCharacter | 0x7E | `void Unk_07E()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| CCharacter | 0x7F | `void Unk_07F(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
+| CCharacter | 0x7F | `void Unk_07F(db::AI_CharacterTypes* pCharacterTypes)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x80 | `void Unk_080()` | proven | 1 of 2 implementations returns nothing, none a value | whole: a call leaves position 2 unset |
 | CCharacter | 0x81 | `void Unk_081()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x82 | `void Unk_082(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -391,7 +391,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacter | 0x85 | `void Unk_085(void* pArg1, void* pArg2, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x86 | `void Unk_086()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | CCharacter | 0x87 | `void Unk_087()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| CCharacter | 0x88 | `void Unk_088(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
+| CCharacter | 0x88 | `void Unk_088(db::Character_Models* pModels)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
 | CCharacterVisualization | 0x23 | `void Unk_023(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacterVisualization | 0x24 | `void Unk_024(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacterVisualization | 0x25 | `void* Unk_025()` | proven | an implementation returns the address of a place in the image | whole: no implementation may read another |
@@ -638,29 +638,29 @@ Each the one engine function a static script function's handler calls with every
 
 | Function | Lua | Address | Signature | Status | Why not proven |
 | --- | --- | --- | --- | --- | --- |
-| CombatManager::DoesAttackUseCategory | CombatManager:DoesAttackUseCategory | 0x27745c | `bool DoesAttackUseCategory(void* pArg1, void* pArg2)` | proven | - |
-| DifficultyMgr::SetScriptDifficultyRange | DifficultyMgr:SetScriptDifficultyRange | 0x1d86fd8 | `void SetScriptDifficultyRange(void* pScriptDifficultyRange)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| CombatManager::DoesAttackUseCategory | CombatManager:DoesAttackUseCategory | 0x27745c | `bool DoesAttackUseCategory(db::Record* pArg1, db::Record* pArg2)` | proven | - |
+| DifficultyMgr::SetScriptDifficultyRange | DifficultyMgr:SetScriptDifficultyRange | 0x1d86fd8 | `void SetScriptDifficultyRange(db::Record* pScriptDifficultyRange)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | Engine::GetActivePlayer | Engine:GetActivePlayer | 0x360950 | `BaseClass* GetActivePlayer()` | proven | - |
-| Faction::ForceRemoveAllSimEvents | Faction:ForceRemoveAllSimEvents | 0x1d86c00 | `void ForceRemoveAllSimEvents(void* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| Faction::ForceRemoveAllSimEvents | Faction:ForceRemoveAllSimEvents | 0x1d86c00 | `void ForceRemoveAllSimEvents(db::Record* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | Faction::ForceRepickBundles | Faction:ForceRepickBundles | 0x103ed80 | `void ForceRepickBundles()` | unproven | its code reads r9, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
-| Faction::IsEventOnEventList | Faction:IsEventOnEventList | 0x723ddc | `bool IsEventOnEventList(void* pArg1, void* pArg2)` | proven | - |
-| Faction::IsTraitOnTraitList | Faction:IsTraitOnTraitList | 0x4b3788 | `bool IsTraitOnTraitList(void* pArg1, void* pArg2)` | proven | - |
-| FortAssaultMgr::DeactivateJobGroup | FortAssaultMgr:DeactivateJobGroup | 0x11721e8 | `void DeactivateJobGroup(void* pArg1, void* pArg2)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| Faction::IsEventOnEventList | Faction:IsEventOnEventList | 0x723ddc | `bool IsEventOnEventList(db::Record* pArg1, db::Record* pArg2)` | proven | - |
+| Faction::IsTraitOnTraitList | Faction:IsTraitOnTraitList | 0x4b3788 | `bool IsTraitOnTraitList(db::Record* pArg1, db::Record* pArg2)` | proven | - |
+| FortAssaultMgr::DeactivateJobGroup | FortAssaultMgr:DeactivateJobGroup | 0x11721e8 | `void DeactivateJobGroup(db::Record* pArg1, db::Record* pArg2)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | Math::GetRandomFloat | Math:GetRandomFloat | 0x114a314 | `float GetRandomFloat(float fArg1, float fArg2)` | proven | - |
 | Math::GetRandomInt | Math:GetRandomInt | 0x164918 | `int32 GetRandomInt(int32 nArg1, int32 nArg2)` | proven | - |
 | QuestSystem::MarkQuestComplete | QuestSystem:MarkQuestComplete | 0x103ef50 | `void MarkQuestComplete(uint64 nArg1, uint64 nArg2)` | unproven | argument 2 has no C type; the call also passes a value (field) in r9, which its code reads; the parameters it is passed leave a position out |
-| System::ActivatePerspectivePuzzle | System:ActivatePerspectivePuzzle | 0x1d86b40 | `void ActivatePerspectivePuzzle(void* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| System::ActivatePerspectivePuzzle | System:ActivatePerspectivePuzzle | 0x1d86b40 | `void ActivatePerspectivePuzzle(db::Record* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | System::AdvanceTimeOfDay | System:AdvanceTimeOfDay | 0x1787d08 | `void AdvanceTimeOfDay()` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | System::ClearUIHUDCapturePointWidget | System:ClearUIHUDCapturePointWidget | 0x7e0f38 | `void ClearUIHUDCapturePointWidget()` | result | nothing uses its result, and its code may return one; none of its 2 call sites in the exe reads it |
-| System::DisableAlarm | System:DisableAlarm | 0x1aa08a0 | `void DisableAlarm(void* pAlarm)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| System::DisableAlarm | System:DisableAlarm | 0x1aa08a0 | `void DisableAlarm(db::Record* pAlarm)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | System::DisplayTrialModeUpsell | System:DisplayTrialModeUpsell | 0xca3e80 | `void DisplayTrialModeUpsell()` | unproven | its code reads 557, 558, 559, 560, r8, r9, rdx, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
-| System::ElevateAlarmLevel | System:ElevateAlarmLevel | 0x1aa0974 | `void ElevateAlarmLevel(void* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| System::ElevateAlarmLevel | System:ElevateAlarmLevel | 0x1aa0974 | `void ElevateAlarmLevel(db::Record* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
 | System::GetPlayer | System:GetPlayer | 0x2f9f90 | `BaseClass* GetPlayer()` | proven | - |
 | System::OpenHierarchyMenuCommand | System:OpenHierarchyMenuCommand | 0x1d86cb0 | `void OpenHierarchyMenuCommand()` | unproven | its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
 | System::OpenHierarchyMenuInterrogation | System:OpenHierarchyMenuInterrogation | 0x1d86d50 | `void OpenHierarchyMenuInterrogation()` | unproven | its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
 | System::OpenHierarchyMenuNormal | System:OpenHierarchyMenuNormal | 0x1d86df8 | `void OpenHierarchyMenuNormal()` | unproven | its code reads r9, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
 | System::OpenHierarchyMenuReplay | System:OpenHierarchyMenuReplay | 0x1d86e80 | `void OpenHierarchyMenuReplay()` | unproven | its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
-| System::SetAlarmLevel | System:SetAlarmLevel | 0x1aa0a80 | `void SetAlarmLevel(void* pArg1, void* pArg2, uint32 nArg3)` | unproven | the call also passes the constant 0 in r8, which its code reads |
+| System::SetAlarmLevel | System:SetAlarmLevel | 0x1aa0a80 | `void SetAlarmLevel(db::Record* pArg1, db::Record* pArg2, uint32 nArg3)` | unproven | the call also passes the constant 0 in r8, which its code reads |
 
 Static handlers that name no free function, and names refused (211):
 
@@ -920,12 +920,12 @@ The object a member points to, seen through the fields Lua methods reach in it (
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0x921 | m_bIsDispatched | uint8 | lua:NPC.IsDispatched |
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0x922 | m_bDispatchedOnBrandActivation | uint8 | lua:NPC.SetDispatchedOnBrandActivation |
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xBD2 | m_bInvestigateDeadBodies | uint8 | lua:NPC.SetInvestigateDeadBodies |
-| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xBD8 | m_pQuestAssociation | ptr | lua:NPC.SetQuestAssociation |
+| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xBD8 | m_pQuestAssociation | record:Quest_Quest | lua:NPC.SetQuestAssociation |
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xCBC | m_bRouteSuspension | uint8 | lua:NPC.SetRouteSuspension |
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xCBD | m_bCanGiveUpOnPlayer | uint8 | lua:NPC.SetCanGiveUpOnPlayer |
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xFF0 | m_bPathfindingVIP | uint8 | lua:NPC.SetPathfindingVIP |
 | NPC | m_pUnk2CF0 (+0x2CF0) | Unk2CF0View | 0xA8 | m_pPerceptionOverride | ptr | lua:NPC.SetPerceptionOverride |
-| NavMarker | m_pUnk0180 (+0x180) | Unk0180View | 0x2C8 | m_pQuestRecord | ptr | lua:NavMarker.SetQuestRecord |
+| NavMarker | m_pUnk0180 (+0x180) | Unk0180View | 0x2C8 | m_pQuestRecord | record:Quest_Quest | lua:NavMarker.SetQuestRecord |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x258 | m_pQuestRecord | ptr | lua:QuestRelay.GetQuestRecord |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x260 | m_pQuestOverride | ptr | lua:QuestRelay.GetQuestOverride |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x268 | m_pAreaRecord | ptr | lua:QuestRelay.GetAreaRecord |
@@ -987,7 +987,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AINodeBattle | 0x594 | m_fCaptureAmount | float | lua:AINodeBattle.GetCaptureAmount |
 | AINodeBattle | 0x598 | m_fCaptureLimit | float | lua:AINodeBattle.GetCaptureLimit |
 | AINodeBattle | 0x59C | m_nCaptureNumber | int32 | lua:AINodeBattle.GetCaptureNumber, lua:AINodeBattle.SetCaptureNumber, prop:AINodeBattle.CaptureNumber |
-| AINodeBattle | 0x5A0 | m_nPresentationBannerTextRecord | uint64 | prop:AINodeBattle.PresentationBannerTextRecord |
+| AINodeBattle | 0x5A0 | m_pPresentationBannerTextRecord | record:Interface_BannerPendingData | prop:AINodeBattle.PresentationBannerTextRecord |
 | AINodeBattle | 0x5A9 | m_nPaused | uint8 | lua:AINodeBattle.GetPaused |
 | AINodeBattle | 0x5BC | m_bCaptureAllowed | uint8 | lua:AINodeBattle.GetCaptureAllowed, lua:AINodeBattle.SetCaptureAllowed |
 | AINodeConfinement | 0x178 | m_fRadius | float | prop:AINodeConfinement.Radius |
@@ -1009,59 +1009,59 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AINodeRoute | 0x1D4 | m_fReachRadius | float | prop:AINodeRoute.ReachRadius |
 | AINodeRoute | 0x1DC | m_nCapacity | int32 | prop:AINodeRoute.Capacity |
 | AINodeSet | 0x138 | m_bEnabled | uint8 | lua:AINodeSet.GetEnabled, lua:AINodeSet.SetEnabled |
-| AINodeSet | 0x140 | m_nSmartObjectOverride | uint64 | lua:AINodeSet.SetSmartObjectOverride |
-| AINodeSet | 0x150 | m_nAutoNodeTag | uint64 | prop:AINodeSet.AutoNodeTag |
+| AINodeSet | 0x140 | m_pSmartObjectOverride | record:AI_SmartObjects | lua:AINodeSet.SetSmartObjectOverride |
+| AINodeSet | 0x150 | m_pAutoNodeTag | record:Record | prop:AINodeSet.AutoNodeTag |
 | AINodeSmartObject | 0x240 | m_fReactivationTime | float | prop:AINodeSmartObject.ReactivationTime |
 | AINodeUsableAbstract | 0x233 | m_bFace | uint8 | prop:AINodeUsableAbstract.Face |
 | AINodeUsableAbstract | 0x238 | m_fAutoNodePriority | float | prop:AINodeUsableAbstract.AutoNodePriority |
 | AINodeUsableAbstract | 0x23C | m_bAutoEngageOnly | uint8 | prop:AINodeUsableAbstract.AutoEngageOnly |
-| AISpawnCloset | 0x1B8 | m_nOpenAnimation | uint64 | prop:AISpawnCloset.OpenAnimation |
-| AISpawnCloset | 0x1C0 | m_nCloseAnimation | uint64 | prop:AISpawnCloset.CloseAnimation |
-| AISpawnCloset | 0x1F8 | m_pFortAssaultSide | ptr | lua:AISpawnCloset.SetFortAssaultSide, prop:AISpawnCloset.FortAssaultSide |
-| AISpawnCloset | 0x200 | m_nFortAssaultTag | uint64 | prop:AISpawnCloset.FortAssaultTag |
+| AISpawnCloset | 0x1B8 | m_pOpenAnimation | record:ReferencedAssets_Animation | prop:AISpawnCloset.OpenAnimation |
+| AISpawnCloset | 0x1C0 | m_pCloseAnimation | record:ReferencedAssets_Animation | prop:AISpawnCloset.CloseAnimation |
+| AISpawnCloset | 0x1F8 | m_pFortAssaultSide | record:FortAssault_Side | lua:AISpawnCloset.SetFortAssaultSide, prop:AISpawnCloset.FortAssaultSide |
+| AISpawnCloset | 0x200 | m_pFortAssaultTag | record:FortAssault_Side | prop:AISpawnCloset.FortAssaultTag |
 | AISpawnCloset | 0x230 | m_fTimeBetweenSpawns | float | prop:AISpawnCloset.TimeBetweenSpawns |
 | AISpawnCloset | 0x234 | m_fDoorCloseTime | float | prop:AISpawnCloset.DoorCloseTime |
 | AISpawnCloset | 0x248 | m_nMaxAIAtOnce | int32 | prop:AISpawnCloset.MaxAIAtOnce |
 | AISpawnCloset | 0x24C | m_bCanSpawnWithoutTemplate | uint8 | prop:AISpawnCloset.CanSpawnWithoutTemplate |
 | AISpawnVolume | 0x180 | m_nLayout | int32 | lua:AISpawnVolume.SetLayoutColumns, lua:AISpawnVolume.SetLayoutRows |
 | AISpawnVolume | 0x18C | m_bIsEnabled | uint8 | lua:AISpawnVolume.IsEnabled, lua:AISpawnVolume.SetEnabled, prop:AISpawnVolume.Enabled |
-| AISpawnerAmbientBase | 0x158 | m_pArea | ptr | prop:AISpawnerAmbientBase.Area |
-| AISpawnerAmbientBase | 0x168 | m_nPredicate | uint64 | lua:AISpawnerAmbientBase.SetPredicate, prop:AISpawnerAmbientBase.Predicate |
-| AISpawnerAmbientBase | 0x170 | m_nAutoNodeTag | uint64 | lua:AISpawnerAmbientBase.SetAutoNodeTag, prop:AISpawnerAmbientBase.AutoNodeTag |
-| AISpawnerAmbientBase | 0x178 | m_pFortAssaultSide | ptr | prop:AISpawnerAmbientBase.FortAssaultSide |
-| AISpawnerAmbientBase | 0x180 | m_nFortAssaultStage | uint64 | prop:AISpawnerAmbientBase.FortAssaultStage |
-| AISpawnerAmbientBase | 0x188 | m_pFortAssaultTag | ptr | prop:AISpawnerAmbientBase.FortAssaultTag |
-| AISpawnerAmbientBase | 0x190 | m_nFortAssaultStageList | uint64 | prop:AISpawnerAmbientBase.FortAssaultStageList |
+| AISpawnerAmbientBase | 0x158 | m_pArea | record:AI_SpawnAmbientArea | prop:AISpawnerAmbientBase.Area |
+| AISpawnerAmbientBase | 0x168 | m_pPredicate | record:AI_SpawnAmbientPredicate | lua:AISpawnerAmbientBase.SetPredicate, prop:AISpawnerAmbientBase.Predicate |
+| AISpawnerAmbientBase | 0x170 | m_pAutoNodeTag | record:Record | lua:AISpawnerAmbientBase.SetAutoNodeTag, prop:AISpawnerAmbientBase.AutoNodeTag |
+| AISpawnerAmbientBase | 0x178 | m_pFortAssaultSide | record:FortAssault_Side | prop:AISpawnerAmbientBase.FortAssaultSide |
+| AISpawnerAmbientBase | 0x180 | m_pFortAssaultStage | record:FortAssault_Stage | prop:AISpawnerAmbientBase.FortAssaultStage |
+| AISpawnerAmbientBase | 0x188 | m_pFortAssaultTag | record:FortAssault_SpawnTag | prop:AISpawnerAmbientBase.FortAssaultTag |
+| AISpawnerAmbientBase | 0x190 | m_pFortAssaultStageList | record:FortAssault_StageList | prop:AISpawnerAmbientBase.FortAssaultStageList |
 | AISpawnerAmbientBase | 0x198 | m_pGruntInventoryTransform | record:Inventory_Transform | prop:AISpawnerAmbientBase.GruntInventoryTransform |
 | AISpawnerAmbientBase | 0x1B0 | m_bAddToPlayersObjectSet | uint8 | prop:AISpawnerAmbientBase.AddToPlayersObjectSet |
 | AISpawnerAmbientBase | 0x1B6 | m_bFortAssaultInitialSpawner | uint8 | prop:AISpawnerAmbientBase.FortAssaultInitialSpawner |
 | AISpawnerAmbientBase | 0x1B7 | m_bFortAssaultCaptureSpawner | uint8 | prop:AISpawnerAmbientBase.FortAssaultCaptureSpawner |
 | AISpawnerAmbientBodyGuard | 0x1F8 | m_bCanSpawnBeforeBoss | uint8 | prop:AISpawnerAmbientBodyGuard.CanSpawnBeforeBoss |
-| AISpawnerAmbientGangMember | 0x1F8 | m_nAIType | uint64 | prop:AISpawnerAmbientGangMember.AIType |
+| AISpawnerAmbientGangMember | 0x1F8 | m_pAIType | record:AI_SpawnAmbientAIType | prop:AISpawnerAmbientGangMember.AIType |
 | AISpawnerAmbientGangMember | 0x200 | m_bCanSpawnWithoutTrait | uint8 | prop:AISpawnerAmbientGangMember.CanSpawnWithoutGangLeaderTrait, text:AISpawnerAmbientGangMember.m_bCanSpawnWithoutTrait |
 | AISpawnerAmbientGangMember | 0x201 | m_bCanSpawnBeforeGangLeader | uint8 | prop:AISpawnerAmbientGangMember.CanSpawnBeforeGangLeader, text:AISpawnerAmbientGangMember.m_bCanSpawnBeforeGangLeader |
 | AISpawnerAmbientGangSimEvent | 0x1C0 | m_pAIType | record:AI_SpawnAmbientAIType | prop:AISpawnerAmbientGangSimEvent.AIType |
 | AISpawnerAmbientGangSimEvent | 0x1D8 | m_bCanSpawnWithoutTrait | uint8 | prop:AISpawnerAmbientGangSimEvent.CanSpawnWithoutGangLeaderTrait, text:AISpawnerAmbientGangSimEvent.m_bCanSpawnWithoutTrait |
 | AISpawnerAmbientGangSimEvent | 0x1D9 | m_bCanSpawnWithoutGangLeader | uint8 | prop:AISpawnerAmbientGangSimEvent.CanSpawnWithoutGangLeader, text:AISpawnerAmbientGangSimEvent.m_bCanSpawnWithoutGangLeader |
-| AISpawnerAmbientLocation | 0x1C0 | m_pLocation | ptr | lua:AISpawnerAmbientLocation.GetLocation, lua:AISpawnerAmbientLocation.SetLocation, prop:AISpawnerAmbientLocation.Location |
+| AISpawnerAmbientLocation | 0x1C0 | m_pLocation | record:AI_SpawnAmbientLocation | lua:AISpawnerAmbientLocation.GetLocation, lua:AISpawnerAmbientLocation.SetLocation, prop:AISpawnerAmbientLocation.Location |
 | AISpawnerAmbientNemesis | 0x1D8 | m_pFaction | record:Faction_Definition | prop:AISpawnerAmbientNemesis.Faction |
 | AISpawnerAmbientNemesis | 0x1E0 | m_bBranded | uint8 | prop:AISpawnerAmbientNemesis.Branded |
 | AISpawnerAmbientNormal | 0x1C0 | m_pAIType | record:AI_SpawnAmbientAIType | prop:AISpawnerAmbientNormal.AIType |
 | AISpawnerAmbientQuestJob | 0x1C0 | m_pJob | record:Quest_Job | lua:AISpawnerAmbientQuestJob.GetJob, lua:AISpawnerAmbientQuestJob.SetJob, prop:AISpawnerAmbientQuestJob.QuestJob |
-| AISpawnerAmbientQuestJob | 0x1C8 | m_pQuestJobGroup | record:Record | prop:AISpawnerAmbientQuestJob.QuestJobGroup |
+| AISpawnerAmbientQuestJob | 0x1C8 | m_pQuestJobGroup | record:Quest_JobGroup | prop:AISpawnerAmbientQuestJob.QuestJobGroup |
 | AISpawnerAmbientQuestJob | 0x1D1 | m_bCanBeDead | uint8 | prop:AISpawnerAmbientQuestJob.CanBeDead |
-| AISpawnerAmbientQuestJobNormal | 0x1C0 | m_nJob | uint64 | lua:AISpawnerAmbientQuestJobNormal.GetJob, lua:AISpawnerAmbientQuestJobNormal.SetJob, prop:AISpawnerAmbientQuestJobNormal.QuestJob |
+| AISpawnerAmbientQuestJobNormal | 0x1C0 | m_pJob | record:Quest_Job | lua:AISpawnerAmbientQuestJobNormal.GetJob, lua:AISpawnerAmbientQuestJobNormal.SetJob, prop:AISpawnerAmbientQuestJobNormal.QuestJob |
 | AISpawnerAmbientQuestJobNormal | 0x1C8 | m_pAIType | record:AI_SpawnAmbientAIType | prop:AISpawnerAmbientQuestJobNormal.AIType |
-| AISpawnerAmbientQuestPreset | 0x1C0 | m_nQuestPresetMember | uint64 | prop:AISpawnerAmbientQuestPreset.QuestPresetMember |
-| AISpawnerAmbientRow | 0x1C0 | m_nRequiredRow | uint64 | prop:AISpawnerAmbientRow.RequiredRow |
+| AISpawnerAmbientQuestPreset | 0x1C0 | m_pQuestPresetMember | record:Record | prop:AISpawnerAmbientQuestPreset.QuestPresetMember |
+| AISpawnerAmbientRow | 0x1C0 | m_pRequiredRow | record:Faction_Row | prop:AISpawnerAmbientRow.RequiredRow |
 | AISpawnerAmbientRow | 0x1C8 | m_pRequirePlayerFollower | record:Combat_Bool | prop:AISpawnerAmbientRow.RequirePlayerFollower |
 | AISpawnerAmbientSet | 0x150 | m_fOptionalMinDistance | float | lua:AISpawnerAmbientSet.GetOptionalMinDistance |
 | AISpawnerAmbientSet | 0x154 | m_fOptionalMaxDistance | float | lua:AISpawnerAmbientSet.GetOptionalMaxDistance |
 | AISpawnerAmbientSet | 0x168 | m_pAreaRecord | record:AI_SpawnAmbientAlarmArea | lua:AISpawnerAmbientSet.GetAreaRecord |
-| AISpawnerAmbientSet | 0x178 | m_nSpawnPredicate | uint64 | lua:AISpawnerAmbientSet.GetSpawnPredicate, lua:AISpawnerAmbientSet.SetSpawnPredicate, prop:AISpawnerAmbientSet.Predicate |
-| AISpawnerAmbientSet | 0x188 | m_nRemovalRecord | uint64 | lua:AISpawnerAmbientSet.GetRemovalRecord, lua:AISpawnerAmbientSet.SetRemovalRecord, prop:AISpawnerAmbientSet.Removal |
+| AISpawnerAmbientSet | 0x178 | m_pSpawnPredicate | record:AI_SpawnAmbientPredicate | lua:AISpawnerAmbientSet.GetSpawnPredicate, lua:AISpawnerAmbientSet.SetSpawnPredicate, prop:AISpawnerAmbientSet.Predicate |
+| AISpawnerAmbientSet | 0x188 | m_pRemovalRecord | record:AI_SpawnAmbientRemoval | lua:AISpawnerAmbientSet.GetRemovalRecord, lua:AISpawnerAmbientSet.SetRemovalRecord, prop:AISpawnerAmbientSet.Removal |
 | AISpawnerAmbientSet | 0x1B8 | m_pScenarioSetup | record:AI_SpawnScenarioSetup | lua:AISpawnerAmbientSet.GetScenarioSetup, prop:AISpawnerAmbientSet.ScenarioSetup |
-| AISpawnerAmbientSet | 0x1C0 | m_pScenarioCategory | ptr | prop:AISpawnerAmbientSet.ScenarioCategory |
+| AISpawnerAmbientSet | 0x1C0 | m_pScenarioCategory | record:Record | prop:AISpawnerAmbientSet.ScenarioCategory |
 | AISpawnerAmbientSet | 0x244 | m_nSpawnCount | uint16 | lua:AISpawnerAmbientSet.GetCount, lua:AISpawnerAmbientSet.GetSpawnCount |
 | AISpawnerAmbientSet | 0x254 | m_bTimeOfDay_DayOnly | uint8 | prop:AISpawnerAmbientSet.TimeOfDay_DayOnly |
 | AISpawnerAmbientSet | 0x256 | m_bEnabled | uint8 | lua:AISpawnerAmbientSet.GetEnabled |
@@ -1073,14 +1073,14 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AISpawnerAmbientSet | 0x261 | m_bNamedSpawnerRequired | uint8 | prop:AISpawnerAmbientSet.NamedSpawnerRequired |
 | AISpawnerAmbientSet | 0x263 | m_bUseSpawnClosets | uint8 | prop:AISpawnerAmbientSet.UseSpawnClosets |
 | AISpawnerAmbientSet | 0x264 | m_nForceNextScenario | uint8 | lua:AISpawnerAmbientSet.GetForceNextScenario, lua:AISpawnerAmbientSet.SetForceNextScenario |
-| AISpawnerAmbientSet | 0x270 | m_pHijackType | ptr | prop:AISpawnerAmbientSet.HijackType |
-| AISpawnerAmbientSet | 0x2D8 | m_nAutoNodeTagRecord | uint64 | lua:AISpawnerAmbientSet.GetAutoNodeTagRecord, lua:AISpawnerAmbientSet.SetAutoNodeTag, prop:AISpawnerAmbientSet.AutoNodeTag |
+| AISpawnerAmbientSet | 0x270 | m_pHijackType | record:Faction_TraitSpawnerHijack | prop:AISpawnerAmbientSet.HijackType |
+| AISpawnerAmbientSet | 0x2D8 | m_pAutoNodeTagRecord | record:Record | lua:AISpawnerAmbientSet.GetAutoNodeTagRecord, lua:AISpawnerAmbientSet.SetAutoNodeTag, prop:AISpawnerAmbientSet.AutoNodeTag |
 | AISpawnerAmbientSimEvent | 0x1EA | m_bSimEventHenchmen | uint8 | prop:AISpawnerAmbientSimEvent.SimEventHenchmen |
 | AISpawnerAmbientSocial | 0x1C0 | m_pSpawnSocialExcludeTypes | record:Record | prop:AISpawnerAmbientSocial.SpawnSocialExcludeTypes |
 | AISpawnerVignetteSet | 0x310 | m_pGatherParams | record:AI_GatherParams | lua:AISpawnerVignetteSet.SetGatherParams, prop:AISpawnerVignetteSet.GatherParams |
 | AlarmAreaListener | 0x130 | m_pAlarmAreaRecord | record:AI_SpawnAmbientAlarmArea | lua:AlarmAreaListener.GetAlarmAreaRecord |
-| AreaListener | 0x130 | m_nAreaRecord | uint64 | lua:AreaListener.GetAreaRecord |
-| AreaListener | 0x138 | m_nAreaForAILocations | uint64 | lua:AreaListener.GetAreaForAILocations |
+| AreaListener | 0x130 | m_pAreaRecord | record:Record | lua:AreaListener.GetAreaRecord |
+| AreaListener | 0x138 | m_pAreaForAILocations | record:Record | lua:AreaListener.GetAreaForAILocations |
 | AtmosphereController | 0x120 | m_bEnabled | uint8 | lua:AtmosphereController.GetEnabled |
 | AvianMarker | 0x148 | m_bEnabled | uint8 | lua:AvianMarker.GetEnabled, lua:AvianMarker.SetEnabled, prop:AvianMarker.StartEnabled |
 | AvianMarker | 0x14C | m_fActivationRadius | float | prop:AvianMarker.ActivationRadius |
@@ -1092,7 +1092,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AvianMarker | 0x178 | m_fFlightBottom | float | prop:AvianMarker.FlightBottom |
 | AvianMarker | 0x17C | m_fFlightTop | float | prop:AvianMarker.FlightTop |
 | AvianMarker | 0x180 | m_fFlightRadius | float | prop:AvianMarker.FlightRadius |
-| AvianMarker | 0x190 | m_nAvianRenderIDSetup | uint64 | lua:AvianMarker.SetAvianRenderIDSetup |
+| AvianMarker | 0x190 | m_pAvianRenderIDSetup | record:Record | lua:AvianMarker.SetAvianRenderIDSetup |
 | AvianMarker | 0x1A8 | m_bFlyOff | uint8 | prop:AvianMarker.FlyOff |
 | AvianMarker | 0x1AC | m_fFlyOffRange | float | prop:AvianMarker.FlyOffRange |
 | BaseClass | 0x40 | m_pName | ptr | lua:GameBase.GetName |
@@ -1103,13 +1103,13 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | CCharacter | 0x2500 | m_fMinHealth | float | lua:CCharacter.SetMinHealth |
 | CCharacter | 0x2578 | m_pMount | ptr:CCharacter | lua:CCharacter.GetMount |
 | CCharacter | 0x25A0 | m_pRider | ptr:CCharacter | lua:CCharacter.GetRider |
-| CCharacter | 0x26F0 | m_pSpawnArea | ptr | lua:CCharacter.GetSpawnArea, lua:CCharacter.SetSpawnArea |
+| CCharacter | 0x26F0 | m_pSpawnArea | record:AI_SpawnAmbientArea | lua:CCharacter.GetSpawnArea, lua:CCharacter.SetSpawnArea |
 | CCharacter | 0x26F8 | m_pSpawnAlarmArea | record:AI_SpawnAmbientAlarmArea | lua:CCharacter.SetSpawnAlarmArea |
 | CCharacter | 0x2700 | m_bIsPlayer | uint8 | lua:CCharacter.IsPlayer |
 | CCharacter | 0x2708 | m_pFaction | record:Faction_Definition | lua:CCharacter.GetFaction |
 | CCharacter | 0x2B08 | m_pObjectAttachedTo | ptr | lua:CCharacter.GetObjectAttachedTo |
-| CCharacter | 0x2B20 | m_nCombatCharacterType | uint64 | lua:CCharacter.GetCombatCharacterType |
-| CCharacter | 0x2B28 | m_nPersonality | uint64 | lua:CCharacter.SetPersonality |
+| CCharacter | 0x2B20 | m_pCombatCharacterType | record:Record | lua:CCharacter.GetCombatCharacterType |
+| CCharacter | 0x2B28 | m_pPersonality | record:Record | lua:CCharacter.SetPersonality |
 | CCharacter | 0x2C04 | m_bHasBrand | uint8 | lua:CCharacter.HasBrand |
 | CCharacter | 0x2C0B | m_bIsVisionModeOn | uint8 | lua:CCharacter.IsVisionModeOn |
 | CCharacter | 0x2C0D | m_bIsGangMember | uint8 | lua:CCharacter.IsGangMember |
@@ -1122,19 +1122,19 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | CPlayerObj | 0x3882 | m_bSpectatorInvisible | uint8 | lua:CPlayerObj.SetSpectatorInvisible |
 | CPlayerObj | 0x3914 | m_nPlayerBeingTargeted | uint8 | lua:CPlayerObj.GetPlayerBeingTargeted |
 | Camera | 0x138 | m_fTargetFOV | float | lua:Camera.GetTargetFOV |
-| Camera | 0x150 | m_nTransitionOut | uint64 | lua:Camera.SetTransitionOut |
+| Camera | 0x150 | m_pTransitionOut | record:Camera_Transition | lua:Camera.SetTransitionOut |
 | Camera | 0x278 | m_bEnabled | uint8 | lua:Camera.GetEnabled |
-| CinemaPlayer | 0x1A0 | m_nLocator | uint64 | prop:CinemaPlayer.Locator |
+| CinemaPlayer | 0x1A0 | m_pLocator | record:Cinematic_Locator | prop:CinemaPlayer.Locator |
 | CombatExplosion | 0x170 | m_pCombatSpecialAttack | record:Combat_AOE | prop:CombatExplosion.CombatSpecialAttack |
-| CombatProjectileEmitter | 0x150 | m_nDefaultItem | uint64 | prop:CombatProjectileEmitter.DefaultItem |
-| CombatProjectileEmitter | 0x158 | m_nItemOverride | uint64 | lua:CombatProjectileEmitter.SetItemOverride |
+| CombatProjectileEmitter | 0x150 | m_pDefaultItem | record:Inventory_Item | prop:CombatProjectileEmitter.DefaultItem |
+| CombatProjectileEmitter | 0x158 | m_pItemOverride | record:Record | lua:CombatProjectileEmitter.SetItemOverride |
 | CombatProp | 0x4F8 | m_pDefaultState | record:Combat_AppliedState | lua:CombatProp.SetDefaultState |
-| CombatTrapPlacement | 0x128 | m_pAlignment | ptr | prop:CombatTrapPlacement.Alignment |
-| CombatTrapWorld | 0x190 | m_pAreaOverride | ptr | prop:CombatTrapWorld.AreaOverride |
+| CombatTrapPlacement | 0x128 | m_pAlignment | record:Character_Alignments | prop:CombatTrapPlacement.Alignment |
+| CombatTrapWorld | 0x190 | m_pAreaOverride | record:AI_SpawnAmbientArea | prop:CombatTrapWorld.AreaOverride |
 | DEBUG_SimpleSpawner | 0x1C0 | m_pAIType | record:AI_SpawnAmbientAIType | prop:DEBUG_SimpleSpawner.AIType |
 | DisableAIDetectionVolume | 0x138 | m_bStartEnabled | uint8 | prop:DisableAIDetectionVolume.StartEnabled |
-| DynamicObjectGroup | 0x138 | m_pScriptID | ptr | lua:DynamicObjectGroup.GetScriptID |
-| DynamicObjectGroupBrush | 0x1C8 | m_pAlignment | ptr | lua:DynamicObjectGroupBrush.GetAlignment, lua:DynamicObjectGroupBrush.SetAlignment |
+| DynamicObjectGroup | 0x138 | m_pScriptID | record:DOG_ScriptID | lua:DynamicObjectGroup.GetScriptID |
+| DynamicObjectGroupBrush | 0x1C8 | m_pAlignment | record:Record | lua:DynamicObjectGroupBrush.GetAlignment, lua:DynamicObjectGroupBrush.SetAlignment |
 | DynamicObjectGroupBrush | 0x1D8 | m_fMinHealth | float | lua:DynamicObjectGroupBrush.SetMinHealth |
 | DynamicObjectGroupBrush | 0x1E1 | m_bCanTakeDamage | uint8 | lua:DynamicObjectGroupBrush.SetCanTakeDamage |
 | DynamicOffMeshLink | 0x170 | m_pMovementType | record:PathSystem_DynamicOffMeshLinkType | prop:DynamicOffMeshLink.MovementType |
@@ -1146,13 +1146,13 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | FrontEndWorldManager | 0x24B | m_bLoadScreen | uint8 | prop:FrontEndWorldManager.LoadScreen |
 | GameBase | 0xE9 | m_bVisible | uint8 | lua:GameBase.GetVisible, lua:GameBase.SetVisible |
 | GameBase | 0xEA | m_nSolid | uint8 | lua:GameBase.GetSolid, lua:GameBase.SetSolid |
-| InventoryItemUI | 0x960 | m_nOverrideNavMarker | uint64 | lua:InventoryItemUI.SetOverrideNavMarker |
+| InventoryItemUI | 0x960 | m_pOverrideNavMarker | record:Interface_NavMarkerType | lua:InventoryItemUI.SetOverrideNavMarker |
 | InventoryItemUI | 0x9AC | m_bScriptEnabled | uint8 | lua:InventoryItemUI.SetScriptEnabled |
 | InventoryItemUI | 0x9AD | m_bScriptNavMarkerEnabled | uint8 | lua:InventoryItemUI.SetScriptNavMarkerEnabled |
 | InventoryItemUI | 0x9AE | m_bLookAtEnabled | uint8 | lua:InventoryItemUI.SetLookAtEnabled |
 | InventoryItemUI | 0x9BB | m_nLocationRevealed | uint8 | lua:InventoryItemUI.GetLocationRevealed |
 | InventoryItemUISpawner | 0x178 | m_pItem | record:Inventory_Item | prop:InventoryItemUISpawner.Item |
-| InventoryItemUISpawner | 0x180 | m_nAreaOverride | uint64 | prop:InventoryItemUISpawner.AreaOverride |
+| InventoryItemUISpawner | 0x180 | m_pAreaOverride | record:AI_SpawnAmbientArea | prop:InventoryItemUISpawner.AreaOverride |
 | InventoryItemUISpawner | 0x194 | m_fRadius | float | prop:InventoryItemUISpawner.Radius |
 | InventoryItemUISpawner | 0x198 | m_fRespawnDelay | float | prop:InventoryItemUISpawner.RespawnDelay |
 | InventoryItemUISpawner | 0x1A5 | m_bSpawnOnNavMesh | uint8 | prop:InventoryItemUISpawner.SpawnOnNavMesh |
@@ -1169,10 +1169,10 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | LookAtTrigger | 0x1CE | m_bEnabled | uint8 | lua:LookAtTrigger.GetEnabled, lua:LookAtTrigger.SetEnabled, prop:LookAtTrigger.StartEnabled |
 | LookAtTrigger | 0x1CF | m_bIgnoreWorldInVisionMode | uint8 | prop:LookAtTrigger.IgnoreWorldInVisionMode |
 | LookAtTrigger | 0x1D0 | m_bUseMaxAngleOffset | uint8 | prop:LookAtTrigger.UseMaxAngleOffset |
-| MapCanvas | 0x338 | m_nCanvasSettingsOverride | uint64 | lua:MapCanvas.SetCanvasSettingsOverride |
+| MapCanvas | 0x338 | m_pCanvasSettingsOverride | record:Record | lua:MapCanvas.SetCanvasSettingsOverride |
 | MapCanvas | 0x341 | m_bInitiallyVisible | uint8 | prop:MapCanvas.InitiallyVisible |
 | MapPath | 0x120 | m_bEnabled | uint8 | lua:MapPath.GetEnabled, prop:MapPath.StartEnabled |
-| MobController | 0x148 | m_nLocator | uint64 | prop:MobController.Locator |
+| MobController | 0x148 | m_pLocator | record:Mob_Locator | prop:MobController.Locator |
 | NPC | 0x2DD5 | m_nSenses | uint8 | lua:NPC.SetSenses |
 | NPC | 0x2DE0 | m_nMandatoryNodeTags | uint8 | lua:NPC.GetMandatoryNodeTags, lua:NPC.SetMandatoryNodeTags |
 | NPC | 0x2E77 | m_bCanFleeAlarmWave | uint8 | lua:NPC.SetCanFleeAlarmWave |
@@ -1180,7 +1180,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | NPC | 0x2E80 | m_nNeverSimulate | uint8 | lua:NPC.SetNeverSimulate |
 | NavMarker | 0x148 | m_bEnabled | uint8 | lua:NavMarker.GetEnabled |
 | NavMarker | 0x1D0 | m_pTargetObject | ptr:BaseClass | lua:NavMarker.SetTargetObject |
-| NavMarker | 0x208 | m_nQuestRecord | uint64 | lua:NavMarker.GetQuestRecord, lua:NavMarker.SetQuestRecord |
+| NavMarker | 0x208 | m_pQuestRecord | record:Quest_Quest | lua:NavMarker.GetQuestRecord, lua:NavMarker.SetQuestRecord |
 | PhysicsTestCollect | 0x128 | m_bEnabled | uint8 | lua:PhysicsTestCollect.GetEnabled, prop:PhysicsTestCollect.Enabled |
 | PhysicsTestCollect | 0x12C | m_fRadius | float | prop:PhysicsTestCollect.Radius |
 | PhysicsTestRay | 0x198 | m_pIncludedCharacterTypeList | record:Record | prop:PhysicsTestRay.IncludedCharacterTypeList |
@@ -1191,18 +1191,18 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | PhysicsTestRay | 0x1AC | m_fRayLength | float | prop:PhysicsTestRay.RayLength |
 | Quest | 0x258 | m_pQuestRecord | record:Quest_Quest | lua:Quest.GetQuestRecord |
 | Quest | 0x260 | m_pQuestOverride | record:Quest_Quest | lua:Quest.GetQuestOverride |
-| Quest | 0x268 | m_pAreaRecord | ptr | lua:Quest.GetAreaRecord, lua:QuestRelay.GetAreaRecord |
-| Quest | 0x288 | m_pFailureReason | ptr | lua:Quest.SetFailureReason, lua:QuestRelay.SetFailureReason |
-| Quest | 0x290 | m_pDistanceFailureReason | ptr | lua:Quest.SetDistanceFailureReason, lua:QuestRelay.SetDistanceFailureReason |
-| Quest | 0x298 | m_pPlayerDeathFailureReason | ptr | lua:Quest.SetPlayerDeathFailureReason, lua:QuestRelay.SetPlayerDeathFailureReason |
+| Quest | 0x268 | m_pAreaRecord | record:AI_SpawnAmbientArea | lua:Quest.GetAreaRecord |
+| Quest | 0x288 | m_pFailureReason | record:Quest_FailureReason | lua:Quest.SetFailureReason |
+| Quest | 0x290 | m_pDistanceFailureReason | record:Quest_FailureReason | lua:Quest.SetDistanceFailureReason |
+| Quest | 0x298 | m_pPlayerDeathFailureReason | record:Quest_FailureReason | lua:Quest.SetPlayerDeathFailureReason |
 | Quest | 0x468 | m_pNavMarkerTarget | ptr:BaseClass | lua:Quest.SetNavMarkerTarget |
 | Quest | 0x489 | m_bAllowWarchiefReplay | uint8 | lua:Quest.SetAllowWarchiefReplay |
 | Quest | 0x48F | m_bCanAwardPower | uint8 | lua:Quest.SetCanAwardPower |
 | Quest | 0x490 | m_bCanAwardItems | uint8 | lua:Quest.SetCanAwardItems |
 | Quest | 0x491 | m_bClearSimEventOnCleanup | uint8 | lua:Quest.SetClearSimEventOnCleanup, lua:QuestRelay.SetClearSimEventOnCleanup |
-| RemoteScript | 0x130 | m_pActivationRecord | ptr | prop:RemoteScript.ActivationRecord |
+| RemoteScript | 0x130 | m_pActivationRecord | record:RemoteScript | prop:RemoteScript.ActivationRecord |
 | RemoteScript | 0x138 | m_nPriority | int32 | prop:RemoteScript.Priority |
-| ResurrectionPoint | 0x148 | m_pGlobalVarPredicate | record:Record | prop:ResurrectionPoint.GlobalVarPredicate |
+| ResurrectionPoint | 0x148 | m_pGlobalVarPredicate | record:Quest_GlobalVarPredicate | prop:ResurrectionPoint.GlobalVarPredicate |
 | ResurrectionPoint | 0x150 | m_bEnabled | uint8 | lua:ResurrectionPoint.GetEnabled |
 | ResurrectionTower | 0x130 | m_bIsActive | uint8 | lua:ResurrectionTower.IsActive, lua:ResurrectionTower.SetActive |
 | ScenarioOverrideVolume | 0x154 | m_nRank | int16 | prop:ScenarioOverrideVolume.Rank |
@@ -1231,7 +1231,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | SpiderHabitatMarker | 0x19C | m_nSpawnChance | int32 | prop:SpiderHabitatMarker.SpawnChance |
 | SpiderHabitatMarker | 0x1A0 | m_nMinSpiders | int32 | prop:SpiderHabitatMarker.MinSpiders |
 | SpiderHabitatMarker | 0x1A4 | m_nMaxSpiders | int32 | prop:SpiderHabitatMarker.MaxSpiders |
-| SpiderHabitatMarker | 0x1B0 | m_nSpiderRenderIDSetup | uint64 | lua:SpiderHabitatMarker.SetSpiderRenderIDSetup |
+| SpiderHabitatMarker | 0x1B0 | m_pSpiderRenderIDSetup | record:Record | lua:SpiderHabitatMarker.SetSpiderRenderIDSetup |
 | SpiderHabitatMarker | 0x1E0 | m_bEnabled | uint8 | lua:SpiderHabitatMarker.GetEnabled, lua:SpiderHabitatMarker.SetEnabled, prop:SpiderHabitatMarker.StartEnabled |
 | SpiderSpawnMarker | 0x14C | m_bUseGroundHeight | uint8 | prop:SpiderSpawnMarker.UseGroundHeight |
 | StartupCommand | 0x130 | m_nPriority | int32 | prop:StartupCommand.Priority |
@@ -1239,15 +1239,15 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | TriggerSpatialBase | 0x1A0 | m_fTriggeringObjectX | float | lua:TriggerSpatialBase.GetTriggeringObjectX |
 | TriggerSpatialBase | 0x1A4 | m_fTriggeringObjectY | float | lua:TriggerSpatialBase.GetTriggeringObjectY |
 | TriggerSpatialBase | 0x1A8 | m_fTriggeringObjectZ | float | lua:TriggerSpatialBase.GetTriggeringObjectZ |
-| TriggerSpatialBase | 0x1C0 | m_nIncludedCharacterTypeList | uint64 | prop:TriggerSpatialBase.IncludedCharacterTypeList |
-| TriggerSpatialBase | 0x1C8 | m_nExcludedCharacterTypeList | uint64 | prop:TriggerSpatialBase.ExcludedCharacterTypeList |
+| TriggerSpatialBase | 0x1C0 | m_pIncludedCharacterTypeList | record:Record | prop:TriggerSpatialBase.IncludedCharacterTypeList |
+| TriggerSpatialBase | 0x1C8 | m_pExcludedCharacterTypeList | record:Record | prop:TriggerSpatialBase.ExcludedCharacterTypeList |
 | TriggerSpatialBase | 0x1D0 | m_bDisabled | uint8 | prop:TriggerSpatialBase.Disabled |
 | TriggerSpatialBase | 0x1D4 | m_bCheckMount | uint8 | prop:TriggerSpatialBase.CheckMount |
 | TriggerSpatialBase | 0x1D5 | m_bCheckRider | uint8 | prop:TriggerSpatialBase.CheckRider |
 | TriggerSpatialShape | 0x1D8 | m_nDebugDraw | uint8 | lua:TriggerSpatialShape.SetDebugDraw |
 | VolumeController | 0x138 | m_bEnabled | uint8 | lua:VolumeController.GetEnabled, prop:VolumeController.StartEnabled |
 | WeatherAtmosphereController | 0x140 | m_pForecast | record:Weather_Forecast | prop:WeatherAtmosphereController.Forecast |
-| WorldActiveTag | 0x120 | m_nTagRecord | uint64 | lua:WorldActiveTag.GetTagRecord |
+| WorldActiveTag | 0x120 | m_pTagRecord | record:WorldActiveTag_Definition | lua:WorldActiveTag.GetTagRecord |
 | WorldCameraController | 0x138 | m_bIsEnabled | uint8 | lua:WorldCameraController.IsEnabled, lua:WorldCameraController.SetEnabled |
 | WorldCameraController | 0x139 | m_bAllowHints | uint8 | lua:WorldCameraController.SetAllowHints |
 | WorldFocusPuzzle | 0x398 | m_bScriptActivated | uint8 | prop:WorldFocusPuzzle.ScriptActivated |
@@ -1257,8 +1257,8 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | WorldPerspectivePuzzle | 0x405 | m_bIsSolved | uint8 | lua:WorldPerspectivePuzzle.IsSolved |
 | WorldPuzzleDoor | 0x189 | m_bHidden | uint8 | lua:GameBase.SetHidden |
 | WorldPuzzleDoor | 0x190 | m_pConfig | record:WorldPuzzle_Door | prop:WorldPuzzleDoor.Config |
-| WorldUIInteractionPoint | 0x1F8 | m_nIncludedReplayType | uint64 | prop:WorldUIInteractionPoint.IncludedReplayType |
-| WorldUIInteractionPoint | 0x200 | m_nExcludedReplayType | uint64 | prop:WorldUIInteractionPoint.ExcludedReplayType |
+| WorldUIInteractionPoint | 0x1F8 | m_pIncludedReplayType | record:Record | prop:WorldUIInteractionPoint.IncludedReplayType |
+| WorldUIInteractionPoint | 0x200 | m_pExcludedReplayType | record:Record | prop:WorldUIInteractionPoint.ExcludedReplayType |
 | WorldUIRegionPoint | 0x188 | m_pRegion | record:Region_Region | prop:WorldUIRegionPoint.Region |
 
 ## Table pointers the classes' methods store at this + offset (67)
@@ -1388,7 +1388,7 @@ The class's reader stores there, on every path on from the call, the value its o
 | AINodeBattle | 0x240 | ReachRadius | float | m_fReachRadius | 0x4a62c4 | 0x4a6327 |
 | AINodeBattle | 0x578 | SetupRecord | record | m_pSetupRecord | 0x528d4c | 0x528d80 |
 | AINodeBattle | 0x59C | CaptureNumber | int | m_nCaptureNumber | 0x528d4c | 0x528dd4 |
-| AINodeBattle | 0x5A0 | PresentationBannerTextRecord | record | m_nPresentationBannerTextRecord | 0x528d4c | 0x528eaf |
+| AINodeBattle | 0x5A0 | PresentationBannerTextRecord | record | m_pPresentationBannerTextRecord | 0x528d4c | 0x528eaf |
 | AINodeConfinement | 0x178 | Radius | float | m_fRadius | 0x6bdf58 | 0x6bdf87 |
 | AINodeConfinement | 0x1A8 | ConfineCombat | bool | m_bConfineCombat | 0x5290e0 | 0x52912e |
 | AINodeDetour | 0x2B8 | Radius | float | m_fRadius | 0x1acbe7c | 0x1acbe9e |
@@ -1406,33 +1406,33 @@ The class's reader stores there, on every path on from the call, the value its o
 | AINodeRangedAttack | 0x350 | OnAcquireRadius | float | m_fOnAcquireRadius | 0x1acccd4 | 0x1accd35 |
 | AINodeRoute | 0x1D4 | ReachRadius | float | m_fReachRadius | 0x1ac9c7c | 0x1ac9ce3 |
 | AINodeRoute | 0x1DC | Capacity | int | m_nCapacity | 0x1ac9c7c | 0x1ac9ccc |
-| AINodeSet | 0x150 | AutoNodeTag | record | m_nAutoNodeTag | 0x788b04 | 0x788b23 |
+| AINodeSet | 0x150 | AutoNodeTag | record | m_pAutoNodeTag | 0x788b04 | 0x788b23 |
 | AINodeSmartObject | 0x240 | ReactivationTime | float | m_fReactivationTime | 0x3600c8 | 0x3600e9 |
 | AINodeUsableAbstract | 0x233 | Face | bool | m_bFace | 0x35f7b0 | 0x35f7fc |
 | AINodeUsableAbstract | 0x238 | AutoNodePriority | float | m_fAutoNodePriority | 0x35f7b0 | 0x35f81c |
 | AINodeUsableAbstract | 0x23C | AutoEngageOnly | bool | m_bAutoEngageOnly | 0x35f7b0 | 0x35f82e |
-| AISpawnCloset | 0x1B8 | OpenAnimation | record | m_nOpenAnimation | 0x1ab6c24 | 0x1ab6c7a |
-| AISpawnCloset | 0x1C0 | CloseAnimation | record | m_nCloseAnimation | 0x1ab6c24 | 0x1ab6c91 |
+| AISpawnCloset | 0x1B8 | OpenAnimation | record | m_pOpenAnimation | 0x1ab6c24 | 0x1ab6c7a |
+| AISpawnCloset | 0x1C0 | CloseAnimation | record | m_pCloseAnimation | 0x1ab6c24 | 0x1ab6c91 |
 | AISpawnCloset | 0x1F8 | FortAssaultSide | record | m_pFortAssaultSide | 0x1ab6c24 | 0x1ab6e21 |
-| AISpawnCloset | 0x200 | FortAssaultTag | record | m_nFortAssaultTag | 0x1ab6c24 | 0x1ab6e38 |
+| AISpawnCloset | 0x200 | FortAssaultTag | record | m_pFortAssaultTag | 0x1ab6c24 | 0x1ab6e38 |
 | AISpawnCloset | 0x230 | TimeBetweenSpawns | float | m_fTimeBetweenSpawns | 0x1ab6a94 | 0x1ab6b76 |
 | AISpawnCloset | 0x234 | DoorCloseTime | float | m_fDoorCloseTime | 0x1ab6a94 | 0x1ab6b86 |
 | AISpawnCloset | 0x248 | MaxAIAtOnce | int | m_nMaxAIAtOnce | 0x1ab6a94 | 0x1ab6beb |
 | AISpawnCloset | 0x24C | CanSpawnWithoutTemplate | bool | m_bCanSpawnWithoutTemplate | 0x1ab6c24 | 0x1ab6e44 |
 | AISpawnVolume | 0x18C | Enabled | bool | m_bIsEnabled | 0x71aa24 | 0x71aa6e |
 | AISpawnerAmbientBase | 0x158 | Area | record | m_pArea | 0x1684e8 | 0x168626 |
-| AISpawnerAmbientBase | 0x168 | Predicate | record | m_nPredicate | 0x1684e8 | 0x16863d |
-| AISpawnerAmbientBase | 0x170 | AutoNodeTag | record | m_nAutoNodeTag | 0x1684e8 | 0x168654 |
+| AISpawnerAmbientBase | 0x168 | Predicate | record | m_pPredicate | 0x1684e8 | 0x16863d |
+| AISpawnerAmbientBase | 0x170 | AutoNodeTag | record | m_pAutoNodeTag | 0x1684e8 | 0x168654 |
 | AISpawnerAmbientBase | 0x178 | FortAssaultSide | record | m_pFortAssaultSide | 0x1684e8 | 0x16866b |
-| AISpawnerAmbientBase | 0x180 | FortAssaultStage | record | m_nFortAssaultStage | 0x1684e8 | 0x168682 |
+| AISpawnerAmbientBase | 0x180 | FortAssaultStage | record | m_pFortAssaultStage | 0x1684e8 | 0x168682 |
 | AISpawnerAmbientBase | 0x188 | FortAssaultTag | record | m_pFortAssaultTag | 0x1684e8 | 0x1686b0 |
-| AISpawnerAmbientBase | 0x190 | FortAssaultStageList | record | m_nFortAssaultStageList | 0x1684e8 | 0x168699 |
+| AISpawnerAmbientBase | 0x190 | FortAssaultStageList | record | m_pFortAssaultStageList | 0x1684e8 | 0x168699 |
 | AISpawnerAmbientBase | 0x198 | GruntInventoryTransform | record | m_pGruntInventoryTransform | 0x1684e8 | 0x1686e3 |
 | AISpawnerAmbientBase | 0x1B0 | AddToPlayersObjectSet | bool | m_bAddToPlayersObjectSet | 0x1684e8 | 0x16870c |
 | AISpawnerAmbientBase | 0x1B6 | FortAssaultInitialSpawner | bool | m_bFortAssaultInitialSpawner | 0x1684e8 | 0x1686bf |
 | AISpawnerAmbientBase | 0x1B7 | FortAssaultCaptureSpawner | bool | m_bFortAssaultCaptureSpawner | 0x1684e8 | 0x1686cd |
 | AISpawnerAmbientBodyGuard | 0x1F8 | CanSpawnBeforeBoss | bool | m_bCanSpawnBeforeBoss | 0x74a750 | 0x74a793 |
-| AISpawnerAmbientGangMember | 0x1F8 | AIType | record | m_nAIType | 0x1ac5684 | 0x1ac56d6 |
+| AISpawnerAmbientGangMember | 0x1F8 | AIType | record | m_pAIType | 0x1ac5684 | 0x1ac56d6 |
 | AISpawnerAmbientGangMember | 0x200 | CanSpawnWithoutGangLeaderTrait | bool | m_bCanSpawnWithoutTrait | 0x1ac5684 | 0x1ac56e5 |
 | AISpawnerAmbientGangMember | 0x201 | CanSpawnBeforeGangLeader | bool | m_bCanSpawnBeforeGangLeader | 0x1ac5684 | 0x1ac56f0 |
 | AISpawnerAmbientGangSimEvent | 0x1C0 | AIType | record | m_pAIType | 0x6f013a0 | 0x6f013c9 |
@@ -1445,13 +1445,13 @@ The class's reader stores there, on every path on from the call, the value its o
 | AISpawnerAmbientQuestJob | 0x1C0 | QuestJob | record | m_pJob | 0x6fbb00 | 0x6fbb52 |
 | AISpawnerAmbientQuestJob | 0x1C8 | QuestJobGroup | record | m_pQuestJobGroup | 0x6fbb00 | 0x6fbb69 |
 | AISpawnerAmbientQuestJob | 0x1D1 | CanBeDead | bool | m_bCanBeDead | 0x6fbb00 | 0x6fbb83 |
-| AISpawnerAmbientQuestJobNormal | 0x1C0 | QuestJob | record | m_nJob | 0x6fbd84 | 0x6fbdbf |
+| AISpawnerAmbientQuestJobNormal | 0x1C0 | QuestJob | record | m_pJob | 0x6fbd84 | 0x6fbdbf |
 | AISpawnerAmbientQuestJobNormal | 0x1C8 | AIType | record | m_pAIType | 0x6fbd84 | 0x6fbda8 |
-| AISpawnerAmbientQuestPreset | 0x1C0 | QuestPresetMember | record | m_nQuestPresetMember | 0x1ac1e4c | 0x1ac1e9b |
-| AISpawnerAmbientRow | 0x1C0 | RequiredRow | record | m_nRequiredRow | 0x1ac1b24 | 0x1ac1b76 |
+| AISpawnerAmbientQuestPreset | 0x1C0 | QuestPresetMember | record | m_pQuestPresetMember | 0x1ac1e4c | 0x1ac1e9b |
+| AISpawnerAmbientRow | 0x1C0 | RequiredRow | record | m_pRequiredRow | 0x1ac1b24 | 0x1ac1b76 |
 | AISpawnerAmbientRow | 0x1C8 | RequirePlayerFollower | record | m_pRequirePlayerFollower | 0x1ac1b24 | 0x1ac1b8a |
-| AISpawnerAmbientSet | 0x178 | Predicate | record | m_nSpawnPredicate | 0x1abf984 | 0x1abfcc9 |
-| AISpawnerAmbientSet | 0x188 | Removal | record | m_nRemovalRecord | 0x1abf984 | 0x1abfce0 |
+| AISpawnerAmbientSet | 0x178 | Predicate | record | m_pSpawnPredicate | 0x1abf984 | 0x1abfcc9 |
+| AISpawnerAmbientSet | 0x188 | Removal | record | m_pRemovalRecord | 0x1abf984 | 0x1abfce0 |
 | AISpawnerAmbientSet | 0x1B8 | ScenarioSetup | record | m_pScenarioSetup | 0x1abf984 | 0x1abfb18 |
 | AISpawnerAmbientSet | 0x1C0 | ScenarioCategory | record | m_pScenarioCategory | 0x1abf984 | 0x1abfb2f |
 | AISpawnerAmbientSet | 0x254 | TimeOfDay_DayOnly | bool | m_bTimeOfDay_DayOnly | 0x1abf984 | 0x1abfb97 |
@@ -1463,7 +1463,7 @@ The class's reader stores there, on every path on from the call, the value its o
 | AISpawnerAmbientSet | 0x261 | NamedSpawnerRequired | bool | m_bNamedSpawnerRequired | 0x1abee20 | 0x1abeefd |
 | AISpawnerAmbientSet | 0x263 | UseSpawnClosets | bool | m_bUseSpawnClosets | 0x1abee20 | 0x1abf67f |
 | AISpawnerAmbientSet | 0x270 | HijackType | record | m_pHijackType | 0x1abf984 | 0x1abfd9a |
-| AISpawnerAmbientSet | 0x2D8 | AutoNodeTag | record | m_nAutoNodeTagRecord | 0x1abf984 | 0x1abfd40 |
+| AISpawnerAmbientSet | 0x2D8 | AutoNodeTag | record | m_pAutoNodeTagRecord | 0x1abf984 | 0x1abfd40 |
 | AISpawnerAmbientSimEvent | 0x1EA | SimEventHenchmen | bool | m_bSimEventHenchmen | 0x1ac2cb0 | 0x1ac2cf6 |
 | AISpawnerAmbientSocial | 0x1C0 | SpawnSocialExcludeTypes | record | m_pSpawnSocialExcludeTypes | 0x1ac14ac | 0x1ac14fb |
 | AISpawnerVignetteSet | 0x310 | GatherParams | record | m_pGatherParams | 0x1ab8a4c | 0x1ab8a9b |
@@ -1480,9 +1480,9 @@ The class's reader stores there, on every path on from the call, the value its o
 | AvianMarker | 0x1A8 | FlyOff | bool | m_bFlyOff | 0x1a41c34 | 0x1a41d05 |
 | AvianMarker | 0x1AC | FlyOffRange | float | m_fFlyOffRange | 0x1a41c34 | 0x1a41d38 |
 | CClientCinematicCamera | 0x148 | DepthOfFieldEnabled | bool | m_bDepthOfFieldEnabled | 0x6ab7cb0 | 0x6ab7d82 |
-| CinemaPlayer | 0x1A0 | Locator | record | m_nLocator | 0x19ced2c | 0x19ced77 |
+| CinemaPlayer | 0x1A0 | Locator | record | m_pLocator | 0x19ced2c | 0x19ced77 |
 | CombatExplosion | 0x170 | CombatSpecialAttack | record | m_pCombatSpecialAttack | 0x3da438 | 0x3da490 |
-| CombatProjectileEmitter | 0x150 | DefaultItem | record | m_nDefaultItem | 0x1a4ef3c | 0x1a4efd2 |
+| CombatProjectileEmitter | 0x150 | DefaultItem | record | m_pDefaultItem | 0x1a4ef3c | 0x1a4efd2 |
 | CombatTrapPlacement | 0x128 | Alignment | record | m_pAlignment | 0x1a4e464 | 0x1a4e4f5 |
 | CombatTrapWorld | 0x190 | AreaOverride | record | m_pAreaOverride | 0x696354 | 0x69659a |
 | DEBUG_SimpleSpawner | 0x1C0 | AIType | record | m_pAIType | 0x1ac1830 | 0x1ac184d |
@@ -1494,7 +1494,7 @@ The class's reader stores there, on every path on from the call, the value its o
 | FireVolume | 0x1BC | StartEnabled | bool | m_bEnabled | 0x5d5db4 | 0x5d5e1d |
 | FrontEndWorldManager | 0x24B | LoadScreen | bool | m_bLoadScreen | 0x1d6f0a8 | 0x1d6f0e5 |
 | InventoryItemUISpawner | 0x178 | Item | record | m_pItem | 0x1a43518 | 0x1a435a3 |
-| InventoryItemUISpawner | 0x180 | AreaOverride | record | m_nAreaOverride | 0x1a43518 | 0x1a43609 |
+| InventoryItemUISpawner | 0x180 | AreaOverride | record | m_pAreaOverride | 0x1a43518 | 0x1a43609 |
 | InventoryItemUISpawner | 0x194 | Radius | float | m_fRadius | 0x1a43518 | 0x1a4366c |
 | InventoryItemUISpawner | 0x198 | RespawnDelay | float | m_fRespawnDelay | 0x1a43518 | 0x1a436cc |
 | InventoryItemUISpawner | 0x1A5 | SpawnOnNavMesh | bool | m_bSpawnOnNavMesh | 0x1a43518 | 0x1a438e7 |
@@ -1509,7 +1509,7 @@ The class's reader stores there, on every path on from the call, the value its o
 | LookAtTrigger | 0x1D0 | UseMaxAngleOffset | bool | m_bUseMaxAngleOffset | 0x1a5c3a4 | 0x1a5c4b7 |
 | MapCanvas | 0x341 | InitiallyVisible | bool | m_bInitiallyVisible | 0x738854 | 0x7388a5 |
 | MapPath | 0x120 | StartEnabled | bool | m_bEnabled | 0x182e898 | 0x182e920 |
-| MobController | 0x148 | Locator | record | m_nLocator | 0x7a4e48 | 0x7a4e67 |
+| MobController | 0x148 | Locator | record | m_pLocator | 0x7a4e48 | 0x7a4e67 |
 | PhysicsTestCollect | 0x128 | Enabled | bool | m_bEnabled | 0x1a52f38 | 0x1a52fd5 |
 | PhysicsTestCollect | 0x12C | Radius | float | m_fRadius | 0x1a52f38 | 0x1a5307e |
 | PhysicsTestRay | 0x198 | IncludedCharacterTypeList | record | m_pIncludedCharacterTypeList | 0x1a53a0c | 0x1a53aac |
@@ -1539,8 +1539,8 @@ The class's reader stores there, on every path on from the call, the value its o
 | SpiderHabitatMarker | 0x1E0 | StartEnabled | bool | m_bEnabled | 0x1a36ce0 | 0x1a36daa |
 | SpiderSpawnMarker | 0x14C | UseGroundHeight | bool | m_bUseGroundHeight | 0x1a37450 | 0x1a374e7 |
 | StartupCommand | 0x130 | Priority | int | m_nPriority | 0x6d1670 | 0x6d16c1 |
-| TriggerSpatialBase | 0x1C0 | IncludedCharacterTypeList | record | m_nIncludedCharacterTypeList | 0x3da8ac | 0x3da91f |
-| TriggerSpatialBase | 0x1C8 | ExcludedCharacterTypeList | record | m_nExcludedCharacterTypeList | 0x3da8ac | 0x3da936 |
+| TriggerSpatialBase | 0x1C0 | IncludedCharacterTypeList | record | m_pIncludedCharacterTypeList | 0x3da8ac | 0x3da91f |
+| TriggerSpatialBase | 0x1C8 | ExcludedCharacterTypeList | record | m_pExcludedCharacterTypeList | 0x3da8ac | 0x3da936 |
 | TriggerSpatialBase | 0x1D0 | Disabled | bool | m_bDisabled | 0x768020 | 0x76807e |
 | TriggerSpatialBase | 0x1D4 | CheckMount | bool | m_bCheckMount | 0x3da8ac | 0x3da945 |
 | TriggerSpatialBase | 0x1D5 | CheckRider | bool | m_bCheckRider | 0x3da8ac | 0x3da950 |
@@ -1549,8 +1549,8 @@ The class's reader stores there, on every path on from the call, the value its o
 | WorldFocusPuzzle | 0x398 | ScriptActivated | bool | m_bScriptActivated | 0x1d73324 | 0x1d733a8 |
 | WorldNote | 0x158 | Enabled | bool | m_bEnabled | 0x795cc8 | 0x795d5c |
 | WorldPuzzleDoor | 0x190 | Config | record | m_pConfig | 0x1861694 | 0x18616e5 |
-| WorldUIInteractionPoint | 0x1F8 | IncludedReplayType | record | m_nIncludedReplayType | 0x1a221f8 | 0x1a22221 |
-| WorldUIInteractionPoint | 0x200 | ExcludedReplayType | record | m_nExcludedReplayType | 0x1a221f8 | 0x1a22238 |
+| WorldUIInteractionPoint | 0x1F8 | IncludedReplayType | record | m_pIncludedReplayType | 0x1a221f8 | 0x1a22221 |
+| WorldUIInteractionPoint | 0x200 | ExcludedReplayType | record | m_pExcludedReplayType | 0x1a221f8 | 0x1a22238 |
 | WorldUIRegionPoint | 0x188 | Region | record | m_pRegion | 0x1a34e78 | 0x1a34ee8 |
 
 Property stores refused (123):
@@ -1777,17 +1777,17 @@ Texts refused (11):
 - CUITreeNodeAffixData::CUITreeNodeAffixData: nothing gives its class's size
 - CUITreeNodeComponentSliderData::CUITreeNodeComponentSliderData: nothing gives its class's size
 
-## Fields the classes' own functions use (7036 in 237 classes)
+## Fields the classes' own functions use (7092 in 238 classes)
 
-Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3455 pointers, 857 floats, 25 doubles, 147 flags, 408 integers, 2144 of a kind not proven. 4897 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
+Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3536 pointers, 857 floats, 25 doubles, 147 flags, 408 integers, 2119 of a kind not proven. 4920 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
 
 | Class | Fields | Declared by offset | Pointers | Floats | Flags | Integers | Width alone |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CCharacter | 615 | 435 | 237 | 84 | 13 | 31 | 250 |
-| CBehaviorVisualization | 458 | 393 | 280 | 34 | 3 | 49 | 92 |
-| CPlayerObj | 363 | 300 | 163 | 46 | 6 | 10 | 138 |
+| CCharacter | 616 | 436 | 242 | 84 | 13 | 31 | 246 |
+| CBehaviorVisualization | 460 | 393 | 281 | 34 | 3 | 49 | 93 |
+| CPlayerObj | 364 | 298 | 163 | 46 | 6 | 10 | 139 |
 | CWorldUICharacter | 237 | 171 | 119 | 35 | 3 | 9 | 71 |
-| InventoryItemUI | 222 | 172 | 101 | 19 | 2 | 8 | 92 |
+| InventoryItemUI | 222 | 170 | 103 | 19 | 2 | 8 | 90 |
 | WorldMap | 214 | 147 | 108 | 29 | 0 | 10 | 67 |
 | SpiderObject | 207 | 171 | 74 | 37 | 7 | 10 | 79 |
 | ResurrectionTower | 140 | 88 | 82 | 9 | 1 | 4 | 44 |
@@ -1796,15 +1796,15 @@ Every place the functions of a class's table, its constructor, destructor and na
 | WorldUIMenuManager | 123 | 95 | 45 | 54 | 0 | 1 | 23 |
 | CombatProp | 119 | 82 | 80 | 8 | 1 | 3 | 27 |
 | NPC | 110 | 77 | 35 | 17 | 2 | 6 | 50 |
-| DynamicObjectGroupState | 106 | 28 | 58 | 0 | 1 | 24 | 23 |
-| Quest | 101 | 56 | 47 | 0 | 7 | 15 | 32 |
+| DynamicObjectGroupState | 107 | 29 | 59 | 0 | 1 | 24 | 23 |
+| Quest | 102 | 57 | 52 | 0 | 7 | 15 | 28 |
 | CombatProjectile | 94 | 60 | 47 | 24 | 1 | 4 | 18 |
 | CAnimatedExtra | 93 | 74 | 48 | 21 | 1 | 0 | 23 |
-| TravelPoint | 90 | 75 | 35 | 6 | 0 | 2 | 47 |
-| AINodeBattle | 86 | 59 | 34 | 7 | 2 | 17 | 26 |
-| AISpawnerAmbientSet | 86 | 43 | 27 | 6 | 7 | 14 | 32 |
+| TravelPoint | 90 | 73 | 35 | 6 | 0 | 2 | 47 |
+| AISpawnerAmbientSet | 89 | 44 | 31 | 6 | 7 | 14 | 31 |
+| AINodeBattle | 88 | 60 | 36 | 7 | 2 | 17 | 26 |
 | CCharacterVisualization | 84 | 59 | 59 | 3 | 1 | 1 | 20 |
-| NavMarker | 81 | 65 | 29 | 6 | 1 | 4 | 41 |
+| NavMarker | 81 | 63 | 31 | 6 | 1 | 4 | 39 |
 | WorldPerspectivePuzzle | 81 | 68 | 39 | 18 | 1 | 1 | 22 |
 | FactionMemberProp | 77 | 53 | 53 | 3 | 0 | 1 | 20 |
 | KeyFramer | 76 | 60 | 48 | 14 | 2 | 3 | 9 |
@@ -1816,53 +1816,53 @@ Every place the functions of a class's table, its constructor, destructor and na
 | AnimatedCameraAnchor | 53 | 42 | 33 | 3 | 0 | 0 | 17 |
 | SpecialFXSeq | 53 | 33 | 27 | 3 | 1 | 3 | 19 |
 | CClientModelBase | 52 | 41 | 33 | 3 | 0 | 0 | 16 |
+| WorldUIFactionHierarchy | 52 | 21 | 31 | 0 | 3 | 2 | 16 |
+| Camera | 51 | 36 | 26 | 6 | 0 | 3 | 16 |
 | WorldFocusPuzzle | 51 | 37 | 20 | 16 | 4 | 4 | 7 |
-| WorldUIFactionHierarchy | 51 | 21 | 30 | 0 | 3 | 2 | 16 |
-| Camera | 50 | 36 | 25 | 6 | 0 | 3 | 16 |
 | FireProp | 47 | 32 | 23 | 16 | 1 | 2 | 5 |
 | InventoryItem | 45 | 32 | 16 | 1 | 0 | 6 | 22 |
-| DynamicObjectGroup | 42 | 21 | 25 | 1 | 3 | 3 | 10 |
-| QuestTrigger | 41 | 25 | 29 | 0 | 1 | 0 | 11 |
-| AISpawnCloset | 40 | 16 | 20 | 6 | 3 | 4 | 7 |
-| PortraitLocation | 40 | 28 | 29 | 0 | 0 | 1 | 10 |
+| AISpawnCloset | 44 | 17 | 24 | 6 | 3 | 4 | 7 |
+| DynamicObjectGroup | 43 | 22 | 29 | 1 | 3 | 3 | 7 |
+| PortraitLocation | 41 | 29 | 30 | 0 | 0 | 1 | 10 |
+| QuestTrigger | 41 | 25 | 33 | 0 | 1 | 0 | 7 |
 | SeeingStone | 40 | 28 | 19 | 7 | 0 | 3 | 11 |
 | BaseClass | 39 | 32 | 20 | 9 | 0 | 4 | 6 |
-| AINodeFixedArcher | 37 | 23 | 15 | 16 | 0 | 1 | 5 |
+| AINodeFixedArcher | 38 | 24 | 16 | 16 | 0 | 1 | 5 |
+| SpiderHabitatMarker | 38 | 26 | 7 | 13 | 0 | 2 | 16 |
 | CClientCinematicEffectSeq | 37 | 25 | 20 | 3 | 1 | 1 | 12 |
-| SpiderHabitatMarker | 37 | 25 | 6 | 13 | 0 | 2 | 16 |
 | AvianMarker | 35 | 19 | 7 | 11 | 1 | 0 | 16 |
 | CClientCinematicCamera | 35 | 25 | 5 | 6 | 3 | 2 | 19 |
 | PerspectivePuzzleMgr | 35 | 31 | 10 | 20 | 1 | 2 | 2 |
-| WorldUIZoneMap | 33 | 31 | 8 | 14 | 0 | 2 | 9 |
+| WorldUIZoneMap | 34 | 32 | 9 | 14 | 0 | 2 | 9 |
+| AISpawnerAmbientBase | 33 | 19 | 14 | 0 | 1 | 5 | 13 |
 | AINodeUsableAbstract | 31 | 10 | 21 | 1 | 0 | 0 | 9 |
-| AISpawnerAmbientBase | 31 | 19 | 10 | 0 | 1 | 5 | 15 |
 | DynamicObjectGroupBrush | 29 | 14 | 21 | 3 | 0 | 1 | 4 |
 | LookAtTrigger | 29 | 14 | 14 | 3 | 1 | 4 | 7 |
 | CharacterSeverModel | 28 | 20 | 26 | 0 | 0 | 0 | 2 |
 | CClientCinematicModel | 27 | 20 | 15 | 7 | 1 | 2 | 2 |
+| TriggerSpatialBase | 27 | 8 | 14 | 0 | 3 | 3 | 7 |
 | BaseLayerClass | 26 | 25 | 17 | 0 | 0 | 0 | 9 |
 | BrushBase | 26 | 25 | 17 | 0 | 0 | 0 | 9 |
 | PhysicsTestRay | 25 | 9 | 11 | 1 | 2 | 2 | 9 |
-| TriggerSpatialBase | 25 | 8 | 12 | 0 | 3 | 3 | 7 |
+| UISceneCamera | 25 | 18 | 14 | 0 | 1 | 1 | 9 |
+| InventoryItemUISpawner | 24 | 12 | 10 | 2 | 0 | 5 | 7 |
 | StreamingStamp | 24 | 20 | 8 | 7 | 1 | 2 | 6 |
-| InventoryItemUISpawner | 23 | 12 | 9 | 2 | 0 | 5 | 7 |
-| UISceneCamera | 23 | 16 | 12 | 0 | 1 | 1 | 9 |
+| CombatAura | 23 | 11 | 12 | 0 | 2 | 4 | 5 |
 | WorldUIFortPiece | 23 | 8 | 10 | 0 | 0 | 0 | 13 |
 | WorldUIInteractable | 23 | 15 | 10 | 7 | 0 | 1 | 5 |
+| AINodeRangedAttack | 22 | 7 | 13 | 4 | 0 | 1 | 4 |
 | AISpawnVolume | 22 | 18 | 2 | 9 | 0 | 0 | 11 |
-| CombatAura | 22 | 10 | 11 | 0 | 2 | 4 | 5 |
 | CombatTrapWorld | 22 | 10 | 10 | 0 | 3 | 4 | 5 |
 | WorldPuzzleDoor | 22 | 11 | 18 | 0 | 1 | 0 | 3 |
-| AINodeRangedAttack | 21 | 6 | 12 | 4 | 0 | 1 | 4 |
-| AINodeAnimatedAttack | 20 | 6 | 12 | 3 | 0 | 1 | 4 |
-| CinemaPlayer | 20 | 12 | 13 | 0 | 4 | 3 | 0 |
+| AINodeAnimatedAttack | 21 | 7 | 13 | 3 | 0 | 1 | 4 |
+| CinemaPlayer | 21 | 12 | 14 | 0 | 4 | 3 | 0 |
+| Sound | 21 | 15 | 4 | 1 | 0 | 1 | 15 |
 | DynamicOffMeshLink | 20 | 9 | 12 | 0 | 0 | 1 | 7 |
 | FireVolume | 20 | 12 | 15 | 0 | 0 | 2 | 3 |
 | AINodeAbstract | 19 | 18 | 2 | 7 | 0 | 0 | 10 |
-| Sound | 19 | 13 | 2 | 1 | 0 | 1 | 15 |
+| CombatProjectileEmitter | 19 | 8 | 12 | 6 | 0 | 0 | 1 |
 | AINodeAttract | 18 | 4 | 8 | 1 | 2 | 4 | 3 |
 | AINodeRoute | 18 | 7 | 8 | 1 | 3 | 4 | 2 |
-| CombatProjectileEmitter | 18 | 8 | 11 | 6 | 0 | 0 | 1 |
 | ConstraintLimitedHinge | 18 | 18 | 0 | 12 | 0 | 0 | 6 |
 | ConstraintPrismatic | 18 | 18 | 0 | 0 | 0 | 0 | 18 |
 | ConstraintRagdoll | 18 | 18 | 0 | 0 | 0 | 0 | 18 |
@@ -1871,29 +1871,29 @@ Every place the functions of a class's table, its constructor, destructor and na
 | CComplexAnimVisualization | 17 | 10 | 10 | 1 | 0 | 0 | 6 |
 | SpecialFX | 17 | 10 | 8 | 0 | 1 | 0 | 8 |
 | WindDamper | 17 | 16 | 2 | 15 | 0 | 0 | 0 |
+| AtmosphereSpatialBlend | 16 | 8 | 16 | 0 | 0 | 0 | 0 |
 | WorldUIFort | 16 | 9 | 10 | 0 | 0 | 0 | 6 |
-| AtmosphereSpatialBlend | 15 | 7 | 15 | 0 | 0 | 0 | 0 |
 | CinematicMaterialController | 15 | 14 | 3 | 0 | 2 | 4 | 6 |
 | ConstraintWheel | 15 | 15 | 0 | 0 | 0 | 0 | 15 |
 | ScenarioOverrideVolume | 15 | 9 | 5 | 0 | 1 | 2 | 7 |
 | SnowVolume | 15 | 14 | 3 | 3 | 0 | 0 | 9 |
+| AINodeDetour | 14 | 5 | 9 | 2 | 0 | 1 | 2 |
 | AINodeSmartObject | 14 | 5 | 12 | 1 | 0 | 0 | 1 |
 | CClientCinematicSound | 14 | 13 | 2 | 6 | 0 | 1 | 5 |
 | CWorldUIGarrison | 14 | 6 | 10 | 0 | 0 | 0 | 4 |
 | ConstraintBase | 14 | 6 | 12 | 0 | 1 | 0 | 1 |
-| AINodeDetour | 13 | 4 | 8 | 2 | 0 | 1 | 2 |
 | AINodeGather | 13 | 4 | 9 | 2 | 0 | 1 | 1 |
+| AtmosphereLinear | 13 | 5 | 13 | 0 | 0 | 0 | 0 |
 | CWorldUIProductDisplay | 13 | 6 | 6 | 0 | 0 | 1 | 6 |
 | CharacterProp | 13 | 3 | 7 | 2 | 0 | 1 | 3 |
 | LightBase | 13 | 10 | 2 | 2 | 0 | 0 | 9 |
-| AtmosphereLinear | 12 | 4 | 12 | 0 | 0 | 0 | 0 |
+| WorldUIMapPointOfInterest | 13 | 11 | 8 | 0 | 0 | 0 | 5 |
+| AINodeAttackFixedTarget | 12 | 4 | 7 | 1 | 1 | 2 | 1 |
 | ConstraintHinge | 12 | 12 | 0 | 6 | 0 | 0 | 6 |
 | ScriptRelay | 12 | 11 | 2 | 3 | 1 | 2 | 4 |
 | ScriptTimer | 12 | 9 | 2 | 0 | 0 | 7 | 3 |
 | SpiderRegionMarker | 12 | 12 | 0 | 8 | 0 | 0 | 4 |
 | SpiderSpawnMarker | 12 | 11 | 0 | 11 | 0 | 0 | 1 |
-| WorldUIMapPointOfInterest | 12 | 10 | 7 | 0 | 0 | 0 | 5 |
-| AINodeAttackFixedTarget | 11 | 3 | 6 | 1 | 1 | 2 | 1 |
 | AINodeElevateTransientAlarm | 11 | 3 | 8 | 1 | 0 | 1 | 1 |
 | CombatExplosion | 11 | 2 | 11 | 0 | 0 | 0 | 0 |
 | GameBase | 11 | 5 | 5 | 0 | 1 | 0 | 5 |
@@ -1903,41 +1903,43 @@ Every place the functions of a class's table, its constructor, destructor and na
 | LightController | 10 | 3 | 5 | 3 | 0 | 2 | 0 |
 | ScaleAlpha | 10 | 6 | 5 | 4 | 0 | 0 | 1 |
 | AINodeGoto | 9 | 2 | 5 | 1 | 0 | 1 | 2 |
+| AISpawnerAmbientGangMember | 9 | 2 | 5 | 0 | 0 | 1 | 3 |
 | CClientCinematicEditorBase | 9 | 8 | 1 | 0 | 1 | 0 | 7 |
 | CWorldUIStash | 9 | 4 | 8 | 0 | 0 | 0 | 1 |
 | FrontEndWorldManager | 9 | 8 | 3 | 0 | 2 | 1 | 3 |
 | MapCanvas | 9 | 8 | 1 | 0 | 0 | 0 | 8 |
 | ResurrectionPoint | 9 | 4 | 5 | 0 | 1 | 1 | 2 |
+| WeatherFXController | 9 | 5 | 8 | 0 | 0 | 0 | 1 |
 | WorldUIMapZoneInfoNode | 9 | 9 | 4 | 0 | 0 | 1 | 4 |
 | AINodePatrol | 8 | 6 | 2 | 2 | 0 | 1 | 3 |
-| AISpawnerAmbientGangMember | 8 | 2 | 4 | 0 | 0 | 1 | 3 |
+| AINodeSet | 8 | 3 | 5 | 0 | 0 | 0 | 3 |
 | AISpawnerAmbientSimEvent | 8 | 3 | 5 | 0 | 0 | 0 | 3 |
+| FactionSimEventGauntlet | 8 | 5 | 7 | 0 | 0 | 0 | 1 |
+| MobController | 8 | 4 | 4 | 0 | 2 | 2 | 0 |
+| PerspectivePuzzle | 8 | 5 | 7 | 0 | 0 | 0 | 1 |
 | WeatherCameraFXController | 8 | 8 | 4 | 3 | 0 | 1 | 0 |
-| WeatherFXController | 8 | 4 | 7 | 0 | 0 | 0 | 1 |
 | AINodeConfinement | 7 | 1 | 5 | 1 | 0 | 0 | 1 |
 | AINodeFlee | 7 | 3 | 4 | 1 | 0 | 1 | 1 |
 | AINodeMenacePlace | 7 | 2 | 4 | 1 | 0 | 1 | 1 |
 | AISpawnerAmbientBodyGuard | 7 | 2 | 4 | 0 | 0 | 1 | 2 |
 | AISpawnerVignetteSet | 7 | 4 | 4 | 0 | 0 | 1 | 2 |
 | AnimatedCameraRig | 7 | 4 | 4 | 0 | 0 | 0 | 3 |
+| AtmosphereVolume | 7 | 4 | 5 | 0 | 1 | 1 | 0 |
 | CShaderTreeEditGeometry | 7 | 10 | 6 | 0 | 0 | 1 | 0 |
 | CombatCompanionModelInstance | 7 | 3 | 7 | 0 | 0 | 0 | 0 |
 | CombatTrapPlacement | 7 | 2 | 7 | 0 | 0 | 0 | 0 |
 | ConstraintStiffSpring | 7 | 7 | 0 | 7 | 0 | 0 | 0 |
 | DOGTagOverrideVolume | 7 | 4 | 4 | 0 | 2 | 1 | 0 |
-| FactionSimEventGauntlet | 7 | 4 | 6 | 0 | 0 | 0 | 1 |
 | Group | 7 | 4 | 2 | 0 | 3 | 1 | 1 |
 | MapMarker | 7 | 3 | 7 | 0 | 0 | 0 | 0 |
-| MobController | 7 | 4 | 3 | 0 | 2 | 2 | 0 |
-| PerspectivePuzzle | 7 | 4 | 6 | 0 | 0 | 0 | 1 |
 | VolumeController | 7 | 6 | 3 | 0 | 1 | 0 | 3 |
 | WeatherAtmosphereController | 7 | 3 | 5 | 0 | 1 | 1 | 0 |
-| AINodeSet | 6 | 3 | 1 | 0 | 0 | 0 | 5 |
-| AtmosphereVolume | 6 | 3 | 4 | 0 | 1 | 1 | 0 |
+| WorldUIInteractionPoint | 7 | 2 | 6 | 0 | 0 | 0 | 1 |
 | CGridVisualization | 6 | 6 | 1 | 1 | 0 | 0 | 4 |
 | ConstraintPoint | 6 | 6 | 0 | 0 | 0 | 0 | 6 |
 | SpiderNoSpawnMarker | 6 | 6 | 0 | 3 | 0 | 0 | 3 |
 | UIEffectPreviewer | 6 | 2 | 6 | 0 | 0 | 0 | 0 |
+| WeatherAreaFXController | 6 | 6 | 3 | 0 | 0 | 1 | 2 |
 | WorldModel | 6 | 1 | 4 | 0 | 1 | 1 | 0 |
 | AIStimulusEmitterPersistent | 5 | 1 | 4 | 0 | 0 | 0 | 1 |
 | CinematicDemoUI | 5 | 2 | 2 | 0 | 0 | 2 | 1 |
@@ -1950,10 +1952,9 @@ Every place the functions of a class's table, its constructor, destructor and na
 | RemoteScript | 5 | 3 | 3 | 0 | 0 | 1 | 1 |
 | StreamingStampController | 5 | 1 | 5 | 0 | 0 | 0 | 0 |
 | TeleportPoint | 5 | 1 | 4 | 0 | 0 | 0 | 1 |
-| WeatherAreaFXController | 5 | 5 | 2 | 0 | 0 | 1 | 2 |
+| WeatherLightBaseController | 5 | 2 | 3 | 0 | 1 | 1 | 0 |
 | WorldCameraController | 5 | 2 | 3 | 0 | 0 | 0 | 2 |
 | WorldMapNavMarker | 5 | 2 | 5 | 0 | 0 | 0 | 0 |
-| WorldUIInteractionPoint | 5 | 2 | 4 | 0 | 0 | 0 | 1 |
 | AISpawnerAmbientGangSimEvent | 4 | 2 | 1 | 0 | 0 | 1 | 2 |
 | AISpawnerAmbientNemesis | 4 | 3 | 1 | 0 | 0 | 2 | 1 |
 | AISpawnerAmbientQuestJob | 4 | 1 | 2 | 0 | 0 | 0 | 2 |
@@ -1963,7 +1964,6 @@ Every place the functions of a class's table, its constructor, destructor and na
 | DynamicObjectGroupPlacement | 4 | 4 | 3 | 0 | 0 | 0 | 1 |
 | PhysicsImpulseDirectional | 4 | 1 | 2 | 0 | 1 | 1 | 0 |
 | PhysicsTestCollect | 4 | 2 | 0 | 1 | 0 | 0 | 3 |
-| WeatherLightBaseController | 4 | 1 | 2 | 0 | 1 | 1 | 0 |
 | AINodeAnimate | 3 | 1 | 0 | 0 | 0 | 1 | 2 |
 | AlarmAreaListener | 3 | 2 | 3 | 0 | 0 | 0 | 0 |
 | AvianOrbitMarker | 3 | 3 | 0 | 0 | 0 | 0 | 3 |
@@ -1971,15 +1971,17 @@ Every place the functions of a class's table, its constructor, destructor and na
 | CombatTeleportPoint | 3 | 3 | 1 | 0 | 0 | 0 | 2 |
 | HostEffectPreviewer | 3 | 4 | 1 | 0 | 0 | 0 | 2 |
 | InventoryShield | 3 | 3 | 0 | 1 | 0 | 0 | 2 |
+| MapPath | 3 | 2 | 1 | 0 | 0 | 0 | 2 |
 | ObjectRemover | 3 | 3 | 1 | 0 | 0 | 2 | 0 |
 | ShadowVolume | 3 | 2 | 2 | 0 | 0 | 0 | 1 |
 | StartupCommand | 3 | 2 | 2 | 0 | 0 | 0 | 1 |
 | WorldInitializer | 3 | 3 | 2 | 0 | 0 | 0 | 1 |
+| WorldUICameraPoint | 3 | 3 | 3 | 0 | 0 | 0 | 0 |
 | AINodeSearch | 2 | 2 | 0 | 0 | 0 | 1 | 1 |
 | AIRegion | 2 | 2 | 1 | 0 | 0 | 0 | 1 |
 | AISpawnerAmbientHijack | 2 | 2 | 0 | 1 | 0 | 0 | 1 |
-| AISpawnerAmbientQuestJobNormal | 2 | 0 | 1 | 0 | 0 | 0 | 1 |
-| AISpawnerAmbientRow | 2 | 0 | 1 | 0 | 0 | 0 | 1 |
+| AISpawnerAmbientQuestJobNormal | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| AISpawnerAmbientRow | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
 | AreaListener | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | AtmosphereController | 2 | 1 | 0 | 0 | 0 | 1 | 1 |
 | CShaderTreeEditGlobalOptions | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
@@ -1989,20 +1991,18 @@ Every place the functions of a class's table, its constructor, destructor and na
 | LightDirectional | 2 | 1 | 2 | 0 | 0 | 0 | 0 |
 | LightPoint | 2 | 1 | 2 | 0 | 0 | 0 | 0 |
 | LightSpot | 2 | 1 | 2 | 0 | 0 | 0 | 0 |
-| MapPath | 2 | 1 | 0 | 0 | 0 | 0 | 2 |
 | Movie | 2 | 2 | 1 | 0 | 0 | 0 | 1 |
 | ScriptObject | 2 | 2 | 0 | 0 | 0 | 0 | 2 |
 | VegetationPlacementOverridable | 2 | 1 | 1 | 0 | 0 | 0 | 1 |
 | WorldCameraInfluencePoint | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | WorldModelBase | 2 | 1 | 0 | 0 | 0 | 2 | 0 |
-| WorldUICameraPoint | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | WorldUICursorVolume | 2 | 2 | 1 | 0 | 0 | 0 | 1 |
 | AINavMeshObstacle | 1 | 1 | 0 | 0 | 0 | 0 | 1 |
 | AINodeRetreat | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
 | AINodeSpawnCloset | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
 | AISpawnerAmbientLocation | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | AISpawnerAmbientNormal | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
-| AISpawnerAmbientQuestPreset | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| AISpawnerAmbientQuestPreset | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | AISpawnerAmbientSocial | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | CCinematicDefinition | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | CClientCinematicDirLight | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
@@ -2018,36 +2018,58 @@ Every place the functions of a class's table, its constructor, destructor and na
 | OutdoorShadowComponent | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | ParticleSurface | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | TriggerSpatialShape | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| WorldActiveTag | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | WorldCamera | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | WorldCameraFocusPoint | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 
-Named members whose type their uses give (48):
+Named members whose type their uses give (82):
 
 - AINodeBattle.m_nSetupRecord +0x578: void* m_pSetupRecord
+- AINodeBattle.m_nPresentationBannerTextRecord +0x5A0: void* m_pPresentationBannerTextRecord
+- AINodeSet.m_nSmartObjectOverride +0x140: void* m_pSmartObjectOverride
+- AINodeSet.m_nAutoNodeTag +0x150: void* m_pAutoNodeTag
+- AISpawnCloset.m_nOpenAnimation +0x1B8: void* m_pOpenAnimation
+- AISpawnCloset.m_nCloseAnimation +0x1C0: void* m_pCloseAnimation
 - AISpawnCloset.m_nFortAssaultSide +0x1F8: void* m_pFortAssaultSide
+- AISpawnCloset.m_nFortAssaultTag +0x200: void* m_pFortAssaultTag
 - AISpawnerAmbientBase.m_nArea +0x158: void* m_pArea
+- AISpawnerAmbientBase.m_nPredicate +0x168: void* m_pPredicate
+- AISpawnerAmbientBase.m_nAutoNodeTag +0x170: void* m_pAutoNodeTag
 - AISpawnerAmbientBase.m_nFortAssaultSide +0x178: void* m_pFortAssaultSide
+- AISpawnerAmbientBase.m_nFortAssaultStage +0x180: void* m_pFortAssaultStage
 - AISpawnerAmbientBase.m_nFortAssaultTag +0x188: void* m_pFortAssaultTag
+- AISpawnerAmbientBase.m_nFortAssaultStageList +0x190: void* m_pFortAssaultStageList
 - AISpawnerAmbientBase.m_nGruntInventoryTransform +0x198: void* m_pGruntInventoryTransform
+- AISpawnerAmbientGangMember.m_nAIType +0x1F8: void* m_pAIType
 - AISpawnerAmbientGangSimEvent.m_nAIType +0x1C0: void* m_pAIType
 - AISpawnerAmbientLocation.m_nLocation +0x1C0: void* m_pLocation
 - AISpawnerAmbientNemesis.m_nFaction +0x1D8: void* m_pFaction
 - AISpawnerAmbientNormal.m_nAIType +0x1C0: void* m_pAIType
 - AISpawnerAmbientQuestJob.m_nJob +0x1C0: void* m_pJob
 - AISpawnerAmbientQuestJob.m_nQuestJobGroup +0x1C8: void* m_pQuestJobGroup
+- AISpawnerAmbientQuestJobNormal.m_nJob +0x1C0: void* m_pJob
 - AISpawnerAmbientQuestJobNormal.m_nAIType +0x1C8: void* m_pAIType
+- AISpawnerAmbientQuestPreset.m_nQuestPresetMember +0x1C0: void* m_pQuestPresetMember
+- AISpawnerAmbientRow.m_nRequiredRow +0x1C0: void* m_pRequiredRow
 - AISpawnerAmbientRow.m_nRequirePlayerFollower +0x1C8: void* m_pRequirePlayerFollower
 - AISpawnerAmbientSet.m_nAreaRecord +0x168: void* m_pAreaRecord
+- AISpawnerAmbientSet.m_nSpawnPredicate +0x178: void* m_pSpawnPredicate
+- AISpawnerAmbientSet.m_nRemovalRecord +0x188: void* m_pRemovalRecord
 - AISpawnerAmbientSet.m_nScenarioSetup +0x1B8: void* m_pScenarioSetup
 - AISpawnerAmbientSet.m_nScenarioCategory +0x1C0: void* m_pScenarioCategory
 - AISpawnerAmbientSet.m_nHijackType +0x270: void* m_pHijackType
+- AISpawnerAmbientSet.m_nAutoNodeTagRecord +0x2D8: void* m_pAutoNodeTagRecord
 - AISpawnerAmbientSocial.m_nSpawnSocialExcludeTypes +0x1C0: void* m_pSpawnSocialExcludeTypes
 - AISpawnerVignetteSet.m_nGatherParams +0x310: void* m_pGatherParams
 - AlarmAreaListener.m_nAlarmAreaRecord +0x130: void* m_pAlarmAreaRecord
 - CCharacter.m_nSpawnArea +0x26F0: void* m_pSpawnArea
 - CCharacter.m_nSpawnAlarmArea +0x26F8: void* m_pSpawnAlarmArea
 - CCharacter.m_nFaction +0x2708: void* m_pFaction
+- CCharacter.m_nPersonality +0x2B28: void* m_pPersonality
+- Camera.m_nTransitionOut +0x150: void* m_pTransitionOut
+- CinemaPlayer.m_nLocator +0x1A0: void* m_pLocator
 - CombatExplosion.m_nCombatSpecialAttack +0x170: void* m_pCombatSpecialAttack
+- CombatProjectileEmitter.m_nDefaultItem +0x150: void* m_pDefaultItem
 - CombatProp.m_nDefaultState +0x4F8: void* m_pDefaultState
 - CombatTrapPlacement.m_nAlignment +0x128: void* m_pAlignment
 - CombatTrapWorld.m_nAreaOverride +0x190: void* m_pAreaOverride
@@ -2055,28 +2077,41 @@ Named members whose type their uses give (48):
 - DynamicObjectGroup.m_nScriptID +0x138: void* m_pScriptID
 - DynamicObjectGroupBrush.m_nAlignment +0x1C8: void* m_pAlignment
 - DynamicOffMeshLink.m_nMovementType +0x170: void* m_pMovementType
+- InventoryItemUI.m_nOverrideNavMarker +0x960: void* m_pOverrideNavMarker
 - InventoryItemUISpawner.m_nItem +0x178: void* m_pItem
+- InventoryItemUISpawner.m_nAreaOverride +0x180: void* m_pAreaOverride
+- MobController.m_nLocator +0x148: void* m_pLocator
 - NavMarker.m_nTargetObject +0x1D0: void* m_pTargetObject
+- NavMarker.m_nQuestRecord +0x208: void* m_pQuestRecord
 - PhysicsTestRay.m_nIncludedCharacterTypeList +0x198: void* m_pIncludedCharacterTypeList
 - PhysicsTestRay.m_nExcludedCharacterTypeList +0x1A0: void* m_pExcludedCharacterTypeList
 - Quest.m_nQuestRecord +0x258: void* m_pQuestRecord
 - Quest.m_nQuestOverride +0x260: void* m_pQuestOverride
+- Quest.m_nAreaRecord +0x268: void* m_pAreaRecord
+- Quest.m_nFailureReason +0x288: void* m_pFailureReason
+- Quest.m_nDistanceFailureReason +0x290: void* m_pDistanceFailureReason
+- Quest.m_nPlayerDeathFailureReason +0x298: void* m_pPlayerDeathFailureReason
 - Quest.m_nNavMarkerTarget +0x468: void* m_pNavMarkerTarget
 - RemoteScript.m_nActivationRecord +0x130: void* m_pActivationRecord
 - ResurrectionPoint.m_nGlobalVarPredicate +0x148: void* m_pGlobalVarPredicate
 - ScriptTimer.m_nIntervalMax +0x134: uint32 m_nIntervalMax
 - ScriptTimer.m_nTickLength +0x140: uint32 m_nTickLength
 - SpecialFX.m_nTarget +0x160: void* m_pTarget
+- TriggerSpatialBase.m_nIncludedCharacterTypeList +0x1C0: void* m_pIncludedCharacterTypeList
+- TriggerSpatialBase.m_nExcludedCharacterTypeList +0x1C8: void* m_pExcludedCharacterTypeList
 - WeatherAtmosphereController.m_nForecast +0x140: void* m_pForecast
+- WorldActiveTag.m_nTagRecord +0x120: void* m_pTagRecord
 - WorldNote.m_nTargetObject +0x140: void* m_pTargetObject
 - WorldPuzzleDoor.m_nConfig +0x190: void* m_pConfig
+- WorldUIInteractionPoint.m_nIncludedReplayType +0x1F8: void* m_pIncludedReplayType
+- WorldUIInteractionPoint.m_nExcludedReplayType +0x200: void* m_pExcludedReplayType
 - WorldUIRegionPoint.m_nRegion +0x188: void* m_pRegion
 
-## What the pointers point to (11334 fields of 1130 kinds of object)
+## What the pointers point to (11374 fields of 1129 kinds of object)
 
 What the classes' functions, and all they call, do with what a pointer of a class leads to (roadmap 3.14, sdkgen/pointed.py), alike on every build. `pointers.json` lists it all, with every use.
 
-Pointers to an object of a ClassDef class (137):
+Pointers to an object of a ClassDef class (138):
 
 - AINodePatrol.m_pUnk02D0 +0x2D0: AINodePatrol*
 - AINodeSmartObject.m_pUnk02A8 +0x2A8: NavMarker*
@@ -2090,6 +2125,7 @@ Pointers to an object of a ClassDef class (137):
 - CAnimatedExtra.m_pUnk0140 +0x140: BaseClass*
 - CAnimatedExtra.m_pUnk01D0 +0x1D0: BaseClass*
 - CBehaviorVisualization.m_pUnk0590 +0x590: BaseClass*
+- CBehaviorVisualization.m_pUnk6FE0 +0x6FE0: BaseClass*
 - CBehaviorVisualization.m_pUnkF590 +0xF590: BaseClass*
 - CCharacter.m_pMount +0x2578: CCharacter*
 - CCharacter.m_pRider +0x25A0: CCharacter*
@@ -2216,12 +2252,8 @@ Pointers to an object of a ClassDef class (137):
 - WorldUIRegionPoint.m_pUnk01F0 +0x1F0: BaseClass*
 - WorldUIRegionPoint.m_pUnk0218 +0x218: BaseClass*
 
-Fields of a class named by accessors that reach them through such a pointer (5):
+Fields of a class named by accessors that reach them through such a pointer (1):
 
-- Quest.m_nAreaRecord +0x268: m_pAreaRecord, by lua:QuestRelay.GetAreaRecord
-- Quest.m_nFailureReason +0x288: m_pFailureReason, by lua:QuestRelay.SetFailureReason
-- Quest.m_nDistanceFailureReason +0x290: m_pDistanceFailureReason, by lua:QuestRelay.SetDistanceFailureReason
-- Quest.m_nPlayerDeathFailureReason +0x298: m_pPlayerDeathFailureReason, by lua:QuestRelay.SetPlayerDeathFailureReason
 - Quest.m_nClearSimEventOnCleanup +0x491: m_bClearSimEventOnCleanup, by lua:QuestRelay.SetClearSimEventOnCleanup
 
 Views several members share (63, in `include/sow/views/`):
@@ -2229,7 +2261,7 @@ Views several members share (63, in `include/sow/views/`):
 | View | Fields | Members |
 | --- | --- | --- |
 | AINodeBattleUnk0268View | 2 | AINodeAnimatedAttack::m_refUnk02C8, AINodeAnimatedAttack::m_refUnk02F8, AINodeAnimatedAttack::m_refUnk0328, AINodeAttackFixedTarget::m_refUnk02C8, AINodeAttract::m_refUnk02C0, AINodeBattle::m_refUnk0248, AINodeBattle::m_refUnk0278, AINodeConfinement::m_refUnk0180, AINodeDetour::m_refUnk02C0, AINodeDetour::m_refUnk02F0, AINodeElevateTransientAlarm::m_refUnk02C0, AINodeElevateTransientAlarm::m_refUnk02F0, AINodeFixedArcher::m_refUnk02C0, AINodeFixedArcher::m_refUnk02F0, AINodeFixedArcher::m_refUnk0320, AINodeFlee::m_refUnk02C0, AINodeGather::m_refUnk0250, AINodeGather::m_refUnk0280, AINodeGoto::m_refUnk0248, AINodeMenacePlace::m_refUnk02C0, AINodeRangedAttack::m_refUnk02C8, AINodeRangedAttack::m_refUnk02F8, AINodeRangedAttack::m_refUnk0328 |
-| AINodeBattleUnk0570View | 64 | AINodeBattle::m_pUnk0570, CombatProjectile::m_pUnk02F0, CombatProp::m_pUnk04E0, MapMarker::m_pUnk0120 |
+| AINodeBattleUnk0570View | 62 | AINodeBattle::m_pUnk0570, CombatProjectile::m_pUnk02F0, CombatProp::m_pUnk04E0, MapMarker::m_pUnk0120 |
 | AINodeSmartObjectUnk0278View | 6 | AINodeRoute::m_aUnk0188[i], AINodeSmartObject::m_refUnk0258, NPC::Unk2CE8View::m_refUnk03E8 |
 | AINodeUsableAbstractUnk0228View | 7 | AINodeRoute::m_aUnk01A0[i], AINodeUsableAbstract::m_refUnk0208, NPC::Unk2CE8View::m_refUnk0C90 |
 | CCharacterUnk21B0View | 1 | AIStimulusEmitterPersistent::m_refUnk0120, CCharacter::m_refUnk2190, CCharacter::m_refUnk21B8, CCharacter::m_refUnk21E0, CCharacter::m_refUnk2208, CCharacter::m_refUnk2230, CCharacterCombatView::m_refUnk0218, CPlayerObj::m_refUnk2F28, CPlayerObj::m_refUnk2F50, CombatProjectile::Unk01B0View::m_refUnk0218, NPC::Unk2C70View::m_aUnk0010[i] |
@@ -2265,7 +2297,7 @@ Views several members share (63, in `include/sow/views/`):
 | CPlayerObjUnk3908View | 24 | CPlayerObj::m_pUnk3908, CPlayerObj::m_pUnk3EC8, WeatherCameraFXController::m_pUnk0120 |
 | CPlayerObjUnk3AA8View | 1 | CPlayerObj::m_pUnk3AA8, InventoryItemUI::m_pUnk04B0, NavMarker::m_pUnk0130, TravelPoint::m_pUnk0178 |
 | CPlayerObjUnk3AB0View | 1 | CPlayerObj::m_pUnk3AB0, InventoryItemUI::m_pUnk04B8, NavMarker::m_pUnk0138, TravelPoint::m_pUnk0180 |
-| NavMarkerUnk0180View | 19 | AINodeBattleUnk0570View::m_refUnk0040, CPlayerObj::Unk2FC8View::m_refUnk04F8, CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, InventoryItemUISpawner::Unk0188View::m_refUnk00A0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8 |
+| NavMarkerUnk0180View | 20 | AINodeBattleUnk0570View::m_refUnk0040, CPlayerObj::Unk2FC8View::m_refUnk04F8, CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, InventoryItemUISpawner::Unk0188View::m_refUnk00A0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8 |
 | CPlayerObjUnk3B60View | 1 | CPlayerObj::m_pUnk3B60, InventoryItemUI::m_pUnk0568, NavMarker::m_pUnk01E8, TravelPoint::m_pUnk0230 |
 | CPlayerObjUnk3B70View | 10 | CPlayerObj::m_pUnk3B70, InventoryItemUI::m_pUnk0578, NavMarker::m_pUnk01F8, TravelPoint::m_pUnk0240 |
 | CPlayerObjUnk3BB8View | 7 | CPlayerObj::m_pUnk3BB8, InventoryItemUI::m_pUnk05C0, NavMarker::m_pUnk0240, TravelPoint::m_pUnk0288 |
@@ -2285,77 +2317,71 @@ Views several members share (63, in `include/sow/views/`):
 | WorldUIStoreUnk0200View | 1 | CWorldUIGarrison::m_refUnk0208, CWorldUIStash::m_refUnk01E8, WorldUIStore::m_refUnk01E0 |
 | CPlayerObjUnk3E38Entry | 3 | AINodeBattleUnk0570View::m_aUnk03A0, CPlayerObj::Unk2FC8View::m_aUnk0858, CPlayerObj::m_aUnk3E38, InventoryItemUI::m_aUnk0840, InventoryItemUISpawner::Unk0188View::m_aUnk0400, NavMarker::m_aUnk04C0, TravelPoint::m_aUnk0508 |
 | AvianObjectUnk04D0Unk0400Entry | 1 | CCharacterCombatView::m_aUnk0400, CombatProjectile::Unk01B0View::m_aUnk0400 |
-| WorldUIRegionPointUnk02E0Entry | 1 | CinemaPlayerUnk0170View::m_aUnk0018, WorldUIRegionPoint::m_aUnk02E0 |
+| WorldUIRegionPointUnk02E0Entry | 1 | CinemaPlayerUnk0170View::m_aUnk0018, WorldUIFactionHierarchy::Unk02E0View::m_aUnk0018, WorldUIRegionPoint::m_aUnk02E0 |
 | CPlayerObjUnk2FC0Unk0498Entry | 2 | CPlayerObj::Unk2FC0View::m_aUnk0498, CPlayerObj::Unk2FC0View::m_aUnk04B0, CPlayerObj::Unk2FC0View::m_aUnk04C8, CPlayerObj::Unk2FC0View::m_aUnk04E0 |
 | QuestUnk01D8Entry | 1 | Quest::m_aUnk01D8, WorldUIMenuManager::Unk0340View::m_aUnk0E60, WorldUIMenuManager::Unk0340View::m_aUnk0E78, WorldUIMenuManager::Unk0340View::m_aUnk0E90, WorldUIMenuManager::Unk0340View::m_aUnk0EA8, WorldUIMenuManager::Unk0340View::m_aUnk0EC0 |
 | CCharacterUnk19D0Entry | 2 | CCharacter::m_aUnk19D0, WorldUIMenuManager::m_aUnk0120 |
 | CCharacterUnk1AD8Entry | 10 | CCharacter::m_aUnk1AD8, WorldModel::m_aUnk0138 |
 | CClientKeyframerUnk0238Entry | 10 | CClientKeyframer::m_aUnk0238, KeyFramer::m_aUnk0260 |
 
-Views of one member's object (556), nested in its class:
+Views of one member's object (540), nested in its class:
 
 | Class | Views | Fields |
 | --- | --- | --- |
-| CBehaviorVisualization | 138 | 729 |
-| CPlayerObj | 40 | 2077 |
-| CCharacter | 36 | 358 |
+| CBehaviorVisualization | 138 | 730 |
+| CPlayerObj | 41 | 2091 |
+| CCharacter | 35 | 356 |
 | KeyFramer | 21 | 49 |
 | CClientKeyframer | 19 | 46 |
-| NPC | 17 | 904 |
+| NPC | 17 | 911 |
 | CWorldUICharacter | 15 | 183 |
 | CCharacterVisualization | 9 | 52 |
-| Quest | 9 | 45 |
 | BaseClass | 8 | 22 |
+| Quest | 8 | 44 |
 | UISceneCamera | 8 | 193 |
 | CWorldUICollectible | 7 | 132 |
-| AINodeBattle | 6 | 6 |
-| AISpawnerAmbientSet | 6 | 9 |
 | CClientCinematicModel | 6 | 81 |
 | CombatProjectile | 6 | 127 |
 | CombatProp | 6 | 34 |
+| InventoryItemUI | 6 | 78 |
 | InventoryModel | 6 | 29 |
-| PortraitLocation | 6 | 12 |
+| PortraitLocation | 6 | 10 |
 | WorldUIMenuManager | 6 | 148 |
+| AINodeBattle | 5 | 5 |
 | AtmosphereSpatialBlend | 5 | 23 |
 | FireVolume | 5 | 24 |
-| InventoryItemUI | 5 | 75 |
 | SpiderObject | 5 | 23 |
-| AISpawnerAmbientBase | 4 | 8 |
+| TravelPoint | 5 | 36 |
+| AISpawnerAmbientSet | 4 | 5 |
 | BaseLayerClass | 4 | 7 |
 | BrushBase | 4 | 7 |
 | FireProp | 4 | 24 |
 | GameModeChangeTrigger | 4 | 67 |
 | QuestTrigger | 4 | 10 |
 | ResurrectionTower | 4 | 26 |
-| TravelPoint | 4 | 33 |
-| WorldUIFactionHierarchy | 4 | 13 |
-| CombatTrapWorld | 3 | 19 |
-| DynamicObjectGroup | 3 | 5 |
-| InventoryItemUISpawner | 3 | 67 |
+| WorldUIFactionHierarchy | 4 | 14 |
+| InventoryItemUISpawner | 3 | 65 |
 | PerspectivePuzzleMgr | 3 | 22 |
-| ScenarioOverrideVolume | 3 | 10 |
 | VolumeController | 3 | 14 |
-| WorldCameraController | 3 | 24 |
+| WorldCameraController | 3 | 27 |
 | WorldMap | 3 | 23 |
 | WorldUIFort | 3 | 6 |
 | WorldUIRegionPoint | 3 | 10 |
 | WorldUIZoneMap | 3 | 20 |
-| AISpawnCloset | 2 | 3 |
 | AtmosphereLinear | 2 | 2 |
 | AtmosphereVolume | 2 | 2 |
 | CAnimatedExtra | 2 | 19 |
 | CComplexAnimVisualization | 2 | 22 |
 | CWorldUIGarrison | 2 | 61 |
-| Camera | 2 | 3 |
 | CharacterSeverModel | 2 | 4 |
 | CinemaPlayer | 2 | 3 |
 | CombatAura | 2 | 3 |
+| CombatTrapWorld | 2 | 16 |
 | DOGTagOverrideVolume | 2 | 4 |
 | DisableAIDetectionVolume | 2 | 2 |
-| DynamicObjectGroupBrush | 2 | 4 |
-| DynamicObjectGroupPlacement | 2 | 3 |
+| NavMarker | 2 | 26 |
 | Prop | 2 | 8 |
-| RemoteScript | 2 | 2 |
+| ScenarioOverrideVolume | 2 | 4 |
 | ShadowVolume | 2 | 2 |
 | StreamingStamp | 2 | 13 |
 | WorldInitializer | 2 | 8 |
@@ -2365,7 +2391,8 @@ Views of one member's object (556), nested in its class:
 | AINodePatrol | 1 | 3 |
 | AINodeRoute | 1 | 1 |
 | AIRegion | 1 | 1 |
-| AISpawnerAmbientLocation | 1 | 2 |
+| AISpawnCloset | 1 | 1 |
+| AISpawnerAmbientBase | 1 | 1 |
 | AvianMarker | 1 | 5 |
 | AvianObject | 1 | 26 |
 | CClientCinematicCrowd | 1 | 10 |
@@ -2375,10 +2402,12 @@ Views of one member's object (556), nested in its class:
 | CShaderTreeEditGeometry | 1 | 1 |
 | CShaderTreeEditGlobalOptions | 1 | 1 |
 | CWorldUIStash | 1 | 55 |
+| Camera | 1 | 1 |
 | CharacterProp | 1 | 7 |
 | CinematicDemoUI | 1 | 3 |
-| CombatTeleportPoint | 1 | 2 |
-| CombatTrapPlacement | 1 | 2 |
+| DynamicObjectGroup | 1 | 1 |
+| DynamicObjectGroupBrush | 1 | 2 |
+| DynamicObjectGroupPlacement | 1 | 1 |
 | EffectPreviewer | 1 | 10 |
 | EventCounter | 1 | 3 |
 | FactionMemberProp | 1 | 6 |
@@ -2389,8 +2418,8 @@ Views of one member's object (556), nested in its class:
 | LightBase | 1 | 1 |
 | LightController | 1 | 4 |
 | MobController | 1 | 12 |
-| NavMarker | 1 | 23 |
 | PerspectivePuzzle | 1 | 1 |
+| RemoteScript | 1 | 1 |
 | ResurrectionPoint | 1 | 1 |
 | ScriptTimer | 1 | 1 |
 | SeeingStone | 1 | 1 |
@@ -2890,41 +2919,80 @@ CONTROL: members another rule names that a setting fills too (2, 2 of them by th
 - AISpawnVolume.m_nLayout: AI.SpawnVolume.Layout
 - CombatProp.m_pDefaultState: Combat.Prop.DefaultState
 
-## Pointers to records of the database (398: 377 to 168 types, 21 to a type not known)
+## Pointers to records of the database (519: 484 to 209 types, 35 to a type not known)
 
-Each is handed to getters of a record type on every build, or a setting that declares the type of record it leads to is stored there, or the game's own search for a setting is handed it (roadmap 3.15, sdkgen/recordtypes.py): it is declared as a pointer to that type's struct (`include/sow/db/`), or to a `db::Record`. CONTROL: at 84 a getter and a setting both show a type.
+Each is handed to getters of a record type on every build, or a setting that declares the type of record it leads to is stored there, or the game's own search for a setting is handed it (roadmap 3.15, sdkgen/recordtypes.py): it is declared as a pointer to that type's struct (`include/sow/db/`), or to a `db::Record`. CONTROL: at 132 a getter and a setting both show a type.
 
 | Class, or the pointer to the object | Offset | Type | Shown by |
 | --- | --- | --- | --- |
+| AINodeAnimatedAttack | 0x2B8 | Combat.CharacterType/CharacterType | a record of the category Combat/CharacterType is stored in it |
+| AINodeAttackFixedTarget | 0x2B8 | Combat.CharacterType/CharacterType | a record of the category Combat/CharacterType is stored in it |
 | AINodeBattle | 0x2F0 | FortAssault.Side/Side | the setting AI.BattleNodeSetup.OffensiveSide is stored in it |
 | AINodeBattle | 0x328 | FortAssault.Side/Side | the setting AI.BattleNodeSetup.DefensiveSide is stored in it |
+| AINodeBattle | 0x368 | AI.SpawnAmbientNodeTag/SpawnAmbientNodeTag | a record of the category AI/SpawnAmbient/NodeTags is stored in it |
+| AINodeBattle | 0x3A0 | AI.SpawnAmbientNodeTag/SpawnAmbientNodeTag | a record of the category AI/SpawnAmbient/NodeTags is stored in it |
 | AINodeBattle | 0x578 | AI.BattleNodeSetup/BattleNodeSetup | a getter of its settings is handed it |
 | AINodeBattle | 0x580 | AI.BattleNodeCapture/BattleNodeCapture | a getter of its settings is handed it |
+| AINodeBattle | 0x588 | Quest.JobList/JobList | a record of the category Quest/Jobs/List is stored in it |
+| AINodeBattle | 0x5A0 | Interface.BannerPendingData/BannerPendingData | a record of the category Interface/BannerPendingData is stored in it |
 | AINodeBattle | 0x5B0 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
 | AINodeBattle+0x570 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
 | AINodeBattle+0x570 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
+| AINodeDetour | 0x318 | AI.Detours/Detours | a record of the category AI/Detours is stored in it |
+| AINodeFixedArcher | 0x380 | Combat.CharacterType/CharacterType | a record of the category Combat/CharacterType is stored in it |
 | AINodeFixedArcher | 0x388 | AI.FixedArcherSetup/FixedArcherSetup | a getter of its settings is handed it |
+| AINodeRangedAttack | 0x2B8 | Combat.CharacterType/CharacterType | a record of the category Combat/CharacterType is stored in it |
+| AINodeSet | 0x140 | AI.SmartObjects/SmartObjects | a record of the category AI/SmartObjects is stored in it |
+| AINodeSet | 0x148 | AI.SmartObjectPicker/SmartObjectPicker | a record of the category AI/SmartObjectPicker is stored in it |
+| AINodeSet | 0x150 | not known | only records are stored in it, those of the category AI/SpawnAmbient/AutoNodeTag |
+| AINodeSet | 0x158 | AI.SpawnAmbientNodeTag/SpawnAmbientNodeTag | a record of the category AI/SpawnAmbient/NodeTags is stored in it |
 | AINodeSmartObject | 0x248 | AI.SmartObjects/SmartObjects | a getter of its settings is handed it |
 | AINodeSmartObject | 0x250 | AI.SmartObjectPicker/SmartObjectPicker | a getter of its settings is handed it |
+| AISpawnCloset | 0x1B8 | ReferencedAssets.Animation/Animation | a record of the category ReferencedAssets/Animation is stored in it |
+| AISpawnCloset | 0x1C0 | ReferencedAssets.Animation/Animation | a record of the category ReferencedAssets/Animation is stored in it |
+| AISpawnCloset | 0x1F8 | FortAssault.Side/Side | a record of the category FortAssault/Side is stored in it |
+| AISpawnCloset | 0x200 | FortAssault.Side/Side | a record of the category FortAssault/Side is stored in it |
+| AISpawnCloset | 0x208 | AI.SmartObjects/SmartObjects | a record of the category AI/SmartObjects is stored in it |
 | AISpawnCloset+0x1c8 | 0x0 | not known | getters of a record's settings are handed those of one list or more |
 | AISpawnVolume | 0x168 | AI.SpawnVolume/SpawnVolume | a getter of its settings is handed it |
+| AISpawnerAmbientBase | 0x158 | AI.SpawnAmbientArea/SpawnAmbientArea | a record of the category AI/SpawnAmbient/Areas is stored in it |
 | AISpawnerAmbientBase | 0x160 | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | a getter of its settings is handed it |
+| AISpawnerAmbientBase | 0x168 | AI.SpawnAmbientPredicate/SpawnAmbientPredicate | a record of the category AI/SpawnAmbient/Predicates is stored in it |
+| AISpawnerAmbientBase | 0x170 | not known | only records are stored in it, those of the category AI/SpawnAmbient/AutoNodeTag |
+| AISpawnerAmbientBase | 0x178 | FortAssault.Side/Side | a record of the category FortAssault/Side is stored in it |
+| AISpawnerAmbientBase | 0x180 | FortAssault.Stage/Stage | a record of the category FortAssault/Stage is stored in it |
+| AISpawnerAmbientBase | 0x188 | FortAssault.SpawnTag/SpawnTag | a record of the category FortAssault/SpawnTag is stored in it |
+| AISpawnerAmbientBase | 0x190 | FortAssault.StageList/StageList | a record of the category FortAssault/StageList is stored in it |
 | AISpawnerAmbientBase | 0x198 | Inventory.Transform/Transform | a getter of its settings is handed it |
 | AISpawnerAmbientBase+0x130 | 0x0 | AI.SpawnAmbientArea/SpawnAmbientArea | a getter of its settings is handed it |
+| AISpawnerAmbientGangMember | 0x1F8 | AI.SpawnAmbientAIType/SpawnAmbientAIType | a record of the category AI/SpawnAmbient/AITypes is stored in it |
 | AISpawnerAmbientGangSimEvent | 0x1C0 | AI.SpawnAmbientAIType/SpawnAmbientAIType | a getter of its settings is handed it |
+| AISpawnerAmbientLocation | 0x1C0 | AI.SpawnAmbientLocation/SpawnAmbientLocation | a record of the category AI/SpawnAmbient/Locations is stored in it |
 | AISpawnerAmbientNemesis | 0x1D8 | Faction.Definition/Definition | a getter of its settings is handed it |
 | AISpawnerAmbientNormal | 0x1C0 | AI.SpawnAmbientAIType/SpawnAmbientAIType | a getter of its settings is handed it |
 | AISpawnerAmbientQuestJob | 0x1C0 | Quest.Job/Job | a getter of its settings is handed it |
-| AISpawnerAmbientQuestJob | 0x1C8 | not known | the game's search for a setting is handed it |
+| AISpawnerAmbientQuestJob | 0x1C8 | Quest.JobGroup/JobGroup | a record of the category Quest/Jobs/Group is stored in it |
+| AISpawnerAmbientQuestJobNormal | 0x1C0 | Quest.Job/Job | a record of the category Quest/Jobs/Definition is stored in it |
 | AISpawnerAmbientQuestJobNormal | 0x1C8 | AI.SpawnAmbientAIType/SpawnAmbientAIType | a getter of its settings is handed it |
+| AISpawnerAmbientQuestPreset | 0x1C0 | not known | only records are stored in it, those of the category Faction/PresetMembers |
+| AISpawnerAmbientRow | 0x1C0 | Faction.Row/Row | a record of the category Faction/Rows is stored in it |
 | AISpawnerAmbientRow | 0x1C8 | Combat.Bool/Bool | a getter of its settings is handed it |
 | AISpawnerAmbientSet | 0x168 | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | a getter of its settings is handed it |
+| AISpawnerAmbientSet | 0x178 | AI.SpawnAmbientPredicate/SpawnAmbientPredicate | a record of the category AI/SpawnAmbient/Predicates is stored in it |
+| AISpawnerAmbientSet | 0x188 | AI.SpawnAmbientRemoval/SpawnAmbientRemoval | a record of the category AI/SpawnAmbient/Removal is stored in it |
+| AISpawnerAmbientSet | 0x190 | AI.DispatchConfig/DispatchConfig | a record of the category AI/DispatchConfig is stored in it |
 | AISpawnerAmbientSet | 0x1B0 | not known | the game's search for a setting is handed it |
 | AISpawnerAmbientSet | 0x1B8 | AI.SpawnScenarioSetup/SpawnScenarioSetup | a getter of its settings is handed it |
-| AISpawnerAmbientSocial | 0x1C0 | not known | the game's search for a setting is handed it |
+| AISpawnerAmbientSet | 0x1C0 | not known | only records are stored in it, those of the category AI/SpawnAmbient/SpawnScenarioCategory |
+| AISpawnerAmbientSet | 0x270 | Faction.TraitSpawnerHijack/TraitSpawnerHijack | a record of the category Faction/Traits/SpawnerHijack is stored in it |
+| AISpawnerAmbientSet | 0x2D8 | not known | only records are stored in it, those of the category AI/SpawnAmbient/AutoNodeTag |
+| AISpawnerAmbientSocial | 0x1C0 | not known | only records are stored in it, those of the category Combat/Predicates/CharacterType |
 | AISpawnerVignetteSet | 0x310 | AI.GatherParams/GatherParams | a getter of its settings is handed it |
 | AlarmAreaListener | 0x130 | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | a getter of its settings is handed it |
 | AnimatedCameraAnchor | 0x188 | Model/Model | a getter of its settings is handed it |
+| AtmosphereLinear | 0x190 | Weather.Context/Context | a record of the category Weather/Contexts/Context is stored in it |
+| AtmosphereSpatialBlend | 0x1A8 | Weather.Context/Context | a record of the category Weather/Contexts/Context is stored in it |
+| AtmosphereVolume | 0x158 | Weather.Context/Context | a record of the category Weather/Contexts/Context is stored in it |
 | AvianMarker | 0x140 | Avian.Definition/Definition | a getter of its settings is handed it |
 | AvianMarker | 0x188 | Character.RenderIDSetup/RenderIDSetup | the setting Avian.Definition.RenderIDSetup is stored in it |
 | AvianObject | 0x128 | Model/Model | a getter of its settings is handed it |
@@ -2939,6 +3007,7 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | AvianObject+0x4d0 | 0xE0 | Combat.Attack/Attack | a getter of its settings is handed it |
 | AvianObject+0x4d0 | 0xE8 | CombatAttackAnimOverride/CombatAttackAnimOverride | a getter of its settings is handed it |
 | AvianObject+0x4d0 | 0x438 | Combat.BuffPlayerStateListener/BuffPlayerStateListener | the setting Combat.Buff.PlayerStateListener is stored in it |
+| AvianObject+0x4d0 | 0x490 | not known | only records are stored in it, those of the category Combat/BehaviorState |
 | AvianObject+0x4d0 | 0x500 | Combat.MeleeFX/MeleeFX | a getter of its settings is handed it |
 | AvianObject+0x4d0 | 0x520 | Combat.SequenceFX/SequenceFX | the setting CombatAttackPostData.SequenceFX is stored in it |
 | AvianObject+0x4d0 | 0x560 | Combat.PlayerWeaponMode/PlayerWeaponMode | a getter of its settings is handed it |
@@ -2963,17 +3032,21 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CCharacter | 0x2128 | AI.CharacterTypes/CharacterTypes | a getter of its settings is handed it |
 | CCharacter | 0x2130 | AI.Perception.TargetTypes/PerceptionTargetType | the setting AI.CharacterTypes.PerceptionTarget is stored in it |
 | CCharacter | 0x2158 | Server.NPCBundle/NPCBundle | the setting Character.Models.Bundle is stored in it |
-| CCharacter | 0x23A0 | not known | the game's search for a setting is handed it |
+| CCharacter | 0x2390 | Interface.NavMarkerType/NavMarkerType | a record of the category Interface/NavMarkerTypes is stored in it |
+| CCharacter | 0x2398 | Quest.Quest/Quest | a record of the category Quest/Quests is stored in it |
+| CCharacter | 0x23A0 | Interface.NavMarkerCharacterData.Override/NavMarkerCharacterOverride | a record of the category Interface/NavMarkerCharacterData/Override is stored in it |
 | CCharacter | 0x2438 | not known | the game's search for a setting is handed it |
 | CCharacter | 0x2450 | Surface.AnimImpact/AnimImpact | a getter of its settings is handed it |
 | CCharacter | 0x24A8 | Model.MaterialSet/MaterialSet | the setting Character.BodyCleanup.MaterialSet is stored in it |
 | CCharacter | 0x25D0 | Combat.MountData/MountData | a getter of its settings is handed it |
 | CCharacter | 0x25D8 | Combat.TypeOfAttack/TypeOfAttack | the setting Combat.MountData.MountDiedAttackType is stored in it |
 | CCharacter | 0x25E0 | Tags/Tags | the setting Character.Models.MountedStateTag is stored in it |
+| CCharacter | 0x26F0 | AI.SpawnAmbientArea/SpawnAmbientArea | a record of the category AI/SpawnAmbient/Areas is stored in it |
 | CCharacter | 0x26F8 | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | a getter of its settings is handed it |
 | CCharacter | 0x2708 | not known | the game's search for a setting is handed it |
 | CCharacter | 0x2B30 | Character.Models/Models | a getter of its settings is handed it |
 | CCharacter | 0x2B38 | Character.StateTagVolume/StateTagVolume | the setting Character.Models.StateTagVolume is stored in it |
+| CCharacter | 0x2B40 | Character.StateTagVolume/StateTagVolume | a record of the category Character/StateTagVolume is stored in it |
 | CCharacter | 0x2B98 | Faction.GruntTrait/GruntTrait | a getter of its settings is handed it |
 | CCharacter+0x22b0 | 0x68 | Model/Model | the setting WorldUI.Garrison.BaseModel is stored in it |
 | CCharacter+0x2340 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
@@ -3004,6 +3077,7 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CPlayerObj+0x2f88 | 0x548 | Client.PlayerMovement/PlayerMovement | a getter of its settings is handed it |
 | CPlayerObj+0x2f98 | 0x70 | Interface.Tutorial.Gameplay/Tutorial_Gameplay | a getter of its settings is handed it |
 | CPlayerObj+0x2f98 | 0x78 | Interface.Tutorial.Pausing/Tutorial_Pausing | a getter of its settings is handed it |
+| CPlayerObj+0x2f98 | 0xD8 | Interface.Tutorial.Pausing/Tutorial_Pausing | a record of the category Interface/Tutorial/Pausing is stored in it |
 | CPlayerObj+0x2fa0 | 0x228 | Combat.Tree/Tree | a getter of its settings is handed it |
 | CPlayerObj+0x2fa0 | 0x658 | Combat.Target/Target | a getter of its settings is handed it |
 | CPlayerObj+0x2fa0 | 0xC48 | Combat.HintList/HintList | a getter of its settings is handed it |
@@ -3024,6 +3098,7 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CPlayerObj+0x2fc0 | 0x438 | Presentation.ObjectPredicate/ObjectPredicate | the setting Presentation.IdentifySettings.TargetPredicate is stored in it |
 | CPlayerObj+0x2fc0 | 0x440 | Interface.NavMarkerType/NavMarkerType | the setting Presentation.IdentifySettings.PrimaryMarker is stored in it |
 | CPlayerObj+0x2fc0 | 0x448 | Interface.NavMarkerType/NavMarkerType | the setting Presentation.IdentifySettings.SecondaryMarker is stored in it |
+| CPlayerObj+0x2fc0 | 0x450 | not known | only records are stored in it, that of the setting Presentation.IdentifySettings.OnMarkedTarget |
 | CPlayerObj+0x2fc0 | 0x458 | Profile.CommandSet/CommandSet | the setting Presentation.IdentifySettings.CommandSet is stored in it |
 | CPlayerObj+0x2fc0 | 0x460 | Presentation.Event/Event | the setting Presentation.IdentifySettings.FirstEvent is stored in it |
 | CPlayerObj+0x2fc0 | 0x468 | Presentation.Event/Event | the setting Presentation.IdentifySettings.CycleEvent is stored in it |
@@ -3036,15 +3111,25 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CPlayerObj+0x2fc8 | 0x978 | PhotoMode.SpringValue/SpringValue | the setting PhotoMode.Settings.CameraStrafe is stored in it |
 | CPlayerObj+0x2fc8 | 0x9B0 | PhotoMode.SpringValue/SpringValue | the setting PhotoMode.Settings.CameraPedestal is stored in it |
 | CPlayerObj+0x2fc8 | 0xB28 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0xB30 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0xEC0 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0xEC8 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x1258 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0x1260 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x15F0 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0x15F8 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x1988 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0x1990 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x1D20 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0x1D28 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x20B8 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0x20C0 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x2450 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0x2458 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x27E8 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0x27F0 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x2B80 | PhotoMode.MaterialSet/MaterialSet | a getter of its settings is handed it |
+| CPlayerObj+0x2fc8 | 0x2B88 | PhotoMode.Settings/Settings | a record of the category PhotoMode/Settings is stored in it |
 | CPlayerObj+0x2fc8 | 0x2EF8 | PhotoMode.FacialAnimSet/FacialAnimSet | a getter of its settings is handed it |
 | CPlayerObj+0x2fc8 | 0x3088 | PhotoMode.ElementSet/ElementSet | the setting PhotoMode.Settings.Logos is stored in it |
 | CPlayerObj+0x2fc8 | 0x30A0 | PhotoMode.SpringValue/SpringValue | the setting PhotoMode.ElementSet.PositionSpring is stored in it |
@@ -3093,6 +3178,8 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CPlayerObj+0x2fe8 | 0x50 | Profile.GlobalOptions/GlobalOptions | a getter of its settings is handed it |
 | CPlayerObj+0x3908 | 0xD0 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | CPlayerObj+0x3a50 | 0x548 | Client.PlayerMovement/PlayerMovement | a getter of its settings is handed it |
+| CPlayerObj+0x3af8 | 0x2C8 | Quest.Quest/Quest | a record of the category Quest/Quests is stored in it |
+| CPlayerObj+0x3af8 | 0x2E0 | Inventory.Item/Item | a record of the category Inventory/Items is stored in it |
 | CWorldUICharacter | 0x818 | Model/Model | a getter of its settings is handed it |
 | CWorldUICharacter | 0xB18 | WorldUI.Character/Character | a getter of its settings is handed it |
 | CWorldUICharacter | 0xB20 | WorldUI.MountingSetup/WorldUIMountingSetup | a getter of its settings is handed it |
@@ -3120,19 +3207,24 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CWorldUIStash+0x1d8 | 0x528 | AudioHook.Key/Key | the setting Faction.HierarchyPreviewTypeStateData.SoundEvent is stored in it |
 | CWorldUIStash+0x1d8 | 0x540 | Combat.MaterialState/MaterialState | a getter of its settings is handed it |
 | CWorldUIStash+0x1d8 | 0x548 | WorldUI.InteractableFXSetup/InteractableFXSetup | the setting Faction.HierarchyPreviewTypeStateData.FXSetup is stored in it |
+| Camera | 0x150 | Camera.Transition/Transition | a record of the category Camera/Transition is stored in it |
+| Camera | 0x158 | Profile.CommandSet/CommandSet | a record of the category Profile/CommandSets is stored in it |
 | Camera | 0x160 | Interface.HUD.State/HUDState | a getter of its settings is handed it |
 | Camera | 0x168 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | Camera | 0x240 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | CharacterProp | 0x408 | Character.Models.Skeletons.TrackerNodes/ModelsSkeletonsTrackerNodes | a getter of its settings is handed it |
 | CharacterSeverModel | 0x1F8 | not known | the game's search for a setting is handed it |
 | CharacterSeverModel | 0x200 | Combat.SeverAction/SeverAction | a getter of its settings is handed it |
+| CinemaPlayer | 0x1A0 | Cinematic.Locator/Locator | a record of the category Cinematic/Locator is stored in it |
 | CinematicDemoUI+0x128 | 0x8 | Interface.Movies.Events/MovieBaseEvent | records of 5 types are read or stored there (Interface.Movies.Events.BossHealthEvent/MovieBossHealthEvent, Interface.Movies.Events.GameEvent/MovieGameEvent, Interface.Movies.Events.PresentationEvent/MoviePresentationEvent, Interface.Movies.Events.UIVideoElementEvent/UIVideoElementEvent, Interface.Movies.Events.WidgetHUDStateEvent/MovieWidgetHUDStateEvent) |
+| CombatAura | 0x140 | not known | only records are stored in it, those of the category Combat/Buffs/Auras |
 | CombatExplosion | 0x170 | Combat.AOE/AOE | a getter of its settings is handed it |
 | CombatProjectile | 0x2F8 | Inventory.Item/Item | a getter of its settings is handed it |
 | CombatProjectile | 0x300 | not known | the game's search for a setting is handed it |
 | CombatProjectile | 0x318 | Inventory.RangedWeaponData/RangedWeaponData | a getter of its settings is handed it |
 | CombatProjectile+0x1b0 | 0x58 | Combat.Tree/Tree | a getter of its settings is handed it |
 | CombatProjectile+0x1b0 | 0xE0 | Combat.Attack/Attack | a getter of its settings is handed it |
+| CombatProjectileEmitter | 0x150 | Inventory.Item/Item | a record of the category Inventory/Items is stored in it |
 | CombatProp | 0x1B8 | Model/Model | a getter of its settings is handed it |
 | CombatProp | 0x378 | Model.MaterialSet/MaterialSet | the setting Combat.CompanionModel.MaterialSet is stored in it |
 | CombatProp | 0x380 | Model.MaterialSet/MaterialSet | the setting Combat.CompanionModel.MaterialSet is stored in it |
@@ -3143,16 +3235,27 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CombatProp+0x4b0 | 0x4C8 | Combat.TrapLimitGroup/TrapLimitGroup | the setting Combat.Trap.LimitGroup is stored in it |
 | CombatProp+0x4b0 | 0x5E0 | Client.ClientFXSequence/ClientFXSequence | the setting Combat.Trap.TrapFXSequence is stored in it |
 | CombatProp+0x4b0 | 0x6F8 | Client.ClientFXSequence/ClientFXSequence | the setting Combat.Trap.PropFXSequence is stored in it |
+| CombatTeleportPoint | 0x120 | not known | only records are stored in it, those of the category Combat/Teleport/CombatTeleportPointType |
 | CombatTrapPlacement | 0x120 | Combat.Trap/Trap | a getter of its settings is handed it |
+| CombatTrapPlacement | 0x128 | Character.Alignments/Alignments | a record of the category Character/Alignments is stored in it |
+| CombatTrapWorld | 0x190 | AI.SpawnAmbientArea/SpawnAmbientArea | a record of the category AI/SpawnAmbient/Areas is stored in it |
 | DEBUG_SimpleSpawner | 0x1C0 | AI.SpawnAmbientAIType/SpawnAmbientAIType | a getter of its settings is handed it |
 | DynamicObjectGroup | 0x130 | DOG.Setup/Setup | a getter of its settings is handed it |
+| DynamicObjectGroup | 0x138 | DOG.ScriptID/ScriptID | a record of the category DynamicObjectGroup/ScriptID is stored in it |
+| DynamicObjectGroup | 0x140 | DOG.ScriptID/ScriptID | a record of the category DynamicObjectGroup/ScriptID is stored in it |
+| DynamicObjectGroup | 0x148 | DOG.PlacementID/PlacementID | a record of the category DynamicObjectGroup/PlacementID is stored in it |
+| DynamicObjectGroup | 0x150 | DOG.VisGroup/VisGroup | a record of the category DynamicObjectGroup/VisGroup is stored in it |
+| DynamicObjectGroup | 0x158 | DOG.Tag/Tag | a record of the category DynamicObjectGroup/Tag is stored in it |
 | DynamicObjectGroupBrush | 0x1A8 | DOG.BrushSetup/BrushSetup | a getter of its settings is handed it |
 | DynamicObjectGroupBrush | 0x1B0 | Combat.VisionModeJam/VisionModeJam | the setting DOG.BrushSetup.VisionModeJamming is stored in it |
 | DynamicObjectGroupBrush | 0x1B8 | Inventory.Item/Item | the setting DOG.BrushSetup.RequiredAttackItem is stored in it |
 | DynamicObjectGroupBrush | 0x1C0 | Combat.WeaponTypeList/WeaponTypeList | the setting DOG.BrushSetup.RequiredWeaponType is stored in it |
+| DynamicObjectGroupPlacement | 0x130 | DOG.PlacementID/PlacementID | a record of the category DynamicObjectGroup/PlacementID is stored in it |
+| DynamicObjectGroupState | 0x180 | DOG.StateType/StateType | a record of the category DynamicObjectGroup/StateType is stored in it |
 | DynamicOffMeshLink | 0x170 | PathSystem.DynamicOffMeshLinkType/DynamicOffMeshLinkType | a getter of its settings is handed it |
 | DynamicOffMeshLink | 0x178 | PathSystem.DynamicOffMeshLinkType/DynamicOffMeshLinkType | a getter of its settings is handed it |
 | FactionMemberProp | 0x190 | Model/Model | a getter of its settings is handed it |
+| FactionSimEventGauntlet | 0x160 | Faction.SimEventGauntlet/SimEventGauntlet | a record of the category Faction/SimEvent/Gauntlet is stored in it |
 | FireProp | 0x130 | Fire.FireProp/FireProp | a getter of its settings is handed it |
 | FireStreamEffectPreviewer+0x128 | 0x110 | Fire.FireStreamFX/FireStreamFX | a getter of its settings is handed it |
 | FireVolume | 0x130 | PathSystem.ObstacleCosts/ObstacleCosts | a getter of its settings is handed it |
@@ -3171,24 +3274,35 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | InventoryItemUI | 0x580 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | InventoryItemUI | 0x8E0 | Inventory.Item/Item | a getter of its settings is handed it |
 | InventoryItemUI | 0x958 | Combat.Tree/Tree | a getter of its settings is handed it |
+| InventoryItemUI | 0x960 | Interface.NavMarkerType/NavMarkerType | a record of the category Interface/NavMarkerTypes is stored in it |
 | InventoryItemUI | 0x968 | GameData.Variable/GameDataVariable | a getter of its settings is handed it |
+| InventoryItemUI | 0x970 | AI.SpawnAmbientArea/SpawnAmbientArea | a record of the category AI/SpawnAmbient/Areas is stored in it |
 | InventoryItemUI | 0x978 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | InventoryItemUI | 0x980 | Combat.Attack/Attack | the setting Inventory.WorldItemData.AOECollectionAttack is stored in it |
 | InventoryItemUI | 0x988 | Inventory.Item/Item | the setting Inventory.WorldItemData.AutoPickupRequiredItem is stored in it |
 | InventoryItemUI+0x8d8 | 0x40 | Inventory.EquippedItemData/EquippedItemData | a getter of its settings is handed it |
 | InventoryItemUI+0x8d8 | 0x48 | Inventory.ArmorData/ArmorData | a getter of its settings is handed it |
 | InventoryItemUISpawner | 0x178 | Inventory.Item/Item | a getter of its settings is handed it |
+| InventoryItemUISpawner | 0x180 | AI.SpawnAmbientArea/SpawnAmbientArea | a record of the category AI/SpawnAmbient/Areas is stored in it |
 | InventoryItemUISpawner+0x188 | 0x98 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
 | InventoryModelProjectile | 0x188 | Model/Model | a getter of its settings is handed it |
 | InventoryModelProjectile | 0x380 | Model/Model | a getter of its settings is handed it |
 | MapCanvas | 0x330 | Interface.MapCanvasSettings/MapCanvasSettings | a getter of its settings is handed it |
-| MapMarker | 0x150 | not known | the game's search for a setting is handed it |
+| MapMarker | 0x150 | Interface.MapMarker/MapMarker | a record of the category Interface/MapMarker is stored in it |
+| MapPath | 0x128 | Interface.MapPathSettings/MapPathSettings | a record of the category Interface/MapPathSettings is stored in it |
+| MobController | 0x148 | Mob.Locator/Locator | a record of the category Mob/Locator is stored in it |
 | Movie | 0x120 | Interface.Movies/Movies | a getter of its settings is handed it |
 | NPC | 0x2E68 | AI.Template/Template | a getter of its settings is handed it |
+| NPC+0x2c70 | 0x48 | not known | only records are stored in it, those of the category AI/PursuitConstraint |
 | NPC+0x2cd8 | 0x498 | Combat.TranslationScaling/TranslationScaling | a getter of its settings is handed it |
 | NPC+0x2ce8 | 0x440 | AI.TargetSelectSets/TargetSelectSets | the setting AI.CharacterTypes.TargetSelectSet is stored in it |
+| NPC+0x2ce8 | 0x4D0 | PathSystem.OffMeshCapabilitySet/OffMeshCapabilitySet | a record of the category PathSystem/OffMeshCapabilitySets is stored in it |
+| NPC+0x2ce8 | 0x740 | AI.CircleAlly/CircleAlly | a record of the category AI/CircleAlly is stored in it |
 | NPC+0x2ce8 | 0x7A8 | AI.DispatchConfig/DispatchConfig | the setting AI.CharacterTypes.DispatchConfig is stored in it |
 | NPC+0x2ce8 | 0xA60 | Combat.TargetInfighting/TargetInfighting | a getter of its settings is handed it |
+| NPC+0x2ce8 | 0xBD8 | Quest.Quest/Quest | a record of the category Quest/Quests is stored in it |
+| NPC+0x2ce8 | 0xBE8 | AI.Posture/Posture | a record of the category AI/Posture is stored in it |
+| NPC+0x2ce8 | 0xC48 | AI.Investigation/Investigation | a record of the category AI/Investigation is stored in it |
 | NPC+0x2cf0 | 0x98 | AI.Perception.PerceptionWeatherMod/PerceptionWeatherModifier | a getter of its settings is handed it |
 | NPC+0x2cf8 | 0x38 | PathSystem.ConnectionGeneration/ConnectionGeneration | a getter of its settings is handed it |
 | NPC+0x2cf8 | 0x68 | PathSystem.MoveStates/MoveStates | the setting PathSystem.ConnectionGeneration.ExpectedMoveState is stored in it |
@@ -3206,14 +3320,24 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | NPC+0x3168 | 0x0 | Inventory.Item/Item | a getter of its settings is handed it |
 | NavMarker | 0x158 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
 | NavMarker | 0x200 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
-| PhysicsTestRay | 0x198 | not known | the game's search for a setting is handed it |
-| PhysicsTestRay | 0x1A0 | not known | the game's search for a setting is handed it |
+| NavMarker | 0x208 | Quest.Quest/Quest | a record of the category Quest/Quests is stored in it |
+| NavMarker | 0x228 | Inventory.Item/Item | a record of the category Inventory/Items is stored in it |
+| PerspectivePuzzle | 0x158 | PerspectivePuzzle.Puzzle/Puzzle | a record of the category PerspectivePuzzle/Puzzle is stored in it |
+| PhysicsTestRay | 0x198 | not known | only records are stored in it, those of the category Combat/Predicates/CharacterType |
+| PhysicsTestRay | 0x1A0 | not known | only records are stored in it, those of the category Combat/Predicates/CharacterType |
+| PortraitLocation | 0x368 | Faction.PortraitState/PortraitState | a record of the category Faction/PortraitState is stored in it |
 | Prop | 0x128 | Props/Props | a getter of its settings is handed it |
 | Prop | 0x1D8 | Model/Model | a getter of its settings is handed it |
 | Quest | 0x188 | not known | the game's search for a setting is handed it |
+| Quest | 0x250 | SlowMo/SlowMo | a record of the category SlowMo is stored in it |
 | Quest | 0x258 | Quest.Quest/Quest | a getter of its settings is handed it |
 | Quest | 0x260 | Quest.Quest/Quest | a getter of its settings is handed it |
+| Quest | 0x268 | AI.SpawnAmbientArea/SpawnAmbientArea | a record of the category AI/SpawnAmbient/Areas is stored in it |
+| Quest | 0x270 | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | a record of the category AI/SpawnAmbient/AlarmAreas is stored in it |
 | Quest | 0x280 | AI.SpawnScenarioOverrideList/SpawnScenarioOverrideList | the setting Quest.Quest.OverrideScenarioList is stored in it |
+| Quest | 0x288 | Quest.FailureReason/FailureReason | a record of the category Quest/FailureReason is stored in it |
+| Quest | 0x290 | Quest.FailureReason/FailureReason | a record of the category Quest/FailureReason is stored in it |
+| Quest | 0x298 | Quest.FailureReason/FailureReason | a record of the category Quest/FailureReason is stored in it |
 | Quest | 0x2B8 | Combat.Buff/Buff | the setting QuestRetryBuffEntry.Buff is stored in it |
 | Quest | 0x2C0 | Difficulty.VariableFloat/VariableFloat | a getter of its settings is handed it |
 | Quest | 0x2D0 | Quest.Challenge/Challenge | a getter of its settings is handed it |
@@ -3224,7 +3348,12 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | Quest+0x438 | 0x30 | Quest.Objective/Objective | a getter of its settings is handed it |
 | Quest+0x440 | 0x28 | Combat.XPEventQuest/XPEventQuest | the setting Quest.Quest.XPReward is stored in it |
 | QuestTrigger | 0x1B8 | Quest.CannotTriggerReason/CannotTriggerReason | a getter of its settings is handed it |
-| ResurrectionPoint | 0x148 | not known | the game's search for a setting is handed it |
+| QuestTrigger | 0x1C0 | Combat.Prop/Prop | a record of the category Combat/Prop is stored in it |
+| QuestTrigger | 0x218 | DOG.StateType/StateType | a record of the category DynamicObjectGroup/StateType is stored in it |
+| QuestTrigger | 0x220 | DOG.StateType/StateType | a record of the category DynamicObjectGroup/StateType is stored in it |
+| QuestTrigger | 0x228 | DOG.StateType/StateType | a record of the category DynamicObjectGroup/StateType is stored in it |
+| RemoteScript | 0x130 | RemoteScript/DBRemoteScript | a record of the category RemoteScript is stored in it |
+| ResurrectionPoint | 0x148 | Quest.GlobalVarPredicate/GlobalVarPredicate | a record of the category Quest/GlobalVarPredicates is stored in it |
 | ResurrectionTower | 0x170 | Region.ResurrectionTowerSetup/ResurrectionTowerSetup | a getter of its settings is handed it |
 | ResurrectionTower | 0x250 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | ResurrectionTower | 0x358 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
@@ -3232,9 +3361,13 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | ResurrectionTower+0x178 | 0x60 | Combat.MaterialOverrideSetup/MaterialOverrideSetup | a getter of its settings is handed it |
 | ResurrectionTower+0x178 | 0xE0 | Combat.MaterialTransform/MaterialTransform | a getter of its settings is handed it |
 | ResurrectionTower+0x178 | 0xF0 | Combat.MaterialTransform/MaterialTransform | a getter of its settings is handed it |
+| ScenarioOverrideVolume | 0x120 | not known | only records are stored in it, those of the category AI/SpawnAmbient/SpawnScenarioOverrideList |
 | SeeingStone | 0x178 | WorldPuzzle.Rumble/Rumble | the setting WorldPuzzle.SeeingStone.Rumble is stored in it |
 | SeeingStone | 0x1B0 | WorldPuzzle.SeeingStone/SeeingStone | a getter of its settings is handed it |
+| Sound | 0x120 | AudioHook.Key/Key | a record of the category AudioHooks/Keys is stored in it |
+| Sound | 0x128 | AudioHook.Key/Key | a record of the category AudioHooks/Keys is stored in it |
 | SpecialFXSeq | 0x208 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
+| SpiderHabitatMarker | 0x130 | Spider.Definition/Definition | a record of the category Spider/Definition is stored in it |
 | SpiderObject | 0x530 | Model/Model | a getter of its settings is handed it |
 | SpiderObject | 0x5A0 | Model/Model | a getter of its settings is handed it |
 | SpiderObject | 0x7A8 | not known | the game's search for a setting is handed it |
@@ -3244,13 +3377,25 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | TravelPoint | 0x248 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | TravelPoint | 0x588 | Region.TravelPoint/TravelPoint | a getter of its settings is handed it |
 | TravelPoint+0x148 | 0x588 | Region.TravelPoint/TravelPoint | a getter of its settings is handed it |
+| TriggerSpatialBase | 0x1C0 | not known | only records are stored in it, those of the category Combat/Predicates/CharacterType |
+| TriggerSpatialBase | 0x1C8 | not known | only records are stored in it, those of the category Combat/Predicates/CharacterType |
+| UISceneCamera | 0x1D8 | Faction.PortraitState/PortraitState | a record of the category Faction/PortraitState is stored in it |
+| UISceneCamera | 0x1E0 | Interface.UISceneCameraTag/UISceneCameraTag | a record of the category Interface/UISceneCameraTag is stored in it |
 | UISceneCamera+0x1a0 | 0x108 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
+| WeatherAreaFXController | 0x130 | not known | only records are stored in it, those of the category Weather/FX/Area |
 | WeatherAreaFXController | 0x138 | Weather.AreaFXData/WeatherAreaFXData | a getter of its settings is handed it |
 | WeatherAtmosphereController | 0x138 | Weather.SystemPattern/SystemPattern | a getter of its settings is handed it |
 | WeatherAtmosphereController | 0x140 | Weather.Forecast/Forecast | a getter of its settings is handed it |
 | WeatherAtmosphereController | 0x148 | Weather.AtmosphereControllerPredicate/AtmosphereControllerPredicate | a getter of its settings is handed it |
 | WeatherCameraFXController | 0x130 | not known | the game's search for a setting is handed it |
 | WeatherCameraFXController | 0x138 | WeatherCamXOptions/WeatherCamXOptions | a getter of its settings is handed it |
+| WeatherLightBaseController | 0x138 | not known | only records are stored in it, those of the category Weather/Lighting/Base |
+| WorldActiveTag | 0x120 | WorldActiveTag.Definition/Definition | a record of the category WorldActiveTag/Definition is stored in it |
+| WorldCameraController+0x120 | 0xA8 | Camera.Transition/Transition | a record of the category Camera/Transition is stored in it |
+| WorldCameraController+0x120 | 0xB0 | Camera.Transition/Transition | a record of the category Camera/Transition is stored in it |
+| WorldCameraController+0x120 | 0x470 | Tags/Tags | a record of the category Tags is stored in it |
+| WorldCameraController+0x120 | 0x478 | Camera.Transition/Transition | a record of the category Camera/Transition is stored in it |
+| WorldCameraController+0x120 | 0x480 | Camera.Transition/Transition | a record of the category Camera/Transition is stored in it |
 | WorldFocusPuzzle | 0x158 | WorldPuzzle.Rumble/Rumble | the setting WorldPuzzle.Focus.Rumble is stored in it |
 | WorldFocusPuzzle | 0x168 | WorldPuzzle.Focus/Focus | a getter of its settings is handed it |
 | WorldMap | 0x140 | Region.Region/Region | a getter of its settings is handed it |
@@ -3278,8 +3423,12 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | WorldPerspectivePuzzle | 0x1C0 | Model/Model | a getter of its settings is handed it |
 | WorldPerspectivePuzzle | 0x3D0 | WorldPuzzle.Perspective/Perspective | a getter of its settings is handed it |
 | WorldPuzzleDoor | 0x190 | WorldPuzzle.Door/Door | a getter of its settings is handed it |
+| WorldUICameraPoint | 0x130 | not known | only records are stored in it, those of the category Faction/HierarchyMenu/Cameras/Tags |
 | WorldUIFortPiece+0x1d0 | 0x0 | Faction.Definition/Definition | a getter of its settings is handed it |
 | WorldUIInteractable+0x150 | 0xB0 | Combat.MaterialState/MaterialState | a getter of its settings is handed it |
+| WorldUIInteractionPoint | 0x1F8 | not known | only records are stored in it, those of the category Faction/Events/Replay/PlaybackEvents/Lists |
+| WorldUIInteractionPoint | 0x200 | not known | only records are stored in it, those of the category Faction/Events/Replay/PlaybackEvents/Lists |
+| WorldUIMapPointOfInterest | 0x168 | Region.PointOfInterest/PointOfInterest | a record of the category Regions/PointOfInterest is stored in it |
 | WorldUIMapZoneInfoNode | 0x168 | Region.ZoneInfoNode/ZoneInfoNode | a getter of its settings is handed it |
 | WorldUIMenuManager+0x340 | 0x2F8 | Faction.HierarchyReplaySettings/HierarchyReplaySettings | a getter of its settings is handed it |
 | WorldUIMenuManager+0x340 | 0x3A0 | Faction.HierarchyTutorialState/HierarchyTutorialState | a getter of its settings is handed it |
@@ -3294,17 +3443,306 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | WorldUIRegionPoint | 0x188 | Region.Region/Region | a getter of its settings is handed it |
 | WorldUIRegionPoint | 0x268 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | WorldUIStore | 0x258 | WorldUI.Store/Store | a getter of its settings is handed it |
+| WorldUIZoneMap | 0x2C0 | Region.Region/Region | a record of the category Regions/Region is stored in it |
 
-Not typed (8):
+Not typed (16):
 
 - AnimatedCameraAnchor+0x1f0+0x8: a setting leads to a record, but not all that is stored there is known
+- CCharacter+0x2138: a setting leads to a record, but not all that is stored there is known
+- CCharacter+0x2B28: a setting leads to a record, but not all that is stored there is known
 - CWorldUICharacter+0x740+0x518: a setting leads to a record, but not all that is stored there is known
+- DynamicObjectGroup+0x160: a setting leads to a record, but not all that is stored there is known
+- DynamicObjectGroupBrush+0x1C8: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2EC0: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2EC8: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2EE8: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2EF0: a setting leads to a record, but not all that is stored there is known
+- NPC+0x2ce8+0xCD8: a setting leads to a record, but not all that is stored there is known
+- NPC+0x2ce8+0xCE0: a setting leads to a record, but not all that is stored there is known
+- NPC+0x2ce8+0xD50: a setting leads to a record, but not all that is stored there is known
+- NPC+0x2cf0+0xA8: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2d18+0x6E8: a setting leads to a record, but not all that is stored there is known
 - Quest+0x318: a setting leads to a record, but not all that is stored there is known
+
+## Parameters and results that are records of the database (271, 246 of them of a known type)
+
+The function hands the parameter to getters of a record type, or the Lua method that calls it looks its argument up in a category of the database (roadmap 3.21, sdkgen/recordparams.py). The records of 841 of the 1260 categories are of a known type (sdkgen/categories.py): the one the category's name is the path of, or whose getters the game hands them to.
+
+| Function | Parameter | Type | Shown by | Categories Lua looks it up in |
+| --- | --- | --- | --- | --- |
+| AINodeAbstract slot 0x25 | pSmartObject | AI.SmartObjects/SmartObjects | Lua looks it up in a category of the database | AI/SmartObjects |
+| AINodeAbstract slot 0x26 | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | Lua looks it up in a category of the database | AI/SmartObjectPicker |
+| AINodeFixedArcher::SetSetupRecord | pSetupRecord | AI.FixedArcherSetup/FixedArcherSetup | Lua looks it up in a category of the database | AI/FixedArcherSetup |
+| AINodeSet::SetSmartObjectOverride | pSmartObjectOverride | AI.SmartObjects/SmartObjects | Lua looks it up in a category of the database | AI/SmartObjects |
+| AINodeSet::SetSmartObjectPickerOverride | pSmartObjectPickerOverride | AI.SmartObjectPicker/SmartObjectPicker | Lua looks it up in a category of the database | AI/SmartObjectPicker |
+| AISpawnCloset::SetFortAssaultSide | pFortAssaultSide | FortAssault.Side/Side | Lua looks it up in a category of the database | FortAssault/Side |
+| AISpawnerAmbientLocation::SetLocation | pLocation | AI.SpawnAmbientLocation/SpawnAmbientLocation | Lua looks it up in a category of the database | AI/SpawnAmbient/Locations |
+| AISpawnerAmbientSet::HasScenarioCategory | pScenarioCategory | not known | Lua looks it up in the database | AI/SpawnAmbient/SpawnScenarioCategory |
+| AvianMarker::Script_StartAttack | pArg1 | not known | Lua looks it up in the database | Combat/Predicates/TypeOfAttack |
+| CCharacter slot 0x39 | pVisionMode | Client.VisionMode/VisionMode | getters of its settings are handed it (steam 0x6a706c, gog 0x532d18) |  |
+| CCharacter slot 0x4f | pMount | Combat.MountData/MountData | getters of its settings are handed it (steam 0xf5820, gog 0x450f28) | Combat/MountData |
+| CCharacter slot 0x56 | pNode | Combat.Node/Node | getters of its settings are handed it (steam 0x278480, gog 0x2b5a28) |  |
+| CCharacter slot 0x56 | pAttack | Combat.Attack/Attack | getters of its settings are handed it (steam 0x6b8328, gog 0x6b801c) |  |
+| CCharacter slot 0x57 | pNode | Combat.Node/Node | getters of its settings are handed it (steam 0x278480, gog 0x2b5a28) |  |
+| CCharacter slot 0x57 | pAttack | Combat.Attack/Attack | getters of its settings are handed it (steam 0x6b8328, gog 0x6b801c) |  |
+| CCharacter slot 0x61 | pTutorialGameplay | Interface.Tutorial.Gameplay/Tutorial_Gameplay | getters of its settings are handed it (steam 0x199edec, gog 0x19c32f4) | Interface/Tutorial/Gameplay |
+| CCharacter slot 0x63 | pTutorialPausing | Interface.Tutorial.Pausing/Tutorial_Pausing | getters of its settings are handed it (steam 0x17be818, gog 0x17e9430) | Interface/Tutorial/Pausing |
+| CCharacter slot 0x66 | pDynamicChallenge | Quest.DynamicChallenge/DynamicChallenge | getters of its settings are handed it (steam 0x1804248, gog 0x182cb54) | Quest/DynamicChallenge |
+| CCharacter slot 0x66 | pDynamicChallengeGoal | Quest.DynamicChallengeGoal/DynamicChallengeGoal | Lua looks it up in a category of the database | Quest/DynamicChallengeGoal |
+| CCharacter slot 0x67 | pHint | Combat.Hint/Hint | Lua looks it up in a category of the database | Combat/Hint |
+| CCharacter slot 0x68 | pCombatHint | Combat.Hint/Hint | Lua looks it up in a category of the database | Combat/Hint |
+| CCharacter slot 0x6a | pSpawnAmbientArea | AI.SpawnAmbientArea/SpawnAmbientArea | Lua looks it up in a category of the database | AI/SpawnAmbient/Areas |
+| CCharacter slot 0x6b | pSpawnAmbientAlarmArea | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | getters of its settings are handed it (steam 0x11fcb4, gog 0x13b23c) | AI/SpawnAmbient/AlarmAreas |
+| CCharacter slot 0x7f | pCharacterTypes | AI.CharacterTypes/CharacterTypes | getters of its settings are handed it (steam 0x583134, gog 0x54e314) |  |
+| CCharacter slot 0x88 | pModels | Character.Models/Models | getters of its settings are handed it (steam 0x3faf18, gog 0x4268b4) |  |
+| CCharacter::AddAudioHookKey | pAudioHookKey | AudioHook.Key/Key | Lua looks it up in a category of the database | AudioHooks/Keys |
+| CCharacter::AddCombatHitCategory | pCategory | Combat.Category/Category | Lua looks it up in a category of the database | Combat/Category |
+| CCharacter::AddFactionEvent | pFactionEvent | Faction.Event/Event | Lua looks it up in a category of the database | Faction/Events/Events |
+| CCharacter::AddInventoryItem | pInventoryItem | Inventory.Item/Item | getters of its settings are handed it (steam 0x1bfe54, gog 0x1714f8) | Inventory/Items |
+| CCharacter::AddScar | pScar | Combat.ScarType/ScarType | Lua looks it up in a category of the database | Combat/Scar/Type |
+| CCharacter::ApplyBuff | pBuff | Combat.Buff/Buff | getters of its settings are handed it (steam 0x36ad8c, gog 0x510280) | Combat/Buffs |
+| CCharacter::ApplyCombatState | pCombatState | Combat.AppliedState/AppliedState | getters of its settings are handed it (steam 0x1049fc, gog 0x454a24) | Combat/States/AppliedState |
+| CCharacter::ApplyCombatStatePreDeath | pCombatStatePreDeath | Combat.AppliedState/AppliedState | getters of its settings are handed it (steam 0x1049fc, gog 0x454a24) | Combat/States/AppliedState |
+| CCharacter::ApplyThreatRecord | pThreat | Combat.Threat/Threat | getters of its settings are handed it (steam 0x6060c0, gog 0x2c7074) | Combat/Threat |
+| CCharacter::AttachCinemaWeapon | pCinemaWeapon | not known | Lua looks it up in the database | Inventory/EquippedWeaponData |
+| CCharacter::AttachStateTagVolume | pStateTagVolume | Character.StateTagVolume/StateTagVolume | Lua looks it up in a category of the database | Character/StateTagVolume |
+| CCharacter::ClearWeaponModeScriptLock | pWeaponModeScriptLock | Combat.PlayerWeaponMode/PlayerWeaponMode | Lua looks it up in a category of the database | Combat/PlayerWeaponModes/Modes |
+| CCharacter::DamageFromAttack | pAttack | Combat.Attack/Attack | Lua looks it up in a category of the database | Combat/Attack |
+| CCharacter::DisableTraitCatalyst | pTraitCatalyst | Faction.Trait/Trait | Lua looks it up in a category of the database | Faction/Traits/Definitions |
+| CCharacter::EvalCanActivateWeaponMode | pPlayerWeaponMode | Combat.PlayerWeaponMode/PlayerWeaponMode | getters of its settings are handed it (steam 0x3115dc, gog 0x46560c) | Combat/PlayerWeaponModes/Modes |
+| CCharacter::GetAIWithinDistance | pArg3 | not known | Lua looks it up in the database | Combat/Predicates/CharacterType |
+| CCharacter::GetCharacterTypeOnList | pArg1 | not known | Lua looks it up in the database | Combat/Predicates/CharacterType |
+| CCharacter::GetIsRidingCharacterType | pArg1 | not known | Lua looks it up in the database | Combat/Predicates/CharacterType |
+| CCharacter::HasBuff | pBuff | Combat.Buff/Buff | Lua looks it up in a category of the database | Combat/Buffs |
+| CCharacter::HasInventoryItem | pInventoryItem | Inventory.Item/Item | Lua looks it up in a category of the database | Inventory/Items |
+| CCharacter::HasTraitFromList | pTraitFromList | not known | Lua looks it up in the database | Faction/Predicates/TraitLists |
+| CCharacter::HideHealthBarObjective | pQuest | Quest.Quest/Quest | Lua looks it up in a category of the database | Quest/Quests |
+| CCharacter::HideHealthBarObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| CCharacter::RegenResource | pResourceGain | Combat.ResourceGain/ResourceGain | Lua looks it up in a category of the database | Combat/ResourceGain |
+| CCharacter::RemoveInventoryItem | pInventoryItem | Inventory.Item/Item | getters of its settings are handed it (steam 0x1c007c, gog 0x171720) | Inventory/Items |
+| CCharacter::SetCharacterRenderIDSetup | pCharacterRenderIDSetup | Character.RenderIDSetup/RenderIDSetup | Lua looks it up in a category of the database | Character/RenderIDs/Setup |
+| CCharacter::SetGruntTrait | pGruntTrait | Faction.GruntTrait/GruntTrait | getters of its settings are handed it (steam 0x19b5d18, gog 0x19d9c68) | Faction/Grunt/Trait |
+| CCharacter::SetLocationSimEventResultType | pLocationSimEventResultType | Faction.SimEventResultType/SimEventResultType | getters of its settings are handed it (steam 0x6229f0, gog 0x5aec04) | Faction/Events/SimEventResultTypePicker |
+| CCharacter::SetMount | pMountData | Combat.MountData/MountData | getters of its settings are handed it (steam 0xf35ac, gog 0x450f28) | Combat/MountData |
+| CCharacter::SetOverrideNavMarker | pNavMarkerType | Interface.NavMarkerType/NavMarkerType | Lua looks it up in a category of the database | Interface/NavMarkerTypes |
+| CCharacter::SetOverrideNavMarker | pQuest | Quest.Quest/Quest | Lua looks it up in a category of the database | Quest/Quests |
+| CCharacter::SetOverrideNavMarkerCharacterStates | pOverrideNavMarkerCharacterStates | Interface.NavMarkerCharacterData.Override/NavMarkerCharacterOverride | Lua looks it up in a category of the database | Interface/NavMarkerCharacterData/Override |
+| CCharacter::SetPerceptionTargetType | pPerceptionTargetType | AI.Perception.TargetTypes/PerceptionTargetType | Lua looks it up in a category of the database | AI/Perception/TargetTypes |
+| CCharacter::SetPersonality | pPersonality | Faction.Personality/Personality | Lua looks it up in a category of the database | Faction/Personalities |
+| CCharacter::SetVisionModeFXSetup | pVisionModeFXSetup | not known | Lua looks it up in the database | Combat/FX/VisionModeSetup |
+| CCharacter::SetWeaponModeActive | pWeaponModeActive | Combat.PlayerWeaponMode/PlayerWeaponMode | getters of its settings are handed it (steam 0x2d6c94, gog 0x2c4f10) | Combat/PlayerWeaponModes/Modes |
+| CCharacter::ShowHealthBarObjective | pQuest | Quest.Quest/Quest | Lua looks it up in a category of the database | Quest/Quests |
+| CCharacter::ShowHealthBarObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| CCharacter::StartDeferredCooldown | pCooldown | Combat.Cooldown/Cooldown | getters of its settings are handed it (steam 0x60b268, gog 0x54649c) | Combat/Cooldown |
+| CCharacter::StartEffectOnCharacter | pClientFXList | Client.ClientFXList/ClientFXList | Lua looks it up in a category of the database | Client/ClientFXList |
+| CCharacter::StartEffectSequenceOnCharacter | pClientFXSequence | Client.ClientFXSequence/ClientFXSequence | getters of its settings are handed it (steam 0x15acd0, gog 0x5f7300) | Client/ClientFXSequence |
+| CCharacter::StartScriptInterrogation | pInterrogationOption | Combat.InterrogationOption/InterrogationOption | getters of its settings are handed it (steam 0x7d9c24, gog 0x7d62cc) | Combat/Interrogation/Options |
+| CCharacter::StartScriptInterrogationWithCaptive | pInterrogationOption | Combat.InterrogationOption/InterrogationOption | getters of its settings are handed it (steam 0x7d9c24, gog 0x7d62cc) | Combat/Interrogation/Options |
+| CCharacter::StartScriptedInterrogation | pInterrogationOption | Combat.InterrogationOption/InterrogationOption | getters of its settings are handed it (steam 0x7d9c24, gog 0x7d62cc) | Combat/Interrogation/Options |
+| CCharacter::StopEffectOnCharacter | pClientFXList | Client.ClientFXList/ClientFXList | Lua looks it up in a category of the database | Client/ClientFXList |
+| CCharacter::StopEffectSequenceOnCharacter | pClientFXSequence | Client.ClientFXSequence/ClientFXSequence | Lua looks it up in a category of the database | Client/ClientFXSequence |
+| CCharacter::TrackCombatBehaviorState | pArg1 | not known | Lua looks it up in the database | Combat/BehaviorState |
+| CClientCinematicModel::ApplySeverAction | pSeverAction | Combat.SeverAction/SeverAction | getters of its settings are handed it (steam 0x577c60, gog 0x5a03e8) | Combat/Sever/Actions |
+| CClientCinematicModel::AttachCinemaArmor | pCinemaArmor | Inventory.ArmorData/ArmorData | getters of its settings are handed it (steam 0x4c5cd8, gog 0x2eb5e0) | Inventory/ArmorData |
+| CClientCinematicModel::AttachCinemaWeapon | pCinemaWeapon | not known | Lua looks it up in the database | Inventory/EquippedWeaponData |
+| CClientCinematicModel::StartCinemaEffectOnCharacter | pClientFXList | Client.ClientFXList/ClientFXList | Lua looks it up in a category of the database | Client/ClientFXList |
+| CClientCinematicModel::StartCinemaEffectSequenceOnCharacter | pClientFXSequence | Client.ClientFXSequence/ClientFXSequence | getters of its settings are handed it (steam 0x15acd0, gog 0x5f7300) | Client/ClientFXSequence |
+| CClientCinematicModel::StopCinemaEffectOnCharacter | pClientFXList | Client.ClientFXList/ClientFXList | Lua looks it up in a category of the database | Client/ClientFXList |
+| CClientCinematicModel::StopCinemaEffectSequenceOnCharacter | pClientFXSequence | Client.ClientFXSequence/ClientFXSequence | Lua looks it up in a category of the database | Client/ClientFXSequence |
+| CPlayerObj::ActivateAchievement | pAchievements | Interface.Achievements/Achievements | Lua looks it up in a category of the database | Interface/Achievements |
+| CPlayerObj::AddMaterialState | pMaterialState | Combat.MaterialState/MaterialState | getters of its settings are handed it (steam 0x58bc3c, gog 0x27a09c) | Combat/FX/MaterialController/States |
+| CPlayerObj::BaitTypeActivated | pGameProfileData | Interface.GameProfileData/GameProfileData | Lua looks it up in a category of the database | Interface/GameProfileData |
+| CPlayerObj::QueuePresentation | pRelay | Presentation.Relay/Relay | getters of its settings are handed it (steam 0x734ea8, gog 0x784d7c) | Presentation/Relays |
+| CPlayerObj::RemMaterialState | pMaterialState | Combat.MaterialState/MaterialState | getters of its settings are handed it (steam 0x58bc3c, gog 0x27a09c) | Combat/FX/MaterialController/States |
+| CPlayerObj::Script_ClearCharacterModelOverride | pModels | Character.Models/Models | Lua looks it up in a category of the database | Character/Models |
+| CPlayerObj::Script_ClearCharacterModelOverride | pItemCategoryList | Inventory.ItemCategoryList/ItemCategoryList | Lua looks it up in a category of the database | Inventory/ItemCategoryList |
+| CPlayerObj::Script_SetCharacterModelOverride | pModels | Character.Models/Models | getters of its settings are handed it (steam 0x19bc4a0, gog 0x19e0230) | Character/Models |
+| CPlayerObj::Script_SetCharacterModelOverride | pItemCategoryList | Inventory.ItemCategoryList/ItemCategoryList | Lua looks it up in a category of the database | Inventory/ItemCategoryList |
+| CPlayerObj::StartAttackType | pAttackTypePicker | Combat.AttackTypePicker/AttackTypePicker | Lua looks it up in a category of the database | Combat/AttackTypePicker |
+| CPlayerObj::StartPresentation | pRelay | Presentation.Relay/Relay | getters of its settings are handed it (steam 0x734ea8, gog 0x784d7c) | Presentation/Relays |
+| CharacterProp::SetNodeTrackingCamera | pNodeTrackingCamera | Character.NodeTrackingContext/NodeTrackingContext | getters of its settings are handed it (steam 0x1a4ae50, gog 0x1a6c834) | Character/NodeTrackingContext |
+| CharacterProp::SetNodeTrackingTarget | pNodeTrackingContext | Character.NodeTrackingContext/NodeTrackingContext | getters of its settings are handed it (steam 0x1a4ae50, gog 0x1a6c834) | Character/NodeTrackingContext |
+| CombatListener::StartListen | pDispatchPredicate | Combat.DispatchPredicate/DispatchPredicate | getters of its settings are handed it (steam 0x27870c, gog 0x2b5cac) | Quest/AutoObjectives |
+| CombatListener::StopListen | pDispatchPredicate | Combat.DispatchPredicate/DispatchPredicate | getters of its settings are handed it (steam 0x27870c, gog 0x2b5cac) | Quest/AutoObjectives |
+| CombatManager::DoesAttackUseCategory | pAttack | Combat.Attack/Attack | Lua looks it up in a category of the database | Combat/Attack |
+| CombatManager::DoesAttackUseCategory | pCategory | Combat.Category/Category | Lua looks it up in a category of the database | Combat/Category |
+| CombatProp::ApplyCombatState | pCombatState | Combat.AppliedState/AppliedState | getters of its settings are handed it (steam 0x1049fc, gog 0x454a24) | Combat/States/AppliedState |
+| CombatProp::PlayAttack | pAttack | Combat.Attack/Attack | getters of its settings are handed it (steam 0x6b8328, gog 0x6b801c) | Combat/Attack |
+| CombatProp::SetRenderIDSetup | pRenderIDSetup | Character.RenderIDSetup/RenderIDSetup | Lua looks it up in a category of the database | Character/RenderIDs/Setup |
+| DOGTagOverrideVolume::GetDOGsWithTag | pTag | DOG.Tag/Tag | Lua looks it up in a category of the database | DynamicObjectGroup/Tag |
+| DOGTagOverrideVolume::SetDOGsWithTag | pTag | DOG.Tag/Tag | Lua looks it up in a category of the database | DynamicObjectGroup/Tag |
+| DOGTagOverrideVolume::SetDOGsWithTag | pStateType | DOG.StateType/StateType | Lua looks it up in a category of the database | DynamicObjectGroup/StateType |
+| DOGTagOverrideVolume::SetDOGsWithTagList | pTagList | DOG.TagList/TagList | Lua looks it up in a category of the database | DynamicObjectGroup/TagList |
+| DOGTagOverrideVolume::SetDOGsWithTagList | pStateType | DOG.StateType/StateType | Lua looks it up in a category of the database | DynamicObjectGroup/StateType |
+| DifficultyMgr::SetScriptDifficultyRange | pScriptDifficultyRange | Difficulty.Range/Range | Lua looks it up in a category of the database | Difficulty/Ranges |
+| DynamicObjectGroup::Script_SetState | pStateType | DOG.StateType/StateType | Lua looks it up in a category of the database | DynamicObjectGroup/StateType |
+| DynamicObjectGroupBrush::SetAlignment | pAlignment | Character.Alignments/Alignments | Lua looks it up in a category of the database | Character/Alignments |
+| DynamicObjectGroupBrush::SetRenderIDSetup | pRenderIDSetup | Character.RenderIDSetup/RenderIDSetup | Lua looks it up in a category of the database | Character/RenderIDs/Setup |
+| Faction::ForceRemoveAllSimEvents | pDefinition | Faction.Definition/Definition | Lua looks it up in a category of the database | Faction/Definition |
+| Faction::IsEventOnEventList | pArg1 | not known | Lua looks it up in the database | Faction/Events/EventLists |
+| Faction::IsEventOnEventList | pEvent | Faction.Event/Event | Lua looks it up in a category of the database | Faction/Events/Events |
+| Faction::IsTraitOnTraitList | pArg1 | not known | Lua looks it up in the database | Faction/Predicates/TraitLists |
+| Faction::IsTraitOnTraitList | pTrait | Faction.Trait/Trait | Lua looks it up in a category of the database | Faction/Traits/Definitions |
+| FactionMemberProp::SetRenderID | pRenderID | Character.RenderID/RenderID | getters of its settings are handed it (steam 0x3fd568, gog 0x42a020) | Character/RenderIDs/IDs |
+| FireProp::SetRenderIDSetup | pRenderIDSetup | Character.RenderIDSetup/RenderIDSetup | getters of its settings are handed it (steam 0x3fd19c, gog 0x429c54) | Character/RenderIDs/Setup |
+| FortAssaultMgr::DeactivateJobGroup | pSide | FortAssault.Side/Side | Lua looks it up in a category of the database | FortAssault/Side |
+| FortAssaultMgr::DeactivateJobGroup | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| Group::GetFilteredGroup | pArg2 | not known | Lua looks it up in the database | ScriptGroupFilter |
+| Group::GetFilteredObjectsWithTag | pArg3 | not known | Lua looks it up in the database | ScriptGroupFilter |
+| InventoryItemUI::SetOverrideNavMarker | pOverrideNavMarker | Interface.NavMarkerType/NavMarkerType | Lua looks it up in a category of the database | Interface/NavMarkerTypes |
+| MobController::AddMood | pMood | Mob.MobMood/MobMood | Lua looks it up in a category of the database | Mob/MobMood |
+| MobController::AddMoodList | pMoodList | not known | Lua looks it up in the database | Mob/MobMood/List |
+| MobController::RemoveMoodList | pMoodList | not known | Lua looks it up in the database | Mob/MobMood/List |
+| NPC::AddNodeTag | pNodeTag | AI.SpawnAmbientNodeTag/SpawnAmbientNodeTag | Lua looks it up in a category of the database | AI/SpawnAmbient/NodeTags |
+| NPC::AddSensorSet | pSensorSet | AI.SensorSets/SensorSets | Lua looks it up in a category of the database | AI/SensorSets |
+| NPC::AmbientAnimateSmartObject | pSmartObjects | AI.SmartObjects/SmartObjects | getters of its settings are handed it (steam 0xf0e2c, gog 0x4a1cd8) | AI/SmartObjects |
+| NPC::AmbientAnimateSmartObjectPicker | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | getters of its settings are handed it (steam 0x7580ac, gog 0x79d9bc) | AI/SmartObjectPicker |
+| NPC::AmbientAnimateSmartObjectPickerLooping | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | getters of its settings are handed it (steam 0x7580ac, gog 0x79d9bc) | AI/SmartObjectPicker |
+| NPC::AmbientAnimateSmartObjectPickerWithTarget | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | getters of its settings are handed it (steam 0x7580ac, gog 0x79d9bc) | AI/SmartObjectPicker |
+| NPC::AmbientAnimateSmartObjectPickerWithTargetLooping | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | getters of its settings are handed it (steam 0x7580ac, gog 0x79d9bc) | AI/SmartObjectPicker |
+| NPC::AmbientAnimateSmartObjectWithTarget | pSmartObjects | AI.SmartObjects/SmartObjects | getters of its settings are handed it (steam 0xf0e2c, gog 0x4a1cd8) | AI/SmartObjects |
+| NPC::AnimateSmartObject | pSmartObjects | AI.SmartObjects/SmartObjects | getters of its settings are handed it (steam 0xf0e2c, gog 0x4a1cd8) | AI/SmartObjects |
+| NPC::AnimateSmartObjectPicker | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | getters of its settings are handed it (steam 0x7580ac, gog 0x79d9bc) | AI/SmartObjectPicker |
+| NPC::AnimateSmartObjectPickerLooping | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | getters of its settings are handed it (steam 0x7580ac, gog 0x79d9bc) | AI/SmartObjectPicker |
+| NPC::AnimateSmartObjectPickerWithTarget | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | getters of its settings are handed it (steam 0x7580ac, gog 0x79d9bc) | AI/SmartObjectPicker |
+| NPC::AnimateSmartObjectPickerWithTargetLooping | pSmartObjectPicker | AI.SmartObjectPicker/SmartObjectPicker | getters of its settings are handed it (steam 0x7580ac, gog 0x79d9bc) | AI/SmartObjectPicker |
+| NPC::AnimateSmartObjectWithTarget | pSmartObjects | AI.SmartObjects/SmartObjects | getters of its settings are handed it (steam 0xf0e2c, gog 0x4a1cd8) | AI/SmartObjects |
+| NPC::ApplyMoraleModifier | pMoraleModifier | AI.Morale.Modifier/MoraleModifier | getters of its settings are handed it (steam 0x2ad624, gog 0x48e1e4) | AI/Morale/Modifiers |
+| NPC::CircleAlly | pCircleAlly | AI.CircleAlly/CircleAlly | Lua looks it up in a category of the database | AI/CircleAlly |
+| NPC::CircleMidPoint | pCircleAlly | AI.CircleAlly/CircleAlly | Lua looks it up in a category of the database | AI/CircleAlly |
+| NPC::GetFollowers | pBandType | AI.BandType/BandType | Lua looks it up in a category of the database | AI/BandTypes |
+| NPC::HasNodeTag | pNodeTag | AI.SpawnAmbientNodeTag/SpawnAmbientNodeTag | Lua looks it up in a category of the database | AI/SpawnAmbient/NodeTags |
+| NPC::IsMoraleInRange | pMoraleInRange | AI.Morale.Range/MoraleRange | Lua looks it up in a category of the database | AI/Morale/Ranges |
+| NPC::IsPresetFactionMember | pPresetFactionMember | not known | Lua looks it up in the database | Faction/PresetMembers |
+| NPC::LeadPlayer | pLeadPlayer | AI.LeadPlayer/LeadPlayer | getters of its settings are handed it (steam 0x1ae686c, gog 0x1b05e24) | AI/LeadPlayer |
+| NPC::RemoveNodeTag | pNodeTag | AI.SpawnAmbientNodeTag/SpawnAmbientNodeTag | Lua looks it up in a category of the database | AI/SpawnAmbient/NodeTags |
+| NPC::Search | pInvestigation | AI.Investigation/Investigation | Lua looks it up in a category of the database | AI/Investigation |
+| NPC::SearchNear | pInvestigation | AI.Investigation/Investigation | Lua looks it up in a category of the database | AI/Investigation |
+| NPC::SetAlertnessProfile | pAlertnessProfile | AI.Alertness.Profile/AlertnessProfile | Lua looks it up in a category of the database | AI/Alertness/Profile |
+| NPC::SetAlignment | pAlignment | Character.Alignments/Alignments | Lua looks it up in a category of the database | Character/Alignments |
+| NPC::SetFollowLeader | pBandType | AI.BandType/BandType | Lua looks it up in a category of the database | AI/BandTypes |
+| NPC::SetMorale | pMorale | AI.Morale.Range/MoraleRange | Lua looks it up in a category of the database | AI/Morale/Ranges |
+| NPC::SetOffMeshCapabilities | pOffMeshCapabilities | PathSystem.OffMeshCapabilitySet/OffMeshCapabilitySet | Lua looks it up in a category of the database | PathSystem/OffMeshCapabilitySets |
+| NPC::SetPerceptionOverride | pPerceptionOverride | AI.Perception/Perception | Lua looks it up in a category of the database | AI/Perception |
+| NPC::SetPursuitConstraint | pPursuitConstraint | not known | Lua looks it up in the database | AI/PursuitConstraint |
+| NPC::SetQuestAssociation | pQuestAssociation | Quest.Quest/Quest | Lua looks it up in a category of the database | Quest/Quests |
+| NPC::TalkToPlayer | pTalk | AI.Talk/Talk | getters of its settings are handed it (steam 0x1ad997c, gog 0x1af8f34) | AI/Talk |
+| NavMarker::SetOverrideNavMarkerCharacterStates | pOverrideNavMarkerCharacterStates | Interface.NavMarkerCharacterData.Override/NavMarkerCharacterOverride | Lua looks it up in a category of the database | Interface/NavMarkerCharacterData/Override |
+| NavMarker::SetQuestRecord | pQuestRecord | Quest.Quest/Quest | Lua looks it up in a category of the database | Quest/Quests |
+| NavMarker::SetType | pType | Interface.NavMarkerType/NavMarkerType | getters of its settings are handed it (steam 0x108894, gog 0x19f5b4) | Interface/NavMarkerTypes |
+| Prop::Animate | pAnimation | ReferencedAssets.Animation/Animation | getters of its settings are handed it (steam 0x6d3a64, gog 0x6d29d4) | ReferencedAssets/Animation |
+| Prop::AnimateLoop | pAnimation | ReferencedAssets.Animation/Animation | getters of its settings are handed it (steam 0x6d3a64, gog 0x6d29d4) | ReferencedAssets/Animation |
+| Quest::AddQuestItem | pQuestItem | Inventory.Item/Item | getters of its settings are handed it (steam 0x1bfe54, gog 0x1714f8) | Inventory/Items |
+| Quest::AddStateTag | pStateTag | Tags/Tags | Lua looks it up in a category of the database | Tags |
+| Quest::ApplyCommandSet | pCommandSet | Profile.CommandSet/CommandSet | Lua looks it up in a category of the database | Profile/CommandSets |
+| Quest::ApplyFactionEvent | pEvent | Faction.Event/Event | Lua looks it up in a category of the database | Faction/Events/Events |
+| Quest::ApplyFactionEvent | pArg2 | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| Quest::ApplyFactionEvent | pArg3 | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| Quest::CalcJobsAssignedFromGroup | pJobGroup | Quest.JobGroup/JobGroup | Lua looks it up in a category of the database | Quest/Jobs/Group |
+| Quest::DEBUG_SelectNextObjectiveFromPicker | pArg1 | not known | Lua looks it up in the database | Quest/ObjectivePicker/Lists |
+| Quest::DecrementObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| Quest::DisplayObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| Quest::DisplayObjectiveList | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| Quest::FailObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| Quest::FailObjectiveList | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| Quest::GetFactionMemberHasPersonality | pPersonality | Faction.Personality/Personality | Lua looks it up in a category of the database | Faction/Personalities |
+| Quest::GetFactionMemberHasTrait | pTrait | Faction.Trait/Trait | Lua looks it up in a category of the database | Faction/Traits/Definitions |
+| Quest::GetFactionMemberOnRoleList | pRoleList | Faction.RoleList/RoleList | Lua looks it up in a category of the database | Faction/Predicates/RoleLists |
+| Quest::GetFactionMemberOnTribeList | pTribeList | Faction.TribeList/TribeList | Lua looks it up in a category of the database | Faction/Tribes/Lists |
+| Quest::GetIsJobAssigned | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| Quest::GetIsJobGroupAssigned | pJobGroup | Quest.JobGroup/JobGroup | Lua looks it up in a category of the database | Quest/Jobs/Group |
+| Quest::GetIsQuestOverrideOnQuestList | pQuestList | Quest.QuestList/QuestList | Lua looks it up in a category of the database | Quest/QuestLists |
+| Quest::GetIsQuestRecordOnQuestList | pQuestList | Quest.QuestList/QuestList | Lua looks it up in a category of the database | Quest/QuestLists |
+| Quest::GetIsSimEventRecordOnSimEventList | pArg1 | not known | Lua looks it up in the database | Faction/Events/SimEventList |
+| Quest::GetJobHenchmenCount | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| Quest::GetJobItem | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| Quest::GetObjectiveComplete | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| Quest::GetObjectiveFailed | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| Quest::GetObjectiveListComplete | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| Quest::GetObjectiveListFailed | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| Quest::GetObjectiveProgress | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| Quest::GetRewardForJob | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| Quest::HideObjectiveHealthBar | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| Quest::IncrementObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| Quest::IncrementObjectiveList | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| Quest::ReleaseCommandSet | pCommandSet | Profile.CommandSet/CommandSet | Lua looks it up in a category of the database | Profile/CommandSets |
+| Quest::RemoveQuestItem | pQuestItem | Inventory.Item/Item | getters of its settings are handed it (steam 0x1c007c, gog 0x171720) | Inventory/Items |
+| Quest::RemoveStateTag | pStateTag | Tags/Tags | Lua looks it up in a category of the database | Tags |
+| Quest::ResetObjective | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| Quest::ResetObjectiveList | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| Quest::SetCheckpointRecord | pCheckpointRecord | Quest.Checkpoint/Checkpoint | Lua looks it up in a category of the database | Quest/Checkpoints |
+| Quest::SetFactionMemberTarget | pFactionMemberTarget | not known | Lua looks it up in the database | Faction/PresetMembers |
+| Quest::SetFactionMemberTarget_Job | pFactionMemberTargetJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| Quest::SetFailObjectWithFakeObjective | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| Quest::SetObjectiveHealthBar | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| Quest::SetObjectiveListProgressMax | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| Quest::SetObjectiveProgressMax | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| Quest::SetSimEventResultType | pSimEventResultType | Faction.SimEventResultType/SimEventResultType | Lua looks it up in a category of the database | Faction/Events/SimEventResultTypePicker |
+| Quest::StartSlowMo | pSlowMo | SlowMo/SlowMo | Lua looks it up in a category of the database | SlowMo |
+| QuestRelay::AddQuestItem | pQuestItem | Inventory.Item/Item | getters of its settings are handed it (steam 0x1bfe54, gog 0x1714f8) | Inventory/Items |
+| QuestRelay::AddStateTag | pStateTag | Tags/Tags | Lua looks it up in a category of the database | Tags |
+| QuestRelay::ApplyCommandSet | pCommandSet | Profile.CommandSet/CommandSet | Lua looks it up in a category of the database | Profile/CommandSets |
+| QuestRelay::ApplyFactionEvent | pEvent | Faction.Event/Event | Lua looks it up in a category of the database | Faction/Events/Events |
+| QuestRelay::ApplyFactionEvent | pArg2 | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| QuestRelay::ApplyFactionEvent | pArg3 | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| QuestRelay::CalcJobsAssignedFromGroup | pJobGroup | Quest.JobGroup/JobGroup | Lua looks it up in a category of the database | Quest/Jobs/Group |
+| QuestRelay::DEBUG_SelectNextObjectiveFromPicker | pArg1 | not known | Lua looks it up in the database | Quest/ObjectivePicker/Lists |
+| QuestRelay::DecrementObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| QuestRelay::DisplayObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| QuestRelay::DisplayObjectiveList | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| QuestRelay::FailObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| QuestRelay::FailObjectiveList | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| QuestRelay::GetAreaRecord | result | AI.SpawnAmbientArea/SpawnAmbientArea | a record of the category AI/SpawnAmbient/Areas is stored in it |  |
+| QuestRelay::GetFactionMemberHasPersonality | pPersonality | Faction.Personality/Personality | Lua looks it up in a category of the database | Faction/Personalities |
+| QuestRelay::GetFactionMemberHasTrait | pTrait | Faction.Trait/Trait | Lua looks it up in a category of the database | Faction/Traits/Definitions |
+| QuestRelay::GetFactionMemberOnRoleList | pRoleList | Faction.RoleList/RoleList | Lua looks it up in a category of the database | Faction/Predicates/RoleLists |
+| QuestRelay::GetFactionMemberOnTribeList | pTribeList | Faction.TribeList/TribeList | Lua looks it up in a category of the database | Faction/Tribes/Lists |
+| QuestRelay::GetIsJobAssigned | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| QuestRelay::GetIsJobGroupAssigned | pJobGroup | Quest.JobGroup/JobGroup | Lua looks it up in a category of the database | Quest/Jobs/Group |
+| QuestRelay::GetIsQuestOverrideOnQuestList | pQuestList | Quest.QuestList/QuestList | Lua looks it up in a category of the database | Quest/QuestLists |
+| QuestRelay::GetIsQuestRecordOnQuestList | pQuestList | Quest.QuestList/QuestList | Lua looks it up in a category of the database | Quest/QuestLists |
+| QuestRelay::GetIsSimEventRecordOnSimEventList | pArg1 | not known | Lua looks it up in the database | Faction/Events/SimEventList |
+| QuestRelay::GetJobHenchmenCount | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| QuestRelay::GetJobItem | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| QuestRelay::GetObjectiveComplete | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| QuestRelay::GetObjectiveFailed | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| QuestRelay::GetObjectiveListComplete | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| QuestRelay::GetObjectiveListFailed | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| QuestRelay::GetObjectiveProgress | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| QuestRelay::GetQuestOverride | result | Quest.Quest/Quest | a getter of its settings is handed it |  |
+| QuestRelay::GetQuestRecord | result | Quest.Quest/Quest | a getter of its settings is handed it |  |
+| QuestRelay::GetRewardForJob | pJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| QuestRelay::HideObjectiveHealthBar | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| QuestRelay::IncrementObjective | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| QuestRelay::IncrementObjectiveList | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| QuestRelay::ReleaseCommandSet | pCommandSet | Profile.CommandSet/CommandSet | Lua looks it up in a category of the database | Profile/CommandSets |
+| QuestRelay::RemoveQuestItem | pQuestItem | Inventory.Item/Item | getters of its settings are handed it (steam 0x1c007c, gog 0x171720) | Inventory/Items |
+| QuestRelay::RemoveStateTag | pStateTag | Tags/Tags | Lua looks it up in a category of the database | Tags |
+| QuestRelay::ResetObjective | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| QuestRelay::ResetObjectiveList | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| QuestRelay::SetCheckpointRecord | pCheckpointRecord | Quest.Checkpoint/Checkpoint | Lua looks it up in a category of the database | Quest/Checkpoints |
+| QuestRelay::SetDistanceFailureReason | pDistanceFailureReason | Quest.FailureReason/FailureReason | Lua looks it up in a category of the database | Quest/FailureReason |
+| QuestRelay::SetFactionMemberTarget | pFactionMemberTarget | not known | Lua looks it up in the database | Faction/PresetMembers |
+| QuestRelay::SetFactionMemberTarget_Job | pFactionMemberTargetJob | Quest.Job/Job | Lua looks it up in a category of the database | Quest/Jobs/Definition |
+| QuestRelay::SetFailObjectWithFakeObjective | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| QuestRelay::SetFailureReason | pFailureReason | Quest.FailureReason/FailureReason | Lua looks it up in a category of the database | Quest/FailureReason |
+| QuestRelay::SetObjectiveHealthBar | pObjective | Quest.Objective/Objective | getters of its settings are handed it (steam 0x4aedb4, gog 0x5e55cc) | Quest/Objectives |
+| QuestRelay::SetObjectiveListProgressMax | pObjectiveList | Quest.ObjectiveList/ObjectiveList | Lua looks it up in a category of the database | Quest/ObjectiveLists |
+| QuestRelay::SetObjectiveProgressMax | pObjective | Quest.Objective/Objective | Lua looks it up in a category of the database | Quest/Objectives |
+| QuestRelay::SetPlayerDeathFailureReason | pPlayerDeathFailureReason | Quest.FailureReason/FailureReason | Lua looks it up in a category of the database | Quest/FailureReason |
+| QuestRelay::SetSimEventResultType | pSimEventResultType | Faction.SimEventResultType/SimEventResultType | Lua looks it up in a category of the database | Faction/Events/SimEventResultTypePicker |
+| QuestRelay::StartSlowMo | pSlowMo | SlowMo/SlowMo | Lua looks it up in a category of the database | SlowMo |
+| QuestSystem::MarkQuestComplete | pQuest | Quest.Quest/Quest | getters of its settings are handed it (steam 0x16d2cc, gog 0x49f690) |  |
+| ResurrectionTower::OverrideCombatMaterialTransform | pMaterialTransform | Combat.MaterialTransform/MaterialTransform | getters of its settings are handed it (steam 0x1a0da1c, gog 0x1a2f750) | Combat/FX/MaterialController/Transforms |
+| ScenarioOverrideVolume::GetSetsFromCategory | pArg2 | not known | Lua looks it up in the database | AI/SpawnAmbient/SpawnScenarioCategory |
+| Sound::SendAudioHookKey | pKey | AudioHook.Key/Key | Lua looks it up in a category of the database | AudioHooks/Keys |
+| System::ActivatePerspectivePuzzle | pPuzzle | PerspectivePuzzle.Puzzle/Puzzle | Lua looks it up in a category of the database | PerspectivePuzzle/Puzzle |
+| System::DisableAlarm | pAlarm | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | getters of its settings are handed it (steam 0x11fcb4, gog 0x13b23c) | AI/SpawnAmbient/AlarmAreas |
+| System::ElevateAlarmLevel | pSpawnAmbientAlarmArea | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | getters of its settings are handed it (steam 0x11fcb4, gog 0x13b23c) | AI/SpawnAmbient/AlarmAreas |
+| System::SetAlarmLevel | pSpawnAmbientAlarmArea | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | getters of its settings are handed it (steam 0x11fcb4, gog 0x13b23c) | AI/SpawnAmbient/AlarmAreas |
+| System::SetAlarmLevel | pSpawnAmbientAlarmLevel | AI.SpawnAmbientAlarmLevel/SpawnAmbientAlarmLevel | Lua looks it up in a category of the database | AI/SpawnAmbient/AlarmLevels |
+
+Categories whose name and getters say two types: Inventory/GemSocketType: Inventory.GemSocketType/GemSocketType, Inventory.Item/Item.
 
 ## The objects the game saves, from the classes (11 pointers, 4 keys)
 
@@ -4200,9 +4638,9 @@ Each is one object in place, by its tables, and leads to what every reference of
 - WorldUIStore.m_refUnk0230 +0x230: Reference<void>
 - WorldUIStore::Unk01D0View.m_refUnk0000 +0x0: Reference<WorldUIMenuManagerUnk0338View>
 
-## Lists that grow (471)
+## Lists that grow (473)
 
-Each is handed to functions that, run on a made-up list, add an element to it or free it, or is freed by code where it lies, on every build (roadmap 3.18, sdkgen/growing.py). Of 192 what they hold is known.
+Each is handed to functions that, run on a made-up list, add an element to it or free it, or is freed by code where it lies, on every build (roadmap 3.18, sdkgen/growing.py). Of 193 what they hold is known.
 
 - AINodeAttackFixedTarget.m_aUnk02F0 +0x2F0: DynArray<Reference<BaseClass>>
 - AINodeAttract.m_aUnk02F8 +0x2F8: DynArray<Reference<BaseClass>>
@@ -4210,6 +4648,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - AINodeBattle.m_aUnk02A8 +0x2A8: DynArray<Reference<AINodeBattle>>
 - AINodeBattle.m_aUnk02C0 +0x2C0: DynArray<uint32>
 - AINodeBattle.m_aUnk02D8 +0x2D8: DynArray<Reference<AINodeBattle>>
+- AINodeBattle::Unk0568View.m_aUnk0000 +0x0: DynArray<Bytes<0x38>>
 - AINodeBattleUnk0570View.m_aUnk03A0 +0x3A0: DynArray<CPlayerObjUnk3E38Entry>
 - AINodeRoute.m_aUnk0188 +0x188: DynArray<Reference<AINodeSmartObjectUnk0278View>>
 - AINodeRoute.m_aUnk01A0 +0x1A0: DynArray<Reference<AINodeUsableAbstractUnk0228View>>
@@ -4641,6 +5080,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - WorldUIFactionHierarchy::Unk01C0View.m_aUnk0030 +0x30: DynArray<uint64>
 - WorldUIFactionHierarchy::Unk01C0View.m_aUnk0048 +0x48: DynArray<uint64>
 - WorldUIFactionHierarchy::Unk01C0View.m_aUnk0060 +0x60: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk02E0View.m_aUnk0018 +0x18: DynArray<WorldUIRegionPointUnk02E0Entry>
 - WorldUIFactionHierarchyUnk01B8View.m_aUnk0078 +0x78: DynArray<uint64>
 - WorldUIFactionHierarchyUnk01B8View.m_aUnk0090 +0x90: DynArray<uint64>
 - WorldUIFactionHierarchyUnk01B8View.m_aUnk3580 +0x3580: DynArray<uint64>
@@ -4676,13 +5116,17 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - WorldUIMenuManager::Unk03F0View.m_aUnk00E0 +0xE0: DynArray<uint64>
 - WorldUIRegionPoint.m_aUnk02E0 +0x2E0: DynArray<WorldUIRegionPointUnk02E0Entry>
 
-## Arrays in place (77)
+## Arrays in place (90)
 
 What the classes, and what their pointers lead to, hold a fixed number of (roadmap 3.18, sdkgen/arrays.py), alike on every build: the game indexes it through a function that stops past the last, or MSVC builds each through its constructor.
 
+- AINodeBattleUnk0570View.m_aUnk0160 +0x160: Unk0160Entry[36], 0x10 bytes each
+- CCharacterCombatView.m_aUnk04E0 +0x4E0: void*[2], 0x8 bytes each
+- CCharacterCombatView.m_aUnk04F0 +0x4F0: void*[2], 0x8 bytes each
 - CCharacterUnk22B0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
 - CombatPropUnk04B0View.m_aUnk0338 +0x338: Unk0338Entry[3], 0x1C bytes each
 - CombatPropUnk04B0View.m_aUnk002C +0x2C: Unk002CEntry[6], 0x10 bytes each
+- AINodeBattle::Unk0568View.m_aUnk0000 +0x0: DynArray<Bytes<0x38>>[2], 0x18 bytes each
 - CCharacter::Unk26D8View.m_aUnk0000 +0x0: void*[4], 0x8 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk0700 +0x700: DynArray<uint64>[10], 0x18 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk07F0 +0x7F0: DynArray<uint64>[15], 0x18 bytes each
@@ -4691,10 +5135,14 @@ What the classes, and what their pointers lead to, hold a fixed number of (roadm
 - CClientCinematicModel::Unk02E0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
 - CPlayerObj::Unk2F88View.m_aUnk0320 +0x320: Unk0320Entry[3], 0x1C bytes each
 - CPlayerObj::Unk2F88View.m_aUnk0014 +0x14: Unk0014Entry[6], 0x10 bytes each
+- CPlayerObj::Unk2FC8View.m_aUnk0618 +0x618: Unk0618Entry[36], 0x10 bytes each
 - CPlayerObj::Unk2FC8View.m_aUnk48A8 +0x48A8: Unk48A8Entry[12], 0x38 bytes each
 - CPlayerObj::Unk2FE8View.m_aUnk0068 +0x68: Unk0068Entry[4], 0x108 bytes each
 - CWorldUICharacter::Unk0750View.m_aUnk0000 +0x0: Unk0000Entry[4], 0x18 bytes each
 - CWorldUICollectible::Unk01F0View.m_aUnk0000 +0x0: Unk0000Entry[4], 0x18 bytes each
+- CombatProjectile::Unk01B0View.m_aUnk04E0 +0x4E0: void*[2], 0x8 bytes each
+- CombatProjectile::Unk01B0View.m_aUnk04F0 +0x4F0: void*[2], 0x8 bytes each
+- InventoryItemUISpawner::Unk0188View.m_aUnk01C0 +0x1C0: Unk01C0Entry[36], 0x10 bytes each
 - NPC::Unk2CD8View.m_aUnk0320 +0x320: Unk0320Entry[3], 0x1C bytes each
 - NPC::Unk2CD8View.m_aUnk0014 +0x14: Unk0014Entry[6], 0x10 bytes each
 - NPC::Unk2CE0View.m_aUnk0008 +0x8: Unk0008Entry[1], 0x10 bytes each
@@ -4708,9 +5156,10 @@ What the classes, and what their pointers lead to, hold a fixed number of (roadm
 - NPC::Unk2D18View.m_aUnk05B0 +0x5B0: Unk05B0Entry[5], 0x38 bytes each
 - NPC::Unk2D18View.m_aUnk0010 +0x10: Unk0010Entry[20], 0x48 bytes each
 - PortraitLocation::Unk01B0View.m_aUnk0178 +0x178: uint32[17], 0x4 bytes each
+- PortraitLocation::Unk0208View.m_aUnk0000 +0x0: Unk0000Entry[36], 0x10 bytes each
 - WorldCameraController::Unk0120View.m_aUnk0068 +0x68: Unk0068Entry[10], 0x58 bytes each
 - WorldUIMenuManager::Unk0340View.m_aUnk0660 +0x660: Unk0660Entry[10], 0xC0 bytes each
-- AINodeSet.m_aUnk0158 +0x158: uint64[4], 0x8 bytes each
+- AINodeSet.m_aUnk0158 +0x158: db::AI_SpawnAmbientNodeTag*[4], 0x8 bytes each
 - AnimatedCameraAnchor.m_aUnk0228 +0x228: void*[23], 0x8 bytes each
 - AvianObject.m_aUnk0238 +0x238: void*[23], 0x8 bytes each
 - CAnimatedExtra.m_aUnk0278 +0x278: void*[23], 0x8 bytes each
@@ -4727,6 +5176,7 @@ What the classes, and what their pointers lead to, hold a fixed number of (roadm
 - CClientModelBase.m_aUnk01F0 +0x1F0: void*[23], 0x8 bytes each
 - CGlyphItemModel.m_aUnk0440 +0x440: void*[23], 0x8 bytes each
 - CPlayerObj.m_aUnk2FF8 +0x2FF8: Unk2FF8Entry[2], 0x108 bytes each
+- CPlayerObj.m_aUnk3BF8 +0x3BF8: Unk3BF8Entry[36], 0x10 bytes each
 - CShaderTreeEditGeometry.m_aUnk0130 +0x130: uint32[8], 0x4 bytes each
 - CShaderTreeEditGeometry.m_aUnk0160 +0x160: uint32[8], 0x4 bytes each
 - CShaderTreeEditGeometry.m_aUnk0184 +0x184: uint32[8], 0x4 bytes each
@@ -4746,13 +5196,16 @@ What the classes, and what their pointers lead to, hold a fixed number of (roadm
 - FactionMemberProp.m_aUnk0230 +0x230: void*[23], 0x8 bytes each
 - HostEffectPreviewer.m_aUnk023A +0x23A: uint16[12], 0x2 bytes each
 - InventoryItemUI.m_aUnk0240 +0x240: void*[23], 0x8 bytes each
+- InventoryItemUI.m_aUnk0600 +0x600: Unk0600Entry[36], 0x10 bytes each
 - InventoryModelProjectile.m_aUnk0228 +0x228: void*[23], 0x8 bytes each
 - LightController.m_aUnk0120 +0x120: Unk0120Entry[4], 0x38 bytes each
 - NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<AINodeSmartObjectUnk0278View>>[22], 0x18 bytes each
+- NavMarker.m_aUnk0280 +0x280: Unk0280Entry[36], 0x10 bytes each
 - Prop.m_aUnk0278 +0x278: void*[23], 0x8 bytes each
 - SpiderObject.m_aUnk0448 +0x448: Unk0448Entry[3], 0x1C bytes each
 - SpiderObject.m_aUnk013C +0x13C: Unk013CEntry[6], 0x10 bytes each
 - SpiderObject.m_aUnk0640 +0x640: void*[23], 0x8 bytes each
+- TravelPoint.m_aUnk02C8 +0x2C8: Unk02C8Entry[36], 0x10 bytes each
 - WorldPerspectivePuzzle.m_aUnk0260 +0x260: void*[23], 0x8 bytes each
 - WorldUIFactionHierarchy.m_aUnk02B0 +0x2B0: Unk02B0Entry[2], 0x38 bytes each
 - WorldUIFortPiece.m_aUnk0120 +0x120: Unk0120Entry[2], 0x18 bytes each

@@ -492,7 +492,7 @@ OVERRIDE = {1: "AddRef", 2: "Release", 3: "SetParamFloat", 7: "SetParamVector", 
 
 
 def test_the_engine_of_both_builds():
-    """Measured 2026-12-23: one object the game calls 94 functions of, and 99 more of its second base's, the 21 it leads to, and 25 that their functions
+    """Measured 2026-12-23: one object the game calls 94 functions of, and 99 more of its second base's, the 21 it leads to, and 26 that their functions
     make or that those hold; alike on both builds, but for how many calls each makes. The exe's own texts name four interfaces and 24 functions."""
     steam, gog = (_committed(b) for b in BUILDS)
     assert (steam["root"], gog["root"]) == ("0x26fefd0", "0x26fe6e8")
@@ -506,7 +506,7 @@ def test_the_engine_of_both_builds():
         ("Engine+0x88", "0x20", {"0x0": 5, "0x8": 3}), ("Engine+0x90", "0x28", {"0x0": 19}), ("Engine+0x98", "0x110", {"0x0": 47}),
         ("Engine+0xa0", "0x8", {"0x0": 15}), ("Engine+0xa8", "0x8", {"0x0": 7}), ("Engine+0xb0", "0x10", {"0x0": 11}), ("Engine+0xc8", "0x28", {"0x0": 7}),
         ("Engine+0x78+0xc838", "0x500", {}), ("Engine.0x12", "0x118", {"0x0": 27, "0x8": 9}), ("Engine.0x28", "0x20", {"0x0": 20}),
-        *((f"Engine/0x8.{i:#x}", size, {"0x0": n}) for i, size, n in ((0x2F, "0x18", 20), (0x30, "0x18", 20), (0x31, "0x80", 4), (0x32, "0x40", 2), (0x3E, "0x28", 3))),
+        *((f"Engine/0x8.{i:#x}", size, {"0x0": n}) for i, size, n in ((0x17, "0x110", 14), (0x2F, "0x18", 20), (0x30, "0x18", 20), (0x31, "0x80", 4), (0x32, "0x40", 2), (0x3E, "0x28", 3))),
         ("Engine+0x18.0xb", "0x80", {"0x0": 5}), ("Engine+0x18.0x67", "0x28", {"0x0": 8}), ("Engine+0x18.0x68", "0x20", {"0x0": 30}), ("Engine+0x18.0x68+0x8", "0x28", {}),
         ("Engine+0x18.0x72", "0x18", {"0x0": 10}), ("Engine+0x18.0x72+0x10", "0x68", {}), ("Engine+0x20.0xe", "0x28", {"0x0": 16}), ("Engine+0x38.0xe", "0x28", {"0x0": 3}),
         ("Engine+0x38.0x15", "0xb0", {"0x0": 3}), ("Engine+0x38.0x28", "0x30", {"0x0": 2}), ("Engine+0x78.0x18", "0x178", {"0x0": 8}), ("Engine+0x78.0x1b", "0x20", {"0x0": 2}),
@@ -522,6 +522,6 @@ def test_the_engine_of_both_builds():
             **{("Engine+0x18.0x68", i): n for i, n in OVERRIDE.items()}}
         assert set(doc["unsure"]) == {"SetCommandData", "SetControllerEffectValue", "AddRef", "JoinMesh", "Release", "RemoveOverride", "SendJoinRequest", "SetParamBool"} and len(doc["globals"]) == 18
         assert doc["control"] == {"past_a_tables_end": [], "stack_read_and_unset": []}
-        assert (len(slots), sum(s.get("destructor", False) for s in slots.values()), sum("gives" in s for s in slots.values())) == (1369, 54, 24)
+        assert (len(slots), sum(s.get("destructor", False) for s in slots.values()), sum("gives" in s for s in slots.values())) == (1383, 55, 25)
     got = enginedoc.compare(steam, gog)
-    assert (got["objects"], got["tables"], got["slots"], got["whole"], got["differ"]) == (47, 58, 1369, 1096, [])
+    assert (got["objects"], got["tables"], got["slots"], got["whole"], got["differ"]) == (48, 59, 1383, 1107, [])

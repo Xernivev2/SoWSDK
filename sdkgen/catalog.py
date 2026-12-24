@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, arrays, births, database, enginedoc, fields, getters, pointed, references, said, saved, savedwork, schemas, startup
+from . import __version__, arrays, births, categories, database, enginedoc, fields, getters, pointed, recordparams, references, said, saved, savedwork, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -157,6 +157,9 @@ def scan_build(build: str, exe: str) -> Dict:
     # roadmap 3.13: every field the classes' own functions touch through `this`
     methods = arguments["functions"]["functions"]
     loads, takes, uses_of = getters.returns(record_types), getters.record_types(record_types), fields.functions_of(classes, methods)
+    # roadmap 3.21: how the code finds the database's records, and the types its categories' records are read as
+    finds = categories.read(reader, held["categories"], takes)
+    held["read_as"] = categories.rows(finds)
     engines: List[Optional[enginedoc.Model]] = []
 
     def meets(walks):
@@ -164,8 +167,10 @@ def scan_build(build: str, exe: str) -> Dict:
         engines.append(enginedoc.know(reader, FlowGraph(reader), walks))
         return walks if engines[0] is None else engines[0].known.walks
     got = fields.places_of(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, methods,
-                           tables_of(Census(pe, classdef_tables(classes))), loads, takes,
-                           births.allocators(arguments["members"]["filled"], pe, reader._block), meets)
+                           tables_of(Census(pe, classdef_tables(classes))), {**loads, **finds.gives}, takes,
+                           births.allocators(arguments["members"]["filled"], pe, reader._block), meets, finds.looks,
+                           recordparams.tells(arguments["bindings"], bindings, classes, held["categories"]))
+    categories.name(arguments["bindings"], held["categories"])
     # roadmap 3.16: the objects the game saves, and what the code that works on them says of their other places
     keeps = saved.read(reader, held["categories"], declared["enums"])
     works = savedwork.document(savedwork.worked(reader, keeps, held["categories"], declared["enums"], loads, savedwork.free_of(classes)), got, uses_of, takes,
@@ -174,6 +179,9 @@ def scan_build(build: str, exe: str) -> Dict:
     pointers, also = pointed.read(got, uses_of, references.tables_in(works["references"]))
     found = fields.read(got, classes, also)
     arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
+    # roadmap 3.21: the parameters of the classes' and the named functions that are records of the database, and the functions that return one
+    those = {*uses_of, *(int(f["function"], 16) for f in (*arguments["functions"].get("statics", ()), *arguments["said"]["functions"]))}
+    arguments["records"] = recordparams.rows(recordparams.read(got["inner"].reach.walks, those, takes, int(arguments["properties"]["machinery"]["lookup"], 16)), finds.gives)
     # roadmap 3.19: the objects of the engine's interfaces, and what is proven of their tables' functions; roadmap 3.20: the members that hold one
     holds = enginedoc.members_of(got, engines[0].known) if engines[0] is not None else {}
     interfaces = enginedoc.read(reader, FlowGraph(reader), engines[0], holds, got["through"])
@@ -570,6 +578,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if all("said" in (c.get("arguments") or {}) for c in (a, b)):
         out["said"] = said.compare(a, b)
         out["agree"] = out["agree"] and not out["said"]["differ"]
+    if all("records" in (c.get("arguments") or {}) for c in (a, b)):
+        out["records"] = recordparams.compare(a, b)
+        out["agree"] = out["agree"] and not out["records"]["differ"]
     return out
 
 
@@ -658,6 +669,8 @@ def compare_md(r: Dict) -> str:
         lines.append(enginedoc.compare_line(r["engine"]))
     if r.get("said"):
         lines.append(said.compare_line(r["said"]))
+    if r.get("records"):
+        lines.append(recordparams.compare_line(r["records"]))
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

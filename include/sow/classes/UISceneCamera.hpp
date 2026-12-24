@@ -10,6 +10,8 @@ namespace sow {
 
 namespace db {
 struct Client_ClientFXSequence;
+struct Faction_PortraitState;
+struct Interface_UISceneCameraTag;
 struct Record;
 }  // namespace db
 
@@ -298,9 +300,9 @@ public:
     uint32 m_Unk01BC;                            // +0x1BC  only moved: written, Steam 0x300c19, GOG 0x201d69
     uint32 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x300c22, GOG 0x201d72
     uint32 m_Unk01C4;                            // +0x1C4  only moved: written, Steam 0x300c29, GOG 0x201d79
-    // +0x1D8  8 bytes moved at once, one field or several: written, Steam 0x1a22a9b, GOG 0x1a447c7
-    // +0x1E0  8 bytes moved at once, one field or several: written, Steam 0x1a22b00, GOG 0x1a4482c
-    uint8 _pad_01C8[0x20];
+    uint8 _pad_01C8[0x10];
+    db::Faction_PortraitState* m_pUnk01D8;       // +0x1D8  it leads to a Faction.PortraitState record: a record of the category Faction/PortraitState is stored in it, Steam 0x1a22a9b, GOG 0x1a447c7; an address is stored in it, Steam 0x1a22a9b, GOG 0x1a447c7
+    db::Interface_UISceneCameraTag* m_pUnk01E0;  // +0x1E0  it leads to an Interface.UISceneCameraTag record: a record of the category Interface/UISceneCameraTag is stored in it, Steam 0x1a22b00, GOG 0x1a4482c; an address is stored in it, Steam 0x1a22b00, GOG 0x1a4482c
 };
 static_assert(sizeof(UISceneCamera) == 0x1E8, "UISceneCamera size");
 static_assert(offsetof(UISceneCamera, m_Unk0120) == 0x120, "UISceneCamera::m_Unk0120");
@@ -319,6 +321,8 @@ static_assert(offsetof(UISceneCamera, m_Unk01B8) == 0x1B8, "UISceneCamera::m_Unk
 static_assert(offsetof(UISceneCamera, m_Unk01BC) == 0x1BC, "UISceneCamera::m_Unk01BC");
 static_assert(offsetof(UISceneCamera, m_Unk01C0) == 0x1C0, "UISceneCamera::m_Unk01C0");
 static_assert(offsetof(UISceneCamera, m_Unk01C4) == 0x1C4, "UISceneCamera::m_Unk01C4");
+static_assert(offsetof(UISceneCamera, m_pUnk01D8) == 0x1D8, "UISceneCamera::m_pUnk01D8");
+static_assert(offsetof(UISceneCamera, m_pUnk01E0) == 0x1E0, "UISceneCamera::m_pUnk01E0");
 static_assert(sizeof(UISceneCamera::Unk0178View) == 0xD8, "UISceneCamera::Unk0178View size");
 static_assert(offsetof(UISceneCamera::Unk0178View, m_pUnk0000) == 0x0, "UISceneCamera::Unk0178View::m_pUnk0000");
 static_assert(offsetof(UISceneCamera::Unk0178View, m_refUnk0008) == 0x8, "UISceneCamera::Unk0178View::m_refUnk0008");

@@ -10,6 +10,7 @@
 namespace sow {
 
 namespace db {
+struct Character_Alignments;
 struct Combat_Trap;
 }  // namespace db
 
@@ -40,14 +41,8 @@ public:
     }
 
     db::Combat_Trap* m_pUnk0120;                 // +0x120  it leads to a Combat.Trap record: a getter of its settings is handed it, Steam 0xf264c0, GOG 0xf3bb50; memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    struct AlignmentView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    AlignmentView* m_pAlignment;                 // +0x128  derived
-    //     Property Alignment: its class's reader 0x1a4e464 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Alignment"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
+    db::Character_Alignments* m_pAlignment;      // +0x128  derived
+    //     Property Alignment: its class's reader 0x1a4e464 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Alignment"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16. It leads to a Character.Alignments record: a record of the category Character/Alignments is stored in it, Steam 0x1a4e4f5, GOG 0x1a6fed9.
     Reference<CombatPropUnk04B0View> m_refUnk0130; // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7f51e0, GOG 0x7f0f60; what it leads to, at its +0x20: an address is stored in it, Steam 0x19bd576, GOG 0x19e1306
     // +0x150 r:i64: Lua CombatTrapPlacement:CreateTrapInstance
 };
@@ -55,7 +50,5 @@ static_assert(sizeof(CombatTrapPlacement) == 0x158, "CombatTrapPlacement size");
 static_assert(offsetof(CombatTrapPlacement, m_pUnk0120) == 0x120, "CombatTrapPlacement::m_pUnk0120");
 static_assert(offsetof(CombatTrapPlacement, m_pAlignment) == 0x128, "CombatTrapPlacement::m_pAlignment");
 static_assert(offsetof(CombatTrapPlacement, m_refUnk0130) == 0x130, "CombatTrapPlacement::m_refUnk0130");
-static_assert(offsetof(CombatTrapPlacement::AlignmentView, m_nUnk0001) == 0x1, "CombatTrapPlacement::AlignmentView::m_nUnk0001");
-static_assert(offsetof(CombatTrapPlacement::AlignmentView, m_pUnk0018) == 0x18, "CombatTrapPlacement::AlignmentView::m_pUnk0018");
 
 }  // namespace sow

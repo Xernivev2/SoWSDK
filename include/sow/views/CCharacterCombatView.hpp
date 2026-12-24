@@ -197,7 +197,7 @@ struct CCharacterCombatView : ObjectView {
     EInventorySlot m_ePreferredWeaponSlot;   // +0x480  the setting Combat.Tree.PreferredWeaponSlot fills it, a value of EInventorySlot, Steam 0x4eecf2, GOG 0x51a62e; only moved: written, Steam 0x4eecf2, GOG 0x51a62e
     uint8 _pad_0484[0x4];
     void* m_pUnk0488;                        // +0x488  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    uint64 m_Unk0490;                        // +0x490  kind not proven: compared with zero, Steam 0x19da27c, GOG 0x19fda4c
+    db::Record* m_pUnk0490;                  // +0x490  it leads to a record: only records are stored in it, those of the category Combat/BehaviorState, Steam 0x19da1d5, GOG 0x19fd9a5; an address is stored in it, Steam 0x19da1d5, GOG 0x19fd9a5
     uint8 m_Unk0498;                         // +0x498  kind not proven: compared with zero, Steam 0x2c7150, GOG 0x4d12a0
     uint8 m_Unk0499;                         // +0x499  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk049A;                         // +0x49A  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
@@ -224,10 +224,8 @@ struct CCharacterCombatView : ObjectView {
     uint16 m_Unk04BC;                        // +0x4BC  kind not proven: compared, Steam 0x7c4e19, GOG 0x7c075d
     uint8 _pad_04BE[0xA];
     DynArray<uint64> m_aUnk04C8;             // +0x4C8  a list that grows: what adds to one or frees it is handed this, Steam 0x1cbe08, GOG 0x324538
-    void* m_pUnk04E0;                        // +0x4E0  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
-    uint8 _pad_04E8[0x8];
-    void* m_pUnk04F0;                        // +0x4F0  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
-    uint8 _pad_04F8[0x8];
+    void* m_aUnk04E0[2];                     // +0x4E0  2 of them: the code has them indexed or built, as at Steam 0x4ee7ec, GOG 0x191408; each: memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
+    void* m_aUnk04F0[2];                     // +0x4F0  2 of them: the code has them indexed or built, as at Steam 0x4ee7ec, GOG 0x191408; each: memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
     db::Combat_MeleeFX* m_pUnk0500;          // +0x500  it leads to a Combat.MeleeFX record: a getter of its settings is handed it, Steam 0x43625c, GOG 0x531e38; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     void* m_pUnk0508;                        // +0x508  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
     void* m_pUnk0510;                        // +0x510  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
@@ -458,7 +456,7 @@ static_assert(offsetof(CCharacterCombatView, m_Unk0478) == 0x478, "CCharacterCom
 static_assert(offsetof(CCharacterCombatView, m_eSlot) == 0x47C, "CCharacterCombatView::m_eSlot");
 static_assert(offsetof(CCharacterCombatView, m_ePreferredWeaponSlot) == 0x480, "CCharacterCombatView::m_ePreferredWeaponSlot");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0488) == 0x488, "CCharacterCombatView::m_pUnk0488");
-static_assert(offsetof(CCharacterCombatView, m_Unk0490) == 0x490, "CCharacterCombatView::m_Unk0490");
+static_assert(offsetof(CCharacterCombatView, m_pUnk0490) == 0x490, "CCharacterCombatView::m_pUnk0490");
 static_assert(offsetof(CCharacterCombatView, m_Unk0498) == 0x498, "CCharacterCombatView::m_Unk0498");
 static_assert(offsetof(CCharacterCombatView, m_Unk0499) == 0x499, "CCharacterCombatView::m_Unk0499");
 static_assert(offsetof(CCharacterCombatView, m_Unk049A) == 0x49A, "CCharacterCombatView::m_Unk049A");
@@ -481,8 +479,8 @@ static_assert(offsetof(CCharacterCombatView, m_pUnk04B0) == 0x4B0, "CCharacterCo
 static_assert(offsetof(CCharacterCombatView, m_nUnk04B8) == 0x4B8, "CCharacterCombatView::m_nUnk04B8");
 static_assert(offsetof(CCharacterCombatView, m_Unk04BC) == 0x4BC, "CCharacterCombatView::m_Unk04BC");
 static_assert(offsetof(CCharacterCombatView, m_aUnk04C8) == 0x4C8, "CCharacterCombatView::m_aUnk04C8");
-static_assert(offsetof(CCharacterCombatView, m_pUnk04E0) == 0x4E0, "CCharacterCombatView::m_pUnk04E0");
-static_assert(offsetof(CCharacterCombatView, m_pUnk04F0) == 0x4F0, "CCharacterCombatView::m_pUnk04F0");
+static_assert(offsetof(CCharacterCombatView, m_aUnk04E0) == 0x4E0, "CCharacterCombatView::m_aUnk04E0");
+static_assert(offsetof(CCharacterCombatView, m_aUnk04F0) == 0x4F0, "CCharacterCombatView::m_aUnk04F0");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0500) == 0x500, "CCharacterCombatView::m_pUnk0500");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0508) == 0x508, "CCharacterCombatView::m_pUnk0508");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0510) == 0x510, "CCharacterCombatView::m_pUnk0510");

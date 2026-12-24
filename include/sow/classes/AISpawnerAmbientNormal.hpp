@@ -35,7 +35,7 @@ public:
     SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, void* pArg5, void* pArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
     db::AI_SpawnAmbientAIType* m_pAIType;        // +0x1C0  derived
-    //     Property AIType: its class's reader 0x6fbe88 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x1b3e17, GOG 0x10d756. It leads to a AI.SpawnAmbientAIType record: a getter of its settings is handed it, Steam 0x1b3c98, GOG 0x16e018.
+    //     Property AIType: its class's reader 0x6fbe88 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x1b3e17, GOG 0x10d756. It leads to an AI.SpawnAmbientAIType record: a getter of its settings is handed it, Steam 0x1b3c98, GOG 0x16e018.
 };
 static_assert(sizeof(AISpawnerAmbientNormal) == 0x1C8, "AISpawnerAmbientNormal size");
 static_assert(offsetof(AISpawnerAmbientNormal, m_pAIType) == 0x1C0, "AISpawnerAmbientNormal::m_pAIType");

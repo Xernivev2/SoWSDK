@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // ReferencedAssets.Animation
+// in the game's category ReferencedAssets/Animation
 struct ReferencedAssets_Animation : Record {
     static constexpr const char* kPath = "ReferencedAssets.Animation";
     static constexpr const char* kType = "Animation";

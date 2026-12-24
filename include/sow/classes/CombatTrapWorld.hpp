@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SpawnAmbientArea;
+}  // namespace db
+
 class BaseClass;
 
 // CombatTrapWorld
@@ -62,15 +66,8 @@ public:
     DynArray<Unk0170Entry> m_aUnk0170;           // +0x170  a list that grows: what adds to one or frees it is handed this, Steam 0x6966cc, GOG 0x5d10a0
     uint32 m_nUnk0188;                           // +0x188  used as an integer, Steam 0x1b50a0a, GOG 0x1b6f562
     uint32 m_nUnk018C;                           // +0x18C  used as an integer, Steam 0x1b50a0a, GOG 0x1b6f562
-    struct AreaOverrideView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    AreaOverrideView* m_pAreaOverride;           // +0x190  derived
-    //     Property AreaOverride: its class's reader 0x696354 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AreaOverride"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
+    db::AI_SpawnAmbientArea* m_pAreaOverride;    // +0x190  derived
+    //     Property AreaOverride: its class's reader 0x696354 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AreaOverride"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16. It leads to an AI.SpawnAmbientArea record: a record of the category AI/SpawnAmbient/Areas is stored in it, Steam 0x69659a, GOG 0x5d0f6e.
     uint8 m_bUnk0198;                            // +0x198  set to 1, Steam 0x696f1a, GOG 0x5d18ee
     uint8 m_Unk0199;                             // +0x199  kind not proven: compared with zero, Steam 0x696f89, GOG 0x5d195d
     uint8 m_Unk019A;                             // +0x19A  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
@@ -107,8 +104,5 @@ static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk0094) == 0x94, "Comba
 static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk0098) == 0x98, "CombatTrapWorld::Unk0170Entry::m_Unk0098");
 static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk009C) == 0x9C, "CombatTrapWorld::Unk0170Entry::m_Unk009C");
 static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk009D) == 0x9D, "CombatTrapWorld::Unk0170Entry::m_Unk009D");
-static_assert(offsetof(CombatTrapWorld::AreaOverrideView, m_nUnk0001) == 0x1, "CombatTrapWorld::AreaOverrideView::m_nUnk0001");
-static_assert(offsetof(CombatTrapWorld::AreaOverrideView, m_pUnk0018) == 0x18, "CombatTrapWorld::AreaOverrideView::m_pUnk0018");
-static_assert(offsetof(CombatTrapWorld::AreaOverrideView, m_Unk0020) == 0x20, "CombatTrapWorld::AreaOverrideView::m_Unk0020");
 
 }  // namespace sow

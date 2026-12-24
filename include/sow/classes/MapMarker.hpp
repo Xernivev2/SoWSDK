@@ -10,7 +10,7 @@
 namespace sow {
 
 namespace db {
-struct Record;
+struct Interface_MapMarker;
 }  // namespace db
 
 class GameBase;
@@ -56,7 +56,7 @@ public:
     // +0x120 ptr/r:i64/w:i64: Lua MapMarker:SetNavMarkerObject
     Reference<NavMarker> m_refUnk0128;           // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f32d0, GOG 0x7ef090; what it leads to, at its +0x20: memory is reached through it, Steam 0x108178, GOG 0x198218; a NavMarker: its method is called on it, Steam 0x1162dbc, GOG 0x1188328
     // +0x148 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
-    db::Record* m_pUnk0150;                      // +0x150  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_MapMarker* m_pUnk0150;         // +0x150  it leads to an Interface.MapMarker record: a record of the category Interface/MapMarker is stored in it, Steam 0x1835f02, GOG 0x185e326; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x150 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
 };
 static_assert(sizeof(MapMarker) == 0x158, "MapMarker size");

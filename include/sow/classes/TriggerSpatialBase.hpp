@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 class BaseClass;
 class GameBase;
 
@@ -61,10 +65,10 @@ public:
     float m_fTriggeringObjectZ;                  // +0x1A8  derived
     //     Lua TriggerSpatialBase:GetTriggeringObjectZ: this field is the method's only effect on self.
     uint8 _pad_01AC[0x14];
-    uint64 m_nIncludedCharacterTypeList;         // +0x1C0  derived
-    //     Property IncludedCharacterTypeList: its class's reader 0x3da8ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default).
-    uint64 m_nExcludedCharacterTypeList;         // +0x1C8  derived
-    //     Property ExcludedCharacterTypeList: its class's reader 0x3da8ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default).
+    db::Record* m_pIncludedCharacterTypeList;    // +0x1C0  derived
+    //     Property IncludedCharacterTypeList: its class's reader 0x3da8ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default). Its type by its uses: an address is stored in it, Steam 0x3da91f, GOG 0x53c9a3. It leads to a record: only records are stored in it, those of the category Combat/Predicates/CharacterType, Steam 0x3da91f, GOG 0x53c9a3.
+    db::Record* m_pExcludedCharacterTypeList;    // +0x1C8  derived
+    //     Property ExcludedCharacterTypeList: its class's reader 0x3da8ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default). Its type by its uses: an address is stored in it, Steam 0x3da936, GOG 0x53c9ba. It leads to a record: only records are stored in it, those of the category Combat/Predicates/CharacterType, Steam 0x3da936, GOG 0x53c9ba.
     uint8 m_bDisabled;                           // +0x1D0  derived
     //     Property Disabled: its class's reader 0x768020 stores here the bool its object's property record holds for it, Get(record, Hash("Disabled"), default).
     uint8 _pad_01D1[0x2];
@@ -87,8 +91,8 @@ static_assert(offsetof(TriggerSpatialBase, m_refUnk0178) == 0x178, "TriggerSpati
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectX) == 0x1A0, "TriggerSpatialBase::m_fTriggeringObjectX");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectY) == 0x1A4, "TriggerSpatialBase::m_fTriggeringObjectY");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectZ) == 0x1A8, "TriggerSpatialBase::m_fTriggeringObjectZ");
-static_assert(offsetof(TriggerSpatialBase, m_nIncludedCharacterTypeList) == 0x1C0, "TriggerSpatialBase::m_nIncludedCharacterTypeList");
-static_assert(offsetof(TriggerSpatialBase, m_nExcludedCharacterTypeList) == 0x1C8, "TriggerSpatialBase::m_nExcludedCharacterTypeList");
+static_assert(offsetof(TriggerSpatialBase, m_pIncludedCharacterTypeList) == 0x1C0, "TriggerSpatialBase::m_pIncludedCharacterTypeList");
+static_assert(offsetof(TriggerSpatialBase, m_pExcludedCharacterTypeList) == 0x1C8, "TriggerSpatialBase::m_pExcludedCharacterTypeList");
 static_assert(offsetof(TriggerSpatialBase, m_bDisabled) == 0x1D0, "TriggerSpatialBase::m_bDisabled");
 static_assert(offsetof(TriggerSpatialBase, m_bUnk01D3) == 0x1D3, "TriggerSpatialBase::m_bUnk01D3");
 static_assert(offsetof(TriggerSpatialBase, m_bCheckMount) == 0x1D4, "TriggerSpatialBase::m_bCheckMount");

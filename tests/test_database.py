@@ -13,7 +13,7 @@ import pytest
 from sdkgen import database
 from sdkgen.catalog import compare as compare_builds, compare_md
 from sdkgen.database import (BOUND, CATEGORY, DATABASE, DESCRIPTOR, MADE, OUT, PASSED, RECORD, UNBOUND, After, DatabaseError,
-                             Made, Module, agree, binder, compare_line, dump, finds, hasher, kept, listed, lookup, manager,
+                             Made, Module, agree, binder, compare_line, dump, finds, finds_record, hasher, kept, listed, lookup, manager,
                              modules, read, report_lines)
 from sdkgen.emulate import EmuError
 from sdkgen.schemas import SETTING_SIZE
@@ -144,7 +144,7 @@ def test_the_database_is_read_from_a_small_image():
         "find": f"{g.at('find'):#x}", "bind": f"{g.at('binder'):#x}", "modules_at": f"{g.table:#x}",
         "modules": [{"name": n, "types_at": f"{g.at(f'types{m}'):#x}", "enums_at": f"{g.at('enums'):#x}", "types": t} for m, (n, t) in enumerate((
             ("GameDatabase", ["Quest.Quest/Quest", "Combat.Hit/Hit", "Lone/Lone", "Wide/Wide"]), ("FXDB", ["Ui.Row/Row"]), ("Tool", [])))],
-        "kept_by": f"{g.at('keeper'):#x}", "categories": {n: f"{GLOBALS + 8 * k:#x}" for k, n in enumerate(CATEGORIES)}}
+        "kept_by": f"{g.at('keeper'):#x}", "categories": {n: f"{GLOBALS + 8 * k:#x}" for k, n in enumerate(CATEGORIES)}, "read_as": {}}
     text = dump(doc, {"generator": "g", "build": "b"})
     assert json.loads(text) == {"generator": "g", "build": "b", **doc} and '\n  "Cat/007": ' in text
 
@@ -233,6 +233,21 @@ def test_the_lookup_is_tried():
                        (FIND.replace("742B", "742E").replace("33C0C3", "9090C333C0C3"), False)):          # the last where it has none
         g = Game(functions={"find": [code]})
         assert finds(g.pe, g.memory, QUIET, hashed, g.at("find"), names) is good
+
+
+# rax = the record of the category rdx whose hash the reference rcx begins with, one after another
+BY_HASH = "33C0" "4885D2" "7421" "448B01" "448B4A28" "488B4238" "4585C9" "740F" "443B4004" "740B" "4883C028" "41FFC9" "EBEC" "33C0" "C3"
+
+
+def test_a_function_that_finds_a_record():
+    """By the reference's first hash, among the category's records: each of them, none it does not have, and none in no category."""
+    for code, good in ((BY_HASH, True), (BY_HASH.replace("448B01", "448B4104").replace("7421", "7422"), False),       # by the category's hash
+                       (BY_HASH.replace("33C0C3", "90C3").replace("740F", "740E"), False),            # past the last where it has none
+                       (BY_HASH.replace("4885D27421", "9090909090"), False), ("33C0C3", False),       # null read; never one
+                       (BY_HASH.replace("443B4004", "443B4000"), False), ("488B423883784800C3", False), ("CC", False)):
+        g = Game(functions={"by": [code]})
+        assert finds_record(g.pe, g.at("by")) is good, code
+    assert not finds_record(Game().pe, Game().at("find")), "a category's name's"
 
 
 def test_the_function_that_keeps_the_categories():
@@ -398,7 +413,7 @@ def test_the_exe_gives_the_committed_database(begun, build):
     pe, started, quiet = begun(build)
     doc, types = committed(build)
     got = read(pe, started.memory, quiet, int(doc["hash"]["at"], 16), types)
-    assert got == {k: v for k, v in doc.items() if k not in ("generator", "build")}
+    assert got == {k: v for k, v in {**doc, "read_as": {}}.items() if k not in ("generator", "build")}, "read_as is categories.py's part"
 
 
 RECORD_OF = {"steam-1.21": 0x278510, "gog-1.21": 0x2B5AB8}         # record* of(category*, uint32* hash)

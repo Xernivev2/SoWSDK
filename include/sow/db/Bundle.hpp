@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Bundle.Policy
+// in the game's category Bundles/Policies
 struct Bundle_Policy : Record {
     static constexpr const char* kPath = "Bundle.Policy";
     static constexpr const char* kType = "Policy";
@@ -23,6 +24,7 @@ struct Bundle_Policy : Record {
 };
 
 // Bundle.Type
+// in the game's category Bundles/Types
 struct Bundle_Type : Record {
     static constexpr const char* kPath = "Bundle.Type";
     static constexpr const char* kType = "Type";

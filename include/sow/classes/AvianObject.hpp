@@ -149,7 +149,7 @@ public:
         uint8 m_Unk01DE;                         // +0x1DE  only moved: set to 0, Steam 0x575f43, GOG 0x644a17
     };
     Unk0390View* m_pUnk0390;                     // +0x390  memory is reached through it, Steam 0xef85d, GOG 0x12e9b0
-    db::Avian_Definition* m_pUnk0398;            // +0x398  it leads to a Avian.Definition record: a getter of its settings is handed it, Steam 0xf0360, GOG 0x4b8ea0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Avian_Definition* m_pUnk0398;            // +0x398  it leads to an Avian.Definition record: a getter of its settings is handed it, Steam 0xf0360, GOG 0x4b8ea0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     float m_fUnk03A0;                            // +0x3A0  a float instruction uses it, Steam 0x1a5ac57, GOG 0x1a7c63b
     float m_fUnk03A4;                            // +0x3A4  a float instruction uses it, Steam 0x1a5ac5e, GOG 0x1a7c642
     float m_fUnk03A8;                            // +0x3A8  a float instruction uses it, Steam 0x1a5ac63, GOG 0x1a7c647

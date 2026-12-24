@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Server.NPCBundle
+// in the game's category Server/NPCBundle
 struct Server_NPCBundle : Record {
     static constexpr const char* kPath = "Server.NPCBundle";
     static constexpr const char* kType = "NPCBundle";
@@ -18,6 +19,7 @@ struct Server_NPCBundle : Record {
 };
 
 // Server.NPCBundleList
+// in the game's category Server/NPCBundle/Lists
 struct Server_NPCBundleList : Record {
     static constexpr const char* kPath = "Server.NPCBundleList";
     static constexpr const char* kType = "NPCBundleList";
@@ -63,6 +65,7 @@ struct Server_WorldEditGroup : Record {
 };
 
 // Server.WorldEditGroupSet
+// in the game's category Server/WorldEditGroupSet
 struct Server_WorldEditGroupSet : Record {
     static constexpr const char* kPath = "Server.WorldEditGroupSet";
     static constexpr const char* kType = "WorldEditGroupSet";
@@ -72,6 +75,7 @@ struct Server_WorldEditGroupSet : Record {
 };
 
 // Server.WorldMemoryLimits
+// in the game's category Server/WorldMemoryLimits
 struct Server_WorldMemoryLimits : Record {
     static constexpr const char* kPath = "Server.WorldMemoryLimits";
     static constexpr const char* kType = "WorldMemoryLimits";

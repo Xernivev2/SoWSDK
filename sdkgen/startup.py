@@ -146,9 +146,6 @@ class After(Program):
         self.reg["rax"] = 0 if a == b else 1 if a > b else 0xFFFFFFFF
         return None
 
-    def put_bytes(self, addr: int, data: bytes) -> None:
-        self.mem.update((addr + i, ch) for i, ch in enumerate(data))
-
 
 class Started(NamedTuple):
     table: int                          # the initializers' table

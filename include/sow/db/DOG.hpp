@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // DOG.BrushSetup
+// in the game's category DynamicObjectGroup/BrushSetup
 struct DOG_BrushSetup : Record {
     static constexpr const char* kPath = "DOG.BrushSetup";
     static constexpr const char* kType = "BrushSetup";
@@ -40,6 +41,7 @@ struct DOG_BrushSetup : Record {
 };
 
 // DOG.PlacementID
+// in the game's category DynamicObjectGroup/PlacementID
 struct DOG_PlacementID : Record {
     static constexpr const char* kPath = "DOG.PlacementID";
     static constexpr const char* kType = "PlacementID";
@@ -55,12 +57,14 @@ struct DOG_QuestSetup : Record {
 };
 
 // DOG.ScriptID
+// in the game's category DynamicObjectGroup/ScriptID
 struct DOG_ScriptID : Record {
     static constexpr const char* kPath = "DOG.ScriptID";
     static constexpr const char* kType = "ScriptID";
 };
 
 // DOG.Setup
+// in the game's category DynamicObjectGroup/Setup
 struct DOG_Setup : Record {
     static constexpr const char* kPath = "DOG.Setup";
     static constexpr const char* kType = "Setup";
@@ -102,6 +106,7 @@ struct DOG_StateTransition : Record {
 };
 
 // DOG.StateType
+// in the game's category DynamicObjectGroup/StateType
 struct DOG_StateType : Record {
     static constexpr const char* kPath = "DOG.StateType";
     static constexpr const char* kType = "StateType";
@@ -117,12 +122,14 @@ struct DOG_StateTypeList : Record {
 };
 
 // DOG.Tag
+// in the game's category DynamicObjectGroup/Tag
 struct DOG_Tag : Record {
     static constexpr const char* kPath = "DOG.Tag";
     static constexpr const char* kType = "Tag";
 };
 
 // DOG.TagList
+// in the game's category DynamicObjectGroup/TagList
 struct DOG_TagList : Record {
     static constexpr const char* kPath = "DOG.TagList";
     static constexpr const char* kType = "TagList";
@@ -132,6 +139,7 @@ struct DOG_TagList : Record {
 };
 
 // DOG.VisGroup
+// in the game's category DynamicObjectGroup/VisGroup
 struct DOG_VisGroup : Record {
     static constexpr const char* kPath = "DOG.VisGroup";
     static constexpr const char* kType = "VisGroup";

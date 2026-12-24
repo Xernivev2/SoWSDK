@@ -282,13 +282,14 @@ def test_the_committed_fields_the_settings_fill():
     and the rule refuses what else is stored in a field: a prop's health begins as its setting and is counted down."""
     ds = {b: {n: _committed(b, n) for n in ("fields", "pointers", "schemas")} for b in BUILDS}
     settings = setnames.declared({b: d["schemas"] for b, d in ds.items()})
+    cats = {f"[{c}]" for c in _committed(BUILDS[0], "database")["categories"]}
 
     def every(doc):
         return {(k, r["offset"], u, w) for k, rs in doc["classes"].items() for r in rs for u, w, *_at in r["uses"] if u.startswith("set ")}
-    for name, count in (("fields", 176), ("pointers", 446)):
+    for name, count in (("fields", 337), ("pointers", 495)):
         a, b = (every(ds[x][name]) for x in BUILDS)
         assert a == b and len(a) == count
-        assert {u[4:] for _k, _o, u, _w in a} <= {f"{t['path']}.{s['name']}" for t in ds[BUILDS[0]]["schemas"]["types"] for s in t["settings"]}
+        assert {u[4:] for _k, _o, u, _w in a} <= {f"{t['path']}.{s['name']}" for t in ds[BUILDS[0]]["schemas"]["types"] for s in t["settings"]} | cats
     def of(cls):
         return setnames.filled({b: d["fields"]["classes"][cls] for b, d in ds.items()}, settings)
     assert of("CombatProjectile")[0x3AC]["settings"] == ["Inventory.RangedWeaponData.MaxTurnSpeed"]

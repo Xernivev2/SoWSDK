@@ -10,6 +10,7 @@
 namespace sow::db {
 
 // DynamicResource.BundleDefinition
+// in the game's category DynamicResource/BundleDefinition
 struct DynamicResource_BundleDefinition : Record {
     static constexpr const char* kPath = "DynamicResource.BundleDefinition";
     static constexpr const char* kType = "BundleDefinition";
@@ -38,6 +39,7 @@ struct DynamicResource_DynamicHeads : DynamicResource_ResourceGroup {
 };
 
 // DynamicResource.Shared
+// in the game's category DynamicResource/Shared
 struct DynamicResource_Shared : Record {
     static constexpr const char* kPath = "DynamicResource.Shared";
     static constexpr const char* kType = "Shared";

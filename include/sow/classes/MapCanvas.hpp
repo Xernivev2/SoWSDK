@@ -9,6 +9,7 @@ namespace sow {
 
 namespace db {
 struct Interface_MapCanvasSettings;
+struct Record;
 }  // namespace db
 
 // MapCanvas
@@ -38,9 +39,9 @@ public:
     uint8 m_Unk022C;                             // +0x22C  kind not proven: compared with zero, Steam 0x423e73, GOG 0x4373a3
     uint8 m_Unk022D;                             // +0x22D  kind not proven: compared with zero, Steam 0x423e9a, GOG 0x4373ca
     uint8 _pad_022E[0x102];
-    db::Interface_MapCanvasSettings* m_pUnk0330; // +0x330  it leads to a Interface.MapCanvasSettings record: a getter of its settings is handed it, Steam 0x32018c, GOG 0x43c044; memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    uint64 m_nCanvasSettingsOverride;            // +0x338  derived
-    //     Lua MapCanvas:SetCanvasSettingsOverride: this field is the method's only effect on self.
+    db::Interface_MapCanvasSettings* m_pUnk0330; // +0x330  it leads to an Interface.MapCanvasSettings record: a getter of its settings is handed it, Steam 0x32018c, GOG 0x43c044; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Record* m_pCanvasSettingsOverride;       // +0x338  derived
+    //     Lua MapCanvas:SetCanvasSettingsOverride: this field is the method's only effect on self. It leads to a record, which Lua looks up in Interface/MapCanvasSettings.
     uint8 _pad_0340[0x1];
     uint8 m_bInitiallyVisible;                   // +0x341  derived
     //     Property InitiallyVisible: its class's reader 0x738854 stores here the bool its object's property record holds for it, Get(record, Hash("InitiallyVisible"), default).
@@ -55,7 +56,7 @@ static_assert(offsetof(MapCanvas, m_Unk0228) == 0x228, "MapCanvas::m_Unk0228");
 static_assert(offsetof(MapCanvas, m_Unk022C) == 0x22C, "MapCanvas::m_Unk022C");
 static_assert(offsetof(MapCanvas, m_Unk022D) == 0x22D, "MapCanvas::m_Unk022D");
 static_assert(offsetof(MapCanvas, m_pUnk0330) == 0x330, "MapCanvas::m_pUnk0330");
-static_assert(offsetof(MapCanvas, m_nCanvasSettingsOverride) == 0x338, "MapCanvas::m_nCanvasSettingsOverride");
+static_assert(offsetof(MapCanvas, m_pCanvasSettingsOverride) == 0x338, "MapCanvas::m_pCanvasSettingsOverride");
 static_assert(offsetof(MapCanvas, m_bInitiallyVisible) == 0x341, "MapCanvas::m_bInitiallyVisible");
 static_assert(offsetof(MapCanvas, m_Unk0342) == 0x342, "MapCanvas::m_Unk0342");
 

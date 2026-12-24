@@ -66,10 +66,10 @@ HASH = hasher({"hash": {"classes": CLASSES}})
 VALUES = {e["name"]: e["values"] for e in ENUMS}
 
 
-def emitted(types=TYPES, enums=ENUMS):
+def emitted(types=TYPES, enums=ENUMS, **more):
     modules = GAME if types is TYPES else [{"name": "GameDatabase", "types": []}]
     cats = {b: {"schemas": {"types": types, "enums": enums}, "database": {"modules": modules}} for b in ("steam-1.21", "gog-1.21")}
-    return cats, emit_db.texts(cats, "steam-1.21", HASH, CLASSES, BANNER)
+    return cats, emit_db.texts(cats, "steam-1.21", HASH, CLASSES, BANNER, **more)
 
 
 def struct_of(text, name):
@@ -90,6 +90,15 @@ def test_the_files_and_the_structs():
     assert "// Combat.Hit (type Blow)\nstruct Combat_Blow" in files["Combat.hpp"] and "// Combat.Inner, held in place\n" in files["Combat.hpp"]
     big = struct_of(files["Combat.hpp"], "Combat_Big_Hit")
     assert big.split("\n")[1:] == ['    static constexpr const char* kPath = "Combat.Big-Hit";', '    static constexpr const char* kType = "BigHit";', "};"]
+
+
+def test_a_struct_says_where_its_records_lie():
+    """The categories whose records are of the type, not of one that derives from it (roadmap 3.21)."""
+    of = {"Fights/Hits": {"type": "Combat.Hit/Hit"}, "Blows": {"type": "Combat.Hit/Blow"}, "All/Hits": {"type": "Combat.Hit/Hit"}}
+    files = emitted(of=of)[1]
+    assert "\n// Combat.Hit\n// in the game's categories All/Hits, Fights/Hits\nstruct Combat_Hit : " in files["Base.hpp"]
+    assert "\n// Combat.Hit (type Blow)\n// in the game's category Blows\nstruct Combat_Blow : " in files["Combat.hpp"]
+    assert sum(t.count("in the game's categor") for t in files.values()) == 2 and not any("in the game's categor" in t for t in emitted()[1].values())
 
 
 def test_the_types_of_the_games_own_database():

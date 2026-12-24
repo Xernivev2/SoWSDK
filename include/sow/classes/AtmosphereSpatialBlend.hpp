@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Weather_Context;
+}  // namespace db
+
 // AtmosphereSpatialBlend
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x2040
 //   parent: AtmosphereController; 45 virtual slots
@@ -82,8 +86,7 @@ public:
         uint8 _pad_004C[0x4];
     };
     Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    // +0x1A8  8 bytes moved at once, one field or several: read, Steam 0x7f8a60, GOG 0x7f47e0
-    uint8 _pad_01A8[0x8];
+    db::Weather_Context* m_pUnk01A8;             // +0x1A8  it leads to a Weather.Context record: a record of the category Weather/Contexts/Context is stored in it, Steam 0x1c2ea35, GOG 0x1c49a65; an address is stored in it, Steam 0x1c2ea35, GOG 0x1c49a65
 };
 static_assert(sizeof(AtmosphereSpatialBlend) == 0x1B0, "AtmosphereSpatialBlend size");
 static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0130) == 0x130, "AtmosphereSpatialBlend::m_pUnk0130");
@@ -93,6 +96,7 @@ static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0148) == 0x148, "Atmosphere
 static_assert(offsetof(AtmosphereSpatialBlend, m_refUnk0150) == 0x150, "AtmosphereSpatialBlend::m_refUnk0150");
 static_assert(offsetof(AtmosphereSpatialBlend, m_refUnk0178) == 0x178, "AtmosphereSpatialBlend::m_refUnk0178");
 static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk01A0) == 0x1A0, "AtmosphereSpatialBlend::m_pUnk01A0");
+static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk01A8) == 0x1A8, "AtmosphereSpatialBlend::m_pUnk01A8");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk0130View, m_pUnk96090) == 0x96090, "AtmosphereSpatialBlend::Unk0130View::m_pUnk96090");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk0138View, m_pUnk0000) == 0x0, "AtmosphereSpatialBlend::Unk0138View::m_pUnk0000");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk0138View, m_pUnk0018) == 0x18, "AtmosphereSpatialBlend::Unk0138View::m_pUnk0018");

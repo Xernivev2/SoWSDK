@@ -22,8 +22,17 @@ m("a function that calls one that makes one makes none", BI, "        found.upda
   "function_that_makes_one")
 m("one made by another is as long as the last number", OW, "size, where = maker[:2] if maker is not None else (", "size, where = (None, maker.at) if maker is not None else (", "function_that_makes_one")
 m("a constructor's result is no object", OW, "            if self.itself(t):\n                return {\"rax\": this}\n", "", "new_object_is_followed")
-m("any function returns its first parameter", OW, "return bool(rets) and all(v is not None and v[:4] == (i, (), 0, 8) for v, _g in rets)", "return bool(rets)", "new_object_is_followed")
-m("one that calls itself is walked for ever", OW, "        if fn in self._doing or not self.pe.is_exec(fn):\n", "        if not self.pe.is_exec(fn):\n", "new_object_is_followed")
+m("any function returns its first parameter", OW, "return bool(rets) and all(it(v) for v, _g in rets)", "return bool(rets)", "new_object_is_followed")
+m("one that calls itself is walked for ever", OW, "        if fn in self._doing or fn in through or not", "        if fn in through or not", "new_object_is_followed")
+_ENDS = "ends_in_a_jump_returns"
+m("a jump at a function's end returns nothing", OW, "                        self._ends_in(insn, ops, t, vals, guards, out)\n", "                        pass\n", _ENDS)
+m("a jump through memory returns nothing", OW, "if t is not None else ops[0].type == X86_OP_MEM:", "if t is not None else False:", _ENDS)
+m("a switch's jump returns", OW, "if t is not None else ops[0].type == X86_OP_MEM:", "if t is not None else True:", _ENDS)
+m("a constructor that ends in another's is none", OW, "if value is None and t is not None and own(this) else value", "if False else value", _ENDS)
+m("what a jump at the end goes to is not asked", OW, "return v[0][2] == i and self.itself(v[0][1], 0, (*through, fn))", "return v[0][2] == i", _ENDS)
+m("the parameter it is handed on as is not asked", OW, "return v[0][2] == i and self.itself(v[0][1], 0, (*through, fn))", "return self.itself(v[0][1], 0, (*through, fn))", _ENDS)
+m("two that end in each other are asked for ever", OW, "        if fn in self._doing or fn in through or not", "        if fn in self._doing or not", _ENDS)
+m("operator new's own jump makes one of no length", BI, " - set(found) - set(news)) if", " - set(found)) if", _ENDS)
 m("a place in a new object is the object", OW, "                if of_object(what) and what[1:4] == ((), 0, 8):\n                    rec.born", "                if of_object(what):\n                    rec.born", "setter_stores")
 m("what a caller hands on is nothing new", OW, "made = tuple(fresh[g[0]] if g is not None and g[1:4] == ((), 0, 8) else None for g in given)", "made = ()", "setter_stores")
 m("a place handed on is the object", OW, "made = tuple(fresh[g[0]] if g is not None and g[1:4] == ((), 0, 8) else None for g in given)", "made = tuple(fresh[g[0]] if g is not None else None for g in given)",
@@ -59,8 +68,8 @@ m("the pointers to one constructor's objects are of several types", PD, ' + got[
 m("what one constructor builds is no class's", FD, '"beyond": beyond, "one_type": one_type}', '"beyond": beyond, "one_type": []}', "a_classs_members")
 
 # -- the classes' members
-m("the walk knows no operator new", FD, "Builders(reader.pe), news, makers)", "Builders(reader.pe), frozenset(), makers)", "a_classs_members")
-m("the walk knows no function that makes one", FD, "Builders(reader.pe), news, makers)", "Builders(reader.pe), news)", "a_classs_members")
+m("the walk knows no operator new", FD, "Builders(reader.pe), news, makers, looks)", "Builders(reader.pe), frozenset(), makers, looks)", "a_classs_members")
+m("the walk knows no function that makes one", FD, "Builders(reader.pe), news, makers, looks)", "Builders(reader.pe), news, looks=looks)", "a_classs_members")
 m("an object in place makes none", IN, 'for name in ("handed", "given", "images", "asked", "born"):', 'for name in ("handed", "given", "images", "asked"):', "a_classs_members")
 m("what an object in place makes is not its holder's", FD, '(given, "given"), (born, "born")):', '(given, "given")):', "a_classs_members")
 

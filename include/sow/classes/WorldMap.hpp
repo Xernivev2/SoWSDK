@@ -89,7 +89,7 @@ public:
     uint8 m_Unk01D1;                             // +0x1D1  kind not proven: compared with zero, Steam 0x1a1c9c2, GOG 0x1a3e70e
     uint8 _pad_01D2[0x6];
     db::Interface_Movies* m_pFinishVideo;        // +0x1D8  the setting Region.CameraSequence.FinishVideo fills it, a record of type Interface.Movies, Steam 0x1a1c7e3, GOG 0x1a3e52f; an address is stored in it, Steam 0x1a1c7e3, GOG 0x1a3e52f
-    db::Inventory_Item* m_pFinishItem;           // +0x1E0  the setting Region.CameraSequence.FinishItem fills it, a record of type Inventory.Item, Steam 0x1a1c80e, GOG 0x1a3e55a; it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::Inventory_Item* m_pFinishItem;           // +0x1E0  the setting Region.CameraSequence.FinishItem fills it, a record of type Inventory.Item, Steam 0x1a1c80e, GOG 0x1a3e55a; it leads to an Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     db::GameData_Variable* m_pFinishGameDataVar; // +0x1E8  the setting Region.CameraSequence.FinishGameDataVar fills it, a record of type GameData.Variable, Steam 0x1a1c82a, GOG 0x1a3e576; it leads to a GameData.Variable (GameDataVariable) record: a getter of its settings is handed it, Steam 0x1dfd58, GOG 0x409b54; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     const char* m_szFinishVideoBundle;           // +0x1F0  the setting Region.CameraSequence.FinishVideoBundle fills it, Steam 0x1a1c7f2, GOG 0x1a3e53e; an address is stored in it, Steam 0x1a1c7f2, GOG 0x1a3e53e
     DynArray<Reference<WorldUIFactionHierarchyUnk01E8View>> m_aUnk01F8; // +0x1F8  a list that grows: what adds to one or frees it is handed this, Steam 0x438218, GOG 0x68c4e4
@@ -198,8 +198,8 @@ public:
     Reference<BaseClass> m_refUnk0438;           // +0x438  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1454f0, GOG 0x10cc1c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fUnk0460;                            // +0x460  a float instruction uses it, Steam 0x1a1ba1f, GOG 0x1a3d76b
     uint8 _pad_0464[0x4];
-    db::Interface_Menu_MenuLayer_WorldMap_CameraState* m_pUnk0468; // +0x468  it leads to a Interface.Menu.MenuLayer.WorldMap.CameraState (WorldMapCameraState) record: a getter of its settings is handed it, Steam 0x1a19000, GOG 0x1a3ad4c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    db::Interface_Menu_MenuLayer_WorldMap_CameraState* m_pUnk0470; // +0x470  it leads to a Interface.Menu.MenuLayer.WorldMap.CameraState (WorldMapCameraState) record: a getter of its settings is handed it, Steam 0x1a19000, GOG 0x1a3ad4c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_Menu_MenuLayer_WorldMap_CameraState* m_pUnk0468; // +0x468  it leads to an Interface.Menu.MenuLayer.WorldMap.CameraState (WorldMapCameraState) record: a getter of its settings is handed it, Steam 0x1a19000, GOG 0x1a3ad4c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_Menu_MenuLayer_WorldMap_CameraState* m_pUnk0470; // +0x470  it leads to an Interface.Menu.MenuLayer.WorldMap.CameraState (WorldMapCameraState) record: a getter of its settings is handed it, Steam 0x1a19000, GOG 0x1a3ad4c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     Reference<CWorldUICharacter> m_refUnk0478;   // +0x478  a reference: the table of one lies in it, its type's function Steam 0x7f2660, GOG 0x7ee420; what it leads to, at its +0x20: memory is reached through it, Steam 0x102581, GOG 0x10cc1c; a CWorldUICharacter: its method is called on it, Steam 0x3680b0, GOG 0x17d8a0
     uint8 m_Unk04A0;                             // +0x4A0  kind not proven: compared with zero, Steam 0x1a1ff60, GOG 0x1a41cac
     uint8 _pad_04A1[0x7];
@@ -234,7 +234,7 @@ public:
     };
     Unk0588View* m_pUnk0588;                     // +0x588  memory is reached through it, Steam 0xf25f6a, GOG 0xf3b5fa
     db::Region_Region* m_pUnk0590;               // +0x590  it leads to a Region.Region record: a getter of its settings is handed it, Steam 0x1e453c, GOG 0x180094; memory is reached through it, Steam 0x1e45f3, GOG 0x10d756
-    db::Interface_Menu_MenuLayer_WorldMap* m_pUnk0598; // +0x598  it leads to a Interface.Menu.MenuLayer.WorldMap (MenuLayerWorldMap) record: a getter of its settings is handed it, Steam 0xef0550, GOG 0xf03a50; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Interface_Menu_MenuLayer_WorldMap* m_pUnk0598; // +0x598  it leads to an Interface.Menu.MenuLayer.WorldMap (MenuLayerWorldMap) record: a getter of its settings is handed it, Steam 0xef0550, GOG 0xf03a50; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x5A0  8 bytes moved at once, one field or several: written, Steam 0xef2c5a, GOG 0xf0615a
     // +0x5A8  8 bytes moved at once, one field or several: written, Steam 0xef2c6b, GOG 0xf0616b
     uint8 _pad_05A0[0x10];

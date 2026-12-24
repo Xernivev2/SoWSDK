@@ -490,22 +490,22 @@ def lists(data):
 
 
 def test_the_lists_of_the_committed_builds(data, lists):
-    """Measured 2026-12-23: 496 places hold one, the same on both builds, 236 of them in 80 classes and the others behind their pointers; 37 are
-    shown by code that frees them where they lie. They are of 221 types, one of elements of no known length; 72 types' elements hold references,
+    """Measured 2026-12-24: 498 places hold one, the same on both builds, 236 of them in 80 classes and the others behind their pointers; 39 are
+    shown by code that frees them where they lie. They are of 222 types, one of elements of no known length; 72 types' elements hold references,
     11 a pointer to an object of a class."""
-    assert growing.differ({b: d["lists"] for b, d in data["pointers"].items()}) == [] and [len(d["lists"]) for d in data["pointers"].values()] == [496, 496]
+    assert growing.differ({b: d["lists"] for b, d in data["pointers"].items()}) == [] and [len(d["lists"]) for d in data["pointers"].values()] == [498, 498]
     types, mine = {f.type: f for f in lists.values()}, [cls for cls, _off in lists if "+" not in cls]
-    assert (len(lists), len(mine), len(set(mine)), len(types)) == (496, 236, 80, 221)
+    assert (len(lists), len(mine), len(set(mine)), len(types)) == (498, 236, 80, 222)
     assert [at for at, f in lists.items() if not f.size] == [("CPlayerObj", 0x2EF0)] and lists["WorldFocusPuzzle", 0x1D0].size == 0x18
-    assert collections.Counter(len(f.here) for f in lists.values()) == {0: 459, 2: 37}
+    assert collections.Counter(len(f.here) for f in lists.values()) == {0: 459, 2: 39}
     assert (sum(bool(f.references) for f in types.values()), sum(bool(f.leads) for f in types.values())) == (72, 11)
 
 
 def test_control_the_other_two_parts_of_a_list(data, lists):
     """The proof by a function that is handed one asks nothing of what the engine does with its parts: at each of those the address of the
     first is used as a pointer, that past the last is 8 bytes, how many there is room for 4 and no signed number, and who owns them one byte. So
-    they are at 35 of the 37 that code frees where they lie, and the other two contradict none of it: nothing uses the end alone. Of the pointers
-    that no proof says begin a list fewer than one in 110 have such neighbors."""
+    they are at 37 of the 39 that code frees where they lie, and the other two contradict none of it: nothing uses the end alone. Of the pointers
+    that no proof says begin a list one in 99 has such neighbors."""
     rows = {**fields.agreed(data["fields"]), **{n: o["fields"] for n, o in pointed.together(data["pointers"]).items()}}
 
     def fits(fs, off, last=(8,)):
@@ -514,13 +514,13 @@ def test_control_the_other_two_parts_of_a_list(data, lists):
             room["kind"] in (None, "integer") and not room.get("signed")
     handed, here = ([at for at, f in lists.items() if bool(f.here) == x] for x in (False, True))
     assert len(handed) == 459 and all(fits(rows[cls], off) for cls, off in handed)
-    assert (len(here), sum(fits(rows[cls], off) for cls, off in here)) == (37, 35) and all(fits(rows[cls], off, (8, None)) for cls, off in here)
+    assert (len(here), sum(fits(rows[cls], off) for cls, off in here)) == (39, 37) and all(fits(rows[cls], off, (8, None)) for cls, off in here)
     others = [fits(fs, off) for cls, fs in rows.items() for off, r in fs.items() if r["kind"] == "pointer" and (cls, off) not in lists]
-    assert (sum(others), len(others)) == (76, 8411)
+    assert (sum(others), len(others)) == (86, 8528)
 
 
 def test_control_code_counts_the_elements_by_their_length(data):
-    """At 493 of the 496 code divides how far the end is from the first, each time by how long the list's functions say that an element is (two sources
+    """At 495 of the 498 code divides how far the end is from the first, each time by how long the list's functions say that an element is (two sources
     that differ would leave no length, and one list has none), and every loop over one, at 217 (216 on GOG), moves on by as much."""
     for b, loops in zip(BUILDS, (217, 216)):
         rows = {**data["fields"][b]["classes"], **data["pointers"][b]["classes"]}
@@ -531,7 +531,7 @@ def test_control_code_counts_the_elements_by_their_length(data):
             for use in ("counts", "steps"):
                 if those := {w for u, w, *_at in uses if u == use}:
                     said[use].append(those == {r["size"]})
-        assert {u: (len(x), all(x)) for u, x in said.items()} == {"counts": (493, True), "steps": (loops, True)}
+        assert {u: (len(x), all(x)) for u, x in said.items()} == {"counts": (495, True), "steps": (loops, True)}
 
 
 def test_control_the_lists_of_the_saved_objects(data, lists):
@@ -564,7 +564,7 @@ def test_the_lists_in_the_headers():
     assert re.search(r"\n    DynArray<void> m_aUnk2EF0; +// \+0x2EF0  a list that grows: code frees it where it lies, .*nothing shows how long an element is", player)
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         text = f.read()
-    assert "## Lists that grow (471)" in text and "Of 192 what they hold is known." in text and "\n- Quest.m_aUnk0190 +0x190: DynArray<Unk0190Entry>\n" in text
+    assert "## Lists that grow (473)" in text and "Of 193 what they hold is known." in text and "\n- Quest.m_aUnk0190 +0x190: DynArray<Unk0190Entry>\n" in text
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")

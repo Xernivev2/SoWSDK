@@ -178,9 +178,9 @@ struct Equipment {
     EInventorySlot m_eItemSlot;  // +0x2C; the setting Inventory.EquippedItemData.ItemSlot fills it, a value of EInventorySlot, Steam 0x1bf35b8, GOG 0x1c10e6c; used as an integer, Steam 0x400198, GOG 0x220a33
     EInventoryArmorSlot m_eArmorSlot;  // +0x30; the setting Inventory.ArmorData.ArmorSlot fills it, a value of EInventoryArmorSlot, Steam 0x1bf35d3, GOG 0x1c10e87; used as an integer, Steam 0x400461, GOG 0x220cf2
     uint8 _pad_0034[0x4];
-    db::Inventory_Item* m_pItem;  // +0x38; looked up in Inventory/Items as it is loaded; it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; saved, Steam 0x1bf3e2a, GOG 0x1c116de
-    db::Inventory_EquippedItemData* m_pWeaponData;  // +0x40; looked up in Inventory/EquippedWeaponData as it is loaded; it leads to a Inventory.EquippedItemData record: a getter of its settings is handed it, Steam 0x649dd8, GOG 0x63ad40; saved, Steam 0x1bf3e3d, GOG 0x1c116f1
-    db::Inventory_ArmorData* m_pArmorData;  // +0x48; looked up in Inventory/ArmorData as it is loaded; it leads to a Inventory.ArmorData record: a getter of its settings is handed it, Steam 0x400d04, GOG 0x22156c; saved, Steam 0x1bf3e50, GOG 0x1c11704
+    db::Inventory_Item* m_pItem;  // +0x38; looked up in Inventory/Items as it is loaded; it leads to an Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; saved, Steam 0x1bf3e2a, GOG 0x1c116de
+    db::Inventory_EquippedItemData* m_pWeaponData;  // +0x40; looked up in Inventory/EquippedWeaponData as it is loaded; it leads to an Inventory.EquippedItemData record: a getter of its settings is handed it, Steam 0x649dd8, GOG 0x63ad40; saved, Steam 0x1bf3e3d, GOG 0x1c116f1
+    db::Inventory_ArmorData* m_pArmorData;  // +0x48; looked up in Inventory/ArmorData as it is loaded; it leads to an Inventory.ArmorData record: a getter of its settings is handed it, Steam 0x400d04, GOG 0x22156c; saved, Steam 0x1bf3e50, GOG 0x1c11704
     uint64 m_Unk0050;  // +0x50; kind not proven: compared with zero, Steam 0x4c5cc7, GOG 0x2eb5cf
     uint8 _pad_0058[0x8];
     DynArray<Socket*> m_aSocket;  // +0x60
@@ -321,7 +321,7 @@ struct FactionMemberInventory {
     FactionMemberInventoryEquipment* m_aEquipment0000[10];  // +0x0
     FactionMemberInventoryEquipment* m_aEquipment0050[15];  // +0x50
     DynArray<FlairColorEntry*> m_aFlairColor;  // +0xC8
-    DynArray<db::Inventory_Item*> m_aNonEquipmentItem;  // +0xE0; it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8
+    DynArray<db::Inventory_Item*> m_aNonEquipmentItem;  // +0xE0; it leads to an Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8
     void* m_pUnk00F8;  // +0xF8; memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
 };
 
@@ -381,7 +381,7 @@ struct FactionMember {
     db::Faction_Definition* m_pFactionRecord;  // +0x178; looked up in Faction/Definition as it is loaded; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x17f3c0; saved, Steam 0x1bc4647, GOG 0x1be26df
     db::Record* m_pInitialFaction;  // +0x180; looked up in Faction/Definition as it is loaded; saved, Steam 0x1bc465d, GOG 0x1be26f5
     db::Combat_Tree* m_pCombatTree;  // +0x188; looked up in Combat/Tree as it is loaded; it leads to a Combat.Tree record: a getter of its settings is handed it, Steam 0x11980c, GOG 0x17b740; saved, Steam 0x1bc46bb, GOG 0x1be2753
-    db::AI_NameEvent* m_pPreSetRecord;  // +0x190; looked up in Faction/PresetMembers as it is loaded; it leads to a AI.NameEvent record: a getter of its settings is handed it, Steam 0x4aa180, GOG 0x7a1274; saved, Steam 0x1bc4605, GOG 0x1be269d
+    db::AI_NameEvent* m_pPreSetRecord;  // +0x190; looked up in Faction/PresetMembers as it is loaded; it leads to an AI.NameEvent record: a getter of its settings is handed it, Steam 0x4aa180, GOG 0x7a1274; saved, Steam 0x1bc4605, GOG 0x1be269d
     DynArray<db::Faction_Trait*> m_aUnk0198;  // +0x198; a list the code uses, Steam 0x169ce8, GOG 0x2c9f80; each: it leads to a Faction.Trait record: a getter of its settings is handed it, Steam 0x30de6c, GOG 0x26df84; memory is reached through it, Steam 0x30de6c, GOG 0x26df84
     DynArray<uint64> m_aUnk01B0;  // +0x1B0; a list the code uses, Steam 0x169ce8, GOG 0x2c9f80; each: kind not proven: compared with zero, Steam 0x1bc4db7, GOG 0x1be2e4f
     DynArray<db::Faction_Reward*> m_aPendingRewardOnSpawn;  // +0x1C8; it leads to a Faction.Reward record: a getter of its settings is handed it, Steam 0x34fdb0, GOG 0x26ff48
@@ -417,7 +417,7 @@ struct FactionMember {
     db::Faction_Role* m_pRole;  // +0x318; looked up in Faction/Roles/Definitions as it is loaded; it leads to a Faction.Role record: a getter of its settings is handed it, Steam 0x4721c8, GOG 0x23a858; saved, Steam 0x1bc46e7, GOG 0x1be277f
     db::Faction_Role* m_pPreviousRole;  // +0x320; looked up in Faction/Roles/Definitions as it is loaded; it leads to a Faction.Role record: a getter of its settings is handed it, Steam 0x4721c8, GOG 0x23a858; saved, Steam 0x1bc46fd, GOG 0x1be2795
     db::Faction_Tribe* m_pTribe;  // +0x328; looked up in Faction/Tribes/Definitions as it is loaded; it leads to a Faction.Tribe record: a getter of its settings is handed it, Steam 0x4b2408, GOG 0x599c60; saved, Steam 0x1bc4713, GOG 0x1be27ab
-    db::AI_SpawnAmbientLocation* m_pLocation;  // +0x330; looked up in AI/SpawnAmbient/Locations as it is loaded; it leads to a AI.SpawnAmbientLocation record: a getter of its settings is handed it, Steam 0x4fa2ac, GOG 0x555fec; saved, Steam 0x1bc47f9, GOG 0x1be2891
+    db::AI_SpawnAmbientLocation* m_pLocation;  // +0x330; looked up in AI/SpawnAmbient/Locations as it is loaded; it leads to an AI.SpawnAmbientLocation record: a getter of its settings is handed it, Steam 0x4fa2ac, GOG 0x555fec; saved, Steam 0x1bc47f9, GOG 0x1be2891
     db::Record* m_pLocationArea;  // +0x338; looked up in AI/SpawnAmbient/Areas as it is loaded; saved, Steam 0x1bc480f, GOG 0x1be28a7
     uint64 m_Unk0340;  // +0x340; kind not proven: compared with zero, Steam 0x35644a, GOG 0x611b6e
     db::Record* m_pResurrectionScarType;  // +0x348; looked up in Combat/Scar/Type as it is loaded; saved, Steam 0x1bc4980, GOG 0x1be2a18
@@ -663,37 +663,37 @@ struct FactionMgr {
     uint32 m_Unk028C;  // +0x28C; only moved: read, Steam 0xfd8c90, GOG 0x100af90
 
     // Functions that name themselves in the exe's own texts (roadmap 3.20); call sow::Init first.
-    // Steam 0x746138, GOG 0x73f588
-    SOW_UNPROVEN_RESULT void EquipFortUpgrade(void* pArg1, void* pArg2) {
+    // Steam 0x746138, GOG 0x73f588; pFortUpgradeDefinition: of Faction/FortUpgrade/Definitions
+    SOW_UNPROVEN_RESULT void EquipFortUpgrade(void* pArg1, db::Faction_FortUpgradeDefinition* pFortUpgradeDefinition) {
         void* at = sow::Address(sow::ids::FactionMgr::EquipFortUpgrade);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::FactionMgr::EquipFortUpgrade);
         }
-        return reinterpret_cast<void (*)(FactionMgr*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(FactionMgr*, void*, db::Faction_FortUpgradeDefinition*)>(at)(this, pArg1, pFortUpgradeDefinition);
     }
     // Steam 0x1b5e39c, GOG 0x1b7c898
-    SOW_UNPROVEN_RESULT void RemoveFortUpgrade(void* pArg1, void* pArg2) {
+    SOW_UNPROVEN_RESULT void RemoveFortUpgrade(void* pArg1, db::Faction_FortUpgradeDefinition* pFortUpgradeDefinition) {
         void* at = sow::Address(sow::ids::FactionMgr::RemoveFortUpgrade);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::FactionMgr::RemoveFortUpgrade);
         }
-        return reinterpret_cast<void (*)(FactionMgr*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(FactionMgr*, void*, db::Faction_FortUpgradeDefinition*)>(at)(this, pArg1, pFortUpgradeDefinition);
     }
     // Steam 0x1b5e540, GOG 0x1b7ca44
-    SOW_UNPROVEN_RESULT void RemoveNonPlayerPurchasedFortUpgrade(void* pArg1, void* pArg2) {
+    SOW_UNPROVEN_RESULT void RemoveNonPlayerPurchasedFortUpgrade(void* pArg1, db::Faction_FortUpgradeDefinition* pFortUpgradeDefinition) {
         void* at = sow::Address(sow::ids::FactionMgr::RemoveNonPlayerPurchasedFortUpgrade);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::FactionMgr::RemoveNonPlayerPurchasedFortUpgrade);
         }
-        return reinterpret_cast<void (*)(FactionMgr*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(FactionMgr*, void*, db::Faction_FortUpgradeDefinition*)>(at)(this, pArg1, pFortUpgradeDefinition);
     }
     // Steam 0x1b5f440, GOG 0x1b7d968
-    SOW_UNPROVEN_RESULT void UnequipFortUpgrade(void* pArg1, void* pArg2) {
+    SOW_UNPROVEN_RESULT void UnequipFortUpgrade(void* pArg1, db::Faction_FortUpgradeDefinition* pFortUpgradeDefinition) {
         void* at = sow::Address(sow::ids::FactionMgr::UnequipFortUpgrade);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::FactionMgr::UnequipFortUpgrade);
         }
-        return reinterpret_cast<void (*)(FactionMgr*, void*, void*)>(at)(this, pArg1, pArg2);
+        return reinterpret_cast<void (*)(FactionMgr*, void*, db::Faction_FortUpgradeDefinition*)>(at)(this, pArg1, pFortUpgradeDefinition);
     }
 };
 
@@ -814,7 +814,7 @@ struct Inventory {
     uint32 m_nUnk0728;  // +0x728; used as an unsigned number, Steam 0x11f2ac, GOG 0x329a3c
     uint8 _pad_072C[0x4];
     db::Character_Models* m_pCharacterModel;  // +0x730; looked up in Character/Models as it is loaded; it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x16679c, GOG 0x197d0c; saved, Steam 0xf94159, GOG 0xfb8759
-    db::Inventory_SkillSetup* m_pUnk0738;  // +0x738; it leads to a Inventory.SkillSetup record: a getter of its settings is handed it, Steam 0x7cd6dc, GOG 0x7c97cc; memory is reached through it, Steam 0x7cd6dc, GOG 0x7c97cc
+    db::Inventory_SkillSetup* m_pUnk0738;  // +0x738; it leads to an Inventory.SkillSetup record: a getter of its settings is handed it, Steam 0x7cd6dc, GOG 0x7c97cc; memory is reached through it, Steam 0x7cd6dc, GOG 0x7c97cc
     DynArray<Item*> m_aItem;  // +0x740
     uint32 m_nNextEquipmentID;  // +0x758; saved, Steam 0xf94220, GOG 0xfb8820
     uint8 _pad_075C[0x4];
@@ -1033,8 +1033,8 @@ struct QuestMgr {
     db::Quest_Quest* m_pUnk0110;  // +0x110; it leads to a Quest.Quest record: a getter of its settings is handed it, Steam 0x1b55110, GOG 0x1b73704; memory is reached through it, Steam 0xe829ab, GOG 0xe720bb
     uint64 m_Unk0118;  // +0x118; kind not proven: compared, Steam 0x62581b, GOG 0x597577
     uint64 m_Unk0120;  // +0x120; kind not proven: compared with zero, Steam 0x1b57178, GOG 0x1b757fc
-    DynArray<db::Inventory_Item*> m_aUnk0128;  // +0x128; a list the code uses, Steam 0x59d684, GOG 0x57c070; each: it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; memory is reached through it, Steam 0x1bfe54, GOG 0x1714f8
-    DynArray<db::Inventory_Item*> m_aUnk0140;  // +0x140; a list the code uses, Steam 0x59d684, GOG 0x57c070; each: it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1c007c, GOG 0x171720; memory is reached through it, Steam 0x1c007c, GOG 0x171720
+    DynArray<db::Inventory_Item*> m_aUnk0128;  // +0x128; a list the code uses, Steam 0x59d684, GOG 0x57c070; each: it leads to an Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; memory is reached through it, Steam 0x1bfe54, GOG 0x1714f8
+    DynArray<db::Inventory_Item*> m_aUnk0140;  // +0x140; a list the code uses, Steam 0x59d684, GOG 0x57c070; each: it leads to an Inventory.Item record: a getter of its settings is handed it, Steam 0x1c007c, GOG 0x171720; memory is reached through it, Steam 0x1c007c, GOG 0x171720
     DynArray<Unk0158Entry> m_aUnk0158;  // +0x158; a list the code uses, Steam 0x1b52fb8, GOG 0x1b7168c
     DynArray<Unk0170Entry> m_aUnk0170;  // +0x170; a list the code uses, Steam 0x1b52e18, GOG 0x1b714ec
     DynArray<Unk0188Entry> m_aUnk0188;  // +0x188; a list the code uses, Steam 0x1b52ee8, GOG 0x1b715bc

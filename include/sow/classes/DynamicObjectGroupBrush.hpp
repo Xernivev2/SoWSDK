@@ -11,10 +11,13 @@
 namespace sow {
 
 namespace db {
+struct Character_Alignments;
+struct Character_RenderIDSetup;
 struct Combat_VisionModeJam;
 struct Combat_WeaponTypeList;
 struct DOG_BrushSetup;
 struct Inventory_Item;
+struct Record;
 }  // namespace db
 
 class QuestTrigger;
@@ -55,13 +58,13 @@ public:
         }
         return reinterpret_cast<void (*)(DynamicObjectGroupBrush*)>(at)(this);
     }
-    // Lua DynamicObjectGroupBrush:SetAlignment; Steam 0x56d210, Gog 0x4a9278
-    SOW_UNPROVEN_RESULT void SetAlignment(void* pAlignment) {
+    // Lua DynamicObjectGroupBrush:SetAlignment; Steam 0x56d210, Gog 0x4a9278; pAlignment: of Character/Alignments
+    SOW_UNPROVEN_RESULT void SetAlignment(db::Character_Alignments* pAlignment) {
         void* at = sow::Address(sow::ids::DynamicObjectGroupBrush::SetAlignment);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::DynamicObjectGroupBrush::SetAlignment);
         }
-        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, void*)>(at)(this, pAlignment);
+        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, db::Character_Alignments*)>(at)(this, pAlignment);
     }
     // Lua DynamicObjectGroupBrush:SetPhysicallySimulated; Steam 0x1a40d34, Gog 0x1a6274c
     SOW_UNPROVEN_RESULT void SetPhysicallySimulated(bool bPhysicallySimulated) {
@@ -71,13 +74,13 @@ public:
         }
         return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, bool)>(at)(this, bPhysicallySimulated);
     }
-    // Lua DynamicObjectGroupBrush:SetRenderIDSetup; Steam 0x56c4f0, Gog 0x73d9ac
-    SOW_UNPROVEN_RESULT void SetRenderIDSetup(void* pRenderIDSetup) {
+    // Lua DynamicObjectGroupBrush:SetRenderIDSetup; Steam 0x56c4f0, Gog 0x73d9ac; pRenderIDSetup: of Character/RenderIDs/Setup
+    SOW_UNPROVEN_RESULT void SetRenderIDSetup(db::Character_RenderIDSetup* pRenderIDSetup) {
         void* at = sow::Address(sow::ids::DynamicObjectGroupBrush::SetRenderIDSetup);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::DynamicObjectGroupBrush::SetRenderIDSetup);
         }
-        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, void*)>(at)(this, pRenderIDSetup);
+        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, db::Character_RenderIDSetup*)>(at)(this, pRenderIDSetup);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
@@ -97,14 +100,8 @@ public:
     db::Combat_VisionModeJam* m_pVisionModeJamming; // +0x1B0  the setting DOG.BrushSetup.VisionModeJamming fills it, a record of type Combat.VisionModeJam, Steam 0x56cb9d, GOG 0x4a8dad; an address is stored in it, Steam 0x56cb9d, GOG 0x4a8dad
     db::Inventory_Item* m_pRequiredAttackItem;   // +0x1B8  the setting DOG.BrushSetup.RequiredAttackItem fills it, a record of type Inventory.Item, Steam 0x56cbb0, GOG 0x4a8dc0; an address is stored in it, Steam 0x56cbb0, GOG 0x4a8dc0
     db::Combat_WeaponTypeList* m_pRequiredWeaponType; // +0x1C0  the setting DOG.BrushSetup.RequiredWeaponType fills it, a record of type Combat.WeaponTypeList, Steam 0x56cbc3, GOG 0x4a8dd3; an address is stored in it, Steam 0x56cbc3, GOG 0x4a8dd3
-    struct AlignmentView : ObjectView {
-        uint8 _pad_0000[0x1];
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x16];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    AlignmentView* m_pAlignment;                 // +0x1C8  derived
-    //     Lua DynamicObjectGroupBrush:GetAlignment: this field is the method's only effect on self. Lua DynamicObjectGroupBrush:SetAlignment: its method 0x56d210 writes this field and no other of its object, a value made from its argument. Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
+    db::Record* m_pAlignment;                    // +0x1C8  derived
+    //     Lua DynamicObjectGroupBrush:GetAlignment: this field is the method's only effect on self. Lua DynamicObjectGroupBrush:SetAlignment: its method 0x56d210 writes this field and no other of its object, a value made from its argument. Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16. It leads to a record.
     float m_fMaxHP;                              // +0x1D0  the setting DOG.BrushSetup.MaxHP fills it, Steam 0x56ca67, GOG 0x4a8c77; a float instruction uses it, Steam 0x2c79b0, GOG 0x4a8c77
     float m_fUnk01D4;                            // +0x1D4  a float instruction uses it, Steam 0x2c798e, GOG 0x133e6f
     float m_fMinHealth;                          // +0x1D8  derived
@@ -139,7 +136,5 @@ static_assert(offsetof(DynamicObjectGroupBrush, m_bCanHitWithFire) == 0x1E2, "Dy
 static_assert(offsetof(DynamicObjectGroupBrush, m_bGenerateSurfaceImpactsOnColliderHit) == 0x1E3, "DynamicObjectGroupBrush::m_bGenerateSurfaceImpactsOnColliderHit");
 static_assert(offsetof(DynamicObjectGroupBrush::Unk01A0View, m_pUnk0000) == 0x0, "DynamicObjectGroupBrush::Unk01A0View::m_pUnk0000");
 static_assert(offsetof(DynamicObjectGroupBrush::Unk01A0View, m_pUnk0060) == 0x60, "DynamicObjectGroupBrush::Unk01A0View::m_pUnk0060");
-static_assert(offsetof(DynamicObjectGroupBrush::AlignmentView, m_nUnk0001) == 0x1, "DynamicObjectGroupBrush::AlignmentView::m_nUnk0001");
-static_assert(offsetof(DynamicObjectGroupBrush::AlignmentView, m_pUnk0018) == 0x18, "DynamicObjectGroupBrush::AlignmentView::m_pUnk0018");
 
 }  // namespace sow

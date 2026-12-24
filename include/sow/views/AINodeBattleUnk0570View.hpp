@@ -29,7 +29,7 @@ struct AINodeBattleUnk0570View : ObjectView {
     uint32 m_Unk002C;                        // +0x2C  only moved: written, Steam 0x380081, GOG 0x271501
     uint8 m_Unk0030;                         // +0x30  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
     uint8 _pad_0031[0x7];
-    db::Interface_NavMarkerType* m_pUnk0038; // +0x38  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x108750, GOG 0x19f470; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Interface_NavMarkerType* m_pUnk0038; // +0x38  it leads to an Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x108750, GOG 0x19f470; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     Reference<NavMarkerUnk0180View> m_refUnk0040; // +0x40  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at its +0x20: memory is reached through it, Steam 0x108154, GOG 0x19e746
     Reference<BaseClass> m_refUnk0068;       // +0x68  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x1454f0, GOG 0x1612c0
     Reference<BaseClass> m_refUnk0090;       // +0x90  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc
@@ -40,7 +40,7 @@ struct AINodeBattleUnk0570View : ObjectView {
     void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
     void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
     void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to an Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
     float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
     float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -66,11 +66,14 @@ struct AINodeBattleUnk0570View : ObjectView {
     uint8 m_Unk0158;                         // +0x158  kind not proven: set to 1, Steam 0x60d268, GOG 0x283284
     uint8 _pad_0159[0x3];
     uint32 m_nUnk015C;                       // +0x15C  masked, Steam 0x355ee0, GOG 0x610e90
-    uint8 _pad_0160[0x8];
-    uint8 m_nUnk0168;                        // +0x168  used as an integer, Steam 0x10a8e9, GOG 0x47dded
-    uint8 m_Unk0169;                         // +0x169  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
-    uint8 m_Unk016A;                         // +0x16A  only moved: read, Steam 0x10a8da, GOG 0x47ddde
-    uint8 _pad_016B[0x235];
+    struct Unk0160Entry {
+        uint8 _pad_0000[0x8];
+        uint8 m_nUnk0008;                        // +0x8  used as an integer, Steam 0x10a8e9, GOG 0x47dded
+        uint8 m_Unk0009;                         // +0x9  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
+        uint8 m_Unk000A;                         // +0xA  only moved: read, Steam 0x10a8da, GOG 0x47ddde
+        uint8 _pad_000B[0x5];
+    };
+    Unk0160Entry m_aUnk0160[36];             // +0x160  36 of them: the code has them indexed or built, as at Steam 0x2edb3c, GOG 0x49c174
     DynArray<CPlayerObjUnk3E38Entry> m_aUnk03A0; // +0x3A0  a list that grows: code frees it where it lies, Steam 0x60cf3a, GOG 0x282f56
     uint64 m_Unk03B8;                        // +0x3B8  kind not proven: compared, Steam 0x109ab2, GOG 0x19eeb2
     uint8 m_Unk03C0;                         // +0x3C0  kind not proven: compared, Steam 0x109abd, GOG 0x19eebd
@@ -136,9 +139,7 @@ static_assert(offsetof(AINodeBattleUnk0570View, m_Unk0156) == 0x156, "AINodeBatt
 static_assert(offsetof(AINodeBattleUnk0570View, m_Unk0157) == 0x157, "AINodeBattleUnk0570View::m_Unk0157");
 static_assert(offsetof(AINodeBattleUnk0570View, m_Unk0158) == 0x158, "AINodeBattleUnk0570View::m_Unk0158");
 static_assert(offsetof(AINodeBattleUnk0570View, m_nUnk015C) == 0x15C, "AINodeBattleUnk0570View::m_nUnk015C");
-static_assert(offsetof(AINodeBattleUnk0570View, m_nUnk0168) == 0x168, "AINodeBattleUnk0570View::m_nUnk0168");
-static_assert(offsetof(AINodeBattleUnk0570View, m_Unk0169) == 0x169, "AINodeBattleUnk0570View::m_Unk0169");
-static_assert(offsetof(AINodeBattleUnk0570View, m_Unk016A) == 0x16A, "AINodeBattleUnk0570View::m_Unk016A");
+static_assert(offsetof(AINodeBattleUnk0570View, m_aUnk0160) == 0x160, "AINodeBattleUnk0570View::m_aUnk0160");
 static_assert(offsetof(AINodeBattleUnk0570View, m_aUnk03A0) == 0x3A0, "AINodeBattleUnk0570View::m_aUnk03A0");
 static_assert(offsetof(AINodeBattleUnk0570View, m_Unk03B8) == 0x3B8, "AINodeBattleUnk0570View::m_Unk03B8");
 static_assert(offsetof(AINodeBattleUnk0570View, m_Unk03C0) == 0x3C0, "AINodeBattleUnk0570View::m_Unk03C0");
@@ -157,5 +158,9 @@ static_assert(offsetof(AINodeBattleUnk0570View, m_Unk0415) == 0x415, "AINodeBatt
 static_assert(offsetof(AINodeBattleUnk0570View, m_bUnk0416) == 0x416, "AINodeBattleUnk0570View::m_bUnk0416");
 static_assert(offsetof(AINodeBattleUnk0570View, m_Unk0417) == 0x417, "AINodeBattleUnk0570View::m_Unk0417");
 static_assert(offsetof(AINodeBattleUnk0570View, m_Unk0418) == 0x418, "AINodeBattleUnk0570View::m_Unk0418");
+static_assert(sizeof(AINodeBattleUnk0570View::Unk0160Entry) == 0x10, "AINodeBattleUnk0570View::Unk0160Entry size");
+static_assert(offsetof(AINodeBattleUnk0570View::Unk0160Entry, m_nUnk0008) == 0x8, "AINodeBattleUnk0570View::Unk0160Entry::m_nUnk0008");
+static_assert(offsetof(AINodeBattleUnk0570View::Unk0160Entry, m_Unk0009) == 0x9, "AINodeBattleUnk0570View::Unk0160Entry::m_Unk0009");
+static_assert(offsetof(AINodeBattleUnk0570View::Unk0160Entry, m_Unk000A) == 0xA, "AINodeBattleUnk0570View::Unk0160Entry::m_Unk000A");
 
 }  // namespace sow

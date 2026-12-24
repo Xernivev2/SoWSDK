@@ -144,7 +144,8 @@ def know(reader, fg, walks) -> Optional[Model]:
         return tabled[t]
 
     def fresh(makers=MappingProxyType({}), **known) -> Walks:
-        return Walks(reader, fg, walks.ends, walks._block, walks.records, walks.settings, walks.indexed, walks.built, walks.news, {**walks.makers, **makers}, **known)
+        return Walks(reader, fg, walks.ends, walks._block, walks.records, walks.settings, walks.indexed, walks.built, walks.news, {**walks.makers, **makers},
+                     looks=walks.looks, **known)
 
     def callers(f: int):
         if f not in above:

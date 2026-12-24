@@ -17,7 +17,7 @@ struct InventoryItemUnk0140View : ObjectView {
     uint8 _pad_0000[0x20];
     uint32 m_Unk0020;                        // +0x20  only moved: read, Steam 0xeec1ab, GOG 0xeff6ab
     uint8 _pad_0024[0x14];
-    db::Inventory_Item* m_pUnk0038;          // +0x38  it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1c007c, GOG 0x171720; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::Inventory_Item* m_pUnk0038;          // +0x38  it leads to an Inventory.Item record: a getter of its settings is handed it, Steam 0x1c007c, GOG 0x171720; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     // +0x40: 8 bytes moved at once, one field or several: read, Steam 0x3fd2bd, GOG 0x429d75
     uint8 _pad_0040[0x18];
     uint64 m_Unk0058;                        // +0x58  kind not proven: compared with zero, Steam 0x3fd2b8, GOG 0x429d70

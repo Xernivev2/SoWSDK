@@ -6,12 +6,13 @@ The game holds a record by an address that says no type. Two things in its code 
 
 - READ: the value a field holds is handed to a getter (getters.py). Each getter reads the records of one type (or
   of one that derives from it): fields.json says `record Combat.Hit/Hit` of the place.
-- FILLED: a setting is stored there (`set Path.Setting`) that declares which type of record it leads to, and nothing else
-  is, over any of its bytes: another store (`set`, or a setting that declares none, or a copy of several fields at once) may
-  put a record of any type there.
+- FILLED: a setting is stored there (`set Path.Setting`) that declares which type of record it leads to, or a record of a category whose
+  records are of a known type (`set [Quest/Quests]`, categories.py), and nothing else is, over any of its bytes: another store (`set`, or a
+  setting that declares none, or a copy of several fields at once) may put a record of any type there.
 
-A third says that it leads to one, of no type: the game's own SEARCH for a setting in a record (propnames.py's `lookup`)
-reads the settings' count, the byte a record begins with, of what the pointer leads to.
+Two more say that it leads to one, of no type: the game's own SEARCH for a setting in a record (propnames.py's `lookup`)
+reads the settings' count, the byte a record begins with, of what the pointer leads to; and nothing but records is stored there on
+either build, those of categories of several types or of one not known among them.
 
 A pointer's TYPE is the lowest of all the types shown, both builds' together, where they lie on one line of parents and
 each build shows one: a type holds its parent's settings, so the functions of the lowest are all of those the game calls.
@@ -29,7 +30,7 @@ from __future__ import annotations
 
 import collections
 import re
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+from typing import Dict, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from . import emit_db
 from .database import RECORD
@@ -64,21 +65,37 @@ class Types:
         return next((k for k in lines[0] if all(k in line for line in lines)), None)
 
 
-def shown(uses: Iterable[List], settings: Dict[str, Dict], types: Types) -> Tuple[Dict[str, str], Dict[str, Tuple[str, str]], bool]:
-    """({a type the place is read as: a getter's address}, {a type a setting stored there leads to: (the setting, where)},
-    is anything else stored there) of a place's uses on one build."""
-    read, filled, other = {}, {}, False
+class Shown(NamedTuple):
+    """What a place's uses on one build say. read: {a type it is read as: a getter's address}; filled: {a type a setting stored there leads to: (the
+    setting, where)}; other: is anything else stored there; records: {a setting that leads to a record, of whatever type: where}; more: is anything stored that none is."""
+    read: Dict[str, str]
+    filled: Dict[str, Tuple[str, str]]
+    other: bool
+    records: Dict[str, str]
+    more: bool
+
+
+def leads(setting: Dict, types: Types) -> Optional[str]:
+    """The type of record a setting, or a category (categories.as_settings), leads to, as schemas.json declares it."""
+    return setting.get("is") or types.of_path.get(setting.get("to", "").lower()) if setting.get("type") == "record" else None
+
+
+def shown(uses: Iterable[List], settings: Dict[str, Dict], types: Types) -> Shown:
+    read, filled, records, other, more = {}, {}, {}, False, False
     for u, _w, _f, at in uses:
         how, _, what = u.partition(" ")
         if how == READ_AS:
             read[what] = min(at, read.get(what, at), key=lambda x: int(x, 16))
         elif how == SET:
             s = settings.get(what) or {}
-            to = types.of_path.get(s.get("to", "").lower()) if s.get("type") == "record" else None
+            one = s.get("type") == "record"
+            to = leads(s, types)
             if to:
                 filled.setdefault(to, (what, at))
-            other = other or not to
-    return read, filled, other
+            if one:
+                records.setdefault(what, at)
+            other, more = other or not to, more or not one
+    return Shown(read, filled, other, records, more)
 
 
 def across(rows: Iterable[Dict]) -> List[Tuple[int, int]]:
@@ -107,24 +124,32 @@ def mark(rows: Dict[str, Dict[int, Dict]], docs: Dict[str, Dict[str, List[Dict]]
     for at in sorted((k, off) for k, fs in rows.items() for off, r in fs.items() if r["kind"] == "pointer"):
         name, those = group.get(at, (None, (at,)))
         found = {b: shown([u for a in those for u in by.get(a, ())], settings, types) for b, by in uses.items()}
-        mixed = any(other for _read, _filled, other in found.values()) \
-            or any(lo < off + 8 and off < hi for by in wide.values() for k, off in those for lo, hi in by.get(k, ()))
-        each = {b: (read, {} if mixed else filled) for b, (read, filled, _other) in found.items()}
+        wider = any(lo < off + 8 and off < hi for by in wide.values() for k, off in those for lo, hi in by.get(k, ()))
+        mixed = wider or any(s.other for s in found.values())
+        each = {b: (s.read, {} if mixed else s.filled) for b, s in found.items()}
         typed = all(read or filled for read, filled in each.values())
-        if not typed and not all(searched(d.get(name, ()), search[b]) for b, d in docs.items()):
-            if mixed and all(read or filled for read, filled, _other in found.values()):
+        only = not wider and all(s.records and not s.more for s in found.values())
+        if not typed and not only and not all(searched(d.get(name, ()), search[b]) for b, d in docs.items()):
+            if mixed and all(s.read or s.filled for s in found.values()):
                 refused.append(f"{at[0]}+0x{at[1]:X}: a setting leads to a record, but not all that is stored there is known")
             continue
         if barred & set(those):
             refused.append(f"{at[0]}+0x{at[1]:X}: it leads to an object")
             continue
         both += all(read and filled for read, filled in each.values())
-        by = shown_by(each, types) if typed else {
-            "type": None, "struct": ANY, "how": "the game's search for a setting is handed it", "at": dict(search), "setting": None}
+        by = shown_by(each, types) if typed else {"type": None, "struct": ANY, "setting": None, **(
+            {"how": "only records are stored in it, " + " and ".join(sorted({stored(k) for s in found.values() for k in s.records})),
+             "at": {b: min(s.records.values(), key=lambda x: int(x, 16)) for b, s in found.items()}} if only else
+            {"how": "the game's search for a setting is handed it", "at": dict(search)})}
         if at in listed and by["type"]:
             by = {**by, "type": None, "struct": ANY, "how": "getters of a record's settings are handed those of one list or more"}
         out[at] = rows[at[0]][at[1]]["record"] = by
     return out, refused, both
+
+
+def stored(setting: str) -> str:
+    """`those of the category Quest/Quests`, `that of the setting Combat.Hit`."""
+    return f"those of the category {setting[1:-1]}" if setting.startswith("[") else f"that of the setting {setting}"
 
 
 def shown_by(each: Dict[str, Tuple[Dict, Dict]], types: Types) -> Dict:
@@ -139,7 +164,8 @@ def shown_by(each: Dict[str, Tuple[Dict, Dict]], types: Types) -> Dict:
     else:
         by = {b: filled[low] for b, (_read, filled) in each.items() if low in filled}
         setting = min(s for s, _at in by.values())
-        how, at = f"the setting {setting} is stored in it", {b: x for b, (_s, x) in by.items()}
+        how = f"a record of the category {setting[1:-1]} is stored in it" if setting.startswith("[") else f"the setting {setting} is stored in it"
+        at = {b: x for b, (_s, x) in by.items()}
     return {"type": low, "struct": types.struct[low] if low else ANY, "how": how, "at": at, "setting": setting}
 
 
@@ -148,7 +174,10 @@ def said(r: Dict) -> str:
     where = ", ".join(f"{'GOG' if b.startswith('gog') else b.split('-')[0].capitalize()} {x}" for b, x in sorted(r["at"].items(), reverse=True))
     path, _, name = (r["type"] or "").partition("/")
     kind = "" if not path else f"{path} " if path.rpartition(".")[2] == name else f"{path} ({name}) "
-    return f"it leads to a {kind}record: {r['how']}, {where}"
+    return f"it leads to a{'n' if kind[:1] in tuple('AEIO') else ''} {kind}record: {r['how']}, {where}"
+
+
+ALONE = " It leads to a record."                         # what recordparams.members says of a member that Lua takes for one
 
 
 def annotate(marked: Dict[At, Dict], members: Dict[str, List]) -> int:
@@ -156,17 +185,17 @@ def annotate(marked: Dict[At, Dict], members: Dict[str, List]) -> int:
     n = 0
     for (cls, off), r in marked.items():
         for m in members.get(cls, []):
-            if m.offset == off and m.type == "ptr" and m.published:
+            if m.offset == off and m.type in ("ptr", f"record:{ANY}") and m.published:
                 text = said(r)
                 m.type, m.cpp_type = f"record:{r['struct']}", f"db::{r['struct']}*"
-                m.evidence = f"{m.evidence.rstrip()} {text[0].upper()}{text[1:]}."
+                m.evidence = f"{m.evidence.rstrip().removesuffix(ALONE)} {text[0].upper()}{text[1:]}."
                 n += 1
     return n
 
 
-def structs(members: Iterable) -> List[str]:
-    """The declarations a header needs of the records its members lead to."""
-    names = sorted({n for m in members for n in re.findall(r"\bdb::(\w+)", m.cpp_type)})
+def structs(members: Iterable, types: Iterable[str] = ()) -> List[str]:
+    """The declarations a header needs of the records its members lead to, and of those its functions' `types` name."""
+    names = sorted({n for t in [*(m.cpp_type for m in members), *types] for n in re.findall(r"\bdb::(\w+)", t)})
     return ["namespace db {"] + [f"struct {n};" for n in names] + ["}  // namespace db", ""] if names else []
 
 

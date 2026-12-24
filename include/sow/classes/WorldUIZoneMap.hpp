@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Region_Region;
+}  // namespace db
+
 namespace engine {
 class CMaterialOverrideHandle;
 class EngineMade_018_067;
@@ -60,8 +64,8 @@ public:
     float m_fUnk02B0;                            // +0x2B0  a float instruction uses it, Steam 0x18016c2, GOG 0x1829fce
     float m_fUnk02B4;                            // +0x2B4  a float instruction uses it, Steam 0x1801830, GOG 0x182a13c
     float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x1801828, GOG 0x182a134
-    // +0x2C0  8 bytes moved at once, one field or several: written, Steam 0x180187b, GOG 0x182a187
-    uint8 _pad_02BC[0xC];
+    uint8 _pad_02BC[0x4];
+    db::Region_Region* m_pUnk02C0;               // +0x2C0  it leads to a Region.Region record: a record of the category Regions/Region is stored in it, Steam 0x180187b, GOG 0x182a187; an address is stored in it, Steam 0x180187b, GOG 0x182a187
     float m_fUnk02C8;                            // +0x2C8  a float instruction uses it, Steam 0x1801b25, GOG 0x182a431
     uint8 _pad_02CC[0x4];
     CinemaPlayerUnk0170View* m_pUnk02D0;         // +0x2D0  derived
@@ -136,6 +140,7 @@ static_assert(offsetof(WorldUIZoneMap, m_fUnk02AC) == 0x2AC, "WorldUIZoneMap::m_
 static_assert(offsetof(WorldUIZoneMap, m_fUnk02B0) == 0x2B0, "WorldUIZoneMap::m_fUnk02B0");
 static_assert(offsetof(WorldUIZoneMap, m_fUnk02B4) == 0x2B4, "WorldUIZoneMap::m_fUnk02B4");
 static_assert(offsetof(WorldUIZoneMap, m_fUnk02B8) == 0x2B8, "WorldUIZoneMap::m_fUnk02B8");
+static_assert(offsetof(WorldUIZoneMap, m_pUnk02C0) == 0x2C0, "WorldUIZoneMap::m_pUnk02C0");
 static_assert(offsetof(WorldUIZoneMap, m_fUnk02C8) == 0x2C8, "WorldUIZoneMap::m_fUnk02C8");
 static_assert(offsetof(WorldUIZoneMap, m_pUnk02D0) == 0x2D0, "WorldUIZoneMap::m_pUnk02D0");
 static_assert(offsetof(WorldUIZoneMap, m_pUnk02E0) == 0x2E0, "WorldUIZoneMap::m_pUnk02E0");

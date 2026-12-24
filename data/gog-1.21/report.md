@@ -76,19 +76,19 @@ Every helper at least 5 handlers call is classified from its own code; 254 helpe
 | Helper | Handlers | Kind | Tag | Lua type | C type | Register | Slots |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x5674b0 | 479 | stack | - | - | - | - | -1 |
-| 0x434660 | 397 | fetch (through calls) | 0, 5, 12 | nil, table or struct | void* | rax | -1 |
+| 0x434660 | 397 | fetch (through calls) | 0, 5, 12 | nil, table or struct | db::Record* | rax | -1 |
 | 0x2303d4 | 206 | fetch | 1 | boolean | bool | al | -1 |
 | 0x11917b8 | 138 | push | 1 | boolean | bool | dl | +1 |
 | 0x553a88 | 129 | push (through calls) | 7 | userdata | BaseClass* | r8 | +1 |
 | 0x22ecdc | 66 | fetch | 3 | number | int32 | eax | -1 |
 | 0x73dbb4 | 66 | fetch | 3 | number | float | xmm0 | -1 |
-| 0x22fb30 | 60 | push (through calls) | 5 | table | void* | rdx | +1 |
+| 0x22fb30 | 60 | push (through calls) | 5 | table | db::Record* | rdx | +1 |
 | 0x434750 | 52 | fetch | 4 | string | const char* | rax | -1 |
 | 0x11982c0 | 20 | push (through calls) | 5, 12 | table or struct | void* | rdx | +1 |
 | 0x70b9b0 | 9 | push (through calls) | 7 | userdata | BaseClass* | r8 | +1 |
 | 0x1d261dc | 7 | push (through calls) | 4 | string | const char* | rdx | +1 |
 
-Forms read through calls: 0x553a88 object (the object in r8, the script class name in rdx; a null object, or one not of that class, gets the class's "None"); 0x22fb30 record (the record in rdx: fields 1 and 2 as light userdata, metatable WBRecordMT); 0x11982c0 list (the container in rdx: a WBLinkedList of the object at element + 32 as GameBase, 40-byte elements); 0x70b9b0 object (the object in r8, the script class name in rdx; a null object, or one not of that class, gets the class's "None"); 0x1d261dc format (the format in rdx, its values after it)
+Forms read through calls: 0x434660 record (the record in rax: fields 1 and 2 as light userdata); 0x553a88 object (the object in r8, the script class name in rdx; a null object, or one not of that class, gets the class's "None"); 0x22fb30 record (the record in rdx: fields 1 and 2 as light userdata, metatable WBRecordMT); 0x11982c0 list (the container in rdx: a WBLinkedList of the object at element + 32 as GameBase, 40-byte elements); 0x70b9b0 object (the object in r8, the script class name in rdx; a null object, or one not of that class, gets the class's "None"); 0x1d261dc format (the format in rdx, its values after it)
 
 Casts (35): the object in rax, or null. 0x55406c GameBase (tag 7); 0x22ec30 CCharacter; 0x22f234 NPC; 0x1b91630 Quest; 0x554ef0 QuestRelay; 0x5c5284 AISpawnerAmbientSet; 0x784b24 CPlayerObj; 0x7ab2b0 CCharacter (tag 7); 0x2205e0 GameBase; 0x640050 AINodeBattle; 0x75e720 KeyFramer; 0x75dcd8 NavMarker; 0x4caf24 AINodeAbstract; 0x7af248 ScriptTimer; 0x4b7ee4 TriggerSpatialBase; 0x554f70 NPC (tag 7); 0x1b91090 CClientCinematicModel; 0x1b910bc CClientKeyframer; 0x7b7224 AISpawnVolume; 0x1b91350 InventoryItemUI; 0x73d9d4 DynamicObjectGroupBrush; 0x74bd78 SpecialFXSeq; 0x1b910e8 Camera; 0x1b90dd0 AINodeAttract; 0x1b91508 MobController; 0x23029c AISpawnerAmbientBase; 0x6d2a3c Prop; 0x1b911c4 CombatProp; 0x54af18 Group; 0x7a9f60 AINodeSet; 0x7b2c78 SeeingStone; 0x1b91064 AvianMarker; 0x1b9137c LightBase; 0x1b91484 LookAtTrigger; 0x1b916e0 ScenarioOverrideVolume
 
@@ -142,20 +142,20 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 614 of 730 |
 | Handlers whose results the walk cannot read (a stack lost) | 0 |
 | Pushes by Lua type | argument 126, boolean 324, nil 1, number 113, string 2, table or struct 24, table 89, userdata 787 |
-| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, float 9, int32 326, not proven 43, uint32 4, void* 102 |
-| Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1, void* 2 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, db::Record* 30, float 9, int32 326, not proven 43, uint32 4, void* 72 |
+| Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, db::Record* 2, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1 |
 
 ## Fields the classes' own functions use
 
 | What | Count |
 | --- | --- |
-| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 24913 |
+| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 24947 |
 | CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4fcbc0 (433 classes, at -0x10, -0x8); 0x7efd10 (1 class, at 0x12b); 0x815dec (433 classes, at -0x10, -0x8); 0x816294 (433 classes, at -0x10, -0x8); 0x189e9c0 (1 class, at 0x12a, 0x138); 0x189ecec (1 class, at 0x128, 0x129) |
 | Functions cut (longer than the walk reads) | 0 |
-| Places touched | 8149 in 238 classes |
-| ... whose width is proven | 7036: 3455 pointers, 857 floats, 25 doubles, 147 flags, 408 integers, 2144 of a kind not proven |
-| ... undecided: only set to constants, or copied with what lies beside it | 911 |
-| ... undecided: 8 bytes moved at once: one field or several | 134 |
+| Places touched | 8150 in 238 classes |
+| ... whose width is proven | 7092: 3536 pointers, 857 floats, 25 doubles, 147 flags, 408 integers, 2119 of a kind not proven |
+| ... undecided: only set to constants, or copied with what lies beside it | 908 |
+| ... undecided: 8 bytes moved at once: one field or several | 82 |
 | ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 51 |
 | ... undecided: an array begins there | 7 |
 | ... undecided: only one byte masked: a field of its own or a part of a wider one | 4 |
@@ -167,12 +167,12 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Pointers followed | 2421, to 1312 kinds of object |
-| ... to an object of a ClassDef class | 134 |
+| Pointers followed | 2424, to 1309 kinds of object |
+| ... to an object of a ClassDef class | 135 |
 | References to objects that may go (roadmap 3.18) | 664, of 111 types |
-| Lists that grow (roadmap 3.18) | 496, of 221 types |
-| Places used of what they lead to | 14285 |
-| ... whose width is proven | 11688 |
+| Lists that grow (roadmap 3.18) | 498, of 222 types |
+| Places used of what they lead to | 14292 |
+| ... whose width is proven | 11728 |
 | Proofs of a class that do not agree | 0 |
 
 ## The game database (schemas.json)
@@ -319,10 +319,10 @@ The engine is the object the global 0x26fe6e8 holds: the one most called through
 
 | What | Count |
 | --- | --- |
-| Objects, tables, functions | 47, 58, 1369 |
+| Objects, tables, functions | 48, 59, 1383 |
 | Globals that lead to them | 18 |
-| Calls through their tables | 3845 |
-| Signatures | destructor 54, partial 217, proven 286, result 812 |
+| Calls through their tables | 3846 |
+| Signatures | destructor 55, partial 219, proven 289, result 820 |
 | Interfaces the exe's texts name | Engine/0x8 IEnginePhysics; Engine+0x38 IEngineAnimation; Engine+0x48 IEngineInput; Engine+0x18.0x68 CMaterialOverrideHandle |
 | Functions they name | Engine/0x8 slot 0x5 RegisterThread; Engine/0x8 slot 0x6 UnregisterThread; Engine+0x18 slot 0x32 BeginRenderTarget; Engine+0x18 slot 0x37 BeginPerspectiveViewport; Engine+0x38 slot 0xe CreateTracker; Engine+0x48 slot 0xb SetControllerPort; Engine+0x48 slot 0xf SetControllerThumbstickDeadzones; Engine.0x12 slot 0x6 HostMesh; Engine+0x18.0x68 slot 0x1 AddRef; Engine+0x18.0x68 slot 0x2 Release; Engine+0x18.0x68 slot 0x3 SetParamFloat; Engine+0x18.0x68 slot 0x7 SetParamVector; Engine+0x18.0x68 slot 0x9 SetParamVector4; Engine+0x18.0x68 slot 0xb SetParamVector2; Engine+0x18.0x68 slot 0xd SetParamMatrix3x4; Engine+0x18.0x68 slot 0xf SetParamMatrix4x4; Engine+0x18.0x68 slot 0x11 SetParamTexture; Engine+0x18.0x68 slot 0x12 SetParamDynamicTexture; Engine+0x18.0x68 slot 0x13 SetParamTextureAnim; Engine+0x18.0x68 slot 0x14 SetParamRenderTarget; Engine+0x18.0x68 slot 0x15 SetParamRenderTargetVis; Engine+0x18.0x68 slot 0x16 SetParamInt; Engine+0x18.0x68 slot 0x1a CopyParam; Engine+0x18.0x68 slot 0x1d RemoveAllOverrides |
 | CONTROL: calls past a table's end | 0 |

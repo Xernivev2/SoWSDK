@@ -36,7 +36,7 @@ from __future__ import annotations
 import os
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from . import __version__, arrays, engineptrs, recordtypes, savedptrs
+from . import __version__, arrays, engineptrs, recordparams, recordtypes, savedptrs
 from .facts import Member
 from .guard import checked_output
 from .inheritance import analyse
@@ -274,10 +274,10 @@ def script_header(cls: str, statics: List[Dict]) -> str:
     calls = [f for f in statics if f["status"] in ("proven", "result") and f.get("everywhere", True)]
     lines: List[str] = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
                         '#include "sow/address.hpp"', ""]
-    named_types = sorted({t[:-1] for f in calls for t in [f["ret"] or ""] + [p for p, _n in f["params"]]
+    named_types = sorted({t[:-1] for t in recordparams.types_in(calls)
                           if t.endswith("*") and t[:-1].isidentifier() and t[:-1] not in ("void", "char")})
-    if named_types:
-        lines += ["namespace sow {"] + [f"class {t};" for t in named_types] + ["}", ""]
+    if structs := recordtypes.structs((), recordparams.types_in(calls))[:-1] + [f"class {t};" for t in named_types]:
+        lines += ["namespace sow {"] + structs + ["}", ""]
 
     def cpp(t: str) -> str:
         # a class by its namespace: inside sow::script::X, a bare X is that namespace, not class X
@@ -293,7 +293,7 @@ def script_header(cls: str, statics: List[Dict]) -> str:
         names = [n_ for _t, n_ in f["params"]]
         ret = cpp(f["ret"] or "void")
         fn = f"{ret} (*)({', '.join(types)})"
-        lines.append(f"// Lua {_users(f['evidence'])}; " + ", ".join(f"{b} {a}" for b, a in f["at"]))
+        lines.append(f"// Lua {_users(f['evidence'])}; " + ", ".join(f"{b} {a}" for b, a in f["at"]) + recordparams.note(f))
         # an attribute goes before every specifier ([dcl.spec]: not between inline and the type)
         lines.append(f"{MARKERS[f['status']]}inline {ret} {f['method']}({', '.join(f'{t} {n_}' for t, n_ in zip(types, names))}) {{")
         lines.append(f"    void* at = sow::Address(sow::ids::{cls}::{f['method']});")
@@ -501,10 +501,10 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     every = arrays.every_field(members, views)
     lines += _enums(every)
     lines += ["", "namespace sow {", ""]
-    lines += recordtypes.structs(every) + savedptrs.structs(every) + engineptrs.structs(every)
+    used = [sg for sg in (*sigs.values(), *(sg for *_x, sg in overridden if sg)) if sg["status"] != "partial"] + calls
+    lines += recordtypes.structs(every, recordparams.types_in(used)) + savedptrs.structs(every) + engineptrs.structs(every)
 
-    used = [sg for sg in sigs.values()] + [sg for *_x, sg in overridden if sg] + calls
-    named_types = {t[:-1] for sg in used for t in [sg["ret"] or ""] + [p for p, _n in sg["params"]]
+    named_types = {t[:-1] for t in recordparams.types_in(used)
                    if t.endswith("*") and t[:-1].isidentifier() and t[:-1] not in ("void", "char")}
     fwd = sorted(({m.points_to for m in every if m.points_to} | named_types) - {name})
     for f in fwd:
@@ -580,7 +580,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                              + (f" ({v['by']})" if v.get("by") else "") + f": {v['evidence']}")
             elif v:
                 same = f"{v['same_as']}'s function, " if v.get("same_as") else ""
-                lines.append(f"    {slot_decl(i, v, sigs.get(i))}  // slot {_hx(i)}, {same}Lua {_users(v['evidence'])}")
+                lines.append(f"    {slot_decl(i, v, sigs.get(i))}  // slot {_hx(i)}, {same}Lua {_users(v['evidence'])}{recordparams.note(sigs.get(i) or {})}")
             else:
                 note = notes.get(i)
                 tail = f"  // called by Lua {_users(users)}" if users else ""
@@ -596,7 +596,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
             "called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return",
             "type is unproven is declared void, marked; calling it warns:"])
         for f in calls:
-            lines.append(f"    // Lua {_users(f['evidence'])}; " + ", ".join(f"{b} {a}" for b, a in f["at"]))
+            lines.append(f"    // Lua {_users(f['evidence'])}; " + ", ".join(f"{b} {a}" for b, a in f["at"]) + recordparams.note(f))
             lines += [f"    {x}" for x in method_call(name, f)]
         lines.append("")
     rest = [f for f in functions if f not in calls]

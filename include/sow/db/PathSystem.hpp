@@ -10,6 +10,7 @@
 namespace sow::db {
 
 // PathSystem.ConnectionGeneration
+// in the game's category PathSystem/ConnectionGeneration
 struct PathSystem_ConnectionGeneration : Record {
     static constexpr const char* kPath = "PathSystem.ConnectionGeneration";
     static constexpr const char* kType = "ConnectionGeneration";
@@ -80,12 +81,14 @@ struct PathSystem_Constants : Record {
 };
 
 // PathSystem.DynamicNavMeshPieceCarverGroups
+// in the game's category PathSystem/DynamicNavMeshPieceCarverGroups
 struct PathSystem_DynamicNavMeshPieceCarverGroups : Record {
     static constexpr const char* kPath = "PathSystem.DynamicNavMeshPieceCarverGroups";
     static constexpr const char* kType = "DynamicNavMeshPieceCarverGroups";
 };
 
 // PathSystem.DynamicOffMeshLinkType
+// in the game's category PathSystem/DynamicOffMeshLinkType
 struct PathSystem_DynamicOffMeshLinkType : Record {
     static constexpr const char* kPath = "PathSystem.DynamicOffMeshLinkType";
     static constexpr const char* kType = "DynamicOffMeshLinkType";
@@ -122,6 +125,7 @@ struct PathSystem_DynamicOffMeshLinkType : Record {
 };
 
 // PathSystem.MaxSlope
+// in the game's category PathSystem/MaxSlope
 struct PathSystem_MaxSlope : Record {
     static constexpr const char* kPath = "PathSystem.MaxSlope";
     static constexpr const char* kType = "MaxSlope";
@@ -130,12 +134,14 @@ struct PathSystem_MaxSlope : Record {
 };
 
 // PathSystem.MoveStates
+// in the game's category PathSystem/MoveStates
 struct PathSystem_MoveStates : Record {
     static constexpr const char* kPath = "PathSystem.MoveStates";
     static constexpr const char* kType = "MoveStates";
 };
 
 // PathSystem.ObstacleCosts
+// in the game's category PathSystem/ObstacleCosts
 struct PathSystem_ObstacleCosts : Record {
     static constexpr const char* kPath = "PathSystem.ObstacleCosts";
     static constexpr const char* kType = "ObstacleCosts";
@@ -146,6 +152,7 @@ struct PathSystem_ObstacleCosts : Record {
 };
 
 // PathSystem.ObstacleExclusionSetsCharacter
+// in the game's category PathSystem/ObstacleExclusionSets/Character
 struct PathSystem_ObstacleExclusionSetsCharacter : PathSystem_ObstacleExclusionSets {
     static constexpr const char* kPath = "PathSystem.ObstacleExclusionSetsCharacter";
     static constexpr const char* kType = "ObstacleExclusionSetsCharacter";
@@ -154,12 +161,14 @@ struct PathSystem_ObstacleExclusionSetsCharacter : PathSystem_ObstacleExclusionS
 };
 
 // PathSystem.ObstacleExclusionSetsObstacle
+// in the game's category PathSystem/ObstacleExclusionSets/Obstacle
 struct PathSystem_ObstacleExclusionSetsObstacle : PathSystem_ObstacleExclusionSets {
     static constexpr const char* kPath = "PathSystem.ObstacleExclusionSetsObstacle";
     static constexpr const char* kType = "ObstacleExclusionSetsObstacle";
 };
 
 // PathSystem.ObstacleExclusions
+// in the game's category PathSystem/ObstacleExclusions
 struct PathSystem_ObstacleExclusions : Record {
     static constexpr const char* kPath = "PathSystem.ObstacleExclusions";
     static constexpr const char* kType = "ObstacleExclusions";
@@ -174,6 +183,7 @@ struct PathSystem_OffMeshCapabilities : Record {
 };
 
 // PathSystem.OffMeshCapabilitySet
+// in the game's category PathSystem/OffMeshCapabilitySets
 struct PathSystem_OffMeshCapabilitySet : Record {
     static constexpr const char* kPath = "PathSystem.OffMeshCapabilitySet";
     static constexpr const char* kType = "OffMeshCapabilitySet";
@@ -183,6 +193,7 @@ struct PathSystem_OffMeshCapabilitySet : Record {
 };
 
 // PathSystem.QueryProfileSet
+// in the game's category PathSystem/QueryProfileSets
 struct PathSystem_QueryProfileSet : Record {
     static constexpr const char* kPath = "PathSystem.QueryProfileSet";
     static constexpr const char* kType = "QueryProfileSet";
@@ -197,6 +208,7 @@ struct PathSystem_QueryProfileSet : Record {
 };
 
 // PathSystem.QueryProfiles
+// in the game's category PathSystem/QueryProfiles
 struct PathSystem_QueryProfiles : Record {
     static constexpr const char* kPath = "PathSystem.QueryProfiles";
     static constexpr const char* kType = "QueryProfiles";
@@ -221,6 +233,7 @@ struct PathSystem_QueryProfiles : Record {
 };
 
 // PathSystem.Shapes
+// in the game's category PathSystem/Shapes
 struct PathSystem_Shapes : Record {
     static constexpr const char* kPath = "PathSystem.Shapes";
     static constexpr const char* kType = "Shapes";

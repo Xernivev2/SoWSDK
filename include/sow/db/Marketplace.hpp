@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Marketplace.Contracts
+// in the game's category Marketplace/Contracts
 struct Marketplace_Contracts : Record {
     static constexpr const char* kPath = "Marketplace.Contracts";
     static constexpr const char* kType = "Contracts";
@@ -83,6 +84,7 @@ struct Marketplace_FMBType : Record {
 };
 
 // Marketplace.FactionMemberBuilder
+// in the game's category Marketplace/Builders/FactionMember/Preset
 struct Marketplace_FactionMemberBuilder : Record {
     static constexpr const char* kPath = "Marketplace.FactionMemberBuilder";
     static constexpr const char* kType = "FactionMemberBuilder";
@@ -96,6 +98,7 @@ struct Marketplace_FactionMemberBuilder : Record {
 };
 
 // Marketplace.GearBuilder
+// in the game's category Marketplace/Builders/Item/Gear
 struct Marketplace_GearBuilder : Record {
     static constexpr const char* kPath = "Marketplace.GearBuilder";
     static constexpr const char* kType = "GearBuilder";
@@ -108,6 +111,7 @@ struct Marketplace_GearBuilder : Record {
 };
 
 // Marketplace.Icon
+// in the game's category Marketplace/Icons
 struct Marketplace_Icon : Record {
     static constexpr const char* kPath = "Marketplace.Icon";
     static constexpr const char* kType = "Icon";
@@ -118,6 +122,7 @@ struct Marketplace_Icon : Record {
 };
 
 // Marketplace.Image
+// in the game's category Marketplace/Images
 struct Marketplace_Image : Record {
     static constexpr const char* kPath = "Marketplace.Image";
     static constexpr const char* kType = "Image";

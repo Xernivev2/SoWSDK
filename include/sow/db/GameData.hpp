@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // GameData.Bool
+// in the game's category GameData/Predicate/Bools
 struct GameData_Bool : Record {
     static constexpr const char* kPath = "GameData.Bool";
     static constexpr const char* kType = "Bool";
@@ -17,6 +18,7 @@ struct GameData_Bool : Record {
 };
 
 // GameData.Float
+// in the game's category GameData/Predicate/Floats
 struct GameData_Float : Record {
     static constexpr const char* kPath = "GameData.Float";
     static constexpr const char* kType = "Float";
@@ -25,6 +27,7 @@ struct GameData_Float : Record {
 };
 
 // GameData.GameDataPredicate
+// in the game's category GameData/Predicate
 struct GameData_GameDataPredicate : Record {
     static constexpr const char* kPath = "GameData.GameDataPredicate";
     static constexpr const char* kType = "GameDataPredicate";
@@ -45,6 +48,7 @@ struct GameData_GameDataPredicate : Record {
 };
 
 // GameData.GameStateValidation
+// in the game's category GameData/GameStateValidation
 struct GameData_GameStateValidation : Record {
     static constexpr const char* kPath = "GameData.GameStateValidation";
     static constexpr const char* kType = "GameStateValidation";
@@ -61,6 +65,7 @@ struct GameData_GameStateValidation : Record {
 };
 
 // GameData.Int
+// in the game's category GameData/Predicate/Ints
 struct GameData_Int : Record {
     static constexpr const char* kPath = "GameData.Int";
     static constexpr const char* kType = "Int";
@@ -69,6 +74,7 @@ struct GameData_Int : Record {
 };
 
 // GameData.Variable (type GameDataVariable)
+// in the game's category GameData/Variables
 struct GameData_Variable : Record {
     static constexpr const char* kPath = "GameData.Variable";
     static constexpr const char* kType = "GameDataVariable";

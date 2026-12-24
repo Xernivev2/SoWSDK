@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // FortAssault.AISetup
+// in the game's category FortAssault/AISetup
 struct FortAssault_AISetup : Record {
     static constexpr const char* kPath = "FortAssault.AISetup";
     static constexpr const char* kType = "AISetup";
@@ -20,6 +21,7 @@ struct FortAssault_AISetup : Record {
 };
 
 // FortAssault.Composition
+// in the game's category FortAssault/Composition
 struct FortAssault_Composition : Record {
     static constexpr const char* kPath = "FortAssault.Composition";
     static constexpr const char* kType = "Composition";
@@ -40,6 +42,7 @@ struct FortAssault_Composition : Record {
 };
 
 // FortAssault.Filter
+// in the game's category FortAssault/Filter
 struct FortAssault_Filter : Record {
     static constexpr const char* kPath = "FortAssault.Filter";
     static constexpr const char* kType = "Filter";
@@ -56,6 +59,7 @@ struct FortAssault_Filter : Record {
 };
 
 // FortAssault.Modifier
+// in the game's category FortAssault/Modifiers
 struct FortAssault_Modifier : Record {
     static constexpr const char* kPath = "FortAssault.Modifier";
     static constexpr const char* kType = "Modifier";
@@ -76,6 +80,7 @@ struct FortAssault_Modifier : Record {
 };
 
 // FortAssault.Setup
+// in the game's category FortAssault/Setup
 struct FortAssault_Setup : Record {
     static constexpr const char* kPath = "FortAssault.Setup";
     static constexpr const char* kType = "Setup";
@@ -109,12 +114,14 @@ struct FortAssault_Setup : Record {
 };
 
 // FortAssault.Side
+// in the game's category FortAssault/Side
 struct FortAssault_Side : Record {
     static constexpr const char* kPath = "FortAssault.Side";
     static constexpr const char* kType = "Side";
 };
 
 // FortAssault.SpawnTag
+// in the game's category FortAssault/SpawnTag
 struct FortAssault_SpawnTag : Record {
     static constexpr const char* kPath = "FortAssault.SpawnTag";
     static constexpr const char* kType = "SpawnTag";
@@ -133,12 +140,14 @@ struct FortAssault_SpawnTag : Record {
 };
 
 // FortAssault.Stage
+// in the game's category FortAssault/Stage
 struct FortAssault_Stage : Record {
     static constexpr const char* kPath = "FortAssault.Stage";
     static constexpr const char* kType = "Stage";
 };
 
 // FortAssault.StageList
+// in the game's category FortAssault/StageList
 struct FortAssault_StageList : Record {
     static constexpr const char* kPath = "FortAssault.StageList";
     static constexpr const char* kType = "StageList";

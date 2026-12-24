@@ -260,7 +260,7 @@ public:
         Reference<BaseClass> m_refUnk0610;       // +0x610  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
         uint32 m_Unk0638;                        // +0x638  kind not proven: compared with zero, Steam 0x5ba632, GOG 0x6ecd82
         uint8 _pad_063C[0x4];
-        db::Interface_CameraState* m_pUnk0640;   // +0x640  it leads to a Interface.CameraState record: a getter of its settings is handed it, Steam 0x5ba844, GOG 0x6ecf94; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Interface_CameraState* m_pUnk0640;   // +0x640  it leads to an Interface.CameraState record: a getter of its settings is handed it, Steam 0x5ba844, GOG 0x6ecf94; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk0648;                        // +0x648  kind not proven: compared, Steam 0x5b9d50, GOG 0x6ec4a0
         uint64 m_Unk0650;                        // +0x650  kind not proven: compared, Steam 0x5b9d67, GOG 0x6ec4b7
         uint64 m_Unk0658;                        // +0x658  kind not proven: compared with zero, Steam 0x5b9b27, GOG 0x6ec277

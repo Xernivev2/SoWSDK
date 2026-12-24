@@ -193,7 +193,7 @@ def test_a_free_function_with_an_unproven_result_warns(have_headers):
     """System::DisableAlarm's parameters are proven, its return type not: declared void and marked,
     a call warns (C4996), as a method's does."""
     src = ('#include "sow/sow.hpp"\n'
-           "void f(void* p) { sow::script::System::DisableAlarm(p); }\n"
+           "void f(sow::db::AI_SpawnAmbientAlarmArea* p) { sow::script::System::DisableAlarm(p); }\n"
            "int main() { return 0; }\n")
     ok, out = compile_check(INCLUDE, src)
     assert not ok and "C4996" in out and "return type not proven" in out
@@ -255,21 +255,33 @@ def _table_reads(asm):
 
 
 def _plan():
-    """Steam's classes, slot plan, named slots, their signatures and arguments.json (no exe)."""
+    """Steam's classes, slot plan, named slots, their signatures, with the records among their parameters typed, and arguments.json (no exe)."""
     from sdkgen import derive, signatures
     from sdkgen.__main__ import _catalogs, slot_plan
     cats = _catalogs()
     classes, _, _, _, plan, binds = slot_plan(cats, "steam-1.21")
     named, _ = derive.slot_names(classes, plan, binds)
     args = cats["steam-1.21"]["arguments"]
-    return classes, plan, named, signatures.signatures(classes, named, args), args
+    return classes, plan, named, _with_records(cats, signatures.signatures(classes, named, args)), args
+
+
+def _with_records(cats, sigs):
+    """The signatures as the headers declare them: the parameters and results that are the database's records typed (roadmap 3.21)."""
+    from sdkgen import categories, recordparams, recordtypes, setnames
+    from sdkgen.__main__ import slot_plan
+    declared, names = {b: c["schemas"] for b, c in cats.items()}, sorted(cats["steam-1.21"]["database"]["categories"])
+    types = recordtypes.Types(declared["steam-1.21"]["types"])
+    of, _against = categories.types_of(names, {b: c["database"]["read_as"] for b, c in cats.items()}, types)
+    known = recordparams.Records({b: c["arguments"] for b, c in cats.items()}, of, types, {**setnames.declared(declared), **categories.as_settings(names, of)})
+    return known.slots(sigs, {b: slot_plan(cats, b)[0] for b in cats})
 
 
 def _unnamed():
     """What the code proves of Steam's unnamed slots, for those whose signature the headers declare."""
     from sdkgen import slotproof
+    from sdkgen.__main__ import _catalogs
     classes, plan, named, _sigs, args = _plan()
-    return {k: g for k, g in slotproof.signatures(classes, plan, named, args).items() if g["status"] != "partial"}
+    return {k: g for k, g in _with_records(_catalogs(), slotproof.signatures(classes, plan, named, args)).items() if g["status"] != "partial"}
 
 
 def _arg(t, j):

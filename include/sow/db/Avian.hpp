@@ -28,6 +28,7 @@ struct Avian_AnimationVariantEntry : Record {
 };
 
 // Avian.Definition
+// in the game's category Avian/Definition
 struct Avian_Definition : Record {
     static constexpr const char* kPath = "Avian.Definition";
     static constexpr const char* kType = "Definition";

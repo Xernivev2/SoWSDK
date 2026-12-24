@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import re
 import struct
+import zlib
 from collections import Counter
 from typing import Callable, Dict, FrozenSet, Iterator, List, NamedTuple, Optional, Tuple
 
@@ -116,7 +117,7 @@ class Made:
     def _put(self, at: int, layout: Dict[str, int], values: Dict[str, Tuple[int, int]]) -> None:
         self.blocks += [(at + layout[k], v.to_bytes(size, "little")) for k, (size, v) in values.items()]
 
-    def give(self, p: After) -> After:
+    def give(self, p: Program) -> Program:
         for at, data in self.blocks:
             p.put_bytes(at, data)
         return p
@@ -300,6 +301,25 @@ def finds(pe, memory: Memory, quiet, hash_of, f: int, names: List[str]) -> bool:
     return got == [0] + [made.categories[n] for n in names[1:]] + [0]
 
 
+def finds_record(pe, f: int) -> bool:
+    """Does `f`, given the address of a reference (a record's hash, then its category's) and a category, return that category's record of
+    that hash, or null?"""
+    names, hash_of = ["Absent", "One", "Two", "Three", "Four", "Five", "Six"], lambda t: zlib.crc32(t.encode("ascii"))
+    made = Made([("Some/Category", "", [], names[1:]), ("Other/Category", "", [], names[:1])], hash_of)
+    at, insns = made.categories["Some/Category"], {}
+    try:
+        for n, category in [(n, at) for n in names] + [(names[1], 0)]:
+            p = made.give(Program(pe, None, insns))
+            p.put_bytes(OUT, struct.pack("<II", hash_of(n), hash_of("Some/Category")))
+            p.reg.update(rcx=OUT, rdx=category)
+            p.call(f, STEPS)
+            if p.reg["rax"] != (made.records.get(("Some/Category", n), 0) if category else 0):
+                return False
+    except EmuError:
+        return False
+    return True
+
+
 def binder(pe, memory: Memory, quiet, hash_of, table: int, module: Module, samples: List[Dict]) -> int:
     """The function that stores each category's type, among those that load the table of modules. `samples`: record
     types with settings, as {"at", "path", "settings_at", "rows"}, `rows` the (hash, type number, how many) of each
@@ -359,15 +379,15 @@ def read(pe, memory: Memory, quiet, hash_at: int, types: List[Dict]) -> Dict:
             "modules_at": f"{table:#x}",
             "modules": [{"name": m.name, "types_at": f"{m.types_at:#x}", "enums_at": f"{m.enums_at:#x}",
                          "types": [names[t] for t in m.types]} for m in found],
-            "kept_by": f"{keeper:#x}", "categories": {n: f"{globals_[n]:#x}" for n in sorted(globals_)}}
+            "kept_by": f"{keeper:#x}", "categories": {n: f"{globals_[n]:#x}" for n in sorted(globals_)}, "read_as": {}}
 
 
 def dump(doc: Dict, head: Dict) -> str:
-    """`database.json`'s text: one line for each module's types and for each category."""
-    out = [f' "{k}": {json.dumps(v)},' for k, v in list(head.items()) + list(doc.items()) if k not in ("modules", "categories")]
+    """`database.json`'s text: one line for each module's types, for each category and for what its records are read as (categories.py)."""
+    out = [f' "{k}": {json.dumps(v)},' for k, v in list(head.items()) + list(doc.items()) if k not in ("modules", "categories", "read_as")]
     out.append(' "modules": [\n' + ",\n".join("  " + json.dumps(m, separators=(",", ":")) for m in doc["modules"]) + "\n ],")
-    rows = [f"  {json.dumps(n)}: {json.dumps(at)}" for n, at in doc["categories"].items()]
-    return "\n".join(["{"] + out + [' "categories": {\n' + ",\n".join(rows) + "\n }", "}", ""])
+    keyed = [f' "{k}": {{\n' + ",\n".join(f"  {json.dumps(n)}: {json.dumps(v)}" for n, v in doc[k].items()) + "\n }" for k in ("categories", "read_as")]
+    return "\n".join(["{"] + out + [",\n".join(keyed), "}", ""])
 
 
 def hasher(doc: Dict) -> Callable[[str], int]:
@@ -383,7 +403,7 @@ def agree(a: Dict, b: Dict) -> bool:
 
 def neutral(d: Dict) -> Tuple:
     return d["hash"]["classes"], [(m["name"], m["types"]) for m in d["modules"]], sorted(d["categories"]), \
-        int(d["database"], 16) - int(d["manager"], 16)
+        {c: sorted(by) for c, by in d["read_as"].items()}, int(d["database"], 16) - int(d["manager"], 16)
 
 
 def compare_line(a: Dict, b: Dict) -> str:

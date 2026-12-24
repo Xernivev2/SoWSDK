@@ -95,7 +95,7 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None, extra=None) ->
             row["selects"] = v["selects"]
         if v.get("fetch"):
             h, kind, ct = v["fetch"]
-            row["fetch"] = {"by": h, "kind": kind, "c_type": ct}
+            row["fetch"] = {"by": h, "kind": kind, "c_type": ct, **({"category": v["category"]} if "category" in v else {})}
         args[str(k)] = row
     return {"class": b.cls, "member": b.member, "lua_args": got.get("lua_args"), "lua_results": b.results,
             "self_arg": got.get("self_arg"), "args": args, "flows": flows, "moved": got.get("moved"),

@@ -9,6 +9,10 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_CharacterType;
+}  // namespace db
+
 class BaseClass;
 class GameBase;
 
@@ -63,8 +67,8 @@ public:
     }
 
     uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x78eec6, GOG 0x788cce
-    // +0x2B8  8 bytes moved at once, one field or several: read, Steam 0x1acf878, GOG 0x1aeee38
-    uint8 _pad_02B4[0xC];
+    uint8 _pad_02B4[0x4];
+    db::Combat_CharacterType* m_pUnk02B8;        // +0x2B8  it leads to a Combat.CharacterType record: a record of the category Combat/CharacterType is stored in it, Steam 0x1acf680, GOG 0x1aeec40; an address is stored in it, Steam 0x1acf680, GOG 0x1aeec40
     float m_fRadius;                             // +0x2C0  derived
     //     Property Radius: its class's reader 0x6f0c7a0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02C4[0x4];
@@ -73,6 +77,7 @@ public:
 };
 static_assert(sizeof(AINodeAttackFixedTarget) == 0x308, "AINodeAttackFixedTarget size");
 static_assert(offsetof(AINodeAttackFixedTarget, m_nUnk02B0) == 0x2B0, "AINodeAttackFixedTarget::m_nUnk02B0");
+static_assert(offsetof(AINodeAttackFixedTarget, m_pUnk02B8) == 0x2B8, "AINodeAttackFixedTarget::m_pUnk02B8");
 static_assert(offsetof(AINodeAttackFixedTarget, m_fRadius) == 0x2C0, "AINodeAttackFixedTarget::m_fRadius");
 static_assert(offsetof(AINodeAttackFixedTarget, m_refUnk02C8) == 0x2C8, "AINodeAttackFixedTarget::m_refUnk02C8");
 static_assert(offsetof(AINodeAttackFixedTarget, m_aUnk02F0) == 0x2F0, "AINodeAttackFixedTarget::m_aUnk02F0");

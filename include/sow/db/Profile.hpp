@@ -9,6 +9,7 @@
 namespace sow::db {
 
 // Profile.ActionAlias
+// in the game's category Profile/ActionAlias
 struct Profile_ActionAlias : Record {
     static constexpr const char* kPath = "Profile.ActionAlias";
     static constexpr const char* kType = "ActionAlias";
@@ -29,6 +30,7 @@ struct Profile_Analog : Record {
 };
 
 // Profile.BindingBugFix
+// in the game's category Profile/BindingBugFix
 struct Profile_BindingBugFix : Record {
     static constexpr const char* kPath = "Profile.BindingBugFix";
     static constexpr const char* kType = "BindingBugFix";
@@ -42,6 +44,7 @@ struct Profile_BindingBugFix : Record {
 };
 
 // Profile.BindingSet
+// in the game's category Profile/BindingSets
 struct Profile_BindingSet : Record {
     static constexpr const char* kPath = "Profile.BindingSet";
     static constexpr const char* kType = "BindingSet";
@@ -98,6 +101,7 @@ struct Profile_Bindings_Orbis : Record {
 };
 
 // Profile.Bindings PC (type BindingsPC)
+// in the game's category Profile/Inputs/PC/Bindings
 struct Profile_Bindings_PC : Record {
     static constexpr const char* kPath = "Profile.Bindings PC";
     static constexpr const char* kType = "BindingsPC";
@@ -155,6 +159,7 @@ struct Profile_Button_Orbis : Record {
 };
 
 // Profile.Button PC (type ButtonPC)
+// in the game's category Profile/Inputs/PC/Buttons
 struct Profile_Button_PC : Record {
     static constexpr const char* kPath = "Profile.Button PC";
     static constexpr const char* kType = "ButtonPC";
@@ -180,12 +185,14 @@ struct Profile_Button_PC : Record {
 };
 
 // Profile.CharacterModelBindingOverrideType
+// in the game's category Profile/CharacterModelBindingOverrideType
 struct Profile_CharacterModelBindingOverrideType : Record {
     static constexpr const char* kPath = "Profile.CharacterModelBindingOverrideType";
     static constexpr const char* kType = "CharacterModelBindingOverrideType";
 };
 
 // Profile.CommandSet
+// in the game's category Profile/CommandSets
 struct Profile_CommandSet : Record {
     static constexpr const char* kPath = "Profile.CommandSet";
     static constexpr const char* kType = "CommandSet";
@@ -207,6 +214,7 @@ struct Profile_CommandSet : Record {
 };
 
 // Profile.CommandSetPriority
+// in the game's category Profile/CommandSetPriority
 struct Profile_CommandSetPriority : Record {
     static constexpr const char* kPath = "Profile.CommandSetPriority";
     static constexpr const char* kType = "CommandSetPriority";
@@ -216,6 +224,7 @@ struct Profile_CommandSetPriority : Record {
 };
 
 // Profile.Commands
+// in the game's category Profile/Commands
 struct Profile_Commands : Record {
     static constexpr const char* kPath = "Profile.Commands";
     static constexpr const char* kType = "Commands";
@@ -275,6 +284,7 @@ struct Profile_CopyBindings_PC : Record {
 };
 
 // Profile.Gesture
+// in the game's category Profile/Gesture
 struct Profile_Gesture : Record {
     static constexpr const char* kPath = "Profile.Gesture";
     static constexpr const char* kType = "Gesture";
@@ -286,6 +296,7 @@ struct Profile_Gesture : Record {
 };
 
 // Profile.GlobalOptions
+// in the game's category Profile/GlobalOptions
 struct Profile_GlobalOptions : Record {
     static constexpr const char* kPath = "Profile.GlobalOptions";
     static constexpr const char* kType = "GlobalOptions";
@@ -300,6 +311,7 @@ struct Profile_GlobalOptions : Record {
 };
 
 // Profile.Multiplayer
+// in the game's category Profile/Multiplayer
 struct Profile_Multiplayer : Record {
     static constexpr const char* kPath = "Profile.Multiplayer";
     static constexpr const char* kType = "Multiplayer";
@@ -357,6 +369,7 @@ struct Profile_PCKeyboardOverride : Record {
 };
 
 // Profile.Sound
+// in the game's category Profile/Sound
 struct Profile_Sound : Record {
     static constexpr const char* kPath = "Profile.Sound";
     static constexpr const char* kType = "Sound";
@@ -366,6 +379,7 @@ struct Profile_Sound : Record {
 };
 
 // Profile.Speech
+// in the game's category Profile/Speech
 struct Profile_Speech : Record {
     static constexpr const char* kPath = "Profile.Speech";
     static constexpr const char* kType = "Speech";
@@ -379,6 +393,7 @@ struct Profile_Speech : Record {
 };
 
 // Profile.UIActionIDBindings
+// in the game's category Profile/UIActionIDBindings
 struct Profile_UIActionIDBindings : Record {
     static constexpr const char* kPath = "Profile.UIActionIDBindings";
     static constexpr const char* kType = "UIActionIDBindings";
@@ -397,6 +412,7 @@ struct Profile_UIActionIDBindings : Record {
 };
 
 // Profile.UIActionIDBindingsKeyboard
+// in the game's category Profile/UIActionIDBindingsKeyboard
 struct Profile_UIActionIDBindingsKeyboard : Record {
     static constexpr const char* kPath = "Profile.UIActionIDBindingsKeyboard";
     static constexpr const char* kType = "UIActionIDBindingsKeyboard";

@@ -40,7 +40,7 @@ value. A member's width is the one it is read from memory at.
   that slot or a later pop or guard drops it (the 125 Serialize handlers push the object a name
   names, then keep only their argument). The script class the push names is only a use: the push
   checks the class itself and pushes the class's None on a mismatch;
-- const char*: pushed as a string; void*: pushed as a record or a list, or read through (8 bytes
+- const char*: pushed as a string; db::Record*: pushed as a record; void*: pushed as a list, or read through (8 bytes
   used as an address, which an order against another address compares as unsigned: a string's
   assignment written out in place asks whether the text lies in its own buffer);
 - int8 .. int64 (uint8 .. uint64): tested or compared at 1 .. 8 bytes and branched on as signed
@@ -54,6 +54,7 @@ import collections
 from typing import Dict, List, Optional, Tuple
 
 from .argvalues import CONV, FIELDS, carried, is_ret, target_json, through_json
+from .luaforms import RECORD
 
 WIDE = 16                                           # an xmm register read whole: no width proven
 
@@ -334,7 +335,7 @@ def c_type(reg: str, evidence: List[Tuple], read: Optional[int] = None) -> Optio
     if "object" in forms:
         return next(p.get("c_type") for p in pushes if p.get("form") == "object")
     if forms & {"record", "list"}:
-        return "void*"
+        return RECORD if "list" not in forms else "void*"
     if "format" in forms or any(p.get("lua_type") == "string" for p in pushes):
         return "const char*"
     if width == 8 and "dereferenced" in uses:       # read through: an address, ordered as unsigned

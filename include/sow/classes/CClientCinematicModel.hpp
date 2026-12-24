@@ -11,8 +11,13 @@
 namespace sow {
 
 namespace db {
+struct Client_ClientFXList;
+struct Client_ClientFXSequence;
+struct Combat_SeverAction;
 struct Combat_SeverSetup;
 struct Combat_Tree;
+struct Inventory_ArmorData;
+struct Record;
 }  // namespace db
 
 // CClientCinematicModel
@@ -41,29 +46,29 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
     // type is unproven is declared void, marked; calling it warns:
-    // Lua CClientCinematicModel:ApplySeverAction; Steam 0x1d63cc8, Gog 0x1d7d848
-    SOW_UNPROVEN_RESULT void ApplySeverAction(void* pArg1, bool bArg2) {
+    // Lua CClientCinematicModel:ApplySeverAction; Steam 0x1d63cc8, Gog 0x1d7d848; pSeverAction: of Combat/Sever/Actions
+    SOW_UNPROVEN_RESULT void ApplySeverAction(db::Combat_SeverAction* pSeverAction, bool bArg2) {
         void* at = sow::Address(sow::ids::CClientCinematicModel::ApplySeverAction);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CClientCinematicModel::ApplySeverAction);
         }
-        return reinterpret_cast<void (*)(CClientCinematicModel*, void*, bool)>(at)(this, pArg1, bArg2);
+        return reinterpret_cast<void (*)(CClientCinematicModel*, db::Combat_SeverAction*, bool)>(at)(this, pSeverAction, bArg2);
     }
-    // Lua CClientCinematicModel:AttachCinemaArmor; Steam 0x1d63da4, Gog 0x1d7d924
-    bool AttachCinemaArmor(void* pCinemaArmor) {
+    // Lua CClientCinematicModel:AttachCinemaArmor; Steam 0x1d63da4, Gog 0x1d7d924; pCinemaArmor: of Inventory/ArmorData
+    bool AttachCinemaArmor(db::Inventory_ArmorData* pCinemaArmor) {
         void* at = sow::Address(sow::ids::CClientCinematicModel::AttachCinemaArmor);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CClientCinematicModel::AttachCinemaArmor);
         }
-        return reinterpret_cast<bool (*)(CClientCinematicModel*, void*)>(at)(this, pCinemaArmor);
+        return reinterpret_cast<bool (*)(CClientCinematicModel*, db::Inventory_ArmorData*)>(at)(this, pCinemaArmor);
     }
-    // Lua CClientCinematicModel:AttachCinemaWeapon; Steam 0x1d63dd0, Gog 0x1d7d950
-    SOW_UNPROVEN_RESULT void AttachCinemaWeapon(void* pCinemaWeapon) {
+    // Lua CClientCinematicModel:AttachCinemaWeapon; Steam 0x1d63dd0, Gog 0x1d7d950; pCinemaWeapon: of Inventory/EquippedWeaponData
+    SOW_UNPROVEN_RESULT void AttachCinemaWeapon(db::Record* pCinemaWeapon) {
         void* at = sow::Address(sow::ids::CClientCinematicModel::AttachCinemaWeapon);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CClientCinematicModel::AttachCinemaWeapon);
         }
-        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(at)(this, pCinemaWeapon);
+        return reinterpret_cast<void (*)(CClientCinematicModel*, db::Record*)>(at)(this, pCinemaWeapon);
     }
     // Lua CClientCinematicModel:DetachCinemaWeapons; Steam 0x1d648d8, Gog 0x1d7e458
     SOW_UNPROVEN_RESULT void DetachCinemaWeapons() {
@@ -73,37 +78,37 @@ public:
         }
         return reinterpret_cast<void (*)(CClientCinematicModel*)>(at)(this);
     }
-    // Lua CClientCinematicModel:StartCinemaEffectOnCharacter; Steam 0x1d685a4, Gog 0x1d82124
-    SOW_UNPROVEN_RESULT void StartCinemaEffectOnCharacter(void* pArg1) {
+    // Lua CClientCinematicModel:StartCinemaEffectOnCharacter; Steam 0x1d685a4, Gog 0x1d82124; pClientFXList: of Client/ClientFXList
+    SOW_UNPROVEN_RESULT void StartCinemaEffectOnCharacter(db::Client_ClientFXList* pClientFXList) {
         void* at = sow::Address(sow::ids::CClientCinematicModel::StartCinemaEffectOnCharacter);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CClientCinematicModel::StartCinemaEffectOnCharacter);
         }
-        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(CClientCinematicModel*, db::Client_ClientFXList*)>(at)(this, pClientFXList);
     }
-    // Lua CClientCinematicModel:StartCinemaEffectSequenceOnCharacter; Steam 0x1d685b0, Gog 0x1d82130
-    SOW_UNPROVEN_RESULT void StartCinemaEffectSequenceOnCharacter(void* pArg1) {
+    // Lua CClientCinematicModel:StartCinemaEffectSequenceOnCharacter; Steam 0x1d685b0, Gog 0x1d82130; pClientFXSequence: of Client/ClientFXSequence
+    SOW_UNPROVEN_RESULT void StartCinemaEffectSequenceOnCharacter(db::Client_ClientFXSequence* pClientFXSequence) {
         void* at = sow::Address(sow::ids::CClientCinematicModel::StartCinemaEffectSequenceOnCharacter);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CClientCinematicModel::StartCinemaEffectSequenceOnCharacter);
         }
-        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(CClientCinematicModel*, db::Client_ClientFXSequence*)>(at)(this, pClientFXSequence);
     }
-    // Lua CClientCinematicModel:StopCinemaEffectOnCharacter; Steam 0x1d685cc, Gog 0x1d8214c
-    SOW_UNPROVEN_RESULT void StopCinemaEffectOnCharacter(void* pArg1) {
+    // Lua CClientCinematicModel:StopCinemaEffectOnCharacter; Steam 0x1d685cc, Gog 0x1d8214c; pClientFXList: of Client/ClientFXList
+    SOW_UNPROVEN_RESULT void StopCinemaEffectOnCharacter(db::Client_ClientFXList* pClientFXList) {
         void* at = sow::Address(sow::ids::CClientCinematicModel::StopCinemaEffectOnCharacter);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CClientCinematicModel::StopCinemaEffectOnCharacter);
         }
-        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(CClientCinematicModel*, db::Client_ClientFXList*)>(at)(this, pClientFXList);
     }
-    // Lua CClientCinematicModel:StopCinemaEffectSequenceOnCharacter; Steam 0x1d685d8, Gog 0x1d82158
-    SOW_UNPROVEN_RESULT void StopCinemaEffectSequenceOnCharacter(void* pArg1) {
+    // Lua CClientCinematicModel:StopCinemaEffectSequenceOnCharacter; Steam 0x1d685d8, Gog 0x1d82158; pClientFXSequence: of Client/ClientFXSequence
+    SOW_UNPROVEN_RESULT void StopCinemaEffectSequenceOnCharacter(db::Client_ClientFXSequence* pClientFXSequence) {
         void* at = sow::Address(sow::ids::CClientCinematicModel::StopCinemaEffectSequenceOnCharacter);
         if (at == nullptr) {
             sow::detail::Unavailable(sow::ids::CClientCinematicModel::StopCinemaEffectSequenceOnCharacter);
         }
-        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(at)(this, pArg1);
+        return reinterpret_cast<void (*)(CClientCinematicModel*, db::Client_ClientFXSequence*)>(at)(this, pClientFXSequence);
     }
     // Lua CClientCinematicModel:StopCinemaEffectSequences; Steam 0x1d685e4, Gog 0x1d82164
     SOW_UNPROVEN_RESULT void StopCinemaEffectSequences() {

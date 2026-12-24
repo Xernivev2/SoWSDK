@@ -102,6 +102,7 @@ struct SoundBank_StreamingGroup : Record {
 };
 
 // SoundBank.StreamingList
+// in the game's category Sound/StreamingSoundBankList
 struct SoundBank_StreamingList : Record {
     static constexpr const char* kPath = "SoundBank.StreamingList";
     static constexpr const char* kType = "StreamingList";

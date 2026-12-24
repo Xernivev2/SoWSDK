@@ -62,6 +62,6 @@ m("a list that is cut short looks whole", ' else ["..."]\n', " else []\n", REPOR
 m("a lead is measured", "{'MEASURED' if r['how'] else 'LEAD'}", "MEASURED", REPORTS)
 
 MUTANTS += [(f"headers: {label}", "sdkgen/__main__.py", old, new, ["tests/test_said.py", "-k", "headers_have_the_named"], True, None) for label, old, new in [
-    ("a saved object has none of its functions", ", work, said.together({b: cats[b] for b in first})[0])", ", work)"),
+    ("a saved object has none of its functions", ", work, said.together({b: cats[b] for b in first})[0],", ", work, None,"),
     ("the report leaves the named functions out", "                            + said.derived_lines({b: cats[b] for b in first})\n", ""),
 ]]

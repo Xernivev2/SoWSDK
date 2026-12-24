@@ -189,6 +189,7 @@ struct Weather_Climate : Record {
 };
 
 // Weather.Context
+// in the game's category Weather/Contexts/Context
 struct Weather_Context : Record {
     static constexpr const char* kPath = "Weather.Context";
     static constexpr const char* kType = "Context";
@@ -221,6 +222,7 @@ struct Weather_FactionMemberPredicate : Record {
 };
 
 // Weather.Forecast
+// in the game's category Weather/Predicates/Forecast
 struct Weather_Forecast : Record {
     static constexpr const char* kPath = "Weather.Forecast";
     static constexpr const char* kType = "Forecast";
@@ -252,6 +254,7 @@ struct Weather_Forecast : Record {
 };
 
 // Weather.MaterialOverride_Float
+// in the game's category Weather/MaterialOverride/Float
 struct Weather_MaterialOverride_Float : Weather_MaterialOverride {
     static constexpr const char* kPath = "Weather.MaterialOverride_Float";
     static constexpr const char* kType = "MaterialOverride_Float";
@@ -260,6 +263,7 @@ struct Weather_MaterialOverride_Float : Weather_MaterialOverride {
 };
 
 // Weather.MaterialOverride_Int
+// in the game's category Weather/MaterialOverride/Int
 struct Weather_MaterialOverride_Int : Weather_MaterialOverride {
     static constexpr const char* kPath = "Weather.MaterialOverride_Int";
     static constexpr const char* kType = "MaterialOverride_Int";
@@ -284,6 +288,7 @@ struct Weather_MaterialOverride_RBGA : Weather_MaterialOverride {
 };
 
 // Weather.MaterialOverride_Vec3
+// in the game's category Weather/MaterialOverride/Vec3
 struct Weather_MaterialOverride_Vec3 : Weather_MaterialOverride {
     static constexpr const char* kPath = "Weather.MaterialOverride_Vec3";
     static constexpr const char* kType = "MaterialOverride_Vec3";
@@ -292,6 +297,7 @@ struct Weather_MaterialOverride_Vec3 : Weather_MaterialOverride {
 };
 
 // Weather.MaterialOverride_Vec4
+// in the game's category Weather/MaterialOverride/Vec4
 struct Weather_MaterialOverride_Vec4 : Weather_MaterialOverride {
     static constexpr const char* kPath = "Weather.MaterialOverride_Vec4";
     static constexpr const char* kType = "MaterialOverride_Vec4";
@@ -424,6 +430,7 @@ struct Weather_SystemPatternTribeEntry : Record {
 };
 
 // Weather.Type
+// in the game's category Weather/Types
 struct Weather_Type : Record {
     static constexpr const char* kPath = "Weather.Type";
     static constexpr const char* kType = "Type";

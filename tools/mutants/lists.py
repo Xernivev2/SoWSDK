@@ -68,7 +68,7 @@ m("nothing is said of what is known", "    known = [x for x in declared if not r
 # -- what other modules do with them
 m("a type's records are one list's", "        if at in listed and by[\"type\"]:\n", "        if False:\n", "a_lists_records", RT, "tests/test_recordtypes.py")
 m("an element of no type has one", "        if at in listed and by[\"type\"]:\n", "        if at in listed:\n", "a_lists_records or no_type", RT, "tests/test_recordtypes.py")
-m("a list's records are not declared", "names = sorted({n for m in members for n in re.findall(r\"\\bdb::(\\w+)\", m.cpp_type)})", "names = sorted({m.type.partition(\":\")[2] for m in members if m.type.startswith(\"record:\")})",
+m("a list's records are not declared", "names = sorted({n for t in [*(m.cpp_type for m in members), *types] for n in re.findall(r\"\\bdb::(\\w+)\", t)})", "names = sorted({m.type.partition(\":\")[2] for m in members if m.type.startswith(\"record:\")})",
   "structs or declares or header", RT, "tests/test_recordtypes.py")
 m("a class and one below it are two", "        those -= {common[to].get(\"base\") for to in those if to in common}\n", "        pass\n", "a_class_below_it", RF, "tests/test_references.py")
 m("a view of any object is of the class", "        those -= {common[to].get(\"base\") for to in those if to in common}\n", "        those -= {\"BaseClass\"} if len(those) > 1 else set()\n", "a_class_below_it", RF, "tests/test_references.py")

@@ -10,6 +10,10 @@
 
 namespace sow {
 
+namespace db {
+struct Cinematic_Locator;
+}  // namespace db
+
 class BaseClass;
 
 // CinemaPlayer
@@ -91,8 +95,8 @@ public:
     CCharacterUnk1EA0View* m_pUnk0190;           // +0x190  memory is reached through it, Steam 0x172d23, GOG 0x1e2859
     // +0x198 w:i32: Lua CinemaPlayer:Play, CinemaPlayer:PreRenderPrepComplete
     uint8 _pad_0198[0x8];
-    uint64 m_nLocator;                           // +0x1A0  derived
-    //     Property Locator: its class's reader 0x19ced2c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Locator"), default).
+    db::Cinematic_Locator* m_pLocator;           // +0x1A0  derived
+    //     Property Locator: its class's reader 0x19ced2c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Locator"), default). Its type by its uses: an address is stored in it, Steam 0x19ced77, GOG 0x19f253f. It leads to a Cinematic.Locator record: a record of the category Cinematic/Locator is stored in it, Steam 0x19ced77, GOG 0x19f253f.
     uint8 m_nUnk01A8;                            // +0x1A8  used as an integer, Steam 0x19cf36b, GOG 0x19f2b33
     // +0x1A8 r:i8/w:i8: Lua CinemaPlayer:Play, CinemaPlayer:PreRenderPrepComplete, CinemaPlayer:Stop
     uint8 m_bUnk01A9;                            // +0x1A9  set to 1, Steam 0x19ce088, GOG 0x19f1850
@@ -113,7 +117,7 @@ static_assert(offsetof(CinemaPlayer, m_pUnk0178) == 0x178, "CinemaPlayer::m_pUnk
 static_assert(offsetof(CinemaPlayer, m_pUnk0180) == 0x180, "CinemaPlayer::m_pUnk0180");
 static_assert(offsetof(CinemaPlayer, m_pUnk0188) == 0x188, "CinemaPlayer::m_pUnk0188");
 static_assert(offsetof(CinemaPlayer, m_pUnk0190) == 0x190, "CinemaPlayer::m_pUnk0190");
-static_assert(offsetof(CinemaPlayer, m_nLocator) == 0x1A0, "CinemaPlayer::m_nLocator");
+static_assert(offsetof(CinemaPlayer, m_pLocator) == 0x1A0, "CinemaPlayer::m_pLocator");
 static_assert(offsetof(CinemaPlayer, m_nUnk01A8) == 0x1A8, "CinemaPlayer::m_nUnk01A8");
 static_assert(offsetof(CinemaPlayer, m_bUnk01A9) == 0x1A9, "CinemaPlayer::m_bUnk01A9");
 static_assert(offsetof(CinemaPlayer, m_bUnk01AA) == 0x1AA, "CinemaPlayer::m_bUnk01AA");

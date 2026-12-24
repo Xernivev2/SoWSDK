@@ -493,7 +493,8 @@ def test_a_thunk_and_a_wrapper_inherit_a_helper():
     ("xmm0", 4, ["f2i", "i2f"], [], [], "float"),                 # rounded through an int (Math:Ceiling)
     ("xmm0", None, ["f2d", "d2f"], [], [], "float"),              # widened first: it was a float
     ("rax", 8, [], [], [{"form": "object", "c_type": "BaseClass*", "class": "NPC"}], "BaseClass*"),
-    ("rax", 8, [], [], [{"form": "record"}], "void*"),
+    ("rax", 8, [], [], [{"form": "record"}], "db::Record*"),
+    ("rax", 8, [], [], [{"form": "list"}], "void*"), ("rax", 8, [], [], [{"form": "record"}, {"form": "list"}], "void*"),
     ("rax", 8, [], [], [{"lua_type": "string"}], "const char*"),
     ("rax", 4, [], ["stored"], [], None),
     ("mem", 4, ["shr 0x1b", "and 0x1"], [], [{"lua_type": "boolean"}], None),   # a bit of a word: no type

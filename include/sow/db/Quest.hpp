@@ -129,6 +129,7 @@ struct Quest_CharacterModelSkinPicker : Record {
 };
 
 // Quest.Checkpoint
+// in the game's category Quest/Checkpoints
 struct Quest_Checkpoint : Record {
     static constexpr const char* kPath = "Quest.Checkpoint";
     static constexpr const char* kType = "Checkpoint";
@@ -148,6 +149,7 @@ struct Quest_Checkpoint : Record {
 };
 
 // Quest.DynamicChallenge
+// in the game's category Quest/DynamicChallenge
 struct Quest_DynamicChallenge : Record {
     static constexpr const char* kPath = "Quest.DynamicChallenge";
     static constexpr const char* kType = "DynamicChallenge";
@@ -173,6 +175,7 @@ struct Quest_DynamicChallenge : Record {
 };
 
 // Quest.DynamicChallengeGoal
+// in the game's category Quest/DynamicChallengeGoal
 struct Quest_DynamicChallengeGoal : Record {
     static constexpr const char* kPath = "Quest.DynamicChallengeGoal";
     static constexpr const char* kType = "DynamicChallengeGoal";
@@ -188,6 +191,7 @@ struct Quest_DynamicChallengeGoal : Record {
 };
 
 // Quest.DynamicChallengeStage
+// in the game's category Quest/DynamicChallengeStage
 struct Quest_DynamicChallengeStage : Record {
     static constexpr const char* kPath = "Quest.DynamicChallengeStage";
     static constexpr const char* kType = "DynamicChallengeStage";
@@ -228,6 +232,7 @@ struct Quest_FactionOutpostPredicate : Record {
 };
 
 // Quest.FailureReason
+// in the game's category Quest/FailureReason
 struct Quest_FailureReason : Record {
     static constexpr const char* kPath = "Quest.FailureReason";
     static constexpr const char* kType = "FailureReason";
@@ -241,6 +246,7 @@ struct Quest_FailureReason : Record {
 };
 
 // Quest.GlobalVarPredicate
+// in the game's category Quest/GlobalVarPredicates
 struct Quest_GlobalVarPredicate : Record {
     static constexpr const char* kPath = "Quest.GlobalVarPredicate";
     static constexpr const char* kType = "GlobalVarPredicate";
@@ -258,6 +264,7 @@ struct Quest_GlobalVarPredicate : Record {
 };
 
 // Quest.InventorySaveData
+// in the game's category Quest/InventorySaveData
 struct Quest_InventorySaveData : Record {
     static constexpr const char* kPath = "Quest.InventorySaveData";
     static constexpr const char* kType = "InventorySaveData";
@@ -266,6 +273,7 @@ struct Quest_InventorySaveData : Record {
 };
 
 // Quest.Job
+// in the game's category Quest/Jobs/Definition
 struct Quest_Job : Record {
     static constexpr const char* kPath = "Quest.Job";
     static constexpr const char* kType = "Job";
@@ -458,6 +466,7 @@ struct Quest_Job : Record {
 };
 
 // Quest.JobGroup
+// in the game's category Quest/Jobs/Group
 struct Quest_JobGroup : Record {
     static constexpr const char* kPath = "Quest.JobGroup";
     static constexpr const char* kType = "JobGroup";
@@ -474,6 +483,7 @@ struct Quest_JobGroup : Record {
 };
 
 // Quest.JobList
+// in the game's category Quest/Jobs/List
 struct Quest_JobList : Record {
     static constexpr const char* kPath = "Quest.JobList";
     static constexpr const char* kType = "JobList";
@@ -554,12 +564,14 @@ struct Quest_JobUIHeader : Record {
 };
 
 // Quest.LimitGroup
+// in the game's category Quest/LimitGroups
 struct Quest_LimitGroup : Record {
     static constexpr const char* kPath = "Quest.LimitGroup";
     static constexpr const char* kType = "LimitGroup";
 };
 
 // Quest.Objective
+// in the game's category Quest/Objectives
 struct Quest_Objective : Record {
     static constexpr const char* kPath = "Quest.Objective";
     static constexpr const char* kType = "Objective";
@@ -649,6 +661,7 @@ struct Quest_Objective : Record {
 };
 
 // Quest.ObjectiveList
+// in the game's category Quest/ObjectiveLists
 struct Quest_ObjectiveList : Record {
     static constexpr const char* kPath = "Quest.ObjectiveList";
     static constexpr const char* kType = "ObjectiveList";
@@ -667,6 +680,7 @@ struct Quest_ObjectivePicker : Record {
 };
 
 // Quest.ObjectivePickerEntry
+// in the game's category Quest/ObjectivePicker/Entries
 struct Quest_ObjectivePickerEntry : Record {
     static constexpr const char* kPath = "Quest.ObjectivePickerEntry";
     static constexpr const char* kType = "ObjectivePickerEntry";
@@ -714,6 +728,7 @@ struct Quest_PlayerModelSetup : Record {
 };
 
 // Quest.Quest
+// in the game's category Quest/Quests
 struct Quest_Quest : Record {
     static constexpr const char* kPath = "Quest.Quest";
     static constexpr const char* kType = "Quest";
@@ -1028,6 +1043,7 @@ struct Quest_Quest : Record {
 };
 
 // Quest.QuestList
+// in the game's category Quest/QuestLists
 struct Quest_QuestList : Record {
     static constexpr const char* kPath = "Quest.QuestList";
     static constexpr const char* kType = "QuestList";
@@ -1092,6 +1108,7 @@ struct Quest_ScoreEntry : Record {
 };
 
 // Quest.ScoreSetup
+// in the game's category Quest/Score/Setup
 struct Quest_ScoreSetup : Record {
     static constexpr const char* kPath = "Quest.ScoreSetup";
     static constexpr const char* kType = "ScoreSetup";
@@ -1122,6 +1139,7 @@ struct Quest_SupporterStringPicker : Record {
 };
 
 // Quest.Type
+// in the game's category Quest/Types
 struct Quest_Type : Record {
     static constexpr const char* kPath = "Quest.Type";
     static constexpr const char* kType = "Type";
@@ -1213,6 +1231,7 @@ struct Quest_Type : Record {
 };
 
 // Quest.UIMemberResolution
+// in the game's category Quest/UIMemberResolution
 struct Quest_UIMemberResolution : Record {
     static constexpr const char* kPath = "Quest.UIMemberResolution";
     static constexpr const char* kType = "UIMemberResolution";
@@ -1224,6 +1243,7 @@ struct Quest_UIMemberResolution : Record {
 };
 
 // Quest.UIProgressGroup
+// in the game's category Quest/UIProgressGroups
 struct Quest_UIProgressGroup : Record {
     static constexpr const char* kPath = "Quest.UIProgressGroup";
     static constexpr const char* kType = "UIProgressGroup";
@@ -1232,6 +1252,7 @@ struct Quest_UIProgressGroup : Record {
 };
 
 // Quest.WorldInfoOverride
+// in the game's category Quest/WorldInfoOverride
 struct Quest_WorldInfoOverride : Record {
     static constexpr const char* kPath = "Quest.WorldInfoOverride";
     static constexpr const char* kType = "WorldInfoOverride";

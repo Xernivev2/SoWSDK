@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Weather_Context;
+}  // namespace db
+
 // AtmosphereVolume
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x22060
 //   parent: AtmosphereController; 45 virtual slots
@@ -37,13 +41,13 @@ public:
     };
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x1163393, GOG 0x119463f
     DynArray<Reference<void>> m_aUnk0140;        // +0x140  a list that grows: what adds to one or frees it is handed this, Steam 0x1bf1204, GOG 0x1c0eab8
-    // +0x158  8 bytes moved at once, one field or several: read, Steam 0x7644e0, GOG 0x75f780
-    uint8 _pad_0158[0x8];
+    db::Weather_Context* m_pUnk0158;             // +0x158  it leads to a Weather.Context record: a record of the category Weather/Contexts/Context is stored in it, Steam 0x1c301f3, GOG 0x1c4b223; an address is stored in it, Steam 0x1c301f3, GOG 0x1c4b223
 };
 static_assert(sizeof(AtmosphereVolume) == 0x160, "AtmosphereVolume size");
 static_assert(offsetof(AtmosphereVolume, m_pUnk0130) == 0x130, "AtmosphereVolume::m_pUnk0130");
 static_assert(offsetof(AtmosphereVolume, m_pUnk0138) == 0x138, "AtmosphereVolume::m_pUnk0138");
 static_assert(offsetof(AtmosphereVolume, m_aUnk0140) == 0x140, "AtmosphereVolume::m_aUnk0140");
+static_assert(offsetof(AtmosphereVolume, m_pUnk0158) == 0x158, "AtmosphereVolume::m_pUnk0158");
 static_assert(offsetof(AtmosphereVolume::Unk0130View, m_pUnk96090) == 0x96090, "AtmosphereVolume::Unk0130View::m_pUnk96090");
 static_assert(offsetof(AtmosphereVolume::Unk0138View, m_pUnk0018) == 0x18, "AtmosphereVolume::Unk0138View::m_pUnk0018");
 

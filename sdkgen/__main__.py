@@ -23,8 +23,8 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, arrays, database, derive, diagnostics, emit_cast, emit_db, emit_engine, emit_enums, emit_ids, emit_named, emit_saved, engineptrs, fields, \
-    fills, growing, inheritance, lists, pointed, pointees, propnames, recordtypes, references, said, savedptrs, savedwork, setnames, signatures, slotproof
+from . import __version__, addresses, arrays, categories, database, derive, diagnostics, emit_cast, emit_db, emit_engine, emit_enums, emit_ids, emit_named, emit_saved, engineptrs, fields, \
+    fills, growing, inheritance, lists, pointed, pointees, propnames, recordparams, recordtypes, references, said, savedptrs, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -524,11 +524,17 @@ def cmd_headers(args) -> int:
     searches = {b: c["arguments"]["properties"]["machinery"]["lookup"] for b, c in cats.items()} if declared else {}
     grown, not_alike = growing.agreed({b: odocs[b]["lists"] for b in first} if odocs else {})
     record_types = recordtypes.Types(declared[args.primary]["types"]) if declared else None
+    # roadmap 3.21: the types of the records the database's categories hold
+    held_as = {b: c["database"].get("read_as") or {} for b, c in cats.items()} if declared else {}
+    category_names = sorted(cats[args.primary]["database"]["categories"]) if declared else []
+    category_types, category_against = categories.types_of(category_names, held_as, record_types) if declared else ({}, [])
+    of_settings = {**setnames.declared(declared), **categories.as_settings(category_names, category_types)} if declared else {}
     records, rrefused, rboth = recordtypes.mark(
         {**found_fields, **{n: pointed.past(o, size) for n, o in objects.items()}},
         {b: {**fdocs[b]["classes"], **odocs[b]["classes"]} for b in cats}, {n: o["pointers"] for n, o in objects.items()},
-        set(found) | set(leads) | {at for o in objects.values() if o["is"] for at in o["pointers"]}, setnames.declared(declared),
+        set(found) | set(leads) | {at for o in objects.values() if o["is"] for at in o["pointers"]}, of_settings,
         record_types, searches, lists.pointers_in(grown, objects)) if declared and fdocs and odocs else ({}, [], 0)
+    recordparams.members(members, arg.get("bindings") or [], (arg.get("functions") or {}).get("functions") or [], props)
     recordtypes.annotate(records, members)
     udoc = fields.members_doc(found_fields, lambda c, lo, hi: lo < layout.own_range(c)[0]
                               or any(x.offset < hi and lo < x.end for x in members.get(c, [])),
@@ -576,6 +582,14 @@ def cmd_headers(args) -> int:
     sigs = signatures.signatures(classes, slot_names, cats[args.primary].get("arguments"))
     # roadmap 3.11: what the code proves of the slots nothing names
     unnamed = slotproof.signatures(classes, plan, slot_names, cats[args.primary].get("arguments"))
+    # roadmap 3.21: which of their parameters and results are records, and of which type
+    methods, statics = functions_by_class(cats, args.primary), functions_by_class(cats, args.primary, "statics")
+    known = recordparams.Records({b: cats[b]["arguments"] for b in first}, category_types, record_types, of_settings) if declared else None
+    if known:
+        by_name = {k: {b: {f["name"]: f["function"] for f in functions_of(cats, b)[k]} for b in first} for k in ("functions", "statics")}
+        methods, statics = known.functions(methods, by_name["functions"], 1, recordparams.returned(methods, records, objects, layout.owner_of)), known.functions(statics, by_name["statics"], 0)
+        every_build = {b: classes if b == args.primary else slot_plan(cats, b)[0] for b in first}
+        sigs, unnamed = known.slots(sigs, every_build), known.slots(unnamed, every_build)
     # roadmap 1.6: names confirmed in game, checked against the tables and the bindings' names
     confirmed, serr = check_slots(load_facts(SLOT_FACTS) if os.path.isfile(SLOT_FACTS) else {},
                                   classes, plan, slot_names)
@@ -589,8 +603,7 @@ def cmd_headers(args) -> int:
     named = dict(slot_names, **{k: v for k, v in confirmed.items()
                                 if v["status"] not in COMMENT_ONLY and k not in slot_names})
     stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
-                 functions_by_class(cats, args.primary), address=True, views=views,
-                 statics=functions_by_class(cats, args.primary, "statics"), unnamed=unnamed,
+                 methods, address=True, views=views, statics=statics, unnamed=unnamed,
                  moved=only_moved, shared=shared, engine=bool(engine_hpp))
     emit_engine.write(INCLUDE, engine_hpp, _w)
     stats["engine_classes"] = emit_engine.classes(engine_hpp)
@@ -610,7 +623,8 @@ def cmd_headers(args) -> int:
     # roadmap 4.2: what class an object of the running game is
     _w(os.path.join(INCLUDE, "sow", "cast.hpp"), emit_cast.cast_hpp(classes, BANNER.format(ver=__version__)))
     # roadmap 3.16: the objects the game saves
-    objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(saved, BANNER.format(ver=__version__), work, said.together({b: cats[b] for b in first})[0])
+    objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(saved, BANNER.format(ver=__version__), work, said.together({b: cats[b] for b in first})[0],
+                                                              known.method if known else dict)
     _w(os.path.join(INCLUDE, "sow", "saved.hpp"), objects_hpp)
     # roadmap 3.15: the enums the database's settings hold values of
     _w(os.path.join(INCLUDE, "sow", "enums.hpp"),
@@ -619,7 +633,7 @@ def cmd_headers(args) -> int:
     # roadmap 3.15: the database's records, by the types the exe declares
     if declared and all("database" in c for c in cats.values()):
         of_db = cats[args.primary]["database"]
-        new = emit_db.texts(cats, args.primary, database.hasher(of_db), of_db["hash"]["classes"], BANNER.format(ver=__version__))
+        new = emit_db.texts(cats, args.primary, database.hasher(of_db), of_db["hash"]["classes"], BANNER.format(ver=__version__), category_types)
         emit_db.write(INCLUDE, new, _w)
         stats["records"] = len(cats[args.primary]["schemas"]["types"])
         stats["record_pointers"] = len(records)
@@ -635,7 +649,10 @@ def cmd_headers(args) -> int:
                             (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts,
                             found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)
                             + setnames.report(by_setting, behind, named_twice)
-                            + recordtypes.report(records, rrefused, rboth) + savedptrs.report(to_saved, keyed, same) + engineptrs.report(in_engine)
+                            + recordtypes.report(records, rrefused, rboth)
+                            + recordparams.report([*((f["name"], f) for by in (methods, statics) for fs in by.values() for f in fs),
+                                                   *((f"{c} slot {i:#x}", g) for by in (sigs, unnamed) for (c, i), g in by.items())],
+                                                  category_types, len(category_names), category_against) + savedptrs.report(to_saved, keyed, same) + engineptrs.report(in_engine)
                             + said.derived_lines({b: cats[b] for b in first})
                             + references.report(in_refs, refs) + lists.report(in_lists) + arrays.report(in_place)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")

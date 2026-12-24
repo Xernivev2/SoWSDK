@@ -71,7 +71,7 @@
    "kind": "fetch",
    "tag": null,
    "lua_type": "nil, table or struct",
-   "c_type": "void*",
+   "c_type": "db::Record*",
    "register": "rax",
    "through_calls": true,
    "tags": [
@@ -79,6 +79,8 @@
     5,
     12
    ],
+   "form": "record",
+   "category": "rdx",
    "slots": [
     -1
    ]
@@ -247,7 +249,7 @@
    "kind": "push",
    "tag": 5,
    "lua_type": "table",
-   "c_type": "void*",
+   "c_type": "db::Record*",
    "register": "rdx",
    "through_calls": true,
    "form": "record",

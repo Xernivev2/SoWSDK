@@ -9,7 +9,7 @@ namespace sow {
 
 namespace db {
 struct Quest_Job;
-struct Record;
+struct Quest_JobGroup;
 }  // namespace db
 
 // AISpawnerAmbientQuestJob
@@ -38,9 +38,9 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_031();  // slot 0x31, 1 implementation
 
     db::Quest_Job* m_pJob;                       // +0x1C0  derived
-    //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Quest.Job record: a getter of its settings is handed it, Steam 0x4fac88, GOG 0x59f050.
-    db::Record* m_pQuestJobGroup;                // +0x1C8  derived
-    //     Property QuestJobGroup: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJobGroup"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
+    //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a record, which Lua looks up in Quest/Jobs/Definition. It leads to a Quest.Job record: a getter of its settings is handed it, Steam 0x4fac88, GOG 0x59f050.
+    db::Quest_JobGroup* m_pQuestJobGroup;        // +0x1C8  derived
+    //     Property QuestJobGroup: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJobGroup"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Quest.JobGroup record: a record of the category Quest/Jobs/Group is stored in it, Steam 0x6fbb69, GOG 0x702bf9.
     uint8 m_Unk01D0;                             // +0x1D0  kind not proven: compared with zero, Steam 0x1ac246b, GOG 0x1ae3383
     uint8 m_bCanBeDead;                          // +0x1D1  derived
     //     Property CanBeDead: its class's reader 0x6fbb00 stores here the bool its object's property record holds for it, Get(record, Hash("CanBeDead"), default).

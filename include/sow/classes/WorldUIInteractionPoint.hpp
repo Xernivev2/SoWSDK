@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 class WorldUIInteractable;
 
 // WorldUIInteractionPoint
@@ -24,17 +28,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
     Reference<WorldUIInteractable> m_refUnk01D0; // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820
-    uint64 m_nIncludedReplayType;                // +0x1F8  derived
-    //     Property IncludedReplayType: its class's reader 0x1a221f8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedReplayType"), default).
-    uint64 m_nExcludedReplayType;                // +0x200  derived
-    //     Property ExcludedReplayType: its class's reader 0x1a221f8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedReplayType"), default).
+    db::Record* m_pIncludedReplayType;           // +0x1F8  derived
+    //     Property IncludedReplayType: its class's reader 0x1a221f8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedReplayType"), default). Its type by its uses: an address is stored in it, Steam 0x1a22221, GOG 0x1a43f4d. It leads to a record: only records are stored in it, those of the category Faction/Events/Replay/PlaybackEvents/Lists, Steam 0x1a22221, GOG 0x1a43f4d.
+    db::Record* m_pExcludedReplayType;           // +0x200  derived
+    //     Property ExcludedReplayType: its class's reader 0x1a221f8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedReplayType"), default). Its type by its uses: an address is stored in it, Steam 0x1a22238, GOG 0x1a43f64. It leads to a record: only records are stored in it, those of the category Faction/Events/Replay/PlaybackEvents/Lists, Steam 0x1a22238, GOG 0x1a43f64.
     uint8 m_Unk0208;                             // +0x208  only moved: written, Steam 0x1a22259, GOG 0x1a43f85
     uint8 _pad_0209[0x7];
 };
 static_assert(sizeof(WorldUIInteractionPoint) == 0x210, "WorldUIInteractionPoint size");
 static_assert(offsetof(WorldUIInteractionPoint, m_refUnk01D0) == 0x1D0, "WorldUIInteractionPoint::m_refUnk01D0");
-static_assert(offsetof(WorldUIInteractionPoint, m_nIncludedReplayType) == 0x1F8, "WorldUIInteractionPoint::m_nIncludedReplayType");
-static_assert(offsetof(WorldUIInteractionPoint, m_nExcludedReplayType) == 0x200, "WorldUIInteractionPoint::m_nExcludedReplayType");
+static_assert(offsetof(WorldUIInteractionPoint, m_pIncludedReplayType) == 0x1F8, "WorldUIInteractionPoint::m_pIncludedReplayType");
+static_assert(offsetof(WorldUIInteractionPoint, m_pExcludedReplayType) == 0x200, "WorldUIInteractionPoint::m_pExcludedReplayType");
 static_assert(offsetof(WorldUIInteractionPoint, m_Unk0208) == 0x208, "WorldUIInteractionPoint::m_Unk0208");
 
 }  // namespace sow

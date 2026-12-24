@@ -120,8 +120,8 @@ public:
     struct Unk01F0View : ObjectView {
         // 0xE8 bytes, as built by Steam 0x6b92f0, GOG 0x6b568c
         struct Unk0000Entry {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x7c80cf, GOG 0x7c40ef
-            void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x7c80c8, GOG 0x7c40e8
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x76190b, GOG 0x75dbf3
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x7618c5, GOG 0x75dbad
             void* m_pUnk0010;                        // +0x10  an address is stored in it, Steam 0x7c80d2, GOG 0x7c40f2
         };
         Unk0000Entry m_aUnk0000[4];              // +0x0  4 of them: the code has them indexed or built, as at Steam 0x6b9315, GOG 0x6b56b1

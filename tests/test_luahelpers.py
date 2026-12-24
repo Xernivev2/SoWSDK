@@ -109,9 +109,9 @@ def test_pushes_through_calls(steam_helpers):
 
 
 def test_struct_fetch_through_calls(steam_helpers):
-    """0x407BAC pops its argument two calls down (a table read with lua_gettable)."""
-    assert _pick(steam_helpers[1]["0x407bac"], "kind", "c_type", "register", "slots", "through_calls") == \
-        ("fetch", "void*", "rax", [-1], True)
+    """0x407BAC pops its argument two calls down (a table read with lua_gettable), and looks the record it names up in the category it is given in rdx."""
+    assert _pick(steam_helpers[1]["0x407bac"], "kind", "c_type", "register", "slots", "through_calls", "category") == \
+        ("fetch", "db::Record*", "rax", [-1], True, "rdx")
 
 
 def test_a_string_made_from_the_text_in_rdx(steam_helpers):
